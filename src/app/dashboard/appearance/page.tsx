@@ -25,11 +25,12 @@ export default async function AppearancePage() {
   if (!user) redirect("/login");
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const bioMaxLength = Number(process.env.BIO_MAX_LENGTH ?? 600);
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900">Apparence</h1>
-      <AppearanceForm user={user} links={links} appUrl={appUrl} />
+      <AppearanceForm user={user} links={links} appUrl={appUrl} bioMaxLength={bioMaxLength} />
     </div>
   );
 }

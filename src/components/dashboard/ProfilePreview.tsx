@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Theme } from "@/lib/themes";
+import { MarkdownBio } from "@/components/profile/MarkdownBio";
 
 type ViewMode = "mobile" | "desktop";
 
@@ -45,7 +46,11 @@ export function ProfilePreview({ username, displayName, bio, avatarUrl, theme, l
             </div>
           )}
           <p className={`${mode === "mobile" ? "text-sm" : "text-base"} font-bold ${theme.text}`}>{name}</p>
-          {bio && <p className={`${mode === "mobile" ? "text-xs" : "text-sm"} leading-relaxed ${theme.subtext}`}>{bio}</p>}
+          {bio && (
+            <div className={mode === "mobile" ? "text-xs" : "text-sm"}>
+              <MarkdownBio content={bio} textClass={theme.text} subtextClass={theme.subtext} />
+            </div>
+          )}
         </div>
 
         <div className="space-y-2">

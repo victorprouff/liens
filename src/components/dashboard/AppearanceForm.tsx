@@ -20,9 +20,10 @@ interface Props {
   };
   links: Link[];
   appUrl: string;
+  bioMaxLength: number;
 }
 
-export function AppearanceForm({ user, links, appUrl }: Props) {
+export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
   const [displayName, setDisplayName] = useState(user.displayName ?? "");
@@ -116,16 +117,28 @@ export function AppearanceForm({ user, links, appUrl }: Props) {
               className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
             />
           </label>
-          <label className="block text-sm font-medium text-gray-700">
-            Bio
-            <textarea
-              value={bio}
-              onChange={(e) => setBio(e.target.value)}
-              maxLength={300}
-              rows={3}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 resize-none"
-            />
-          </label>
+          <div>
+            <label className="block text-sm font-medium text-gray-700">
+              Bio
+              <textarea
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                maxLength={bioMaxLength}
+                rows={4}
+                className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 resize-y font-mono"
+              />
+            </label>
+            <div className="mt-1 flex items-start justify-between gap-4">
+              <p className="text-xs text-gray-400">
+                Markdown supporté : <code className="bg-gray-100 px-1 rounded">**gras**</code>{" "}
+                <code className="bg-gray-100 px-1 rounded">*italique*</code>{" "}
+                <code className="bg-gray-100 px-1 rounded">---</code> séparateur · Entrée = saut de ligne
+              </p>
+              <span className={`text-xs tabular-nums shrink-0 ${bio.length > bioMaxLength * 0.9 ? "text-red-500" : "text-gray-400"}`}>
+                {bio.length} / {bioMaxLength}
+              </span>
+            </div>
+          </div>
           <label className="block text-sm font-medium text-gray-700">
             URL de l'avatar
             <input

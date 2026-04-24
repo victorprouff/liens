@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { Theme } from "@/lib/themes";
+import { MarkdownBio } from "./MarkdownBio";
 
 interface Link {
   id: string;
@@ -48,7 +49,13 @@ export function ProfilePage({ user, theme }: Props) {
           <h1 className={`text-2xl font-bold ${theme.text}`}>
             {user.displayName ?? user.username}
           </h1>
-          {user.bio && <p className={`text-sm ${theme.subtext}`}>{user.bio}</p>}
+          {user.bio && (
+            <MarkdownBio
+              content={user.bio}
+              textClass={theme.text}
+              subtextClass={theme.subtext}
+            />
+          )}
         </div>
 
         {/* Links */}
