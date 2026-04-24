@@ -10,10 +10,17 @@ export default async function AppearancePage() {
   const session = await auth();
   if (!session) redirect("/login");
 
-  const user = await db.user.findUnique({
-    where: { id: session.user.id },
-    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true },
-  });
+  const [user, links] = await Promise.all([
+    db.user.findUnique({
+      where: { id: session.user.id },
+      select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true },
+    }),
+    db.link.findMany({
+      where: { userId: session.user.id, enabled: true },
+      orderBy: { position: "asc" },
+      select: { id: true, title: true },
+    }),
+  ]);
 
   if (!user) redirect("/login");
 
@@ -22,7 +29,7 @@ export default async function AppearancePage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900">Apparence</h1>
-      <AppearanceForm user={user} appUrl={appUrl} />
+      <AppearanceForm user={user} links={links} appUrl={appUrl} />
     </div>
   );
 }

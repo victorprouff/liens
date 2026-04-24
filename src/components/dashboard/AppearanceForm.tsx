@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { THEMES, type ThemeId } from "@/lib/themes";
+import { THEMES, getTheme, type ThemeId } from "@/lib/themes";
+import { ProfilePreview } from "./ProfilePreview";
+
+interface Link {
+  id: string;
+  title: string;
+}
 
 interface Props {
   user: {
@@ -12,10 +18,11 @@ interface Props {
     avatarUrl: string | null;
     theme: string;
   };
+  links: Link[];
   appUrl: string;
 }
 
-export function AppearanceForm({ user, appUrl }: Props) {
+export function AppearanceForm({ user, links, appUrl }: Props) {
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
   const [displayName, setDisplayName] = useState(user.displayName ?? "");
@@ -25,8 +32,6 @@ export function AppearanceForm({ user, appUrl }: Props) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
-
-  const publicUrl = `${appUrl}/${username}`;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,118 +55,131 @@ export function AppearanceForm({ user, appUrl }: Props) {
 
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
-
     if (usernameChanged) router.refresh();
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
-      {error && (
-        <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2">
-          {error}
-        </p>
-      )}
+    <div className="flex gap-10 items-start">
+      {/* ── Form ─────────────────────────────────────────────────────── */}
+      <form onSubmit={handleSubmit} className="flex-1 min-w-0 space-y-6">
+        {error && (
+          <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2">
+            {error}
+          </p>
+        )}
 
-      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-        <h2 className="font-semibold text-gray-900">Adresse publique</h2>
+        {/* Adresse */}
+        <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+          <h2 className="font-semibold text-gray-900">Adresse publique</h2>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <div className="flex items-center rounded-lg border border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 overflow-hidden">
+              <span className="pl-3 pr-1 text-sm text-gray-400 whitespace-nowrap select-none">
+                {appUrl}/
+              </span>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) =>
+                  setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))
+                }
+                minLength={3}
+                maxLength={30}
+                required
+                className="flex-1 pr-3 py-2 text-sm bg-transparent outline-none text-gray-900"
+              />
+            </div>
+            <p className="mt-1 text-xs text-gray-400">
+              3 à 30 caractères · lettres minuscules, chiffres et _
+            </p>
+          </div>
+          <a
+            href={`${appUrl}/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+          >
+            {appUrl}/{username} ↗
+          </a>
+        </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Username
-          </label>
-          <div className="flex items-center rounded-lg border border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 overflow-hidden">
-            <span className="pl-3 pr-1 text-sm text-gray-400 whitespace-nowrap select-none">
-              {appUrl}/
-            </span>
+        {/* Profil */}
+        <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+          <h2 className="font-semibold text-gray-900">Profil</h2>
+          <label className="block text-sm font-medium text-gray-700">
+            Nom affiché
             <input
               type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
-              minLength={3}
-              maxLength={30}
-              required
-              className="flex-1 pr-3 py-2 text-sm bg-transparent outline-none text-gray-900"
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              maxLength={60}
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
             />
+          </label>
+          <label className="block text-sm font-medium text-gray-700">
+            Bio
+            <textarea
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              maxLength={300}
+              rows={3}
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 resize-none"
+            />
+          </label>
+          <label className="block text-sm font-medium text-gray-700">
+            URL de l'avatar
+            <input
+              type="url"
+              value={avatarUrl}
+              onChange={(e) => setAvatarUrl(e.target.value)}
+              placeholder="https://…"
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+            />
+          </label>
+        </div>
+
+        {/* Thème */}
+        <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+          <h2 className="font-semibold text-gray-900">Thème</h2>
+          <div className="grid grid-cols-3 gap-3">
+            {Object.values(THEMES).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTheme(t.id)}
+                className={`rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
+                  theme === t.id
+                    ? "border-gray-900 text-gray-900"
+                    : "border-gray-200 text-gray-600 hover:border-gray-400"
+                }`}
+              >
+                {t.name}
+              </button>
+            ))}
           </div>
-          <p className="mt-1 text-xs text-gray-400">
-            3 à 30 caractères · lettres minuscules, chiffres et _
-          </p>
         </div>
 
-        <a
-          href={publicUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        <button
+          type="submit"
+          disabled={saving}
+          className="rounded-lg bg-gray-900 px-6 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
         >
-          {publicUrl} ↗
-        </a>
+          {saved ? "Enregistré ✓" : saving ? "Enregistrement…" : "Enregistrer"}
+        </button>
+      </form>
+
+      {/* ── Preview (desktop uniquement) ─────────────────────────────── */}
+      <div className="hidden lg:block sticky top-8">
+        <ProfilePreview
+          username={username}
+          displayName={displayName}
+          bio={bio}
+          avatarUrl={avatarUrl}
+          theme={getTheme(theme as ThemeId)}
+          links={links}
+          appUrl={appUrl}
+        />
       </div>
-
-      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-        <h2 className="font-semibold text-gray-900">Profil</h2>
-
-        <label className="block text-sm font-medium text-gray-700">
-          Nom affiché
-          <input
-            type="text"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            maxLength={60}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
-          />
-        </label>
-
-        <label className="block text-sm font-medium text-gray-700">
-          Bio
-          <textarea
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            maxLength={300}
-            rows={3}
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 resize-none"
-          />
-        </label>
-
-        <label className="block text-sm font-medium text-gray-700">
-          URL de l'avatar
-          <input
-            type="url"
-            value={avatarUrl}
-            onChange={(e) => setAvatarUrl(e.target.value)}
-            placeholder="https://…"
-            className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
-          />
-        </label>
-      </div>
-
-      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-        <h2 className="font-semibold text-gray-900">Thème</h2>
-        <div className="grid grid-cols-3 gap-3">
-          {Object.values(THEMES).map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTheme(t.id)}
-              className={`rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
-                theme === t.id
-                  ? "border-gray-900 text-gray-900"
-                  : "border-gray-200 text-gray-600 hover:border-gray-400"
-              }`}
-            >
-              {t.name}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <button
-        type="submit"
-        disabled={saving}
-        className="rounded-lg bg-gray-900 px-6 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
-      >
-        {saved ? "Enregistré ✓" : saving ? "Enregistrement…" : "Enregistrer"}
-      </button>
-    </form>
+    </div>
   );
 }

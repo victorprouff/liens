@@ -1,0 +1,131 @@
+"use client";
+
+import { useState } from "react";
+import type { Theme } from "@/lib/themes";
+
+type ViewMode = "mobile" | "desktop";
+
+interface Link {
+  id: string;
+  title: string;
+}
+
+interface Props {
+  username: string;
+  displayName: string;
+  bio: string;
+  avatarUrl: string;
+  theme: Theme;
+  links: Link[];
+  appUrl: string;
+}
+
+export function ProfilePreview({ username, displayName, bio, avatarUrl, theme, links, appUrl }: Props) {
+  const [mode, setMode] = useState<ViewMode>("mobile");
+  const name = displayName || username || "Votre nom";
+
+  const screen = (
+    <div
+      className={`h-full overflow-y-auto overscroll-contain ${theme.bg}`}
+      style={{ scrollbarWidth: "none" }}
+    >
+      <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
+        <div className="text-center space-y-2">
+          {avatarUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl}
+              alt={name}
+              className={`${mode === "mobile" ? "w-16 h-16" : "w-20 h-20"} rounded-full mx-auto object-cover`}
+              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+            />
+          ) : (
+            <div className={`${mode === "mobile" ? "w-16 h-16 text-2xl" : "w-20 h-20 text-3xl"} rounded-full mx-auto flex items-center justify-center font-bold opacity-20 ${theme.card}`}>
+              {name.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <p className={`${mode === "mobile" ? "text-sm" : "text-base"} font-bold ${theme.text}`}>{name}</p>
+          {bio && <p className={`${mode === "mobile" ? "text-xs" : "text-sm"} leading-relaxed ${theme.subtext}`}>{bio}</p>}
+        </div>
+
+        <div className="space-y-2">
+          {links.length > 0 ? (
+            links.map((link) => (
+              <div
+                key={link.id}
+                className={`w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium text-center ${theme.button} ${theme.buttonText}`}
+              >
+                {link.title}
+              </div>
+            ))
+          ) : (
+            <div className={`w-full rounded-xl px-4 py-3 text-xs font-medium text-center opacity-30 ${theme.button} ${theme.buttonText}`}>
+              Vos liens ici
+            </div>
+          )}
+        </div>
+
+        <p className={`text-center text-xs opacity-40 ${theme.subtext}`}>liens.app</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      {/* Toggle mobile / desktop */}
+      <div className="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+        <button
+          type="button"
+          onClick={() => setMode("mobile")}
+          title="Vue mobile"
+          className={`rounded-md p-1.5 transition-colors ${
+            mode === "mobile" ? "bg-white shadow text-gray-900" : "text-gray-400 hover:text-gray-600"
+          }`}
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <rect x="5" y="2" width="14" height="20" rx="2" />
+            <circle cx="12" cy="17.5" r="0.5" fill="currentColor" strokeWidth="0" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("desktop")}
+          title="Vue bureau"
+          className={`rounded-md p-1.5 transition-colors ${
+            mode === "desktop" ? "bg-white shadow text-gray-900" : "text-gray-400 hover:text-gray-600"
+          }`}
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        </button>
+      </div>
+
+      {mode === "mobile" ? (
+        /* ── Phone frame ─────────────────────────────────────────────── */
+        <div className="relative w-64 rounded-[2.5rem] border-[6px] border-gray-800 shadow-2xl overflow-hidden bg-gray-800">
+          {/* notch */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-5 bg-gray-800 rounded-b-xl z-10" />
+          <div className="h-[540px]">{screen}</div>
+        </div>
+      ) : (
+        /* ── Browser frame ───────────────────────────────────────────── */
+        <div className="w-[420px] rounded-xl border border-gray-200 shadow-2xl overflow-hidden">
+          {/* chrome */}
+          <div className="bg-gray-100 border-b border-gray-200 px-3 py-2 flex items-center gap-2">
+            <div className="flex gap-1.5 shrink-0">
+              <div className="w-3 h-3 rounded-full bg-red-400" />
+              <div className="w-3 h-3 rounded-full bg-yellow-400" />
+              <div className="w-3 h-3 rounded-full bg-green-400" />
+            </div>
+            <div className="flex-1 min-w-0 bg-white rounded-md px-3 py-1 text-xs text-gray-400 font-mono truncate">
+              {appUrl}/{username}
+            </div>
+          </div>
+          <div className="h-[600px]">{screen}</div>
+        </div>
+      )}
+    </div>
+  );
+}
