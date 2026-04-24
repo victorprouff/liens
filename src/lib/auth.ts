@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
-  session: { strategy: "database" },
+  session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
     verifyRequest: "/verify",
@@ -49,10 +49,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async session({ session, user }) {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.username = (user as { username?: string }).username ?? "";
+      }
+      return token;
+    },
+    async session({ session, token }) {
       if (session.user) {
-        session.user.id = user.id;
-        session.user.username = (user as { username?: string }).username ?? "";
+        session.user.id = (token.id as string) ?? token.sub ?? "";
+        session.user.username = (token.username as string) ?? "";
       }
       return session;
     },
