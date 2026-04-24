@@ -2,10 +2,19 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import { db } from "@/lib/db";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
   if (!session) redirect("/login");
+
+  // Read username from DB so the link stays accurate after a username change
+  const user = await db.user.findUnique({
+    where: { id: session.user.id },
+    select: { username: true },
+  });
+
+  if (!user) redirect("/login");
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -19,7 +28,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <Link href="/dashboard/appearance" className="hover:text-gray-900">Apparence</Link>
             <Link href="/dashboard/analytics" className="hover:text-gray-900">Analytics</Link>
             <Link
-              href={`/${session.user.username}`}
+              href={`/${user.username}`}
               target="_blank"
               className="hover:text-gray-900"
             >

@@ -5,6 +5,12 @@ import { z } from "zod";
 import { THEMES } from "@/lib/themes";
 
 const schema = z.object({
+  username: z
+    .string()
+    .min(3)
+    .max(30)
+    .regex(/^[a-z0-9_]+$/, "Lettres minuscules, chiffres et _ uniquement")
+    .optional(),
   displayName: z.string().max(60).optional(),
   bio: z.string().max(300).optional(),
   avatarUrl: z.string().url().optional().or(z.literal("")),
@@ -21,10 +27,19 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
   }
 
+  const { username, ...rest } = parsed.data;
+
+  if (username) {
+    const existing = await db.user.findUnique({ where: { username } });
+    if (existing && existing.id !== session.user.id) {
+      return NextResponse.json({ error: "Ce username est déjà pris." }, { status: 409 });
+    }
+  }
+
   const user = await db.user.update({
     where: { id: session.user.id },
-    data: parsed.data,
-    select: { displayName: true, bio: true, avatarUrl: true, theme: true },
+    data: { ...(username ? { username } : {}), ...rest },
+    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true },
   });
 
   return NextResponse.json(user);

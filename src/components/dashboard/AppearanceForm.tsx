@@ -1,40 +1,103 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { THEMES, type ThemeId } from "@/lib/themes";
 
 interface Props {
   user: {
+    username: string;
     displayName: string | null;
     bio: string | null;
     avatarUrl: string | null;
     theme: string;
   };
+  appUrl: string;
 }
 
-export function AppearanceForm({ user }: Props) {
+export function AppearanceForm({ user, appUrl }: Props) {
+  const router = useRouter();
+  const [username, setUsername] = useState(user.username);
   const [displayName, setDisplayName] = useState(user.displayName ?? "");
   const [bio, setBio] = useState(user.bio ?? "");
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl ?? "");
   const [theme, setTheme] = useState(user.theme);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
+
+  const publicUrl = `${appUrl}/${username}`;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setError("");
     setSaving(true);
-    await fetch("/api/profile", {
+
+    const usernameChanged = username !== user.username;
+    const res = await fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ displayName, bio, avatarUrl, theme }),
+      body: JSON.stringify({ username, displayName, bio, avatarUrl, theme }),
     });
+
     setSaving(false);
+
+    if (!res.ok) {
+      const data = await res.json();
+      setError(data.error ?? "Une erreur est survenue.");
+      return;
+    }
+
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
+
+    if (usernameChanged) router.refresh();
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
+      {error && (
+        <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-2">
+          {error}
+        </p>
+      )}
+
+      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+        <h2 className="font-semibold text-gray-900">Adresse publique</h2>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Username
+          </label>
+          <div className="flex items-center rounded-lg border border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 overflow-hidden">
+            <span className="pl-3 pr-1 text-sm text-gray-400 whitespace-nowrap select-none">
+              {appUrl}/
+            </span>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
+              minLength={3}
+              maxLength={30}
+              required
+              className="flex-1 pr-3 py-2 text-sm bg-transparent outline-none text-gray-900"
+            />
+          </div>
+          <p className="mt-1 text-xs text-gray-400">
+            3 à 30 caractères · lettres minuscules, chiffres et _
+          </p>
+        </div>
+
+        <a
+          href={publicUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        >
+          {publicUrl} ↗
+        </a>
+      </div>
+
       <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
         <h2 className="font-semibold text-gray-900">Profil</h2>
 

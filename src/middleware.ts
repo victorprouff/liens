@@ -1,11 +1,39 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+const isMultiTenant = process.env.MULTI_TENANT === "true";
+
+// Hostname of the main app (e.g. "liens.app" in prod, "localhost" in dev)
+const appHostname = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").hostname;
+  } catch {
+    return "localhost";
+  }
+})();
+
 const PUBLIC_PATHS = ["/login", "/verify", "/api/auth", "/api/track"];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  const host = req.headers.get("host") ?? "";
+  const hostname = host.split(":")[0]; // strip port
 
+  // ── Subdomain routing (SaaS / MULTI_TENANT only) ──────────────────────────
+  // demo.liens.app/* → rewrite internally to /demo/*
+  if (
+    isMultiTenant &&
+    hostname !== appHostname &&
+    hostname !== `www.${appHostname}` &&
+    hostname.endsWith(`.${appHostname}`)
+  ) {
+    const username = hostname.slice(0, -(appHostname.length + 1));
+    const url = req.nextUrl.clone();
+    url.pathname = `/${username}${pathname === "/" ? "" : pathname}`;
+    return NextResponse.rewrite(url);
+  }
+
+  // ── Standard path-based routing ───────────────────────────────────────────
   const isPublic =
     pathname === "/" ||
     PUBLIC_PATHS.some((p) => pathname.startsWith(p)) ||

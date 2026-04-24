@@ -12,15 +12,17 @@ export default async function AppearancePage() {
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { displayName: true, bio: true, avatarUrl: true, theme: true },
+    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true },
   });
 
   if (!user) redirect("/login");
 
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900">Apparence</h1>
-      <AppearanceForm user={user} />
+      <AppearanceForm user={user} appUrl={appUrl} />
     </div>
   );
 }
