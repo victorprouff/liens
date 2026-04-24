@@ -12,6 +12,7 @@ const schema = z.object({
     .regex(/^[a-z0-9_]+$/, "Lettres minuscules, chiffres et _ uniquement")
     .optional(),
   displayName: z.string().max(60).optional(),
+  tagline: z.string().max(100).optional(),
   bio: z.string().max(Number(process.env.BIO_MAX_LENGTH ?? 600)).optional(),
   avatarUrl: z.string().url().optional().or(z.literal("")),
   theme: z.enum(Object.keys(THEMES) as [string, ...string[]]).optional(),

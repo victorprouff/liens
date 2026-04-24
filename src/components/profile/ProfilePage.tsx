@@ -14,6 +14,7 @@ interface Link {
 interface User {
   username: string;
   displayName: string | null;
+  tagline: string | null;
   bio: string | null;
   avatarUrl: string | null;
   theme: string;
@@ -49,6 +50,9 @@ export function ProfilePage({ user, theme }: Props) {
           <h1 className={`text-2xl font-bold ${theme.text}`}>
             {user.displayName ?? user.username}
           </h1>
+          {user.tagline && (
+            <p className={`text-sm font-medium ${theme.subtext}`}>{user.tagline}</p>
+          )}
           {user.bio && (
             <MarkdownBio
               content={user.bio}

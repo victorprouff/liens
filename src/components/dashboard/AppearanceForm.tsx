@@ -14,6 +14,7 @@ interface Props {
   user: {
     username: string;
     displayName: string | null;
+    tagline: string | null;
     bio: string | null;
     avatarUrl: string | null;
     theme: string;
@@ -27,6 +28,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
   const [displayName, setDisplayName] = useState(user.displayName ?? "");
+  const [tagline, setTagline] = useState(user.tagline ?? "");
   const [bio, setBio] = useState(user.bio ?? "");
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl ?? "");
   const [theme, setTheme] = useState(user.theme);
@@ -43,7 +45,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
     const res = await fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, displayName, bio, avatarUrl, theme }),
+      body: JSON.stringify({ username, displayName, tagline, bio, avatarUrl, theme }),
     });
 
     setSaving(false);
@@ -117,6 +119,17 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
               className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
             />
           </label>
+          <label className="block text-sm font-medium text-gray-700">
+            Titre
+            <input
+              type="text"
+              value={tagline}
+              onChange={(e) => setTagline(e.target.value)}
+              maxLength={100}
+              placeholder="Formateur, Développeur, Photographe…"
+              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+            />
+          </label>
           <div>
             <label className="block text-sm font-medium text-gray-700">
               Bio
@@ -186,6 +199,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
         <ProfilePreview
           username={username}
           displayName={displayName}
+          tagline={tagline}
           bio={bio}
           avatarUrl={avatarUrl}
           theme={getTheme(theme as ThemeId)}

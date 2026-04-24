@@ -29,6 +29,7 @@ export default async function UserPage({ params }: Props) {
     select: {
       username: true,
       displayName: true,
+      tagline: true,
       bio: true,
       avatarUrl: true,
       theme: true,

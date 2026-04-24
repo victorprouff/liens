@@ -14,6 +14,7 @@ interface Link {
 interface Props {
   username: string;
   displayName: string;
+  tagline: string;
   bio: string;
   avatarUrl: string;
   theme: Theme;
@@ -21,7 +22,7 @@ interface Props {
   appUrl: string;
 }
 
-export function ProfilePreview({ username, displayName, bio, avatarUrl, theme, links, appUrl }: Props) {
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, theme, links, appUrl }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
@@ -46,6 +47,9 @@ export function ProfilePreview({ username, displayName, bio, avatarUrl, theme, l
             </div>
           )}
           <p className={`${mode === "mobile" ? "text-sm" : "text-base"} font-bold ${theme.text}`}>{name}</p>
+          {tagline && (
+            <p className={`${mode === "mobile" ? "text-xs" : "text-sm"} font-medium ${theme.subtext}`}>{tagline}</p>
+          )}
           {bio && (
             <div className={mode === "mobile" ? "text-xs" : "text-sm"}>
               <MarkdownBio content={bio} textClass={theme.text} subtextClass={theme.subtext} />
