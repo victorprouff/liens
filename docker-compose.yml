@@ -8,6 +8,8 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql://liens:liens_password@db:5432/liens
+    volumes:
+      - uploads_data:/app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -32,3 +34,4 @@ services:
 
 volumes:
   postgres_data:
+  uploads_data:

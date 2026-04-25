@@ -3,10 +3,17 @@ import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-const createSchema = z.object({
-  title: z.string().min(1).max(100),
-  url: z.string().url(),
-});
+const createSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("link"),
+    title: z.string().min(1).max(100),
+    url: z.string().url(),
+  }),
+  z.object({
+    type: z.literal("separator"),
+    title: z.string().max(100).default(""),
+  }),
+]);
 
 export async function GET() {
   const session = await auth();
@@ -26,7 +33,8 @@ export async function POST(req: Request) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = await req.json();
-  const parsed = createSchema.safeParse(body);
+  // default type to "link" for backwards compatibility
+  const parsed = createSchema.safeParse({ type: "link", ...body });
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
   }
@@ -36,11 +44,13 @@ export async function POST(req: Request) {
     _max: { position: true },
   });
 
+  const data = parsed.data;
   const link = await db.link.create({
     data: {
       userId: session.user.id,
-      title: parsed.data.title,
-      url: parsed.data.url,
+      type: data.type,
+      title: data.title,
+      url: data.type === "link" ? data.url : null,
       position: (maxPosition._max.position ?? -1) + 1,
     },
   });

@@ -7,7 +7,10 @@ import { ProfilePreview } from "./ProfilePreview";
 
 interface Link {
   id: string;
+  type: string;
   title: string;
+  url?: string | null;
+  showPreview?: boolean;
 }
 
 interface Props {
@@ -35,6 +38,14 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [editingAvatar, setEditingAvatar] = useState(false);
+
+  // External URL typed by user — never expose internal /api/file/... paths
+  const [avatarUrlInput, setAvatarUrlInput] = useState(
+    user.avatarUrl?.startsWith("/api/file/") ? "" : (user.avatarUrl ?? "")
+  );
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -59,6 +70,26 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
     if (usernameChanged) router.refresh();
+  }
+
+  async function handleAvatarUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadError("");
+    setUploading(true);
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/upload/avatar", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) {
+      setUploadError(data.error ?? "Erreur lors de l'upload.");
+    } else {
+      setAvatarUrl(data.url);
+      setAvatarUrlInput("");
+      setEditingAvatar(false);
+    }
+    setUploading(false);
+    e.target.value = "";
   }
 
   return (
@@ -137,7 +168,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 maxLength={bioMaxLength}
-                rows={4}
+                rows={8}
                 className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900 resize-y font-mono"
               />
             </label>
@@ -152,16 +183,85 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
               </span>
             </div>
           </div>
-          <label className="block text-sm font-medium text-gray-700">
-            URL de l'avatar
-            <input
-              type="url"
-              value={avatarUrl}
-              onChange={(e) => setAvatarUrl(e.target.value)}
-              placeholder="https://…"
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
-            />
-          </label>
+          <div>
+            <p className="text-sm font-medium text-gray-700 mb-2">Avatar</p>
+
+            {/* Preview + bouton Modifier */}
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-full bg-gray-100 overflow-hidden shrink-0 border border-gray-200">
+                {avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={avatarUrl}
+                    alt="Avatar"
+                    className="w-full h-full object-cover"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-gray-300">
+                    <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => { setEditingAvatar(!editingAvatar); setUploadError(""); }}
+                  className="text-sm text-gray-600 hover:text-gray-900 underline underline-offset-2 transition-colors"
+                >
+                  {editingAvatar ? "Annuler" : avatarUrl ? "Modifier" : "Ajouter"}
+                </button>
+                {avatarUrl && !editingAvatar && (
+                  <button
+                    type="button"
+                    onClick={() => { setAvatarUrl(""); setAvatarUrlInput(""); }}
+                    className="text-sm text-red-400 hover:text-red-600 underline underline-offset-2 transition-colors"
+                  >
+                    Supprimer
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Options de modification (visibles uniquement en mode édition) */}
+            {editingAvatar && (
+              <div className="mt-3 space-y-3 pl-20">
+                <div className="flex flex-col gap-1.5">
+                  <label className="cursor-pointer">
+                    <span className={`inline-block rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
+                      {uploading ? "Upload en cours…" : "Choisir une image"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      className="sr-only"
+                      onChange={handleAvatarUpload}
+                      disabled={uploading}
+                    />
+                  </label>
+                  <p className="text-xs text-gray-400">JPG, PNG, WebP, GIF · max 2 Mo</p>
+                  {uploadError && <p className="text-xs text-red-500">{uploadError}</p>}
+                </div>
+
+                <div>
+                  <label className="block text-xs text-gray-500 mb-1">Ou entrer une URL</label>
+                  <input
+                    type="url"
+                    value={avatarUrlInput}
+                    onChange={(e) => {
+                      setAvatarUrlInput(e.target.value);
+                      setAvatarUrl(e.target.value);
+                    }}
+                    placeholder="https://…"
+                    className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Thème */}

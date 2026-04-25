@@ -3,12 +3,16 @@
 import { useState } from "react";
 import type { Theme } from "@/lib/themes";
 import { MarkdownBio } from "@/components/profile/MarkdownBio";
+import { getVideoInfo } from "@/lib/video";
 
 type ViewMode = "mobile" | "desktop";
 
 interface Link {
   id: string;
+  type: string;
   title: string;
+  url?: string | null;
+  showPreview?: boolean;
 }
 
 interface Props {
@@ -59,14 +63,59 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
 
         <div className="space-y-2">
           {links.length > 0 ? (
-            links.map((link) => (
-              <div
-                key={link.id}
-                className={`w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium text-center ${theme.button} ${theme.buttonText}`}
-              >
-                {link.title}
-              </div>
-            ))
+            links.map((link) =>
+              link.type === "separator" ? (
+                <div key={link.id} className={`flex items-center gap-2 py-0.5 ${theme.subtext} opacity-60`}>
+                  <div className="flex-1 h-px bg-current opacity-40" />
+                  {link.title && (
+                    <span className="text-[10px] font-medium uppercase tracking-wider whitespace-nowrap">
+                      {link.title}
+                    </span>
+                  )}
+                  <div className="flex-1 h-px bg-current opacity-40" />
+                </div>
+              ) : (() => {
+                  const video = link.showPreview && link.url ? getVideoInfo(link.url) : null;
+                  if (video) {
+                    return (
+                      <div key={link.id} className="space-y-1">
+                        {link.title && (
+                          <p className={`text-[10px] font-medium uppercase tracking-wider text-center ${theme.subtext} opacity-70`}>
+                            {link.title}
+                          </p>
+                        )}
+                        {video.thumbnailUrl ? (
+                          <div className="relative aspect-video rounded-lg overflow-hidden">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={video.thumbnailUrl} alt={link.title} className="w-full h-full object-cover" />
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                              <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center">
+                                <svg className="w-3 h-3 text-gray-800 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                  <polygon points="5 3 19 12 5 21 5 3" />
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className={`aspect-video rounded-lg flex items-center justify-center ${theme.card}`}>
+                            <svg className="w-6 h-6 opacity-40" fill="currentColor" viewBox="0 0 24 24">
+                              <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={link.id}
+                      className={`w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium text-center ${theme.button} ${theme.buttonText}`}
+                    >
+                      {link.title}
+                    </div>
+                  );
+                })()
+            )
           ) : (
             <div className={`w-full rounded-xl px-4 py-3 text-xs font-medium text-center opacity-30 ${theme.button} ${theme.buttonText}`}>
               Vos liens ici

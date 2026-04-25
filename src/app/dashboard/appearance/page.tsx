@@ -18,7 +18,7 @@ export default async function AppearancePage() {
     db.link.findMany({
       where: { userId: session.user.id, enabled: true },
       orderBy: { position: "asc" },
-      select: { id: true, title: true },
+      select: { id: true, type: true, title: true, url: true, showPreview: true },
     }),
   ]);
 

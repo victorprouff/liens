@@ -2,7 +2,9 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
+import { getVideoInfo } from "@/lib/video";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -10,17 +12,70 @@ interface Props {
   link: LinkWithClicks;
   onDelete: (id: string) => void;
   onToggle: (id: string, enabled: boolean) => void;
+  onUpdate: (id: string, data: { title?: string; url?: string; showPreview?: boolean }) => void;
 }
 
-export function SortableLink({ link, onDelete, onToggle }: Props) {
+export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
+
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(link.title);
+  const [url, setUrl] = useState(link.url ?? "");
+  const [saving, setSaving] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
+  const videoInfo = link.url ? getVideoInfo(link.url) : null;
+
+  useEffect(() => {
+    if (editing) titleRef.current?.focus();
+  }, [editing]);
 
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
   };
+
+  function handleEdit() {
+    setTitle(link.title);
+    setUrl(link.url ?? "");
+    setEditing(true);
+  }
+
+  function handleCancel() {
+    setTitle(link.title);
+    setUrl(link.url ?? "");
+    setEditing(false);
+  }
+
+  async function handleSave() {
+    if (!title.trim()) return;
+    setSaving(true);
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: title.trim(), url }),
+    });
+    if (res.ok) {
+      onUpdate(link.id, { title: title.trim(), url });
+      setEditing(false);
+    }
+    setSaving(false);
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Enter") { e.preventDefault(); handleSave(); }
+    if (e.key === "Escape") handleCancel();
+  }
+
+  async function handleTogglePreview() {
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ showPreview: !link.showPreview }),
+    });
+    if (res.ok) onUpdate(link.id, { showPreview: !link.showPreview });
+  }
 
   async function handleDelete() {
     await fetch(`/api/links/${link.id}`, { method: "DELETE" });
@@ -40,43 +95,107 @@ export function SortableLink({ link, onDelete, onToggle }: Props) {
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3"
+      className={`rounded-xl border bg-white transition-shadow ${editing ? "border-gray-400 shadow-sm" : "border-gray-200"}`}
     >
-      <button
-        {...attributes}
-        {...listeners}
-        className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
-        aria-label="Réorganiser"
-      >
-        ⠿
-      </button>
+      {editing ? (
+        /* ── Mode édition ──────────────────────────────────────────── */
+        <div className="px-4 py-3 space-y-2">
+          <input
+            ref={titleRef}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Titre"
+            maxLength={100}
+            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+          />
+          <input
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="https://…"
+            type="url"
+            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-600 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+          />
+          <div className="flex gap-2 pt-0.5">
+            <button
+              onClick={handleSave}
+              disabled={saving || !title.trim()}
+              className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+            >
+              {saving ? "Enregistrement…" : "Enregistrer"}
+            </button>
+            <button
+              onClick={handleCancel}
+              className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-colors"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      ) : (
+        /* ── Mode affichage ────────────────────────────────────────── */
+        <div className="flex items-center gap-3 px-4 py-3">
+          <button
+            {...attributes}
+            {...listeners}
+            className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
+            aria-label="Réorganiser"
+          >
+            ⠿
+          </button>
 
-      <div className="flex-1 min-w-0">
-        <p className={`font-medium text-sm truncate ${!link.enabled ? "text-gray-400" : "text-gray-900"}`}>
-          {link.title}
-        </p>
-        <p className="text-xs text-gray-400 truncate">{link.url}</p>
-      </div>
+          <div className="flex-1 min-w-0">
+            <p className={`font-medium text-sm truncate ${!link.enabled ? "text-gray-400" : "text-gray-900"}`}>
+              {link.title}
+            </p>
+            <p className="text-xs text-gray-400 truncate">{link.url}</p>
+          </div>
 
-      <span className="text-xs text-gray-400 tabular-nums whitespace-nowrap">
-        {link._count.clicks} clics
-      </span>
+          <span className="text-xs text-gray-400 tabular-nums whitespace-nowrap">
+            {link._count.clicks} clics
+          </span>
 
-      <button
-        onClick={handleToggle}
-        className={`text-sm ${link.enabled ? "text-green-500 hover:text-green-700" : "text-gray-300 hover:text-gray-500"}`}
-        title={link.enabled ? "Désactiver" : "Activer"}
-      >
-        {link.enabled ? "●" : "○"}
-      </button>
+          {videoInfo && (
+            <button
+              onClick={handleTogglePreview}
+              title={link.showPreview ? "Masquer la preview vidéo" : "Afficher la preview vidéo"}
+              className={`transition-colors ${link.showPreview ? "text-blue-500 hover:text-blue-700" : "text-gray-300 hover:text-gray-600"}`}
+            >
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </button>
+          )}
 
-      <button
-        onClick={handleDelete}
-        className="text-gray-300 hover:text-red-500 transition-colors text-sm"
-        title="Supprimer"
-      >
-        ✕
-      </button>
+          <button
+            onClick={handleEdit}
+            className="text-gray-300 hover:text-gray-600 transition-colors"
+            title="Modifier"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+
+          <button
+            onClick={handleToggle}
+            className={link.enabled ? "text-green-500 hover:text-green-700" : "text-gray-300 hover:text-gray-500"}
+            title={link.enabled ? "Désactiver" : "Activer"}
+          >
+            {link.enabled ? "●" : "○"}
+          </button>
+
+          <button
+            onClick={handleDelete}
+            className="text-gray-300 hover:text-red-500 transition-colors"
+            title="Supprimer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
     </div>
   );
 }

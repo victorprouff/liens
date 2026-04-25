@@ -17,6 +17,7 @@ import {
 } from "@dnd-kit/sortable";
 import { useState } from "react";
 import { SortableLink } from "./SortableLink";
+import { SortableSeparator } from "./SortableSeparator";
 import { LinkForm } from "./LinkForm";
 import type { Link } from "@prisma/client";
 
@@ -65,19 +66,45 @@ export function LinkList({ initialLinks }: Props) {
     setLinks((prev) => prev.map((l) => (l.id === id ? { ...l, enabled } : l)));
   }
 
+  function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean }) {
+    setLinks((prev) => prev.map((l) => (l.id === id ? { ...l, ...data } : l)));
+  }
+
+  async function handleAddSeparator() {
+    const res = await fetch("/api/links", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "separator", title: "" }),
+    });
+    if (res.ok) {
+      const link = await res.json();
+      setLinks((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
+    }
+  }
+
   return (
     <div className="space-y-4">
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={links.map((l) => l.id)} strategy={verticalListSortingStrategy}>
           <div className="space-y-2">
-            {links.map((link) => (
-              <SortableLink
-                key={link.id}
-                link={link}
-                onDelete={handleDelete}
-                onToggle={handleToggle}
-              />
-            ))}
+            {links.map((link) =>
+              link.type === "separator" ? (
+                <SortableSeparator
+                  key={link.id}
+                  link={link}
+                  onDelete={handleDelete}
+                  onUpdate={handleUpdate}
+                />
+              ) : (
+                <SortableLink
+                  key={link.id}
+                  link={link}
+                  onDelete={handleDelete}
+                  onToggle={handleToggle}
+                  onUpdate={handleUpdate}
+                />
+              )
+            )}
           </div>
         </SortableContext>
       </DndContext>
@@ -91,12 +118,20 @@ export function LinkList({ initialLinks }: Props) {
       {showForm ? (
         <LinkForm onAdd={handleAdd} onCancel={() => setShowForm(false)} />
       ) : (
-        <button
-          onClick={() => setShowForm(true)}
-          className="w-full rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
-        >
-          + Ajouter un lien
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={() => setShowForm(true)}
+            className="flex-1 rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+          >
+            + Ajouter un lien
+          </button>
+          <button
+            onClick={handleAddSeparator}
+            className="flex-1 rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+          >
+            + Ajouter un séparateur
+          </button>
+        </div>
       )}
     </div>
   );

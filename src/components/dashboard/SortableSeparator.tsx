@@ -1,0 +1,132 @@
+"use client";
+
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { useState, useRef, useEffect } from "react";
+import type { Link } from "@prisma/client";
+
+type LinkWithClicks = Link & { _count: { clicks: number } };
+
+interface Props {
+  link: LinkWithClicks;
+  onDelete: (id: string) => void;
+  onUpdate: (id: string, data: { title: string }) => void;
+}
+
+export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id: link.id });
+
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(link.title);
+  const [saving, setSaving] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (editing) inputRef.current?.focus();
+  }, [editing]);
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+  };
+
+  function handleCancel() {
+    setTitle(link.title);
+    setEditing(false);
+  }
+
+  async function handleSave() {
+    setSaving(true);
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title }),
+    });
+    if (res.ok) {
+      onUpdate(link.id, { title });
+      setEditing(false);
+    }
+    setSaving(false);
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Enter") { e.preventDefault(); handleSave(); }
+    if (e.key === "Escape") handleCancel();
+  }
+
+  async function handleDelete() {
+    await fetch(`/api/links/${link.id}`, { method: "DELETE" });
+    onDelete(link.id);
+  }
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      {editing ? (
+        <div className="flex items-center gap-2 rounded-xl border border-dashed border-gray-400 bg-gray-50 px-4 py-2.5">
+          <input
+            ref={inputRef}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Titre de la section (optionnel)"
+            maxLength={100}
+            className="flex-1 bg-transparent text-sm font-medium text-gray-700 placeholder-gray-400 outline-none"
+          />
+          <button
+            onClick={handleSave}
+            disabled={saving}
+            className="rounded-lg bg-gray-900 px-3 py-1 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+          >
+            {saving ? "…" : "OK"}
+          </button>
+          <button
+            onClick={handleCancel}
+            className="rounded-lg border border-gray-300 px-3 py-1 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+          >
+            Annuler
+          </button>
+        </div>
+      ) : (
+        <div className="group flex items-center gap-3 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-2.5">
+          <button
+            {...attributes}
+            {...listeners}
+            className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
+            aria-label="Réorganiser"
+          >
+            ⠿
+          </button>
+
+          <div className="flex flex-1 items-center gap-2 min-w-0">
+            <div className="h-px flex-1 bg-gray-300" />
+            <span className="text-xs font-medium uppercase tracking-wider text-gray-400 whitespace-nowrap">
+              {link.title || "Séparateur"}
+            </span>
+            <div className="h-px flex-1 bg-gray-300" />
+          </div>
+
+          <button
+            onClick={() => setEditing(true)}
+            className="text-gray-300 hover:text-gray-600 transition-colors opacity-0 group-hover:opacity-100"
+            title="Modifier"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          </button>
+
+          <button
+            onClick={handleDelete}
+            className="text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+            title="Supprimer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
