@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { DEFAULT_HOURS } from "@/lib/hours";
 
 const createSchema = z.discriminatedUnion("type", [
   z.object({
@@ -12,6 +13,10 @@ const createSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("separator"),
     title: z.string().max(100).default(""),
+  }),
+  z.object({
+    type: z.literal("hours"),
+    title: z.string().max(100).default("Nos horaires"),
   }),
 ]);
 
@@ -33,10 +38,9 @@ export async function POST(req: Request) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const body = await req.json();
-  // default type to "link" for backwards compatibility
   const parsed = createSchema.safeParse({ type: "link", ...body });
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
+    return NextResponse.json({ error: parsed.error.errors[0]?.message ?? "Données invalides." }, { status: 422 });
   }
 
   const maxPosition = await db.link.aggregate({
@@ -51,6 +55,7 @@ export async function POST(req: Request) {
       type: data.type,
       title: data.title,
       url: data.type === "link" ? data.url : null,
+      metadata: data.type === "hours" ? ({ hours: DEFAULT_HOURS } as object) : undefined,
       position: (maxPosition._max.position ?? -1) + 1,
     },
   });

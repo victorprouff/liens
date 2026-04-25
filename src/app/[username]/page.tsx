@@ -48,7 +48,7 @@ export default async function UserPage({ params }: Props) {
       links: {
         where: { enabled: true },
         orderBy: { position: "asc" },
-        select: { id: true, type: true, title: true, url: true, showPreview: true, iconUrl: true },
+        select: { id: true, type: true, title: true, url: true, showPreview: true, metadata: true, iconUrl: true },
       },
     },
   });

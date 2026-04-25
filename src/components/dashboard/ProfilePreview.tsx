@@ -5,6 +5,7 @@ import type { Theme } from "@/lib/themes";
 import { MarkdownBio } from "@/components/profile/MarkdownBio";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo, AUDIO_PROVIDER_LABELS } from "@/lib/audio";
+import { parseHoursData, DAY_SHORT, formatSlots } from "@/lib/hours";
 
 type ViewMode = "mobile" | "desktop";
 
@@ -14,6 +15,7 @@ interface Link {
   title: string;
   url?: string | null;
   showPreview?: boolean;
+  metadata?: unknown;
 }
 
 interface Props {
@@ -65,7 +67,24 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
         <div className="space-y-2">
           {links.length > 0 ? (
             links.map((link) =>
-              link.type === "separator" ? (
+              link.type === "hours" ? (
+                <div key={link.id} className={`rounded-lg overflow-hidden text-[10px] ${theme.card}`}>
+                  <div className={`px-2 py-1.5 flex justify-between items-center border-b border-current border-opacity-10`}>
+                    <span className={`font-semibold ${theme.text}`}>{link.title || "Horaires"}</span>
+                    <svg className={`w-3 h-3 ${theme.subtext} opacity-60`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
+                    </svg>
+                  </div>
+                  <div className="px-2 py-1 space-y-0.5">
+                    {parseHoursData(link.metadata).map((day, i) => (
+                      <div key={i} className={`flex justify-between gap-2 ${theme.subtext} opacity-70`}>
+                        <span className="shrink-0">{DAY_SHORT[i]}</span>
+                        <span className="text-right truncate">{formatSlots(day)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : link.type === "separator" ? (
                 <div key={link.id} className={`flex items-center gap-2 py-0.5 ${theme.subtext} opacity-60`}>
                   <div className="flex-1 h-px bg-current opacity-40" />
                   {link.title && (

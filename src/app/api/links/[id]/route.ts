@@ -8,6 +8,7 @@ const updateSchema = z.object({
   url: z.string().url().optional(),
   enabled: z.boolean().optional(),
   showPreview: z.boolean().optional(),
+  metadata: z.record(z.unknown()).optional(),
 });
 
 async function ownsLink(userId: string, linkId: string) {
@@ -30,7 +31,11 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
   }
 
-  const link = await db.link.update({ where: { id }, data: parsed.data });
+  const { metadata, ...rest } = parsed.data;
+  const link = await db.link.update({
+    where: { id },
+    data: { ...rest, ...(metadata !== undefined ? { metadata: metadata as object } : {}) },
+  });
   return NextResponse.json(link);
 }
 

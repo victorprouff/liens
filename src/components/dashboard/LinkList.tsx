@@ -18,6 +18,7 @@ import {
 import { useState, useEffect } from "react";
 import { SortableLink } from "./SortableLink";
 import { SortableSeparator } from "./SortableSeparator";
+import { SortableHours } from "./SortableHours";
 import { LinkForm } from "./LinkForm";
 import type { Link } from "@prisma/client";
 
@@ -78,8 +79,9 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
     update((prev) => prev.map((l) => (l.id === id ? { ...l, enabled } : l)));
   }
 
-  function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean }) {
-    update((prev) => prev.map((l) => (l.id === id ? { ...l, ...data } : l)));
+  function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown }) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    update((prev) => prev.map((l) => (l.id === id ? { ...l, ...(data as any) } : l)));
   }
 
   async function handleAddSeparator() {
@@ -94,6 +96,18 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
     }
   }
 
+  async function handleAddHours() {
+    const res = await fetch("/api/links", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: "hours", title: "Nos horaires" }),
+    });
+    if (res.ok) {
+      const link = await res.json();
+      update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
+    }
+  }
+
   return (
     <div className="space-y-4">
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -101,20 +115,11 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
           <div className="space-y-2">
             {links.map((link) =>
               link.type === "separator" ? (
-                <SortableSeparator
-                  key={link.id}
-                  link={link}
-                  onDelete={handleDelete}
-                  onUpdate={handleUpdate}
-                />
+                <SortableSeparator key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
+              ) : link.type === "hours" ? (
+                <SortableHours key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
               ) : (
-                <SortableLink
-                  key={link.id}
-                  link={link}
-                  onDelete={handleDelete}
-                  onToggle={handleToggle}
-                  onUpdate={handleUpdate}
-                />
+                <SortableLink key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               )
             )}
           </div>
@@ -130,18 +135,24 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
       {showForm ? (
         <LinkForm onAdd={handleAdd} onCancel={() => setShowForm(false)} />
       ) : (
-        <div className="flex gap-2">
+        <div className="grid grid-cols-3 gap-2">
           <button
             onClick={() => setShowForm(true)}
-            className="flex-1 rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Ajouter un lien
+            + Lien
           </button>
           <button
             onClick={handleAddSeparator}
-            className="flex-1 rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Ajouter un séparateur
+            + Séparateur
+          </button>
+          <button
+            onClick={handleAddHours}
+            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+          >
+            + Horaires
           </button>
         </div>
       )}

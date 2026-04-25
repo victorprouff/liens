@@ -25,15 +25,15 @@ interface Props {
 
 export function LinksWithPreview({ initialLinks, user, appUrl }: Props) {
   const [previewLinks, setPreviewLinks] = useState(
-    initialLinks.map(({ id, type, title, url, showPreview }) => ({
-      id, type, title, url, showPreview,
+    initialLinks.map(({ id, type, title, url, showPreview, metadata }) => ({
+      id, type, title, url, showPreview, metadata,
     }))
   );
 
   const handleLinksChange = useCallback((links: LinkWithClicks[]) => {
     setPreviewLinks(
-      links.map(({ id, type, title, url, showPreview }) => ({
-        id, type, title, url, showPreview,
+      links.map(({ id, type, title, url, showPreview, metadata }) => ({
+        id, type, title, url, showPreview, metadata,
       }))
     );
   }, []);

@@ -1,0 +1,247 @@
+"use client";
+
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { useState, useRef, useEffect } from "react";
+import type { Link } from "@prisma/client";
+import { parseHoursData, DAY_SHORT, formatSlots, type DayHours, type TimeSlot } from "@/lib/hours";
+
+type LinkWithClicks = Link & { _count: { clicks: number } };
+
+interface Props {
+  link: LinkWithClicks;
+  onDelete: (id: string) => void;
+  onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
+}
+
+export function SortableHours({ link, onDelete, onUpdate }: Props) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id: link.id });
+
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(link.title);
+  const [hours, setHours] = useState<DayHours[]>(parseHoursData(link.metadata));
+  const [saving, setSaving] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { if (editing) titleRef.current?.focus(); }, [editing]);
+
+  const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
+
+  function setDay(index: number, patch: Partial<DayHours>) {
+    setHours((prev) => prev.map((d, i) => (i === index ? { ...d, ...patch } : d)));
+  }
+
+  function setSlot(dayIdx: number, slotIdx: number, patch: Partial<TimeSlot>) {
+    setHours((prev) =>
+      prev.map((d, i) =>
+        i === dayIdx
+          ? { ...d, slots: d.slots.map((s, si) => (si === slotIdx ? { ...s, ...patch } : s)) }
+          : d
+      )
+    );
+  }
+
+  function addSlot(dayIdx: number) {
+    setHours((prev) =>
+      prev.map((d, i) => {
+        if (i !== dayIdx) return d;
+        const last = d.slots[d.slots.length - 1];
+        return { ...d, slots: [...d.slots, { open: last?.close ?? "09:00", close: "18:00" }] };
+      })
+    );
+  }
+
+  function removeSlot(dayIdx: number, slotIdx: number) {
+    setHours((prev) =>
+      prev.map((d, i) =>
+        i === dayIdx && d.slots.length > 1
+          ? { ...d, slots: d.slots.filter((_, si) => si !== slotIdx) }
+          : d
+      )
+    );
+  }
+
+  function handleCancel() {
+    setTitle(link.title);
+    setHours(parseHoursData(link.metadata));
+    setEditing(false);
+  }
+
+  function isSlotValid(slot: TimeSlot): boolean {
+    return slot.open < slot.close;
+  }
+
+  function hasErrors(): boolean {
+    return hours.some((d) => !d.closed && d.slots.some((s) => !isSlotValid(s)));
+  }
+
+  async function handleSave() {
+    setSaving(true);
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, metadata: { hours } }),
+    });
+    if (res.ok) {
+      onUpdate(link.id, { title, metadata: { hours } });
+      setEditing(false);
+    }
+    setSaving(false);
+  }
+
+  async function handleDelete() {
+    await fetch(`/api/links/${link.id}`, { method: "DELETE" });
+    onDelete(link.id);
+  }
+
+  const displayHours = parseHoursData(link.metadata);
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      {editing ? (
+        /* ── Mode édition ─────────────────────────────────────────── */
+        <div className="rounded-xl border border-gray-300 bg-white p-4 space-y-4">
+          <input
+            ref={titleRef}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Titre (ex : Nos horaires)"
+            maxLength={100}
+            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+          />
+
+          <div className="space-y-3">
+            {hours.map((day, i) => (
+              <div key={i} className="space-y-1.5">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <span className="w-8 text-xs font-semibold text-gray-600">{DAY_SHORT[i]}</span>
+                  <input
+                    type="checkbox"
+                    checked={!day.closed}
+                    onChange={(e) => setDay(i, { closed: !e.target.checked })}
+                    className="rounded accent-gray-900"
+                  />
+                  <span className="text-xs text-gray-600">Ouvert</span>
+                </label>
+
+                {!day.closed && (
+                  <div className="ml-10 space-y-1">
+                    {day.slots.map((slot, si) => {
+                      const invalid = !isSlotValid(slot);
+                      const inputCls = `rounded border px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 ${
+                        invalid
+                          ? "border-red-400 focus:ring-red-400"
+                          : "border-gray-300 focus:ring-gray-900"
+                      }`;
+                      return (
+                        <div key={si} className="flex items-center gap-1.5">
+                          <input
+                            type="time"
+                            value={slot.open}
+                            onChange={(e) => setSlot(i, si, { open: e.target.value })}
+                            className={inputCls}
+                          />
+                          <span className={`text-xs ${invalid ? "text-red-400" : "text-gray-400"}`}>–</span>
+                          <input
+                            type="time"
+                            value={slot.close}
+                            onChange={(e) => setSlot(i, si, { close: e.target.value })}
+                            className={inputCls}
+                          />
+                          {day.slots.length > 1 && (
+                            <button
+                              onClick={() => removeSlot(i, si)}
+                              className="text-gray-300 hover:text-red-500 text-xs transition-colors ml-0.5"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                    {day.slots.length < 3 && (
+                      <button
+                        onClick={() => addSlot(i)}
+                        className="text-xs text-gray-400 hover:text-gray-700 transition-colors"
+                      >
+                        + Créneau
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-2 pt-1">
+            <button
+              onClick={handleSave}
+              disabled={saving || hasErrors()}
+              title={hasErrors() ? "Corrigez les créneaux invalides" : undefined}
+              className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+            >
+              {saving ? "Enregistrement…" : "Enregistrer"}
+            </button>
+            <button
+              onClick={handleCancel}
+              className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      ) : (
+        /* ── Vue réduite — tableau des horaires ───────────────────── */
+        <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-2">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button
+                {...attributes}
+                {...listeners}
+                className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
+                aria-label="Réorganiser"
+              >
+                ⠿
+              </button>
+              <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
+              </svg>
+              <span className="text-sm font-medium text-gray-900">{link.title || "Horaires"}</span>
+            </div>
+            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button
+                onClick={() => setEditing(true)}
+                className="text-gray-300 hover:text-gray-600 transition-colors"
+                title="Modifier"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+              <button
+                onClick={handleDelete}
+                className="text-gray-300 hover:text-red-500 transition-colors"
+                title="Supprimer"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-0.5 text-xs pl-6">
+            {displayHours.map((day, i) => (
+              <div key={i} className="contents">
+                <span className="text-gray-400 font-medium">{DAY_SHORT[i]}</span>
+                <span className={day.closed ? "text-gray-300" : "text-gray-700"}>
+                  {formatSlots(day)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
