@@ -6,6 +6,7 @@ import { MarkdownBio } from "@/components/profile/MarkdownBio";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo, AUDIO_PROVIDER_LABELS } from "@/lib/audio";
 import { parseHoursData, DAY_SHORT, formatSlots } from "@/lib/hours";
+import { parseAddressData, formatAddressLine } from "@/lib/address";
 
 type ViewMode = "mobile" | "desktop";
 
@@ -67,7 +68,28 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
         <div className="space-y-2">
           {links.length > 0 ? (
             links.map((link) =>
-              link.type === "hours" ? (
+              link.type === "address" ? (
+                <div key={link.id} className={`rounded-lg overflow-hidden text-[10px] ${theme.card}`}>
+                  <div className={`px-2 py-1.5 flex items-center gap-1.5 border-b border-current border-opacity-10`}>
+                    <svg className={`w-2.5 h-2.5 ${theme.subtext} opacity-60`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+                    </svg>
+                    <span className={`font-semibold ${theme.text}`}>{link.title || "Adresse"}</span>
+                  </div>
+                  <div className={`px-2 py-1.5 ${theme.subtext} opacity-70 space-y-0.5`}>
+                    {(() => {
+                      const a = parseAddressData(link.metadata);
+                      const line = formatAddressLine(a);
+                      return line
+                        ? <>
+                            <p className="truncate">{a.line1}</p>
+                            <p className="truncate">{[a.postalCode, a.city].filter(Boolean).join(" ")}</p>
+                          </>
+                        : <p className="opacity-40 italic">Aucune adresse</p>;
+                    })()}
+                  </div>
+                </div>
+              ) : link.type === "hours" ? (
                 <div key={link.id} className={`rounded-lg overflow-hidden text-[10px] ${theme.card}`}>
                   <div className={`px-2 py-1.5 flex justify-between items-center border-b border-current border-opacity-10`}>
                     <span className={`font-semibold ${theme.text}`}>{link.title || "Horaires"}</span>

@@ -19,6 +19,7 @@ import { useState, useEffect } from "react";
 import { SortableLink } from "./SortableLink";
 import { SortableSeparator } from "./SortableSeparator";
 import { SortableHours } from "./SortableHours";
+import { SortableAddress } from "./SortableAddress";
 import { LinkForm } from "./LinkForm";
 import type { Link } from "@prisma/client";
 
@@ -118,6 +119,8 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
                 <SortableSeparator key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
               ) : link.type === "hours" ? (
                 <SortableHours key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
+              ) : link.type === "address" ? (
+                <SortableAddress key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
               ) : (
                 <SortableLink key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               )
@@ -153,6 +156,22 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
             className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
             + Horaires
+          </button>
+          <button
+            onClick={async () => {
+              const res = await fetch("/api/links", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: "address", title: "Notre adresse" }),
+              });
+              if (res.ok) {
+                const link = await res.json();
+                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
+              }
+            }}
+            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+          >
+            + Adresse
           </button>
         </div>
       )}

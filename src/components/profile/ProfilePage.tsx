@@ -5,6 +5,7 @@ import { MarkdownBio } from "./MarkdownBio";
 import { VideoBlock } from "./VideoBlock";
 import { AudioBlock } from "./AudioBlock";
 import { HoursBlock } from "./HoursBlock";
+import { AddressBlock } from "./AddressBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 
@@ -75,12 +76,9 @@ export function ProfilePage({ user, theme }: Props) {
         <div className="space-y-3">
           {user.links.map((link) =>
             link.type === "hours" ? (
-              <HoursBlock
-                key={link.id}
-                title={link.title}
-                metadata={link.metadata}
-                theme={theme}
-              />
+              <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+            ) : link.type === "address" ? (
+              <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} opacity-60`}>
                 <div className="flex-1 h-px bg-current opacity-40" />

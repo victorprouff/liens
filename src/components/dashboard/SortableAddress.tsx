@@ -1,0 +1,159 @@
+"use client";
+
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { useState, useRef, useEffect } from "react";
+import type { Link } from "@prisma/client";
+import { parseAddressData, formatAddressLine, type AddressData } from "@/lib/address";
+
+type LinkWithClicks = Link & { _count: { clicks: number } };
+
+interface Props {
+  link: LinkWithClicks;
+  onDelete: (id: string) => void;
+  onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
+}
+
+const FIELDS: { key: keyof AddressData; label: string; placeholder: string; required?: boolean }[] = [
+  { key: "line1",      label: "Adresse",      placeholder: "15 rue de la Paix",  required: true },
+  { key: "line2",      label: "Complément",   placeholder: "Bâtiment B, 2e étage" },
+  { key: "postalCode", label: "Code postal",  placeholder: "75001",              required: true },
+  { key: "city",       label: "Ville",        placeholder: "Paris",              required: true },
+  { key: "country",    label: "Pays",         placeholder: "France" },
+  { key: "phone",      label: "Téléphone",    placeholder: "+33 1 23 45 67 89" },
+];
+
+export function SortableAddress({ link, onDelete, onUpdate }: Props) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id: link.id });
+
+  const [editing, setEditing] = useState(false);
+  const [title, setTitle] = useState(link.title);
+  const [address, setAddress] = useState<AddressData>(parseAddressData(link.metadata));
+  const [saving, setSaving] = useState(false);
+  const titleRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { if (editing) titleRef.current?.focus(); }, [editing]);
+
+  const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
+
+  function setField(key: keyof AddressData, value: string) {
+    setAddress((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function handleCancel() {
+    setTitle(link.title);
+    setAddress(parseAddressData(link.metadata));
+    setEditing(false);
+  }
+
+  async function handleSave() {
+    setSaving(true);
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, metadata: { address } }),
+    });
+    if (res.ok) {
+      onUpdate(link.id, { title, metadata: { address } });
+      setEditing(false);
+    }
+    setSaving(false);
+  }
+
+  async function handleDelete() {
+    await fetch(`/api/links/${link.id}`, { method: "DELETE" });
+    onDelete(link.id);
+  }
+
+  const displayAddress = parseAddressData(link.metadata);
+  const summary = formatAddressLine(displayAddress);
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      {editing ? (
+        /* ── Mode édition ─────────────────────────────────────────── */
+        <div className="rounded-xl border border-gray-300 bg-white p-4 space-y-4">
+          <input
+            ref={titleRef}
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Titre (ex : Notre adresse)"
+            maxLength={100}
+            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+          />
+
+          <div className="grid grid-cols-2 gap-3">
+            {FIELDS.map(({ key, label, placeholder }) => (
+              <label
+                key={key}
+                className={`block text-xs font-medium text-gray-600 ${key === "line1" || key === "line2" ? "col-span-2" : ""}`}
+              >
+                {label}
+                <input
+                  type={key === "phone" ? "tel" : "text"}
+                  value={address[key]}
+                  onChange={(e) => setField(key, e.target.value)}
+                  placeholder={placeholder}
+                  className="mt-0.5 block w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-normal text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                />
+              </label>
+            ))}
+          </div>
+
+          <div className="flex gap-2 pt-1">
+            <button
+              onClick={handleSave}
+              disabled={saving || !address.line1 || !address.city || !address.postalCode}
+              className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+            >
+              {saving ? "Enregistrement…" : "Enregistrer"}
+            </button>
+            <button
+              onClick={handleCancel}
+              className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      ) : (
+        /* ── Vue réduite ──────────────────────────────────────────── */
+        <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label="Réorganiser">
+                ⠿
+              </button>
+              <svg className="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+              </svg>
+              <span className="text-sm font-medium text-gray-900">{link.title || "Adresse"}</span>
+            </div>
+            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title="Modifier">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title="Supprimer">✕</button>
+            </div>
+          </div>
+
+          <div className="pl-6 text-xs text-gray-500 space-y-0.5">
+            {summary ? (
+              <>
+                <p>{displayAddress.line1}{displayAddress.line2 ? `, ${displayAddress.line2}` : ""}</p>
+                <p>{[displayAddress.postalCode, displayAddress.city].filter(Boolean).join(" ")}{displayAddress.country ? ` · ${displayAddress.country}` : ""}</p>
+                {displayAddress.phone && <p className="text-gray-400">{displayAddress.phone}</p>}
+              </>
+            ) : (
+              <p className="text-gray-300 italic">Aucune adresse renseignée</p>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
