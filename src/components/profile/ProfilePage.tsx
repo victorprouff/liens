@@ -2,6 +2,7 @@
 
 import type { Theme } from "@/lib/themes";
 import { MarkdownBio } from "./MarkdownBio";
+import { VideoBlock } from "./VideoBlock";
 import { getVideoInfo } from "@/lib/video";
 
 interface Link {
@@ -77,38 +78,23 @@ export function ProfilePage({ user, theme }: Props) {
                 )}
                 <div className="flex-1 h-px bg-current opacity-40" />
               </div>
-            ) : (() => {
-              const video = link.showPreview && link.url ? getVideoInfo(link.url) : null;
-              if (video) {
-                return (
-                  <div key={link.id} className="space-y-2">
-                    {link.title && (
-                      <p className={`text-xs font-medium uppercase tracking-wider text-center ${theme.subtext} opacity-70`}>
-                        {link.title}
-                      </p>
-                    )}
-                    <div className="aspect-video rounded-xl overflow-hidden shadow-md">
-                      <iframe
-                        src={video.embedUrl}
-                        className="w-full h-full"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                );
-              }
-              return (
-                <button
-                  key={link.id}
-                  onClick={() => link.url && handleClick(link.id, link.url)}
-                  className={`w-full rounded-xl px-5 py-4 text-sm font-medium transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
-                >
-                  {link.title}
-                </button>
-              );
-            })()
+            ) : link.showPreview && link.url && getVideoInfo(link.url) ? (
+              <VideoBlock
+                key={link.id}
+                linkId={link.id}
+                title={link.title}
+                url={link.url}
+                theme={theme}
+              />
+            ) : (
+              <button
+                key={link.id}
+                onClick={() => link.url && handleClick(link.id, link.url)}
+                className={`w-full rounded-xl px-5 py-4 text-sm font-medium transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+              >
+                {link.title}
+              </button>
+            )
           )}
         </div>
 

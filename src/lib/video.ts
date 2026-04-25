@@ -14,7 +14,7 @@ export function getVideoInfo(url: string): VideoInfo | null {
     return {
       provider: "youtube",
       embedUrl: `https://www.youtube.com/embed/${id}?rel=0`,
-      thumbnailUrl: `https://img.youtube.com/vi/${id}/mqdefault.jpg`,
+      thumbnailUrl: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
     };
   }
 
