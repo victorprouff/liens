@@ -6,10 +6,12 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 
 - **Page de liens publique** sur `username.liens.app` (SaaS) ou `votre-domaine.com/username` (self-hosted)
 - **Authentification** par magic link (email) ou email / mot de passe
-- **Dashboard** : ajout, suppression et réorganisation des liens par drag & drop
-- **Personnalisation** : nom, titre, bio en Markdown, avatar, 6 thèmes visuels
-- **Preview live** mobile et bureau dans l'interface d'édition
+- **Dashboard** : ajout, suppression et réorganisation des blocs par drag & drop
+- **Preview live** mobile et bureau dans l'interface d'édition (liens et apparence)
+- **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload ou URL), 6 thèmes visuels
+- **Blocs riches** : liens, séparateurs, horaires d'ouverture, previews vidéo et audio embarquées
 - **Analytics** : nombre de clics par lien
+- **Upload d'avatar** : stockage local, volume Docker persistant
 - **Self-hostable** : déploiement en une commande avec Docker Compose
 
 ## Stack
@@ -22,6 +24,16 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 | UI | Tailwind CSS + dnd-kit |
 | Validation | Zod |
 | Déploiement | Docker multi-stage (standalone) |
+
+## Types de blocs
+
+| Type | Description |
+|------|-------------|
+| **Lien** | Bouton cliquable avec tracking des clics |
+| **Séparateur** | Ligne de section avec texte optionnel |
+| **Horaires** | Tableau d'ouverture par jour, badge Ouvert/Fermé en temps réel, créneaux multiples |
+| **Preview vidéo** | YouTube / Vimeo — miniature → lecteur embarqué au clic |
+| **Preview audio** | Spotify / Deezer — pochette → lecteur 352px au clic · Qobuz — pochette + lien |
 
 ## Démarrage rapide (self-hosted)
 
@@ -106,9 +118,11 @@ Compte de démonstration : `demo@liens.app` / `demo1234`
 | `EMAIL_SERVER_USER` | Utilisateur SMTP | — |
 | `EMAIL_SERVER_PASSWORD` | Mot de passe SMTP | — |
 | `EMAIL_FROM` | Adresse d'expédition | — |
-| `NEXT_PUBLIC_APP_URL` | URL publique (utilisée dans les liens) | — |
+| `NEXT_PUBLIC_APP_URL` | URL publique (utilisée dans les liens et le routing subdomain) | — |
 | `MULTI_TENANT` | `true` = SaaS (inscriptions ouvertes, routing subdomain) / `false` = self-hosted | `false` |
-| `BIO_MAX_LENGTH` | Longueur maximale de la bio | `600` |
+| `BIO_MAX_LENGTH` | Longueur maximale de la bio en caractères | `600` |
+| `UPLOAD_DIR` | Dossier de stockage des avatars uploadés | `./uploads` |
+| `AVATAR_MAX_SIZE_MB` | Taille maximale des avatars en Mo | `2` |
 
 ## Mode SaaS (MULTI_TENANT)
 
@@ -117,6 +131,7 @@ Avec `MULTI_TENANT=true` :
 - Les inscriptions sont ouvertes à tous
 - Les pages publiques sont servies sur `username.liens.app`
 - Un wildcard DNS `*.liens.app → serveur` est requis
+- `NEXT_PUBLIC_APP_URL` doit pointer vers le domaine racine (ex : `https://liens.app`)
 
 Avec `MULTI_TENANT=false` (self-hosted) :
 
@@ -137,7 +152,6 @@ Avec `MULTI_TENANT=false` (self-hosted) :
 - Suppression du branding "liens.app"
 
 **V3**
-- Blocs embarqués (YouTube, Spotify, etc.)
 - Collecte d'emails intégrée
 - Pages multilingues
 - Génération statique des pages publiques
