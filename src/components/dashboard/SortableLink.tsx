@@ -6,6 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
+import { getFaviconUrl } from "@/lib/favicon";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -148,11 +149,26 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
             ⠿
           </button>
 
-          <div className="flex-1 min-w-0">
-            <p className={`font-medium text-sm truncate ${!link.enabled ? "text-gray-400" : "text-gray-900"}`}>
-              {link.title}
-            </p>
-            <p className="text-xs text-gray-400 truncate">{link.url}</p>
+          <div className="flex-1 min-w-0 flex items-center gap-2">
+            {(() => {
+              const favicon = link.iconUrl || getFaviconUrl(link.url);
+              return favicon ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={favicon}
+                  alt=""
+                  aria-hidden
+                  className="w-5 h-5 rounded shrink-0 object-contain"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                />
+              ) : null;
+            })()}
+            <div className="min-w-0">
+              <p className={`font-medium text-sm truncate ${!link.enabled ? "text-gray-400" : "text-gray-900"}`}>
+                {link.title}
+              </p>
+              <p className="text-xs text-gray-400 truncate">{link.url}</p>
+            </div>
           </div>
 
           <span className="text-xs text-gray-400 tabular-nums whitespace-nowrap">

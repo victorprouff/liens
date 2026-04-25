@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Theme } from "@/lib/themes";
 import { MarkdownBio } from "@/components/profile/MarkdownBio";
 import { getVideoInfo } from "@/lib/video";
+import { getFaviconUrl } from "@/lib/favicon";
 import { getAudioInfo, AUDIO_PROVIDER_LABELS } from "@/lib/audio";
 import { parseHoursData, DAY_SHORT, formatSlots } from "@/lib/hours";
 import { parseAddressData, formatAddressLine } from "@/lib/address";
@@ -172,8 +173,21 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                   return (
                     <div
                       key={link.id}
-                      className={`w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium text-center ${theme.button} ${theme.buttonText}`}
+                      className={`relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
                     >
+                      {(() => {
+                        const favicon = getFaviconUrl(link.url);
+                        return favicon ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={favicon}
+                            alt=""
+                            aria-hidden
+                            className="absolute left-3 w-4 h-4 rounded object-contain"
+                            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                          />
+                        ) : null;
+                      })()}
                       {link.title}
                     </div>
                   );
