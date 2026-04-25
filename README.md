@@ -6,12 +6,11 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 
 - **Page de liens publique** sur `username.liens.app` (SaaS) ou `votre-domaine.com/username` (self-hosted)
 - **Authentification** par magic link (email) ou email / mot de passe
-- **Dashboard** : ajout, suppression et réorganisation des blocs par drag & drop
-- **Preview live** mobile et bureau dans l'interface d'édition (liens et apparence)
+- **Dashboard** : 6 types de blocs, drag & drop, preview live mobile/bureau
 - **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload ou URL), 6 thèmes visuels
-- **Blocs riches** : liens, séparateurs, horaires d'ouverture, previews vidéo et audio embarquées
+- **Blocs riches** : liens, séparateurs, horaires, adresse, réseaux sociaux, previews vidéo et audio
+- **Favicon automatique** : l'icône du site est récupérée et affichée sur chaque lien
 - **Analytics** : nombre de clics par lien
-- **Upload d'avatar** : stockage local, volume Docker persistant
 - **Self-hostable** : déploiement en une commande avec Docker Compose
 
 ## Stack
@@ -29,11 +28,17 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 
 | Type | Description |
 |------|-------------|
-| **Lien** | Bouton cliquable avec tracking des clics |
+| **Lien** | Bouton cliquable avec favicon automatique et tracking des clics |
 | **Séparateur** | Ligne de section avec texte optionnel |
-| **Horaires** | Tableau d'ouverture par jour, badge Ouvert/Fermé en temps réel, créneaux multiples |
+| **Horaires** | Tableau d'ouverture par jour, badge Ouvert/Fermé en temps réel, multi-créneaux (max 3/jour) |
+| **Adresse** | Adresse formatée + lien Google Maps auto-généré + téléphone cliquable |
+| **Réseaux sociaux** | Rangée d'icônes colorées — 16 plateformes supportées |
 | **Preview vidéo** | YouTube / Vimeo — miniature → lecteur embarqué au clic |
-| **Preview audio** | Spotify / Deezer — pochette → lecteur 352px au clic · Qobuz — pochette + lien |
+| **Preview audio** | Spotify / Deezer — pochette → lecteur 352px · Qobuz — pochette + lien |
+
+### Réseaux sociaux supportés
+
+YouTube · Instagram · TikTok · Facebook · X · Snapchat · Bluesky · Mastodon · LinkedIn · GitHub · Discord · Twitch · Threads · Pinterest · WhatsApp · Telegram
 
 ## Démarrage rapide (self-hosted)
 
@@ -118,25 +123,23 @@ Compte de démonstration : `demo@liens.app` / `demo1234`
 | `EMAIL_SERVER_USER` | Utilisateur SMTP | — |
 | `EMAIL_SERVER_PASSWORD` | Mot de passe SMTP | — |
 | `EMAIL_FROM` | Adresse d'expédition | — |
-| `NEXT_PUBLIC_APP_URL` | URL publique (utilisée dans les liens et le routing subdomain) | — |
-| `MULTI_TENANT` | `true` = SaaS (inscriptions ouvertes, routing subdomain) / `false` = self-hosted | `false` |
-| `BIO_MAX_LENGTH` | Longueur maximale de la bio en caractères | `600` |
+| `NEXT_PUBLIC_APP_URL` | URL publique (routing subdomain + liens) | — |
+| `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
+| `BIO_MAX_LENGTH` | Longueur maximale de la bio | `600` |
 | `UPLOAD_DIR` | Dossier de stockage des avatars uploadés | `./uploads` |
 | `AVATAR_MAX_SIZE_MB` | Taille maximale des avatars en Mo | `2` |
 
 ## Mode SaaS (MULTI_TENANT)
 
 Avec `MULTI_TENANT=true` :
-
-- Les inscriptions sont ouvertes à tous
-- Les pages publiques sont servies sur `username.liens.app`
-- Un wildcard DNS `*.liens.app → serveur` est requis
-- `NEXT_PUBLIC_APP_URL` doit pointer vers le domaine racine (ex : `https://liens.app`)
+- Inscriptions ouvertes à tous
+- Pages publiques sur `username.liens.app`
+- Wildcard DNS `*.liens.app → serveur` requis
+- `NEXT_PUBLIC_APP_URL` doit pointer vers le domaine racine
 
 Avec `MULTI_TENANT=false` (self-hosted) :
-
 - Seul le premier compte peut être créé (propriétaire de l'instance)
-- Les pages publiques sont servies sur `votre-domaine.com/username`
+- Pages publiques sur `votre-domaine.com/username`
 
 ## Thèmes
 
