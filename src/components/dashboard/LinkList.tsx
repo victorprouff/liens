@@ -26,10 +26,19 @@ type LinkWithClicks = Link & { _count: { clicks: number } };
 interface Props {
   initialLinks: LinkWithClicks[];
   userId: string;
+  onLinksChange?: (links: LinkWithClicks[]) => void;
 }
 
-export function LinkList({ initialLinks }: Props) {
+export function LinkList({ initialLinks, onLinksChange }: Props) {
   const [links, setLinks] = useState(initialLinks);
+
+  function update(updater: (prev: LinkWithClicks[]) => LinkWithClicks[]) {
+    setLinks((prev) => {
+      const next = updater(prev);
+      onLinksChange?.(next);
+      return next;
+    });
+  }
   const [showForm, setShowForm] = useState(false);
 
   const sensors = useSensors(
@@ -44,7 +53,7 @@ export function LinkList({ initialLinks }: Props) {
     const oldIndex = links.findIndex((l) => l.id === active.id);
     const newIndex = links.findIndex((l) => l.id === over.id);
     const reordered = arrayMove(links, oldIndex, newIndex);
-    setLinks(reordered);
+    update(() => reordered);
 
     await fetch("/api/links/reorder", {
       method: "POST",
@@ -54,20 +63,20 @@ export function LinkList({ initialLinks }: Props) {
   }
 
   function handleAdd(link: LinkWithClicks) {
-    setLinks((prev) => [...prev, link]);
+    update((prev) => [...prev, link]);
     setShowForm(false);
   }
 
   function handleDelete(id: string) {
-    setLinks((prev) => prev.filter((l) => l.id !== id));
+    update((prev) => prev.filter((l) => l.id !== id));
   }
 
   function handleToggle(id: string, enabled: boolean) {
-    setLinks((prev) => prev.map((l) => (l.id === id ? { ...l, enabled } : l)));
+    update((prev) => prev.map((l) => (l.id === id ? { ...l, enabled } : l)));
   }
 
   function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean }) {
-    setLinks((prev) => prev.map((l) => (l.id === id ? { ...l, ...data } : l)));
+    update((prev) => prev.map((l) => (l.id === id ? { ...l, ...data } : l)));
   }
 
   async function handleAddSeparator() {
@@ -78,7 +87,7 @@ export function LinkList({ initialLinks }: Props) {
     });
     if (res.ok) {
       const link = await res.json();
-      setLinks((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
+      update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
     }
   }
 
