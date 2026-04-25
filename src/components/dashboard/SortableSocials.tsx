@@ -1,0 +1,149 @@
+"use client";
+
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { useState, useRef, useEffect } from "react";
+import type { Link } from "@prisma/client";
+import { SOCIAL_NETWORKS, parseSocialsData, getFilledNetworks } from "@/lib/socials";
+
+type LinkWithClicks = Link & { _count: { clicks: number } };
+
+interface Props {
+  link: LinkWithClicks;
+  onDelete: (id: string) => void;
+  onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
+}
+
+function SocialIcon({ path, size = 14 }: { path: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d={path} />
+    </svg>
+  );
+}
+
+export function SortableSocials({ link, onDelete, onUpdate }: Props) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id: link.id });
+
+  const [editing, setEditing] = useState(false);
+  const [socials, setSocials] = useState(parseSocialsData(link.metadata));
+  const [saving, setSaving] = useState(false);
+  const firstRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { if (editing) firstRef.current?.focus(); }, [editing]);
+
+  const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
+
+  function handleCancel() {
+    setSocials(parseSocialsData(link.metadata));
+    setEditing(false);
+  }
+
+  async function handleSave() {
+    setSaving(true);
+    // Remove empty values
+    const cleaned = Object.fromEntries(Object.entries(socials).filter(([, v]) => v));
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ metadata: { socials: cleaned } }),
+    });
+    if (res.ok) {
+      onUpdate(link.id, { metadata: { socials: cleaned } });
+      setSocials(cleaned);
+      setEditing(false);
+    }
+    setSaving(false);
+  }
+
+  async function handleDelete() {
+    await fetch(`/api/links/${link.id}`, { method: "DELETE" });
+    onDelete(link.id);
+  }
+
+  const filled = getFilledNetworks(parseSocialsData(link.metadata));
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      {editing ? (
+        <div className="rounded-xl border border-gray-300 bg-white p-4 space-y-4">
+          <p className="text-sm font-medium text-gray-900">Réseaux sociaux</p>
+          <div className="space-y-2">
+            {SOCIAL_NETWORKS.map((network, i) => (
+              <label key={network.id} className="flex items-center gap-3">
+                <span
+                  className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center"
+                  style={{ backgroundColor: network.color, color: network.lightIcon ? "#000" : "#fff" }}
+                >
+                  <SocialIcon path={network.icon} size={14} />
+                </span>
+                <span className="text-xs font-medium text-gray-600 w-20 shrink-0">{network.name}</span>
+                <input
+                  ref={i === 0 ? firstRef : undefined}
+                  type="url"
+                  value={socials[network.id] ?? ""}
+                  onChange={(e) => setSocials((prev) => ({ ...prev, [network.id]: e.target.value }))}
+                  placeholder={network.placeholder}
+                  className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                />
+              </label>
+            ))}
+          </div>
+          <div className="flex gap-2 pt-1">
+            <button
+              onClick={handleSave}
+              disabled={saving}
+              className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+            >
+              {saving ? "Enregistrement…" : "Enregistrer"}
+            </button>
+            <button
+              onClick={handleCancel}
+              className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+            >
+              Annuler
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label="Réorganiser">
+                ⠿
+              </button>
+              <span className="text-sm font-medium text-gray-900">Réseaux sociaux</span>
+            </div>
+            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title="Modifier">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title="Supprimer">✕</button>
+            </div>
+          </div>
+
+          {filled.length > 0 ? (
+            <div className="pl-6 flex flex-wrap gap-1.5">
+              {filled.map((n) => (
+                <span
+                  key={n.id}
+                  title={n.name}
+                  className="w-6 h-6 rounded-full flex items-center justify-center"
+                  style={{ backgroundColor: n.color, color: n.lightIcon ? "#000" : "#fff" }}
+                >
+                  <SocialIcon path={n.icon} size={12} />
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="pl-6 text-xs text-gray-300 italic">Aucun réseau renseigné</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

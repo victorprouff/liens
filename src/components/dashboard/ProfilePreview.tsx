@@ -8,6 +8,7 @@ import { getFaviconUrl } from "@/lib/favicon";
 import { getAudioInfo, AUDIO_PROVIDER_LABELS } from "@/lib/audio";
 import { parseHoursData, DAY_SHORT, formatSlots } from "@/lib/hours";
 import { parseAddressData, formatAddressLine } from "@/lib/address";
+import { parseSocialsData, getFilledNetworks } from "@/lib/socials";
 
 type ViewMode = "mobile" | "desktop";
 
@@ -69,7 +70,25 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
         <div className="space-y-2">
           {links.length > 0 ? (
             links.map((link) =>
-              link.type === "address" ? (
+              link.type === "socials" ? (
+                <div key={link.id} className="flex flex-wrap justify-center gap-1.5">
+                  {getFilledNetworks(parseSocialsData(link.metadata)).map((n) => (
+                    <span
+                      key={n.id}
+                      title={n.name}
+                      className="w-6 h-6 rounded-full flex items-center justify-center"
+                      style={{ backgroundColor: n.color }}
+                    >
+                      <svg width={11} height={11} viewBox="0 0 24 24" fill={n.lightIcon ? "#000" : "#fff"}>
+                        <path d={n.icon} />
+                      </svg>
+                    </span>
+                  ))}
+                  {getFilledNetworks(parseSocialsData(link.metadata)).length === 0 && (
+                    <span className={`text-[10px] ${theme.subtext} opacity-40 italic`}>Réseaux sociaux</span>
+                  )}
+                </div>
+              ) : link.type === "address" ? (
                 <div key={link.id} className={`rounded-lg overflow-hidden text-[10px] ${theme.card}`}>
                   <div className={`px-2 py-1.5 flex items-center gap-1.5 border-b border-current border-opacity-10`}>
                     <svg className={`w-2.5 h-2.5 ${theme.subtext} opacity-60`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

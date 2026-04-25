@@ -6,6 +6,7 @@ import { VideoBlock } from "./VideoBlock";
 import { AudioBlock } from "./AudioBlock";
 import { HoursBlock } from "./HoursBlock";
 import { AddressBlock } from "./AddressBlock";
+import { SocialsBlock } from "./SocialsBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl } from "@/lib/favicon";
@@ -80,6 +81,8 @@ export function ProfilePage({ user, theme }: Props) {
               <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "address" ? (
               <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+            ) : link.type === "socials" ? (
+              <SocialsBlock key={link.id} metadata={link.metadata} />
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} opacity-60`}>
                 <div className="flex-1 h-px bg-current opacity-40" />
