@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { getVideoInfo } from "@/lib/video";
+import { getAudioInfo } from "@/lib/audio";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -25,6 +26,8 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
   const [saving, setSaving] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const videoInfo = link.url ? getVideoInfo(link.url) : null;
+  const audioInfo = link.url ? getAudioInfo(link.url) : null;
+  const isPreviewable = !!(videoInfo || audioInfo);
 
   useEffect(() => {
     if (editing) titleRef.current?.focus();
@@ -156,15 +159,24 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
             {link._count.clicks} clics
           </span>
 
-          {videoInfo && (
+          {isPreviewable && (
             <button
               onClick={handleTogglePreview}
-              title={link.showPreview ? "Masquer la preview vidéo" : "Afficher la preview vidéo"}
+              title={link.showPreview ? "Masquer la preview" : "Afficher la preview"}
               className={`transition-colors ${link.showPreview ? "text-blue-500 hover:text-blue-700" : "text-gray-300 hover:text-gray-600"}`}
             >
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <polygon points="5 3 19 12 5 21 5 3" />
-              </svg>
+              {videoInfo ? (
+                /* icône play vidéo */
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+              ) : (
+                /* icône note de musique */
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+                </svg>
+              )}
             </button>
           )}
 

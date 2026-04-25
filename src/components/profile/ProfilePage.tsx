@@ -3,7 +3,9 @@
 import type { Theme } from "@/lib/themes";
 import { MarkdownBio } from "./MarkdownBio";
 import { VideoBlock } from "./VideoBlock";
+import { AudioBlock } from "./AudioBlock";
 import { getVideoInfo } from "@/lib/video";
+import { getAudioInfo } from "@/lib/audio";
 
 interface Link {
   id: string;
@@ -12,6 +14,8 @@ interface Link {
   url: string | null;
   showPreview: boolean;
   iconUrl: string | null;
+  audioThumb?: string | null;
+  audioEmbedUrl?: string | null;
 }
 
 interface User {
@@ -84,6 +88,16 @@ export function ProfilePage({ user, theme }: Props) {
                 linkId={link.id}
                 title={link.title}
                 url={link.url}
+                theme={theme}
+              />
+            ) : link.showPreview && link.url && getAudioInfo(link.url) ? (
+              <AudioBlock
+                key={link.id}
+                linkId={link.id}
+                title={link.title}
+                url={link.url}
+                audioThumb={link.audioThumb ?? null}
+                audioEmbedUrl={link.audioEmbedUrl ?? null}
                 theme={theme}
               />
             ) : (

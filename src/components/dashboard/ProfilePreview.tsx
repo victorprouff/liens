@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Theme } from "@/lib/themes";
 import { MarkdownBio } from "@/components/profile/MarkdownBio";
 import { getVideoInfo } from "@/lib/video";
+import { getAudioInfo, AUDIO_PROVIDER_LABELS } from "@/lib/audio";
 
 type ViewMode = "mobile" | "desktop";
 
@@ -103,6 +104,27 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                             </svg>
                           </div>
                         )}
+                      </div>
+                    );
+                  }
+                  const audioInfo = link.showPreview && link.url ? getAudioInfo(link.url) : null;
+                  if (audioInfo) {
+                    return (
+                      <div key={link.id} className="space-y-1">
+                        {link.title && (
+                          <p className={`text-[10px] font-medium uppercase tracking-wider text-center ${theme.subtext} opacity-70`}>
+                            {link.title}
+                          </p>
+                        )}
+                        <div className={`relative w-full aspect-square rounded-lg overflow-hidden flex items-center justify-center ${theme.card}`}>
+                          <svg className={`w-8 h-8 opacity-20 ${theme.text}`} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                            <path d="M9 18V5l12-2v13" strokeLinecap="round" strokeLinejoin="round" />
+                            <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+                          </svg>
+                          <div className={`absolute bottom-0 inset-x-0 px-2 py-1.5 bg-gradient-to-t from-black/50 to-transparent`}>
+                            <span className="text-white text-[9px] font-medium">{AUDIO_PROVIDER_LABELS[audioInfo.provider]}</span>
+                          </div>
+                        </div>
                       </div>
                     );
                   }
