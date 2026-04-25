@@ -15,7 +15,7 @@ import {
   verticalListSortingStrategy,
   arrayMove,
 } from "@dnd-kit/sortable";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SortableLink } from "./SortableLink";
 import { SortableSeparator } from "./SortableSeparator";
 import { LinkForm } from "./LinkForm";
@@ -32,12 +32,15 @@ interface Props {
 export function LinkList({ initialLinks, onLinksChange }: Props) {
   const [links, setLinks] = useState(initialLinks);
 
+  useEffect(() => {
+    onLinksChange?.(links);
+    // onLinksChange is intentionally excluded — it's stable (useCallback) and
+    // including it would trigger on every render unrelated to link changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [links]);
+
   function update(updater: (prev: LinkWithClicks[]) => LinkWithClicks[]) {
-    setLinks((prev) => {
-      const next = updater(prev);
-      onLinksChange?.(next);
-      return next;
-    });
+    setLinks(updater);
   }
   const [showForm, setShowForm] = useState(false);
 

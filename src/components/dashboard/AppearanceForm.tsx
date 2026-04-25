@@ -63,7 +63,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
 
     if (!res.ok) {
       const data = await res.json();
-      setError(data.error ?? "Une erreur est survenue.");
+      setError(typeof data.error === "string" ? data.error : "Une erreur est survenue.");
       return;
     }
 

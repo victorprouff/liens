@@ -14,7 +14,11 @@ const schema = z.object({
   displayName: z.string().max(60).optional(),
   tagline: z.string().max(100).optional(),
   bio: z.string().max(Number(process.env.BIO_MAX_LENGTH ?? 600)).optional(),
-  avatarUrl: z.string().url().optional().or(z.literal("")),
+  avatarUrl: z.union([
+    z.string().url(),           // URL externe (https://…)
+    z.string().startsWith("/"), // chemin interne (/api/file/…)
+    z.literal(""),
+  ]).optional(),
   theme: z.enum(Object.keys(THEMES) as [string, ...string[]]).optional(),
 });
 
@@ -25,7 +29,8 @@ export async function PATCH(req: Request) {
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
+    const message = parsed.error.errors[0]?.message ?? "Données invalides.";
+    return NextResponse.json({ error: message }, { status: 422 });
   }
 
   const { username, ...rest } = parsed.data;
