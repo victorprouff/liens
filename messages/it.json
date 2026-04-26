@@ -166,7 +166,7 @@
     "address": {
       "defaultTitle": "Il nostro indirizzo",
       "noAddress": "Indirizzo non inserito",
-      "viewOnMaps": "Vedi su Google Maps"
+      "viewOnMaps": "Vedi su OpenStreetMap"
     },
     "footer": "liens.app"
   },

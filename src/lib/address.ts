@@ -36,5 +36,5 @@ export function buildMapUrl(a: AddressData): string {
   const query = [a.line1, a.line2, a.postalCode, a.city, a.country]
     .filter(Boolean)
     .join(", ");
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  return `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`;
 }
