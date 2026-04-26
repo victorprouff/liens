@@ -23,6 +23,7 @@ import { SortableAddress } from "./SortableAddress";
 import { SortableSocials } from "./SortableSocials";
 import { LinkForm } from "./LinkForm";
 import type { Link } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export function LinkList({ initialLinks, onLinksChange }: Props) {
+  const t = useTranslations("links");
   const [links, setLinks] = useState(initialLinks);
 
   useEffect(() => {
@@ -102,7 +104,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
     const res = await fetch("/api/links", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "hours", title: "Nos horaires" }),
+      body: JSON.stringify({ type: "hours", title: t("form.titlePlaceholder") }),
     });
     if (res.ok) {
       const link = await res.json();
@@ -134,7 +136,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
 
       {links.length === 0 && !showForm && (
         <p className="text-center text-gray-400 py-12 text-sm">
-          Aucun lien pour l'instant. Ajoutez-en un !
+          {t("empty")}
         </p>
       )}
 
@@ -146,26 +148,26 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
             onClick={() => setShowForm(true)}
             className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Lien
+            {t("addLink")}
           </button>
           <button
             onClick={handleAddSeparator}
             className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Séparateur
+            {t("addSeparator")}
           </button>
           <button
             onClick={handleAddHours}
             className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Horaires
+            {t("addHours")}
           </button>
           <button
             onClick={async () => {
               const res = await fetch("/api/links", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "address", title: "Notre adresse" }),
+                body: JSON.stringify({ type: "address", title: "" }),
               });
               if (res.ok) {
                 const link = await res.json();
@@ -174,7 +176,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
             }}
             className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Adresse
+            {t("addAddress")}
           </button>
           <button
             onClick={async () => {
@@ -190,7 +192,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
             }}
             className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
           >
-            + Réseaux
+            {t("addSocials")}
           </button>
         </div>
       )}

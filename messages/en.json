@@ -1,0 +1,181 @@
+{
+  "home": {
+    "tagline": "A simple, fast and ethical link page. Open source & self-hostable.",
+    "cta": "Get started for free"
+  },
+  "auth": {
+    "loginSubtitle": "Sign in to your account",
+    "or": "or",
+    "noAccount": "No account yet? Request a magic link with your email.",
+    "magicLink": {
+      "emailPlaceholder": "you@example.com",
+      "sending": "Sending…",
+      "submit": "Get a magic link"
+    },
+    "credentials": {
+      "password": "Password",
+      "invalidError": "Incorrect email or password.",
+      "loading": "Signing in…",
+      "submit": "Sign in"
+    },
+    "verify": {
+      "title": "Check your email",
+      "description": "A sign-in link has been sent to you. Click it to access your account.",
+      "back": "Back to sign in"
+    },
+    "signOut": "Sign out"
+  },
+  "nav": {
+    "links": "Links",
+    "appearance": "Appearance",
+    "analytics": "Analytics",
+    "viewPage": "View my page ↗"
+  },
+  "links": {
+    "pageTitle": "My links",
+    "empty": "No links yet. Add one!",
+    "addLink": "+ Link",
+    "addSeparator": "+ Separator",
+    "addHours": "+ Hours",
+    "addAddress": "+ Address",
+    "addSocials": "+ Socials",
+    "form": {
+      "titlePlaceholder": "Title",
+      "urlPlaceholder": "https://example.com",
+      "error": "Invalid URL or missing title.",
+      "adding": "Adding…",
+      "add": "Add",
+      "cancel": "Cancel"
+    }
+  },
+  "link": {
+    "reorder": "Reorder",
+    "clicks": "{count} clicks",
+    "hidePreview": "Hide preview",
+    "showPreview": "Show preview",
+    "edit": "Edit",
+    "disable": "Disable",
+    "enable": "Enable",
+    "delete": "Delete",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "separator": {
+    "titlePlaceholder": "Section title (optional)",
+    "defaultTitle": "Separator",
+    "cancel": "Cancel"
+  },
+  "hours": {
+    "titlePlaceholder": "Title (e.g. Our hours)",
+    "defaultTitle": "Hours",
+    "defaultNewTitle": "Our hours",
+    "open": "Open",
+    "addSlot": "+ Slot",
+    "invalidSlots": "Fix invalid time slots",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "days": {
+      "labels": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "short": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    }
+  },
+  "address": {
+    "titlePlaceholder": "Title (e.g. Our address)",
+    "defaultTitle": "Address",
+    "defaultNewTitle": "Our address",
+    "noAddress": "No address provided",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "fields": {
+      "line1": "Address",
+      "line2": "Address line 2",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone"
+    },
+    "placeholders": {
+      "line1": "123 Main Street",
+      "line2": "Building B, 2nd floor",
+      "postalCode": "10001",
+      "city": "New York",
+      "country": "United States",
+      "phone": "+1 212 000 0000"
+    }
+  },
+  "socials": {
+    "title": "Social networks",
+    "noNetworks": "No networks added",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "appearance": {
+    "pageTitle": "Appearance",
+    "publicAddress": {
+      "title": "Public address",
+      "usernameLabel": "Username",
+      "usernameHint": "3 to 30 characters · lowercase letters, digits and _"
+    },
+    "profile": {
+      "title": "Profile",
+      "displayName": "Display name",
+      "tagline": "Tagline",
+      "taglinePlaceholder": "Trainer, Developer, Photographer…",
+      "bio": "Bio",
+      "bioHint": "Markdown supported: **bold** *italic* --- separator · Enter = line break",
+      "avatar": "Avatar",
+      "avatarCancel": "Cancel",
+      "avatarEdit": "Edit",
+      "avatarAdd": "Add",
+      "avatarDelete": "Delete",
+      "uploading": "Uploading…",
+      "chooseImage": "Choose an image",
+      "imageFormats": "JPG, PNG, WebP, GIF · max 2 MB",
+      "orEnterUrl": "Or enter a URL",
+      "uploadError": "Upload error."
+    },
+    "theme": {
+      "title": "Theme"
+    },
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved ✓",
+    "genericError": "An error occurred."
+  },
+  "analytics": {
+    "pageTitle": "Analytics",
+    "totalClicks": "Total clicks",
+    "activeLinks": "Active links",
+    "totalLinks": "Total links",
+    "linkColumn": "Link",
+    "clicksColumn": "Clicks"
+  },
+  "profile": {
+    "hours": {
+      "defaultTitle": "Our hours",
+      "open": "Open",
+      "closed": "Closed",
+      "days": {
+        "labels": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+      }
+    },
+    "address": {
+      "defaultTitle": "Our address",
+      "noAddress": "Address not provided",
+      "viewOnMaps": "View on Google Maps"
+    },
+    "footer": "liens.app"
+  },
+  "meta": {
+    "login": "Sign in",
+    "verify": "Check your email",
+    "links": "My links",
+    "appearance": "Appearance",
+    "analytics": "Analytics",
+    "notFound": "Page not found"
+  }
+}

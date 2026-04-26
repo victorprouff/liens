@@ -1,0 +1,181 @@
+{
+  "home": {
+    "tagline": "Una página de enlaces simple, rápida y ética. Open source & self-hostable.",
+    "cta": "Empezar gratis"
+  },
+  "auth": {
+    "loginSubtitle": "Inicia sesión en tu cuenta",
+    "or": "o",
+    "noAccount": "¿No tienes cuenta? Solicita un enlace mágico con tu email.",
+    "magicLink": {
+      "emailPlaceholder": "tú@ejemplo.es",
+      "sending": "Enviando…",
+      "submit": "Recibir enlace mágico"
+    },
+    "credentials": {
+      "password": "Contraseña",
+      "invalidError": "Email o contraseña incorrectos.",
+      "loading": "Iniciando sesión…",
+      "submit": "Iniciar sesión"
+    },
+    "verify": {
+      "title": "Revisa tu email",
+      "description": "Se te ha enviado un enlace de inicio de sesión. Haz clic en él para acceder a tu cuenta.",
+      "back": "Volver al inicio de sesión"
+    },
+    "signOut": "Cerrar sesión"
+  },
+  "nav": {
+    "links": "Enlaces",
+    "appearance": "Apariencia",
+    "analytics": "Analytics",
+    "viewPage": "Ver mi página ↗"
+  },
+  "links": {
+    "pageTitle": "Mis enlaces",
+    "empty": "Sin enlaces por ahora. ¡Añade uno!",
+    "addLink": "+ Enlace",
+    "addSeparator": "+ Separador",
+    "addHours": "+ Horarios",
+    "addAddress": "+ Dirección",
+    "addSocials": "+ Redes",
+    "form": {
+      "titlePlaceholder": "Título",
+      "urlPlaceholder": "https://ejemplo.es",
+      "error": "URL inválida o título faltante.",
+      "adding": "Añadiendo…",
+      "add": "Añadir",
+      "cancel": "Cancelar"
+    }
+  },
+  "link": {
+    "reorder": "Reorganizar",
+    "clicks": "{count} clics",
+    "hidePreview": "Ocultar vista previa",
+    "showPreview": "Mostrar vista previa",
+    "edit": "Editar",
+    "disable": "Desactivar",
+    "enable": "Activar",
+    "delete": "Eliminar",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar"
+  },
+  "separator": {
+    "titlePlaceholder": "Título de sección (opcional)",
+    "defaultTitle": "Separador",
+    "cancel": "Cancelar"
+  },
+  "hours": {
+    "titlePlaceholder": "Título (ej: Nuestros horarios)",
+    "defaultTitle": "Horarios",
+    "defaultNewTitle": "Nuestros horarios",
+    "open": "Abierto",
+    "addSlot": "+ Franja",
+    "invalidSlots": "Corrige las franjas inválidas",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "days": {
+      "labels": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+      "short": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
+    }
+  },
+  "address": {
+    "titlePlaceholder": "Título (ej: Nuestra dirección)",
+    "defaultTitle": "Dirección",
+    "defaultNewTitle": "Nuestra dirección",
+    "noAddress": "Sin dirección registrada",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "fields": {
+      "line1": "Dirección",
+      "line2": "Complemento",
+      "postalCode": "Código postal",
+      "city": "Ciudad",
+      "country": "País",
+      "phone": "Teléfono"
+    },
+    "placeholders": {
+      "line1": "Calle Mayor 15",
+      "line2": "Edificio B, 2ª planta",
+      "postalCode": "28001",
+      "city": "Madrid",
+      "country": "España",
+      "phone": "+34 91 000 00 00"
+    }
+  },
+  "socials": {
+    "title": "Redes sociales",
+    "noNetworks": "Sin redes añadidas",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar"
+  },
+  "appearance": {
+    "pageTitle": "Apariencia",
+    "publicAddress": {
+      "title": "Dirección pública",
+      "usernameLabel": "Username",
+      "usernameHint": "3 a 30 caracteres · letras minúsculas, dígitos y _"
+    },
+    "profile": {
+      "title": "Perfil",
+      "displayName": "Nombre visible",
+      "tagline": "Subtítulo",
+      "taglinePlaceholder": "Formador, Desarrollador, Fotógrafo…",
+      "bio": "Bio",
+      "bioHint": "Markdown soportado: **negrita** *cursiva* --- separador · Enter = salto de línea",
+      "avatar": "Avatar",
+      "avatarCancel": "Cancelar",
+      "avatarEdit": "Editar",
+      "avatarAdd": "Añadir",
+      "avatarDelete": "Eliminar",
+      "uploading": "Subiendo…",
+      "chooseImage": "Elegir imagen",
+      "imageFormats": "JPG, PNG, WebP, GIF · máx 2 MB",
+      "orEnterUrl": "O introducir una URL",
+      "uploadError": "Error al subir."
+    },
+    "theme": {
+      "title": "Tema"
+    },
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado ✓",
+    "genericError": "Se ha producido un error."
+  },
+  "analytics": {
+    "pageTitle": "Analytics",
+    "totalClicks": "Clics totales",
+    "activeLinks": "Enlaces activos",
+    "totalLinks": "Total de enlaces",
+    "linkColumn": "Enlace",
+    "clicksColumn": "Clics"
+  },
+  "profile": {
+    "hours": {
+      "defaultTitle": "Nuestros horarios",
+      "open": "Abierto",
+      "closed": "Cerrado",
+      "days": {
+        "labels": ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+      }
+    },
+    "address": {
+      "defaultTitle": "Nuestra dirección",
+      "noAddress": "Dirección no registrada",
+      "viewOnMaps": "Ver en Google Maps"
+    },
+    "footer": "liens.app"
+  },
+  "meta": {
+    "login": "Iniciar sesión",
+    "verify": "Revisa tu email",
+    "links": "Mis enlaces",
+    "appearance": "Apariencia",
+    "analytics": "Analytics",
+    "notFound": "Página no encontrada"
+  }
+}

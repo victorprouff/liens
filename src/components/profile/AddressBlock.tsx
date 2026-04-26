@@ -1,5 +1,8 @@
+"use client";
+
 import { parseAddressData, buildMapUrl } from "@/lib/address";
 import type { Theme } from "@/lib/themes";
+import { useTranslations } from "next-intl";
 
 interface Props {
   title: string;
@@ -8,6 +11,7 @@ interface Props {
 }
 
 export function AddressBlock({ title, metadata, theme }: Props) {
+  const t = useTranslations("profile.address");
   const a = parseAddressData(metadata);
   const hasAddress = !!(a.line1 || a.city);
   const mapUrl = hasAddress ? buildMapUrl(a) : null;
@@ -18,7 +22,7 @@ export function AddressBlock({ title, metadata, theme }: Props) {
         <svg className={`w-4 h-4 shrink-0 ${theme.subtext} opacity-70`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
         </svg>
-        <span className={`text-sm font-semibold ${theme.text}`}>{title || "Notre adresse"}</span>
+        <span className={`text-sm font-semibold ${theme.text}`}>{title || t("defaultTitle")}</span>
       </div>
 
       <div className="px-4 py-3 space-y-3">
@@ -40,7 +44,7 @@ export function AddressBlock({ title, metadata, theme }: Props) {
             )}
           </div>
         ) : (
-          <p className={`text-sm ${theme.subtext} opacity-40`}>Adresse non renseignée</p>
+          <p className={`text-sm ${theme.subtext} opacity-40`}>{t("noAddress")}</p>
         )}
 
         {mapUrl && (
@@ -53,7 +57,7 @@ export function AddressBlock({ title, metadata, theme }: Props) {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
             </svg>
-            Voir sur Google Maps
+            {t("viewOnMaps")}
           </a>
         )}
       </div>

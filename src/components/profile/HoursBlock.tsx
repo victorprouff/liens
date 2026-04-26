@@ -1,7 +1,8 @@
 "use client";
 
-import { parseHoursData, DAY_LABELS, formatSlots, todayIndex, isOpenNow } from "@/lib/hours";
+import { parseHoursData, todayIndex, isOpenNow } from "@/lib/hours";
 import type { Theme } from "@/lib/themes";
+import { useTranslations } from "next-intl";
 
 interface Props {
   title: string;
@@ -10,18 +11,20 @@ interface Props {
 }
 
 export function HoursBlock({ title, metadata, theme }: Props) {
+  const t = useTranslations("profile.hours");
   const hours = parseHoursData(metadata);
   const today = todayIndex();
   const openNow = isOpenNow(hours);
+  const dayLabels = t.raw("days.labels") as string[];
 
   return (
     <div className={`rounded-xl overflow-hidden ${theme.card}`}>
       <div className="px-4 py-3 flex items-center justify-between border-b border-black/10">
-        <span className={`text-sm font-semibold ${theme.text}`}>{title || "Nos horaires"}</span>
+        <span className={`text-sm font-semibold ${theme.text}`}>{title || t("defaultTitle")}</span>
         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
           openNow ? "bg-green-100 text-green-700" : "bg-black/10 text-current opacity-60"
         }`}>
-          {openNow ? "Ouvert" : "Fermé"}
+          {openNow ? t("open") : t("closed")}
         </span>
       </div>
 
@@ -33,10 +36,10 @@ export function HoursBlock({ title, metadata, theme }: Props) {
               i === today ? `${theme.button} ${theme.buttonText} font-semibold` : ""
             }`}
           >
-            <span className={i === today ? "" : theme.subtext}>{DAY_LABELS[i]}</span>
+            <span className={i === today ? "" : theme.subtext}>{dayLabels[i]}</span>
             <span className={`text-right ${i === today ? "" : `${theme.subtext} opacity-70`}`}>
               {day.closed
-                ? "Fermé"
+                ? t("closed")
                 : day.slots.map((s) => `${s.open} – ${s.close}`).join(" · ")}
             </span>
           </div>

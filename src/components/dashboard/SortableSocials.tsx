@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { SOCIAL_NETWORKS, parseSocialsData, getFilledNetworks } from "@/lib/socials";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -23,6 +24,8 @@ function SocialIcon({ path, size = 14 }: { path: string; size?: number }) {
 }
 
 export function SortableSocials({ link, onDelete, onUpdate }: Props) {
+  const t = useTranslations("socials");
+  const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -42,7 +45,6 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
 
   async function handleSave() {
     setSaving(true);
-    // Remove empty values
     const cleaned = Object.fromEntries(Object.entries(socials).filter(([, v]) => v));
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
@@ -68,7 +70,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
     <div ref={setNodeRef} style={style}>
       {editing ? (
         <div className="rounded-xl border border-gray-300 bg-white p-4 space-y-4">
-          <p className="text-sm font-medium text-gray-900">Réseaux sociaux</p>
+          <p className="text-sm font-medium text-gray-900">{t("title")}</p>
           <div className="space-y-2">
             {SOCIAL_NETWORKS.map((network, i) => (
               <label key={network.id} className="flex items-center gap-3">
@@ -96,13 +98,13 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
               disabled={saving}
               className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
             >
-              {saving ? "Enregistrement…" : "Enregistrer"}
+              {saving ? t("saving") : t("save")}
             </button>
             <button
               onClick={handleCancel}
               className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
             >
-              Annuler
+              {t("cancel")}
             </button>
           </div>
         </div>
@@ -110,19 +112,19 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
         <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label="Réorganiser">
+              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
                 ⠿
               </button>
-              <span className="text-sm font-medium text-gray-900">Réseaux sociaux</span>
+              <span className="text-sm font-medium text-gray-900">{t("title")}</span>
             </div>
             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title="Modifier">
+              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title={tLink("edit")}>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                 </svg>
               </button>
-              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title="Supprimer">✕</button>
+              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title={tLink("delete")}>✕</button>
             </div>
           </div>
 
@@ -140,7 +142,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
               ))}
             </div>
           ) : (
-            <p className="pl-6 text-xs text-gray-300 italic">Aucun réseau renseigné</p>
+            <p className="pl-6 text-xs text-gray-300 italic">{t("noNetworks")}</p>
           )}
         </div>
       )}

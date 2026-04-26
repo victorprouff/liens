@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTheme } from "@/lib/themes";
 import { ProfilePage } from "@/components/profile/ProfilePage";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
+import { getTranslations } from "next-intl/server";
 
 async function resolveShortLink(url: string): Promise<string> {
   try {
@@ -22,11 +23,14 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
-  const user = await db.user.findUnique({
-    where: { username, isActive: true },
-    select: { displayName: true, bio: true },
-  });
-  if (!user) return { title: "Page introuvable" };
+  const [user, t] = await Promise.all([
+    db.user.findUnique({
+      where: { username, isActive: true },
+      select: { displayName: true, bio: true },
+    }),
+    getTranslations("meta"),
+  ]);
+  if (!user) return { title: t("notFound") };
   return {
     title: user.displayName ?? username,
     description: user.bio ?? undefined,
@@ -55,12 +59,10 @@ export default async function UserPage({ params }: Props) {
 
   if (!user) notFound();
 
-  // Enrich audio preview links with thumbnails and embed URLs (server-side)
   const links = await Promise.all(
     user.links.map(async (link) => {
       if (!link.showPreview || !link.url) return { ...link, audioThumb: null, audioEmbedUrl: null };
 
-      // Resolve short links (link.deezer.com, spotify.link…) to real URLs
       const resolvedUrl = SHORT_LINK_PATTERN.test(link.url)
         ? await resolveShortLink(link.url)
         : link.url;

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Link } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function LinkForm({ onAdd, onCancel }: Props) {
+  const t = useTranslations("links.form");
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
@@ -28,7 +30,7 @@ export function LinkForm({ onAdd, onCancel }: Props) {
     });
 
     if (!res.ok) {
-      setError("URL invalide ou titre manquant.");
+      setError(t("error"));
       setLoading(false);
       return;
     }
@@ -47,7 +49,7 @@ export function LinkForm({ onAdd, onCancel }: Props) {
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder="Titre"
+        placeholder={t("titlePlaceholder")}
         required
         className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
       />
@@ -55,7 +57,7 @@ export function LinkForm({ onAdd, onCancel }: Props) {
         type="url"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
-        placeholder="https://exemple.fr"
+        placeholder={t("urlPlaceholder")}
         required
         className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
       />
@@ -65,14 +67,14 @@ export function LinkForm({ onAdd, onCancel }: Props) {
           disabled={loading}
           className="flex-1 rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
         >
-          {loading ? "Ajout…" : "Ajouter"}
+          {loading ? t("adding") : t("add")}
         </button>
         <button
           type="button"
           onClick={onCancel}
           className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
         >
-          Annuler
+          {t("cancel")}
         </button>
       </div>
     </form>

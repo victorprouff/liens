@@ -7,6 +7,7 @@ import type { Link } from "@prisma/client";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl } from "@/lib/favicon";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
+  const t = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -127,13 +129,13 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
               disabled={saving || !title.trim()}
               className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
             >
-              {saving ? "Enregistrement…" : "Enregistrer"}
+              {saving ? t("saving") : t("save")}
             </button>
             <button
               onClick={handleCancel}
               className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 transition-colors"
             >
-              Annuler
+              {t("cancel")}
             </button>
           </div>
         </div>
@@ -144,7 +146,7 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
             {...attributes}
             {...listeners}
             className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
-            aria-label="Réorganiser"
+            aria-label={t("reorder")}
           >
             ⠿
           </button>
@@ -172,13 +174,13 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
           </div>
 
           <span className="text-xs text-gray-400 tabular-nums whitespace-nowrap">
-            {link._count.clicks} clics
+            {t("clicks", { count: link._count.clicks })}
           </span>
 
           {isPreviewable && (
             <button
               onClick={handleTogglePreview}
-              title={link.showPreview ? "Masquer la preview" : "Afficher la preview"}
+              title={link.showPreview ? t("hidePreview") : t("showPreview")}
               className={`transition-colors ${link.showPreview ? "text-blue-500 hover:text-blue-700" : "text-gray-300 hover:text-gray-600"}`}
             >
               {videoInfo ? (
@@ -199,7 +201,7 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
           <button
             onClick={handleEdit}
             className="text-gray-300 hover:text-gray-600 transition-colors"
-            title="Modifier"
+            title={t("edit")}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -210,7 +212,7 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
           <button
             onClick={handleToggle}
             className={link.enabled ? "text-green-500 hover:text-green-700" : "text-gray-300 hover:text-gray-500"}
-            title={link.enabled ? "Désactiver" : "Activer"}
+            title={link.enabled ? t("disable") : t("enable")}
           >
             {link.enabled ? "●" : "○"}
           </button>
@@ -218,7 +220,7 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
           <button
             onClick={handleDelete}
             className="text-gray-300 hover:text-red-500 transition-colors"
-            title="Supprimer"
+            title={t("delete")}
           >
             ✕
           </button>

@@ -2,17 +2,21 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { db } from "@/lib/db";
+import { getTranslations } from "next-intl/server";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
   if (!session) redirect("/login");
 
-  // Read username from DB so the link stays accurate after a username change
-  const user = await db.user.findUnique({
-    where: { id: session.user.id },
-    select: { username: true },
-  });
+  const [user, t] = await Promise.all([
+    db.user.findUnique({
+      where: { id: session.user.id },
+      select: { username: true },
+    }),
+    getTranslations("nav"),
+  ]);
 
   if (!user) redirect("/login");
 
@@ -24,16 +28,17 @@ export default async function DashboardLayout({ children }: { children: React.Re
             liens.app
           </Link>
           <nav className="flex items-center gap-6 text-sm text-gray-600">
-            <Link href="/dashboard/links" className="hover:text-gray-900">Liens</Link>
-            <Link href="/dashboard/appearance" className="hover:text-gray-900">Apparence</Link>
-            <Link href="/dashboard/analytics" className="hover:text-gray-900">Analytics</Link>
+            <Link href="/dashboard/links" className="hover:text-gray-900">{t("links")}</Link>
+            <Link href="/dashboard/appearance" className="hover:text-gray-900">{t("appearance")}</Link>
+            <Link href="/dashboard/analytics" className="hover:text-gray-900">{t("analytics")}</Link>
             <Link
               href={`/${user.username}`}
               target="_blank"
               className="hover:text-gray-900"
             >
-              Voir ma page ↗
+              {t("viewPage")}
             </Link>
+            <LanguageSwitcher />
             <SignOutButton />
           </nav>
         </div>

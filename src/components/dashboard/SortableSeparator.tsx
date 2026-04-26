@@ -4,6 +4,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -14,6 +15,8 @@ interface Props {
 }
 
 export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
+  const t = useTranslations("separator");
+  const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -70,7 +73,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Titre de la section (optionnel)"
+            placeholder={t("titlePlaceholder")}
             maxLength={100}
             className="flex-1 bg-transparent text-sm font-medium text-gray-700 placeholder-gray-400 outline-none"
           />
@@ -85,7 +88,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
             onClick={handleCancel}
             className="rounded-lg border border-gray-300 px-3 py-1 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
           >
-            Annuler
+            {t("cancel")}
           </button>
         </div>
       ) : (
@@ -94,7 +97,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
             {...attributes}
             {...listeners}
             className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
-            aria-label="Réorganiser"
+            aria-label={tLink("reorder")}
           >
             ⠿
           </button>
@@ -102,7 +105,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
           <div className="flex flex-1 items-center gap-2 min-w-0">
             <div className="h-px flex-1 bg-gray-300" />
             <span className="text-xs font-medium uppercase tracking-wider text-gray-400 whitespace-nowrap">
-              {link.title || "Séparateur"}
+              {link.title || t("defaultTitle")}
             </span>
             <div className="h-px flex-1 bg-gray-300" />
           </div>
@@ -110,7 +113,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
           <button
             onClick={() => setEditing(true)}
             className="text-gray-300 hover:text-gray-600 transition-colors opacity-0 group-hover:opacity-100"
-            title="Modifier"
+            title={tLink("edit")}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -121,7 +124,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
           <button
             onClick={handleDelete}
             className="text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
-            title="Supprimer"
+            title={tLink("delete")}
           >
             ✕
           </button>

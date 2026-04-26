@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Vérifiez votre email" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
+  return { title: t("verify") };
+}
 
-export default function VerifyPage() {
+export default async function VerifyPage() {
+  const t = await getTranslations("auth.verify");
+
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="max-w-sm text-center space-y-4">
         <div className="text-5xl">📬</div>
-        <h1 className="text-2xl font-bold text-gray-900">Vérifiez votre email</h1>
-        <p className="text-gray-500">
-          Un lien de connexion vous a été envoyé. Cliquez dessus pour accéder à votre compte.
-        </p>
+        <h1 className="text-2xl font-bold text-gray-900">{t("title")}</h1>
+        <p className="text-gray-500">{t("description")}</p>
         <Link href="/login" className="text-sm text-gray-400 hover:text-gray-600 underline">
-          Retour à la connexion
+          {t("back")}
         </Link>
       </div>
     </main>

@@ -1,0 +1,181 @@
+{
+  "home": {
+    "tagline": "Une page de liens simple, rapide et éthique. Open source & self-hostable.",
+    "cta": "Commencer gratuitement"
+  },
+  "auth": {
+    "loginSubtitle": "Connectez-vous à votre compte",
+    "or": "ou",
+    "noAccount": "Pas encore de compte ? Demandez un lien magique avec votre email.",
+    "magicLink": {
+      "emailPlaceholder": "vous@exemple.fr",
+      "sending": "Envoi…",
+      "submit": "Recevoir un lien magique"
+    },
+    "credentials": {
+      "password": "Mot de passe",
+      "invalidError": "Email ou mot de passe incorrect.",
+      "loading": "Connexion…",
+      "submit": "Se connecter"
+    },
+    "verify": {
+      "title": "Vérifiez votre email",
+      "description": "Un lien de connexion vous a été envoyé. Cliquez dessus pour accéder à votre compte.",
+      "back": "Retour à la connexion"
+    },
+    "signOut": "Déconnexion"
+  },
+  "nav": {
+    "links": "Liens",
+    "appearance": "Apparence",
+    "analytics": "Analytics",
+    "viewPage": "Voir ma page ↗"
+  },
+  "links": {
+    "pageTitle": "Mes liens",
+    "empty": "Aucun lien pour l'instant. Ajoutez-en un !",
+    "addLink": "+ Lien",
+    "addSeparator": "+ Séparateur",
+    "addHours": "+ Horaires",
+    "addAddress": "+ Adresse",
+    "addSocials": "+ Réseaux",
+    "form": {
+      "titlePlaceholder": "Titre",
+      "urlPlaceholder": "https://exemple.fr",
+      "error": "URL invalide ou titre manquant.",
+      "adding": "Ajout…",
+      "add": "Ajouter",
+      "cancel": "Annuler"
+    }
+  },
+  "link": {
+    "reorder": "Réorganiser",
+    "clicks": "{count} clics",
+    "hidePreview": "Masquer la preview",
+    "showPreview": "Afficher la preview",
+    "edit": "Modifier",
+    "disable": "Désactiver",
+    "enable": "Activer",
+    "delete": "Supprimer",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "separator": {
+    "titlePlaceholder": "Titre de la section (optionnel)",
+    "defaultTitle": "Séparateur",
+    "cancel": "Annuler"
+  },
+  "hours": {
+    "titlePlaceholder": "Titre (ex : Nos horaires)",
+    "defaultTitle": "Horaires",
+    "defaultNewTitle": "Nos horaires",
+    "open": "Ouvert",
+    "addSlot": "+ Créneau",
+    "invalidSlots": "Corrigez les créneaux invalides",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "days": {
+      "labels": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+      "short": ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"]
+    }
+  },
+  "address": {
+    "titlePlaceholder": "Titre (ex : Notre adresse)",
+    "defaultTitle": "Adresse",
+    "defaultNewTitle": "Notre adresse",
+    "noAddress": "Aucune adresse renseignée",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "fields": {
+      "line1": "Adresse",
+      "line2": "Complément",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "country": "Pays",
+      "phone": "Téléphone"
+    },
+    "placeholders": {
+      "line1": "15 rue de la Paix",
+      "line2": "Bâtiment B, 2e étage",
+      "postalCode": "75001",
+      "city": "Paris",
+      "country": "France",
+      "phone": "+33 1 23 45 67 89"
+    }
+  },
+  "socials": {
+    "title": "Réseaux sociaux",
+    "noNetworks": "Aucun réseau renseigné",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "appearance": {
+    "pageTitle": "Apparence",
+    "publicAddress": {
+      "title": "Adresse publique",
+      "usernameLabel": "Username",
+      "usernameHint": "3 à 30 caractères · lettres minuscules, chiffres et _"
+    },
+    "profile": {
+      "title": "Profil",
+      "displayName": "Nom affiché",
+      "tagline": "Titre",
+      "taglinePlaceholder": "Formateur, Développeur, Photographe…",
+      "bio": "Bio",
+      "bioHint": "Markdown supporté : **gras** *italique* --- séparateur · Entrée = saut de ligne",
+      "avatar": "Avatar",
+      "avatarCancel": "Annuler",
+      "avatarEdit": "Modifier",
+      "avatarAdd": "Ajouter",
+      "avatarDelete": "Supprimer",
+      "uploading": "Upload en cours…",
+      "chooseImage": "Choisir une image",
+      "imageFormats": "JPG, PNG, WebP, GIF · max 2 Mo",
+      "orEnterUrl": "Ou entrer une URL",
+      "uploadError": "Erreur lors de l'upload."
+    },
+    "theme": {
+      "title": "Thème"
+    },
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré ✓",
+    "genericError": "Une erreur est survenue."
+  },
+  "analytics": {
+    "pageTitle": "Analytics",
+    "totalClicks": "Clics totaux",
+    "activeLinks": "Liens actifs",
+    "totalLinks": "Liens totaux",
+    "linkColumn": "Lien",
+    "clicksColumn": "Clics"
+  },
+  "profile": {
+    "hours": {
+      "defaultTitle": "Nos horaires",
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "days": {
+        "labels": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
+      }
+    },
+    "address": {
+      "defaultTitle": "Notre adresse",
+      "noAddress": "Adresse non renseignée",
+      "viewOnMaps": "Voir sur Google Maps"
+    },
+    "footer": "liens.app"
+  },
+  "meta": {
+    "login": "Connexion",
+    "verify": "Vérifiez votre email",
+    "links": "Mes liens",
+    "appearance": "Apparence",
+    "analytics": "Analytics",
+    "notFound": "Page introuvable"
+  }
+}

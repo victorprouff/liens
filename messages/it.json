@@ -1,0 +1,181 @@
+{
+  "home": {
+    "tagline": "Una pagina di link semplice, veloce ed etica. Open source & self-hostable.",
+    "cta": "Inizia gratis"
+  },
+  "auth": {
+    "loginSubtitle": "Accedi al tuo account",
+    "or": "oppure",
+    "noAccount": "Non hai un account? Richiedi un link magico con la tua email.",
+    "magicLink": {
+      "emailPlaceholder": "tu@esempio.it",
+      "sending": "Invio…",
+      "submit": "Ricevi link magico"
+    },
+    "credentials": {
+      "password": "Password",
+      "invalidError": "Email o password errata.",
+      "loading": "Accesso…",
+      "submit": "Accedi"
+    },
+    "verify": {
+      "title": "Controlla la tua email",
+      "description": "Ti è stato inviato un link di accesso. Clicca su di esso per accedere al tuo account.",
+      "back": "Torna all'accesso"
+    },
+    "signOut": "Disconnetti"
+  },
+  "nav": {
+    "links": "Link",
+    "appearance": "Aspetto",
+    "analytics": "Analytics",
+    "viewPage": "Vedi la mia pagina ↗"
+  },
+  "links": {
+    "pageTitle": "I miei link",
+    "empty": "Nessun link per ora. Aggiungine uno!",
+    "addLink": "+ Link",
+    "addSeparator": "+ Separatore",
+    "addHours": "+ Orari",
+    "addAddress": "+ Indirizzo",
+    "addSocials": "+ Social",
+    "form": {
+      "titlePlaceholder": "Titolo",
+      "urlPlaceholder": "https://esempio.it",
+      "error": "URL non valida o titolo mancante.",
+      "adding": "Aggiunta…",
+      "add": "Aggiungi",
+      "cancel": "Annulla"
+    }
+  },
+  "link": {
+    "reorder": "Riorganizza",
+    "clicks": "{count} clic",
+    "hidePreview": "Nascondi anteprima",
+    "showPreview": "Mostra anteprima",
+    "edit": "Modifica",
+    "disable": "Disattiva",
+    "enable": "Attiva",
+    "delete": "Elimina",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla"
+  },
+  "separator": {
+    "titlePlaceholder": "Titolo sezione (opzionale)",
+    "defaultTitle": "Separatore",
+    "cancel": "Annulla"
+  },
+  "hours": {
+    "titlePlaceholder": "Titolo (es: I nostri orari)",
+    "defaultTitle": "Orari",
+    "defaultNewTitle": "I nostri orari",
+    "open": "Aperto",
+    "addSlot": "+ Fascia",
+    "invalidSlots": "Correggi le fasce orarie non valide",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "days": {
+      "labels": ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"],
+      "short": ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"]
+    }
+  },
+  "address": {
+    "titlePlaceholder": "Titolo (es: Il nostro indirizzo)",
+    "defaultTitle": "Indirizzo",
+    "defaultNewTitle": "Il nostro indirizzo",
+    "noAddress": "Nessun indirizzo inserito",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "fields": {
+      "line1": "Indirizzo",
+      "line2": "Complemento",
+      "postalCode": "CAP",
+      "city": "Città",
+      "country": "Paese",
+      "phone": "Telefono"
+    },
+    "placeholders": {
+      "line1": "Via Roma 15",
+      "line2": "Edificio B, 2° piano",
+      "postalCode": "00100",
+      "city": "Roma",
+      "country": "Italia",
+      "phone": "+39 06 0000 0000"
+    }
+  },
+  "socials": {
+    "title": "Social network",
+    "noNetworks": "Nessun social aggiunto",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla"
+  },
+  "appearance": {
+    "pageTitle": "Aspetto",
+    "publicAddress": {
+      "title": "Indirizzo pubblico",
+      "usernameLabel": "Username",
+      "usernameHint": "3 a 30 caratteri · lettere minuscole, cifre e _"
+    },
+    "profile": {
+      "title": "Profilo",
+      "displayName": "Nome visualizzato",
+      "tagline": "Sottotitolo",
+      "taglinePlaceholder": "Formatore, Sviluppatore, Fotografo…",
+      "bio": "Bio",
+      "bioHint": "Markdown supportato: **grassetto** *corsivo* --- separatore · Invio = a capo",
+      "avatar": "Avatar",
+      "avatarCancel": "Annulla",
+      "avatarEdit": "Modifica",
+      "avatarAdd": "Aggiungi",
+      "avatarDelete": "Elimina",
+      "uploading": "Caricamento…",
+      "chooseImage": "Scegli un'immagine",
+      "imageFormats": "JPG, PNG, WebP, GIF · max 2 MB",
+      "orEnterUrl": "O inserisci un URL",
+      "uploadError": "Errore durante il caricamento."
+    },
+    "theme": {
+      "title": "Tema"
+    },
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "saved": "Salvato ✓",
+    "genericError": "Si è verificato un errore."
+  },
+  "analytics": {
+    "pageTitle": "Analytics",
+    "totalClicks": "Clic totali",
+    "activeLinks": "Link attivi",
+    "totalLinks": "Link totali",
+    "linkColumn": "Link",
+    "clicksColumn": "Clic"
+  },
+  "profile": {
+    "hours": {
+      "defaultTitle": "I nostri orari",
+      "open": "Aperto",
+      "closed": "Chiuso",
+      "days": {
+        "labels": ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
+      }
+    },
+    "address": {
+      "defaultTitle": "Il nostro indirizzo",
+      "noAddress": "Indirizzo non inserito",
+      "viewOnMaps": "Vedi su Google Maps"
+    },
+    "footer": "liens.app"
+  },
+  "meta": {
+    "login": "Accesso",
+    "verify": "Controlla la tua email",
+    "links": "I miei link",
+    "appearance": "Aspetto",
+    "analytics": "Analytics",
+    "notFound": "Pagina non trovata"
+  }
+}

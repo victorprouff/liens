@@ -3,14 +3,18 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { LinksWithPreview } from "@/components/dashboard/LinksWithPreview";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Mes liens" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
+  return { title: t("links") };
+}
 
 export default async function LinksPage() {
   const session = await auth();
   if (!session) redirect("/login");
 
-  const [user, links] = await Promise.all([
+  const [user, links, t] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
       select: { username: true, displayName: true, tagline: true, bio: true, avatarUrl: true, theme: true },
@@ -20,6 +24,7 @@ export default async function LinksPage() {
       orderBy: { position: "asc" },
       include: { _count: { select: { clicks: true } } },
     }),
+    getTranslations("links"),
   ]);
 
   if (!user) redirect("/login");
@@ -28,7 +33,7 @@ export default async function LinksPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Mes liens</h1>
+      <h1 className="text-2xl font-bold text-gray-900">{t("pageTitle")}</h1>
       <LinksWithPreview initialLinks={links} user={user} appUrl={appUrl} />
     </div>
   );

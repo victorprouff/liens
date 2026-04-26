@@ -4,7 +4,8 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
-import { parseHoursData, DAY_SHORT, formatSlots, type DayHours, type TimeSlot } from "@/lib/hours";
+import { parseHoursData, formatSlots, type DayHours, type TimeSlot } from "@/lib/hours";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -15,6 +16,8 @@ interface Props {
 }
 
 export function SortableHours({ link, onDelete, onUpdate }: Props) {
+  const t = useTranslations("hours");
+  const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -23,6 +26,8 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
   const [hours, setHours] = useState<DayHours[]>(parseHoursData(link.metadata));
   const [saving, setSaving] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
+
+  const dayShort = t.raw("days.short") as string[];
 
   useEffect(() => { if (editing) titleRef.current?.focus(); }, [editing]);
 
@@ -106,7 +111,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
             ref={titleRef}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Titre (ex : Nos horaires)"
+            placeholder={t("titlePlaceholder")}
             maxLength={100}
             className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
           />
@@ -115,14 +120,14 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
             {hours.map((day, i) => (
               <div key={i} className="space-y-1.5">
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <span className="w-8 text-xs font-semibold text-gray-600">{DAY_SHORT[i]}</span>
+                  <span className="w-8 text-xs font-semibold text-gray-600">{dayShort[i]}</span>
                   <input
                     type="checkbox"
                     checked={!day.closed}
                     onChange={(e) => setDay(i, { closed: !e.target.checked })}
                     className="rounded accent-gray-900"
                   />
-                  <span className="text-xs text-gray-600">Ouvert</span>
+                  <span className="text-xs text-gray-600">{t("open")}</span>
                 </label>
 
                 {!day.closed && (
@@ -165,7 +170,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
                         onClick={() => addSlot(i)}
                         className="text-xs text-gray-400 hover:text-gray-700 transition-colors"
                       >
-                        + Créneau
+                        {t("addSlot")}
                       </button>
                     )}
                   </div>
@@ -178,16 +183,16 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
             <button
               onClick={handleSave}
               disabled={saving || hasErrors()}
-              title={hasErrors() ? "Corrigez les créneaux invalides" : undefined}
+              title={hasErrors() ? t("invalidSlots") : undefined}
               className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
             >
-              {saving ? "Enregistrement…" : "Enregistrer"}
+              {saving ? t("saving") : t("save")}
             </button>
             <button
               onClick={handleCancel}
               className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
             >
-              Annuler
+              {t("cancel")}
             </button>
           </div>
         </div>
@@ -200,20 +205,20 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
                 {...attributes}
                 {...listeners}
                 className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
-                aria-label="Réorganiser"
+                aria-label={tLink("reorder")}
               >
                 ⠿
               </button>
               <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
               </svg>
-              <span className="text-sm font-medium text-gray-900">{link.title || "Horaires"}</span>
+              <span className="text-sm font-medium text-gray-900">{link.title || t("defaultTitle")}</span>
             </div>
             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
               <button
                 onClick={() => setEditing(true)}
                 className="text-gray-300 hover:text-gray-600 transition-colors"
-                title="Modifier"
+                title={tLink("edit")}
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -223,7 +228,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
               <button
                 onClick={handleDelete}
                 className="text-gray-300 hover:text-red-500 transition-colors"
-                title="Supprimer"
+                title={tLink("delete")}
               >
                 ✕
               </button>
@@ -233,7 +238,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
           <div className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-0.5 text-xs pl-6">
             {displayHours.map((day, i) => (
               <div key={i} className="contents">
-                <span className="text-gray-400 font-medium">{DAY_SHORT[i]}</span>
+                <span className="text-gray-400 font-medium">{dayShort[i]}</span>
                 <span className={day.closed ? "text-gray-300" : "text-gray-700"}>
                   {formatSlots(day)}
                 </span>

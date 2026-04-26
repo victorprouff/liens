@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { parseAddressData, formatAddressLine, type AddressData } from "@/lib/address";
+import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -14,16 +15,9 @@ interface Props {
   onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
 }
 
-const FIELDS: { key: keyof AddressData; label: string; placeholder: string; required?: boolean }[] = [
-  { key: "line1",      label: "Adresse",      placeholder: "15 rue de la Paix",  required: true },
-  { key: "line2",      label: "Complément",   placeholder: "Bâtiment B, 2e étage" },
-  { key: "postalCode", label: "Code postal",  placeholder: "75001",              required: true },
-  { key: "city",       label: "Ville",        placeholder: "Paris",              required: true },
-  { key: "country",    label: "Pays",         placeholder: "France" },
-  { key: "phone",      label: "Téléphone",    placeholder: "+33 1 23 45 67 89" },
-];
-
 export function SortableAddress({ link, onDelete, onUpdate }: Props) {
+  const t = useTranslations("address");
+  const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -36,6 +30,15 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
   useEffect(() => { if (editing) titleRef.current?.focus(); }, [editing]);
 
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
+
+  const fields: { key: keyof AddressData; label: string; placeholder: string; required?: boolean }[] = [
+    { key: "line1",      label: t("fields.line1"),      placeholder: t("placeholders.line1"),  required: true },
+    { key: "line2",      label: t("fields.line2"),      placeholder: t("placeholders.line2") },
+    { key: "postalCode", label: t("fields.postalCode"), placeholder: t("placeholders.postalCode"), required: true },
+    { key: "city",       label: t("fields.city"),       placeholder: t("placeholders.city"),   required: true },
+    { key: "country",    label: t("fields.country"),    placeholder: t("placeholders.country") },
+    { key: "phone",      label: t("fields.phone"),      placeholder: t("placeholders.phone") },
+  ];
 
   function setField(key: keyof AddressData, value: string) {
     setAddress((prev) => ({ ...prev, [key]: value }));
@@ -78,13 +81,13 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
             ref={titleRef}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Titre (ex : Notre adresse)"
+            placeholder={t("titlePlaceholder")}
             maxLength={100}
             className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
           />
 
           <div className="grid grid-cols-2 gap-3">
-            {FIELDS.map(({ key, label, placeholder }) => (
+            {fields.map(({ key, label, placeholder }) => (
               <label
                 key={key}
                 className={`block text-xs font-medium text-gray-600 ${key === "line1" || key === "line2" ? "col-span-2" : ""}`}
@@ -107,13 +110,13 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
               disabled={saving || !address.line1 || !address.city || !address.postalCode}
               className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
             >
-              {saving ? "Enregistrement…" : "Enregistrer"}
+              {saving ? t("saving") : t("save")}
             </button>
             <button
               onClick={handleCancel}
               className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
             >
-              Annuler
+              {t("cancel")}
             </button>
           </div>
         </div>
@@ -122,22 +125,22 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
         <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-1.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label="Réorganiser">
+              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
                 ⠿
               </button>
               <svg className="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
               </svg>
-              <span className="text-sm font-medium text-gray-900">{link.title || "Adresse"}</span>
+              <span className="text-sm font-medium text-gray-900">{link.title || t("defaultTitle")}</span>
             </div>
             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title="Modifier">
+              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title={tLink("edit")}>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                 </svg>
               </button>
-              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title="Supprimer">✕</button>
+              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title={tLink("delete")}>✕</button>
             </div>
           </div>
 
@@ -149,7 +152,7 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
                 {displayAddress.phone && <p className="text-gray-400">{displayAddress.phone}</p>}
               </>
             ) : (
-              <p className="text-gray-300 italic">Aucune adresse renseignée</p>
+              <p className="text-gray-300 italic">{t("noAddress")}</p>
             )}
           </div>
         </div>

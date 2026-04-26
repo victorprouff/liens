@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { THEMES, getTheme, type ThemeId } from "@/lib/themes";
 import { ProfilePreview } from "./ProfilePreview";
+import { useTranslations } from "next-intl";
 
 interface Link {
   id: string;
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
+  const t = useTranslations("appearance");
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
   const [displayName, setDisplayName] = useState(user.displayName ?? "");
@@ -42,7 +44,6 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
   const [uploadError, setUploadError] = useState("");
   const [editingAvatar, setEditingAvatar] = useState(false);
 
-  // External URL typed by user — never expose internal /api/file/... paths
   const [avatarUrlInput, setAvatarUrlInput] = useState(
     user.avatarUrl?.startsWith("/api/file/") ? "" : (user.avatarUrl ?? "")
   );
@@ -63,7 +64,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
 
     if (!res.ok) {
       const data = await res.json();
-      setError(typeof data.error === "string" ? data.error : "Une erreur est survenue.");
+      setError(typeof data.error === "string" ? data.error : t("genericError"));
       return;
     }
 
@@ -82,7 +83,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
     const res = await fetch("/api/upload/avatar", { method: "POST", body: form });
     const data = await res.json();
     if (!res.ok) {
-      setUploadError(data.error ?? "Erreur lors de l'upload.");
+      setUploadError(data.error ?? t("profile.uploadError"));
     } else {
       setAvatarUrl(data.url);
       setAvatarUrlInput("");
@@ -102,11 +103,11 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
           </p>
         )}
 
-        {/* Adresse */}
+        {/* Adresse publique */}
         <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-          <h2 className="font-semibold text-gray-900">Adresse publique</h2>
+          <h2 className="font-semibold text-gray-900">{t("publicAddress.title")}</h2>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">{t("publicAddress.usernameLabel")}</label>
             <div className="flex items-center rounded-lg border border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 overflow-hidden">
               <span className="pl-3 pr-1 text-sm text-gray-400 whitespace-nowrap select-none">
                 {appUrl}/
@@ -123,9 +124,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                 className="flex-1 pr-3 py-2 text-sm bg-transparent outline-none text-gray-900"
               />
             </div>
-            <p className="mt-1 text-xs text-gray-400">
-              3 à 30 caractères · lettres minuscules, chiffres et _
-            </p>
+            <p className="mt-1 text-xs text-gray-400">{t("publicAddress.usernameHint")}</p>
           </div>
           <a
             href={`${appUrl}/${username}`}
@@ -139,9 +138,9 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
 
         {/* Profil */}
         <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-          <h2 className="font-semibold text-gray-900">Profil</h2>
+          <h2 className="font-semibold text-gray-900">{t("profile.title")}</h2>
           <label className="block text-sm font-medium text-gray-700">
-            Nom affiché
+            {t("profile.displayName")}
             <input
               type="text"
               value={displayName}
@@ -151,19 +150,19 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
             />
           </label>
           <label className="block text-sm font-medium text-gray-700">
-            Titre
+            {t("profile.tagline")}
             <input
               type="text"
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
               maxLength={100}
-              placeholder="Formateur, Développeur, Photographe…"
+              placeholder={t("profile.taglinePlaceholder")}
               className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
             />
           </label>
           <div>
             <label className="block text-sm font-medium text-gray-700">
-              Bio
+              {t("profile.bio")}
               <textarea
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
@@ -174,9 +173,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
             </label>
             <div className="mt-1 flex items-start justify-between gap-4">
               <p className="text-xs text-gray-400">
-                Markdown supporté : <code className="bg-gray-100 px-1 rounded">**gras**</code>{" "}
-                <code className="bg-gray-100 px-1 rounded">*italique*</code>{" "}
-                <code className="bg-gray-100 px-1 rounded">---</code> séparateur · Entrée = saut de ligne
+                {t("profile.bioHint")}
               </p>
               <span className={`text-xs tabular-nums shrink-0 ${bio.length > bioMaxLength * 0.9 ? "text-red-500" : "text-gray-400"}`}>
                 {bio.length} / {bioMaxLength}
@@ -184,7 +181,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
             </div>
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-700 mb-2">Avatar</p>
+            <p className="text-sm font-medium text-gray-700 mb-2">{t("profile.avatar")}</p>
 
             {/* Preview + bouton Modifier */}
             <div className="flex items-center gap-4">
@@ -212,7 +209,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                   onClick={() => { setEditingAvatar(!editingAvatar); setUploadError(""); }}
                   className="text-sm text-gray-600 hover:text-gray-900 underline underline-offset-2 transition-colors"
                 >
-                  {editingAvatar ? "Annuler" : avatarUrl ? "Modifier" : "Ajouter"}
+                  {editingAvatar ? t("profile.avatarCancel") : avatarUrl ? t("profile.avatarEdit") : t("profile.avatarAdd")}
                 </button>
                 {avatarUrl && !editingAvatar && (
                   <button
@@ -220,19 +217,19 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                     onClick={() => { setAvatarUrl(""); setAvatarUrlInput(""); }}
                     className="text-sm text-red-400 hover:text-red-600 underline underline-offset-2 transition-colors"
                   >
-                    Supprimer
+                    {t("profile.avatarDelete")}
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Options de modification (visibles uniquement en mode édition) */}
+            {/* Options de modification */}
             {editingAvatar && (
               <div className="mt-3 space-y-3 pl-20">
                 <div className="flex flex-col gap-1.5">
                   <label className="cursor-pointer">
                     <span className={`inline-block rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
-                      {uploading ? "Upload en cours…" : "Choisir une image"}
+                      {uploading ? t("profile.uploading") : t("profile.chooseImage")}
                     </span>
                     <input
                       type="file"
@@ -242,12 +239,12 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                       disabled={uploading}
                     />
                   </label>
-                  <p className="text-xs text-gray-400">JPG, PNG, WebP, GIF · max 2 Mo</p>
+                  <p className="text-xs text-gray-400">{t("profile.imageFormats")}</p>
                   {uploadError && <p className="text-xs text-red-500">{uploadError}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs text-gray-500 mb-1">Ou entrer une URL</label>
+                  <label className="block text-xs text-gray-500 mb-1">{t("profile.orEnterUrl")}</label>
                   <input
                     type="url"
                     value={avatarUrlInput}
@@ -266,20 +263,20 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
 
         {/* Thème */}
         <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-          <h2 className="font-semibold text-gray-900">Thème</h2>
+          <h2 className="font-semibold text-gray-900">{t("theme.title")}</h2>
           <div className="grid grid-cols-3 gap-3">
-            {Object.values(THEMES).map((t) => (
+            {Object.values(THEMES).map((th) => (
               <button
-                key={t.id}
+                key={th.id}
                 type="button"
-                onClick={() => setTheme(t.id)}
+                onClick={() => setTheme(th.id)}
                 className={`rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
-                  theme === t.id
+                  theme === th.id
                     ? "border-gray-900 text-gray-900"
                     : "border-gray-200 text-gray-600 hover:border-gray-400"
                 }`}
               >
-                {t.name}
+                {th.name}
               </button>
             ))}
           </div>
@@ -290,7 +287,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
           disabled={saving}
           className="rounded-lg bg-gray-900 px-6 py-2 text-sm font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
         >
-          {saved ? "Enregistré ✓" : saving ? "Enregistrement…" : "Enregistrer"}
+          {saved ? t("saved") : saving ? t("saving") : t("save")}
         </button>
       </form>
 

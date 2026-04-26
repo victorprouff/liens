@@ -3,8 +3,10 @@
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export function CredentialsForm() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,7 +25,7 @@ export function CredentialsForm() {
     });
 
     if (res?.error || res?.ok === false) {
-      setError("Email ou mot de passe incorrect.");
+      setError(t("credentials.invalidError"));
       setLoading(false);
       return;
     }
@@ -46,7 +48,7 @@ export function CredentialsForm() {
         />
       </label>
       <label className="block text-sm font-medium text-gray-700">
-        Mot de passe
+        {t("credentials.password")}
         <input
           type="password"
           value={password}
@@ -60,7 +62,7 @@ export function CredentialsForm() {
         disabled={loading}
         className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 transition-colors"
       >
-        {loading ? "Connexion…" : "Se connecter"}
+        {loading ? t("credentials.loading") : t("credentials.submit")}
       </button>
     </form>
   );
