@@ -34,7 +34,7 @@ export default async function AppearancePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">{t("pageTitle")}</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("pageTitle")}</h1>
       <AppearanceForm user={user} links={links} appUrl={appUrl} bioMaxLength={bioMaxLength} />
     </div>
   );

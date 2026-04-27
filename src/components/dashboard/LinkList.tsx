@@ -135,7 +135,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
       </DndContext>
 
       {links.length === 0 && !showForm && (
-        <p className="text-center text-gray-400 py-12 text-sm">
+        <p className="text-center text-gray-400 dark:text-gray-600 py-12 text-sm">
           {t("empty")}
         </p>
       )}
@@ -146,19 +146,19 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
         <div className="grid grid-cols-3 gap-2">
           <button
             onClick={() => setShowForm(true)}
-            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
           >
             {t("addLink")}
           </button>
           <button
             onClick={handleAddSeparator}
-            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
           >
             {t("addSeparator")}
           </button>
           <button
             onClick={handleAddHours}
-            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
           >
             {t("addHours")}
           </button>
@@ -174,7 +174,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
                 update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
               }
             }}
-            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
           >
             {t("addAddress")}
           </button>
@@ -190,7 +190,7 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
                 update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
               }
             }}
-            className="rounded-xl border-2 border-dashed border-gray-300 py-4 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-700 transition-colors"
+            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
           >
             {t("addSocials")}
           </button>

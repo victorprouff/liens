@@ -76,8 +76,8 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
   return (
     <div ref={setNodeRef} style={style}>
       {editing ? (
-        <div className="rounded-xl border border-gray-300 bg-white p-4 space-y-4">
-          <p className="text-sm font-medium text-gray-900">{t("title")}</p>
+        <div className="rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 space-y-4">
+          <p className="text-sm font-medium text-gray-900 dark:text-gray-100">{t("title")}</p>
           <div className="space-y-2">
             {SOCIAL_NETWORKS.map((network, i) => (
               <label key={network.id} className="flex items-center gap-3">
@@ -89,63 +89,62 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
                 >
                   <SocialIcon path={network.icon} size={14} />
                 </span>
-                <span className="text-xs font-medium text-gray-600 w-20 shrink-0">{network.name}</span>
+                <span className="text-xs font-medium text-gray-600 dark:text-gray-400 w-20 shrink-0">{network.name}</span>
                 <input
                   ref={i === 0 ? firstRef : undefined}
                   type="url"
                   value={socials[network.id] ?? ""}
                   onChange={(e) => setSocials((prev) => ({ ...prev, [network.id]: e.target.value }))}
                   placeholder={network.placeholder}
-                  className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+                  className="flex-1 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent dark:bg-gray-800 px-3 py-1.5 text-xs text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400"
                 />
               </label>
             ))}
           </div>
 
-          {/* Monochrome toggle */}
-          <label className="flex items-center gap-2 cursor-pointer pt-1 border-t border-gray-100">
+          <label className="flex items-center gap-2 cursor-pointer pt-1 border-t border-gray-100 dark:border-gray-800">
             <input
               type="checkbox"
               checked={monochrome}
               onChange={(e) => setMonochrome(e.target.checked)}
-              className="rounded accent-gray-900"
+              className="rounded accent-gray-900 dark:accent-gray-100"
             />
-            <span className="text-xs text-gray-600">{t("monochrome")}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{t("monochrome")}</span>
           </label>
 
           <div className="flex gap-2 pt-1">
             <button
               onClick={handleSave}
               disabled={saving}
-              className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+              className="rounded-lg bg-gray-900 dark:bg-gray-100 px-3 py-1.5 text-xs font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors"
             >
               {saving ? t("saving") : t("save")}
             </button>
             <button
               onClick={handleCancel}
-              className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+              className="rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-1.5 text-xs text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
             >
               {t("cancel")}
             </button>
           </div>
         </div>
       ) : (
-        <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-2.5">
+        <div className="group rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <button suppressHydrationWarning {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
+              <button suppressHydrationWarning {...attributes} {...listeners} className="cursor-grab text-gray-300 dark:text-gray-700 hover:text-gray-500 dark:hover:text-gray-400 touch-none" aria-label={tLink("reorder")}>
                 ⠿
               </button>
-              <span className="text-sm font-medium text-gray-900">{t("title")}</span>
+              <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{t("title")}</span>
             </div>
             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button onClick={() => setEditing(true)} className="text-gray-300 hover:text-gray-600 transition-colors" title={tLink("edit")}>
+              <button onClick={() => setEditing(true)} className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors" title={tLink("edit")}>
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
                 </svg>
               </button>
-              <button onClick={handleDelete} className="text-gray-300 hover:text-red-500 transition-colors" title={tLink("delete")}>✕</button>
+              <button onClick={handleDelete} className="text-gray-300 dark:text-gray-700 hover:text-red-500 transition-colors" title={tLink("delete")}>✕</button>
             </div>
           </div>
 
@@ -153,7 +152,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
             <div className="pl-6 flex flex-wrap gap-1.5">
               {filled.map((n) => (
                 displayMono ? (
-                  <span key={n.id} title={n.name} className="w-6 h-6 flex items-center justify-center text-gray-400">
+                  <span key={n.id} title={n.name} className="w-6 h-6 flex items-center justify-center text-gray-400 dark:text-gray-600">
                     <SocialIcon path={n.icon} size={14} />
                   </span>
                 ) : (
@@ -169,7 +168,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
               ))}
             </div>
           ) : (
-            <p className="pl-6 text-xs text-gray-300 italic">{t("noNetworks")}</p>
+            <p className="pl-6 text-xs text-gray-300 dark:text-gray-700 italic">{t("noNetworks")}</p>
           )}
         </div>
       )}

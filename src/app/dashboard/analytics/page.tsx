@@ -109,16 +109,16 @@ export default async function AnalyticsPage({ searchParams }: Props) {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">{t("pageTitle")}</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("pageTitle")}</h1>
 
       {/* ── Stats ─────────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <StatCard label={t("totalClicks")} value={allTimeTotal} />
         <StatCard label={t("last30Days")} value={last30} />
         <StatCard label={t("last7Days")} value={last7} />
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <p className="text-sm text-gray-500">{t("activeLinks")}</p>
-          <p className="text-3xl font-bold text-gray-900 mt-1">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
+          <p className="text-sm text-gray-500 dark:text-gray-400">{t("activeLinks")}</p>
+          <p className="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-1">
             {links.filter((l) => l.enabled).length}
           </p>
           {trendPct !== null && (
@@ -130,18 +130,18 @@ export default async function AnalyticsPage({ searchParams }: Props) {
       </div>
 
       {/* ── Global chart ──────────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+      <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-3">
-          <h2 className="text-sm font-medium text-gray-700">{t("chartTitle")}</h2>
-          <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+          <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("chartTitle")}</h2>
+          <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
             {VALID_PERIODS.map((p) => (
               <Link
                 key={p}
                 href={`?period=${p}${selectedIds.length > 0 ? `&links=${selectedIds.join(",")}` : ""}`}
                 className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
                   period === p
-                    ? "bg-white shadow text-gray-900"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-white dark:bg-gray-700 shadow text-gray-900 dark:text-gray-100"
+                    : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
                 }`}
               >
                 {t(`period${p}` as "period24h")}
@@ -151,7 +151,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
         </div>
 
         {periodClicks.length === 0 ? (
-          <p className="text-sm text-gray-400 py-8 text-center">{t("noData")}</p>
+          <p className="text-sm text-gray-400 dark:text-gray-600 py-8 text-center">{t("noData")}</p>
         ) : (
           <>
             <div className="flex items-end gap-px h-28">
@@ -160,7 +160,9 @@ export default async function AnalyticsPage({ searchParams }: Props) {
                   key={i}
                   title={`${d.tooltip} — ${d.clicks}`}
                   className={`flex-1 rounded-t-sm transition-colors ${
-                    d.clicks === 0 ? "bg-gray-100" : "bg-gray-800 hover:bg-gray-600"
+                    d.clicks === 0
+                      ? "bg-gray-100 dark:bg-gray-800"
+                      : "bg-gray-800 dark:bg-gray-200 hover:bg-gray-600 dark:hover:bg-gray-100"
                   }`}
                   style={{
                     height: d.clicks === 0 ? "3px" : `${Math.max((d.clicks / chartMax) * 100, 4)}%`,
@@ -168,7 +170,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
                 />
               ))}
             </div>
-            <div className="flex justify-between text-[10px] text-gray-400 tabular-nums">
+            <div className="flex justify-between text-[10px] text-gray-400 dark:text-gray-600 tabular-nums">
               <span>{chartData[0]?.tooltip}</span>
               <span>{chartData[chartData.length - 1]?.tooltip}</span>
             </div>
@@ -178,18 +180,18 @@ export default async function AnalyticsPage({ searchParams }: Props) {
 
       {/* ── Per-link chart (visible only when selection active) ───── */}
       {selectedIds.length > 0 && (
-        <div className="bg-white rounded-xl border border-indigo-100 p-6 space-y-4">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-indigo-100 dark:border-indigo-900 p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-sm font-medium text-gray-700">{t("selectedChartTitle")}</h2>
-              <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">
+              <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("selectedChartTitle")}</h2>
+              <p className="text-xs text-gray-400 dark:text-gray-600 mt-0.5 leading-relaxed">
                 {selectedLinksInfo.map((l) => l.title).join(" · ")}
               </p>
             </div>
           </div>
 
           {selectedPeriodClicks.length === 0 ? (
-            <p className="text-sm text-gray-400 py-8 text-center">{t("noData")}</p>
+            <p className="text-sm text-gray-400 dark:text-gray-600 py-8 text-center">{t("noData")}</p>
           ) : (
             <>
               <div className="flex items-end gap-px h-28">
@@ -198,7 +200,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
                     key={i}
                     title={`${d.tooltip} — ${d.clicks}`}
                     className={`flex-1 rounded-t-sm transition-colors ${
-                      d.clicks === 0 ? "bg-indigo-100" : "bg-indigo-500 hover:bg-indigo-400"
+                      d.clicks === 0 ? "bg-indigo-100 dark:bg-indigo-950" : "bg-indigo-500 hover:bg-indigo-400"
                     }`}
                     style={{
                       height: d.clicks === 0 ? "3px" : `${Math.max((d.clicks / selectedChartMax) * 100, 4)}%`,
@@ -206,7 +208,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
                   />
                 ))}
               </div>
-              <div className="flex justify-between text-[10px] text-gray-400 tabular-nums">
+              <div className="flex justify-between text-[10px] text-gray-400 dark:text-gray-600 tabular-nums">
                 <span>{selectedChartData[0]?.tooltip}</span>
                 <span>{selectedChartData[selectedChartData.length - 1]?.tooltip}</span>
               </div>
@@ -216,17 +218,17 @@ export default async function AnalyticsPage({ searchParams }: Props) {
       )}
 
       {/* ── Table ─────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-100 bg-gray-50">
-              <th className="text-left px-4 py-3 text-gray-500 font-medium">
+            <tr className="border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800">
+              <th className="text-left px-4 py-3 text-gray-500 dark:text-gray-400 font-medium">
                 {t("linkColumn")}
-                <span className="ml-2 text-xs text-gray-400 font-normal">
+                <span className="ml-2 text-xs text-gray-400 dark:text-gray-600 font-normal">
                   — {t("clickToFilter")}
                 </span>
               </th>
-              <th className="text-right px-4 py-3 text-gray-500 font-medium">
+              <th className="text-right px-4 py-3 text-gray-500 dark:text-gray-400 font-medium">
                 {t("clicksColumn")}
               </th>
             </tr>
@@ -251,9 +253,9 @@ export default async function AnalyticsPage({ searchParams }: Props) {
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
-      <p className="text-sm text-gray-500">{label}</p>
-      <p className="text-3xl font-bold text-gray-900 mt-1">{value}</p>
+    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
+      <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+      <p className="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-1">{value}</p>
     </div>
   );
 }

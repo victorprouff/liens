@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
       value={locale}
       onChange={(e) => handleChange(e.target.value)}
       disabled={isPending}
-      className="text-sm text-gray-500 bg-transparent border-0 cursor-pointer focus:outline-none hover:text-gray-900 transition-colors disabled:opacity-50"
+      className="text-sm text-gray-500 dark:text-gray-400 bg-transparent dark:bg-transparent border-0 cursor-pointer focus:outline-none hover:text-gray-900 dark:hover:text-gray-100 transition-colors disabled:opacity-50"
       aria-label="Language"
     >
       {LOCALES.map((l) => (

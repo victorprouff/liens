@@ -41,11 +41,11 @@ export function AnalyticsLinkTable({ links, selectedIds, clearLabel }: Props) {
   return (
     <>
       {selectedIds.length > 0 && (
-        <tr className="border-b border-gray-100 bg-indigo-50/40">
+        <tr className="border-b border-gray-100 dark:border-gray-800 bg-indigo-50/40 dark:bg-indigo-950/40">
           <td colSpan={2} className="px-4 py-1.5 text-right">
             <button
               onClick={clearAll}
-              className="text-xs text-indigo-500 hover:text-indigo-700 transition-colors"
+              className="text-xs text-indigo-500 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
             >
               {clearLabel}
             </button>
@@ -58,32 +58,36 @@ export function AnalyticsLinkTable({ links, selectedIds, clearLabel }: Props) {
           <tr
             key={link.id}
             onClick={() => toggle(link.id)}
-            className={`border-b border-gray-50 last:border-0 cursor-pointer select-none transition-colors ${
-              selected ? "bg-indigo-50/60 hover:bg-indigo-50" : "hover:bg-gray-50"
+            className={`border-b border-gray-50 dark:border-gray-800 last:border-0 cursor-pointer select-none transition-colors ${
+              selected
+                ? "bg-indigo-50/60 dark:bg-indigo-950/50 hover:bg-indigo-50 dark:hover:bg-indigo-950/70"
+                : "hover:bg-gray-50 dark:hover:bg-gray-800"
             }`}
           >
             <td className="px-4 py-3">
               <div className="flex items-center gap-2.5">
                 <div
                   className={`w-2 h-2 rounded-full shrink-0 transition-all ${
-                    selected ? "bg-indigo-500" : "bg-gray-200"
+                    selected ? "bg-indigo-500" : "bg-gray-200 dark:bg-gray-700"
                   }`}
                 />
                 <div className="min-w-0">
                   <span
                     className={`block truncate font-medium text-sm ${
-                      selected ? "text-indigo-900" : "text-gray-900"
+                      selected
+                        ? "text-indigo-900 dark:text-indigo-300"
+                        : "text-gray-900 dark:text-gray-100"
                     }`}
                   >
                     {link.title}
                   </span>
                   {link.url && (
-                    <span className="text-xs text-gray-400 truncate block">{link.url}</span>
+                    <span className="text-xs text-gray-400 dark:text-gray-600 truncate block">{link.url}</span>
                   )}
                 </div>
               </div>
             </td>
-            <td className="px-4 py-3 text-right font-medium tabular-nums text-sm text-gray-700">
+            <td className="px-4 py-3 text-right font-medium tabular-nums text-sm text-gray-700 dark:text-gray-300">
               {link.totalClicks}
             </td>
           </tr>

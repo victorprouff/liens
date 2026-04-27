@@ -67,7 +67,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
   return (
     <div ref={setNodeRef} style={style}>
       {editing ? (
-        <div className="flex items-center gap-2 rounded-xl border border-dashed border-gray-400 bg-gray-50 px-4 py-2.5">
+        <div className="flex items-center gap-2 rounded-xl border border-dashed border-gray-400 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
           <input
             ref={inputRef}
             value={title}
@@ -75,45 +75,45 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
             onKeyDown={handleKeyDown}
             placeholder={t("titlePlaceholder")}
             maxLength={100}
-            className="flex-1 bg-transparent text-sm font-medium text-gray-700 placeholder-gray-400 outline-none"
+            className="flex-1 bg-transparent text-sm font-medium text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-600 outline-none"
           />
           <button
             onClick={handleSave}
             disabled={saving}
-            className="rounded-lg bg-gray-900 px-3 py-1 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+            className="rounded-lg bg-gray-900 dark:bg-gray-100 px-3 py-1 text-xs font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors"
           >
             {saving ? "…" : "OK"}
           </button>
           <button
             onClick={handleCancel}
-            className="rounded-lg border border-gray-300 px-3 py-1 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+            className="rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-1 text-xs text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
           >
             {t("cancel")}
           </button>
         </div>
       ) : (
-        <div className="group flex items-center gap-3 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-2.5">
+        <div className="group flex items-center gap-3 rounded-xl border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
           <button
             suppressHydrationWarning
             {...attributes}
             {...listeners}
-            className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
+            className="cursor-grab text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 touch-none"
             aria-label={tLink("reorder")}
           >
             ⠿
           </button>
 
           <div className="flex flex-1 items-center gap-2 min-w-0">
-            <div className="h-px flex-1 bg-gray-300" />
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400 whitespace-nowrap">
+            <div className="h-px flex-1 bg-gray-300 dark:bg-gray-600" />
+            <span className="text-xs font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500 whitespace-nowrap">
               {link.title || t("defaultTitle")}
             </span>
-            <div className="h-px flex-1 bg-gray-300" />
+            <div className="h-px flex-1 bg-gray-300 dark:bg-gray-600" />
           </div>
 
           <button
             onClick={() => setEditing(true)}
-            className="text-gray-300 hover:text-gray-600 transition-colors opacity-0 group-hover:opacity-100"
+            className="text-gray-300 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 transition-colors opacity-0 group-hover:opacity-100"
             title={tLink("edit")}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -124,7 +124,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
 
           <button
             onClick={handleDelete}
-            className="text-gray-300 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+            className="text-gray-300 dark:text-gray-600 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
             title={tLink("delete")}
           >
             ✕

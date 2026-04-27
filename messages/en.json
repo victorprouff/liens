@@ -29,7 +29,9 @@
     "links": "Links",
     "appearance": "Appearance",
     "analytics": "Analytics",
-    "viewPage": "View my page ↗"
+    "viewPage": "View my page ↗",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "links": {
     "pageTitle": "My links",

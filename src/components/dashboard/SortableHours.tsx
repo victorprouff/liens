@@ -105,39 +105,38 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
   return (
     <div ref={setNodeRef} style={style}>
       {editing ? (
-        /* ── Mode édition ─────────────────────────────────────────── */
-        <div className="rounded-xl border border-gray-300 bg-white p-4 space-y-4">
+        <div className="rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 p-4 space-y-4">
           <input
             ref={titleRef}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("titlePlaceholder")}
             maxLength={100}
-            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-900 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+            className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent dark:bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400"
           />
 
           <div className="space-y-3">
             {hours.map((day, i) => (
               <div key={i} className="space-y-1.5">
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <span className="w-8 text-xs font-semibold text-gray-600">{dayShort[i]}</span>
+                  <span className="w-8 text-xs font-semibold text-gray-600 dark:text-gray-400">{dayShort[i]}</span>
                   <input
                     type="checkbox"
                     checked={!day.closed}
                     onChange={(e) => setDay(i, { closed: !e.target.checked })}
-                    className="rounded accent-gray-900"
+                    className="rounded accent-gray-900 dark:accent-gray-100"
                   />
-                  <span className="text-xs text-gray-600">{t("open")}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">{t("open")}</span>
                 </label>
 
                 {!day.closed && (
                   <div className="ml-10 space-y-1">
                     {day.slots.map((slot, si) => {
                       const invalid = !isSlotValid(slot);
-                      const inputCls = `rounded border px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 ${
+                      const inputCls = `rounded border px-1.5 py-0.5 text-xs bg-transparent dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-1 ${
                         invalid
                           ? "border-red-400 focus:ring-red-400"
-                          : "border-gray-300 focus:ring-gray-900"
+                          : "border-gray-300 dark:border-gray-700 focus:ring-gray-900 dark:focus:ring-gray-400"
                       }`;
                       return (
                         <div key={si} className="flex items-center gap-1.5">
@@ -147,7 +146,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
                             onChange={(e) => setSlot(i, si, { open: e.target.value })}
                             className={inputCls}
                           />
-                          <span className={`text-xs ${invalid ? "text-red-400" : "text-gray-400"}`}>–</span>
+                          <span className={`text-xs ${invalid ? "text-red-400" : "text-gray-400 dark:text-gray-600"}`}>–</span>
                           <input
                             type="time"
                             value={slot.close}
@@ -157,7 +156,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
                           {day.slots.length > 1 && (
                             <button
                               onClick={() => removeSlot(i, si)}
-                              className="text-gray-300 hover:text-red-500 text-xs transition-colors ml-0.5"
+                              className="text-gray-300 dark:text-gray-700 hover:text-red-500 text-xs transition-colors ml-0.5"
                             >
                               ✕
                             </button>
@@ -168,7 +167,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
                     {day.slots.length < 3 && (
                       <button
                         onClick={() => addSlot(i)}
-                        className="text-xs text-gray-400 hover:text-gray-700 transition-colors"
+                        className="text-xs text-gray-400 dark:text-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
                       >
                         {t("addSlot")}
                       </button>
@@ -184,41 +183,40 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
               onClick={handleSave}
               disabled={saving || hasErrors()}
               title={hasErrors() ? t("invalidSlots") : undefined}
-              className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700 disabled:opacity-50 transition-colors"
+              className="rounded-lg bg-gray-900 dark:bg-gray-100 px-3 py-1.5 text-xs font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors"
             >
               {saving ? t("saving") : t("save")}
             </button>
             <button
               onClick={handleCancel}
-              className="rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-600 hover:bg-gray-50 transition-colors"
+              className="rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-1.5 text-xs text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
             >
               {t("cancel")}
             </button>
           </div>
         </div>
       ) : (
-        /* ── Vue réduite — tableau des horaires ───────────────────── */
-        <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-2">
+        <div className="group rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
                 suppressHydrationWarning
                 {...attributes}
                 {...listeners}
-                className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
+                className="cursor-grab text-gray-300 dark:text-gray-700 hover:text-gray-500 dark:hover:text-gray-400 touch-none"
                 aria-label={tLink("reorder")}
               >
                 ⠿
               </button>
-              <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg className="w-3.5 h-3.5 text-gray-400 dark:text-gray-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
               </svg>
-              <span className="text-sm font-medium text-gray-900">{link.title || t("defaultTitle")}</span>
+              <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{link.title || t("defaultTitle")}</span>
             </div>
             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
               <button
                 onClick={() => setEditing(true)}
-                className="text-gray-300 hover:text-gray-600 transition-colors"
+                className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
                 title={tLink("edit")}
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -228,7 +226,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
               </button>
               <button
                 onClick={handleDelete}
-                className="text-gray-300 hover:text-red-500 transition-colors"
+                className="text-gray-300 dark:text-gray-700 hover:text-red-500 transition-colors"
                 title={tLink("delete")}
               >
                 ✕
@@ -239,8 +237,8 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
           <div className="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-0.5 text-xs pl-6">
             {displayHours.map((day, i) => (
               <div key={i} className="contents">
-                <span className="text-gray-400 font-medium">{dayShort[i]}</span>
-                <span className={day.closed ? "text-gray-300" : "text-gray-700"}>
+                <span className="text-gray-400 dark:text-gray-600 font-medium">{dayShort[i]}</span>
+                <span className={day.closed ? "text-gray-300 dark:text-gray-700" : "text-gray-700 dark:text-gray-300"}>
                   {formatSlots(day)}
                 </span>
               </div>
