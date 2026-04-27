@@ -70,6 +70,17 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
     onDelete(link.id);
   }
 
+  async function handleToggle() {
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled: !link.enabled }),
+    });
+    if (res.ok) {
+      window.location.reload();
+    }
+  }
+
   const filled = getFilledNetworks(parseSocialsData(link.metadata));
   const displayMono = readMonochrome(link.metadata);
 
@@ -129,23 +140,22 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
           </div>
         </div>
       ) : (
-        <div className="group rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 space-y-2.5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <button suppressHydrationWarning {...attributes} {...listeners} className="cursor-grab text-gray-300 dark:text-gray-700 hover:text-gray-500 dark:hover:text-gray-400 touch-none" aria-label={tLink("reorder")}>
-                ⠿
-              </button>
-              <span className="text-sm font-medium text-gray-900 dark:text-gray-100">{t("title")}</span>
-            </div>
-            <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <button onClick={() => setEditing(true)} className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors" title={tLink("edit")}>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-                </svg>
-              </button>
-              <button onClick={handleDelete} className="text-gray-300 dark:text-gray-700 hover:text-red-500 transition-colors" title={tLink("delete")}>✕</button>
-            </div>
+        <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 py-3 space-y-2.5">
+          <div className="flex items-center gap-3">
+            <button suppressHydrationWarning {...attributes} {...listeners} className="cursor-grab text-gray-300 dark:text-gray-700 hover:text-gray-500 dark:hover:text-gray-400 touch-none" aria-label={tLink("reorder")}>
+              ⠿
+            </button>
+            <span className="flex-1 text-sm font-medium text-gray-900 dark:text-gray-100">{t("title")}</span>
+            <button onClick={() => setEditing(true)} className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors" title={tLink("edit")}>
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+            <button onClick={handleToggle} className={link.enabled ? "text-green-500 hover:text-green-700" : "text-gray-300 dark:text-gray-700 hover:text-gray-500"} title={link.enabled ? tLink("disable") : tLink("enable")}>
+              {link.enabled ? "●" : "○"}
+            </button>
+            <button onClick={handleDelete} className="text-gray-300 dark:text-gray-700 hover:text-red-500 transition-colors" title={tLink("delete")}>✕</button>
           </div>
 
           {filled.length > 0 ? (

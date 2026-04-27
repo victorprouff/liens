@@ -64,6 +64,18 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
     onDelete(link.id);
   }
 
+  async function handleToggle() {
+    const res = await fetch(`/api/links/${link.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ enabled: !link.enabled }),
+    });
+    if (res.ok) {
+      // Optimistic UI update — parent will re-render
+      window.location.reload();
+    }
+  }
+
   return (
     <div ref={setNodeRef} style={style}>
       {editing ? (
@@ -92,7 +104,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
           </button>
         </div>
       ) : (
-        <div className="group flex items-center gap-3 rounded-xl border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
+        <div className="flex items-center gap-3 rounded-xl border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
           <button
             suppressHydrationWarning
             {...attributes}
@@ -113,7 +125,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
 
           <button
             onClick={() => setEditing(true)}
-            className="text-gray-300 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 transition-colors opacity-0 group-hover:opacity-100"
+            className="text-gray-300 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
             title={tLink("edit")}
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -123,8 +135,16 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
           </button>
 
           <button
+            onClick={handleToggle}
+            className={link.enabled ? "text-green-500 hover:text-green-700" : "text-gray-300 dark:text-gray-700 hover:text-gray-500"}
+            title={link.enabled ? tLink("disable") : tLink("enable")}
+          >
+            {link.enabled ? "●" : "○"}
+          </button>
+
+          <button
             onClick={handleDelete}
-            className="text-gray-300 dark:text-gray-600 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+            className="text-gray-300 dark:text-gray-600 hover:text-red-500 transition-colors"
             title={tLink("delete")}
           >
             ✕

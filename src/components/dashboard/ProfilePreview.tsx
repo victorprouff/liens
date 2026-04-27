@@ -69,7 +69,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
 
         <div className="space-y-2">
           {links.length > 0 ? (
-            links.map((link) =>
+            links.filter(l => l.enabled !== false).map((link) =>
               link.type === "socials" ? (
                 <div key={link.id} className="flex flex-wrap justify-center gap-1.5">
                   {(() => {
