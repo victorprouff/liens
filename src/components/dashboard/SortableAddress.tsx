@@ -125,7 +125,7 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
         <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-1.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
+              <button suppressHydrationWarning {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
                 ⠿
               </button>
               <svg className="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

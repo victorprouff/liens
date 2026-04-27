@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { parseHoursData, todayIndex, isOpenNow } from "@/lib/hours";
 import type { Theme } from "@/lib/themes";
 import { useTranslations } from "next-intl";
@@ -13,8 +14,14 @@ interface Props {
 export function HoursBlock({ title, metadata, theme }: Props) {
   const t = useTranslations("profile.hours");
   const hours = parseHoursData(metadata);
-  const today = todayIndex();
-  const openNow = isOpenNow(hours);
+  const [today, setToday] = useState(-1);
+  const [openNow, setOpenNow] = useState(false);
+
+  useEffect(() => {
+    setToday(todayIndex());
+    setOpenNow(isOpenNow(hours));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const dayLabels = t.raw("days.labels") as string[];
 
   return (

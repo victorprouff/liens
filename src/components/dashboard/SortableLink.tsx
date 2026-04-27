@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
-import { getFaviconUrl } from "@/lib/favicon";
+import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
 import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
@@ -143,6 +143,7 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
         /* ── Mode affichage ────────────────────────────────────────── */
         <div className="flex items-center gap-3 px-4 py-3">
           <button
+            suppressHydrationWarning
             {...attributes}
             {...listeners}
             className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"
@@ -161,7 +162,7 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
                   alt=""
                   aria-hidden
                   className="w-5 h-5 rounded shrink-0 object-contain"
-                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_FAVICON; }}
                 />
               ) : null;
             })()}

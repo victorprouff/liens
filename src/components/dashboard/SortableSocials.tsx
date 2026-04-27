@@ -112,7 +112,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
         <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <button {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
+              <button suppressHydrationWarning {...attributes} {...listeners} className="cursor-grab text-gray-300 hover:text-gray-500 touch-none" aria-label={tLink("reorder")}>
                 ⠿
               </button>
               <span className="text-sm font-medium text-gray-900">{t("title")}</span>

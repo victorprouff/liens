@@ -202,6 +202,7 @@ export function SortableHours({ link, onDelete, onUpdate }: Props) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
+                suppressHydrationWarning
                 {...attributes}
                 {...listeners}
                 className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"

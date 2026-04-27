@@ -94,6 +94,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
       ) : (
         <div className="group flex items-center gap-3 rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-2.5">
           <button
+            suppressHydrationWarning
             {...attributes}
             {...listeners}
             className="cursor-grab text-gray-300 hover:text-gray-500 touch-none"

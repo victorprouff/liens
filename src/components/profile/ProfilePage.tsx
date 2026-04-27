@@ -9,7 +9,7 @@ import { AddressBlock } from "./AddressBlock";
 import { SocialsBlock } from "./SocialsBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
-import { getFaviconUrl } from "@/lib/favicon";
+import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
 
 interface Link {
   id: string;
@@ -126,7 +126,7 @@ export function ProfilePage({ user, theme }: Props) {
                       alt=""
                       aria-hidden
                       className="absolute left-4 w-5 h-5 rounded object-contain"
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_FAVICON; }}
                     />
                   ) : null;
                 })()}
