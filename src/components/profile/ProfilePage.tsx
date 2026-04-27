@@ -170,26 +170,33 @@ export function ProfilePage({ user, theme }: Props) {
                 />
               )
             ) : (
-              <button
-                key={link.id}
-                onClick={() => link.url && handleClick(link.id, link.url)}
-                className={`relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
-              >
-                {(() => {
-                  const favicon = link.iconUrl || getFaviconUrl(link.url);
-                  return favicon ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={favicon}
-                      alt=""
-                      aria-hidden
-                      className="absolute left-4 w-5 h-5 rounded object-contain"
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_FAVICON; }}
-                    />
-                  ) : null;
-                })()}
-                {link.title}
-              </button>
+              (() => {
+                const desc = (link.metadata as { description?: string } | null)?.description;
+                const favicon = link.iconUrl || getFaviconUrl(link.url);
+                return (
+                  <div key={link.id} className={desc ? "space-y-1.5" : ""}>
+                    {desc && (
+                      <p className={`text-xs text-center px-2 ${theme.subtext} opacity-75`}>{desc}</p>
+                    )}
+                    <button
+                      onClick={() => link.url && handleClick(link.id, link.url)}
+                      className={`relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                    >
+                      {favicon ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={favicon}
+                          alt=""
+                          aria-hidden
+                          className="absolute left-4 w-5 h-5 rounded object-contain"
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_FAVICON; }}
+                        />
+                      ) : null}
+                      {link.title}
+                    </button>
+                  </div>
+                );
+              })()
             )
           )}
         </div>

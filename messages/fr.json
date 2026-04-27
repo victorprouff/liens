@@ -62,7 +62,8 @@
     "delete": "Supprimer",
     "saving": "Enregistrement…",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "descriptionPlaceholder": "Description courte (optionnelle)"
   },
   "separator": {
     "titlePlaceholder": "Titre de la section (optionnel)",

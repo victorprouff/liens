@@ -26,6 +26,9 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(link.title);
   const [url, setUrl] = useState(link.url ?? "");
+  const [description, setDescription] = useState(
+    () => (link.metadata as { description?: string } | null)?.description ?? ""
+  );
   const [saving, setSaving] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const videoInfo = link.url ? getVideoInfo(link.url) : null;
@@ -42,28 +45,36 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
     opacity: isDragging ? 0.5 : 1,
   };
 
+  function currentMeta(): Record<string, unknown> {
+    return (link.metadata as Record<string, unknown> | null) ?? {};
+  }
+
   function handleEdit() {
     setTitle(link.title);
     setUrl(link.url ?? "");
+    setDescription((link.metadata as { description?: string } | null)?.description ?? "");
     setEditing(true);
   }
 
   function handleCancel() {
     setTitle(link.title);
     setUrl(link.url ?? "");
+    setDescription((link.metadata as { description?: string } | null)?.description ?? "");
     setEditing(false);
   }
 
   async function handleSave() {
     if (!title.trim()) return;
     setSaving(true);
+    const desc = description.trim() || undefined;
+    const meta = { ...currentMeta(), description: desc };
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: title.trim(), url }),
+      body: JSON.stringify({ title: title.trim(), url, metadata: meta }),
     });
     if (res.ok) {
-      onUpdate(link.id, { title: title.trim(), url });
+      onUpdate(link.id, { title: title.trim(), url, metadata: meta });
       setEditing(false);
     }
     setSaving(false);
@@ -83,10 +94,11 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
 
   async function handleTogglePreview() {
     const current = getPreviewMode();
+    const base = currentMeta();
     const payload =
-      current === "none"      ? { showPreview: true,  metadata: { previewMode: "thumbnail" } } :
-      current === "thumbnail" ? { showPreview: true,  metadata: { previewMode: "full" } } :
-                                { showPreview: false, metadata: { previewMode: "none" } };
+      current === "none"      ? { showPreview: true,  metadata: { ...base, previewMode: "thumbnail" } } :
+      current === "thumbnail" ? { showPreview: true,  metadata: { ...base, previewMode: "full" } } :
+                                { showPreview: false, metadata: { ...base, previewMode: "none" } };
 
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
@@ -135,6 +147,13 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
             placeholder="https://…"
             type="url"
             className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-600 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
+          />
+          <input
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder={t("descriptionPlaceholder")}
+            maxLength={200}
+            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-xs text-gray-500 focus:border-gray-900 focus:outline-none focus:ring-1 focus:ring-gray-900"
           />
           <div className="flex gap-2 pt-0.5">
             <button

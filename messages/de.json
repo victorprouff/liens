@@ -62,7 +62,8 @@
     "delete": "Löschen",
     "saving": "Speichern…",
     "save": "Speichern",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "descriptionPlaceholder": "Kurzbeschreibung (optional)"
   },
   "separator": {
     "titlePlaceholder": "Abschnittstitel (optional)",

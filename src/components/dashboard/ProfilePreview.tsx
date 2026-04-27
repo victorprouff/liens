@@ -253,14 +253,17 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                       </div>
                     );
                   }
+                  const desc = (link.metadata as { description?: string } | null)?.description;
+                  const favicon = getFaviconUrl(link.url);
                   return (
-                    <div
-                      key={link.id}
-                      className={`relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
-                    >
-                      {(() => {
-                        const favicon = getFaviconUrl(link.url);
-                        return favicon ? (
+                    <div key={link.id} className={desc ? "space-y-0.5" : ""}>
+                      {desc && (
+                        <p className={`text-[9px] text-center px-1 ${theme.subtext} opacity-70 leading-tight`}>{desc}</p>
+                      )}
+                      <div
+                        className={`relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
+                      >
+                        {favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={favicon}
@@ -269,9 +272,9 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                             className="absolute left-3 w-4 h-4 rounded object-contain"
                             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                           />
-                        ) : null;
-                      })()}
-                      {link.title}
+                        ) : null}
+                        {link.title}
+                      </div>
                     </div>
                   );
                 })()
