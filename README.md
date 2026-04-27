@@ -9,9 +9,11 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 - **Dashboard** : 6 types de blocs, drag & drop, preview live mobile/bureau
 - **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload ou URL), 6 thèmes visuels
 - **Blocs riches** : liens, séparateurs, horaires, adresse, réseaux sociaux, previews vidéo et audio
-- **Favicon automatique** : l'icône du site est récupérée et affichée sur chaque lien
+- **Favicon automatique** : icônes SVG inline pour 25+ services connus, proxy HTML pour les autres — zéro appel à un tiers
+- **Multilingue** : interface en français, anglais, espagnol, allemand et italien — détection automatique via le navigateur
 - **Analytics** : nombre de clics par lien
 - **Self-hostable** : déploiement en une commande avec Docker Compose
+- **Éthique** : aucun tracker, aucune police Google, cartes OpenStreetMap
 
 ## Stack
 
@@ -22,6 +24,7 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 | ORM | Prisma 6 + PostgreSQL 16 |
 | UI | Tailwind CSS + dnd-kit |
 | Validation | Zod |
+| i18n | next-intl (fr / en / es / de / it) |
 | Déploiement | Docker multi-stage (standalone) |
 
 ## Types de blocs
@@ -31,10 +34,10 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 | **Lien** | Bouton cliquable avec favicon automatique et tracking des clics |
 | **Séparateur** | Ligne de section avec texte optionnel |
 | **Horaires** | Tableau d'ouverture par jour, badge Ouvert/Fermé en temps réel, multi-créneaux (max 3/jour) |
-| **Adresse** | Adresse formatée + lien Google Maps auto-généré + téléphone cliquable |
-| **Réseaux sociaux** | Rangée d'icônes colorées — 16 plateformes supportées |
-| **Preview vidéo** | YouTube / Vimeo — miniature → lecteur embarqué au clic |
-| **Preview audio** | Spotify / Deezer — pochette → lecteur 352px · Qobuz — pochette + lien |
+| **Adresse** | Adresse formatée + lien OpenStreetMap auto-généré + téléphone cliquable |
+| **Réseaux sociaux** | Rangée d'icônes — 16 plateformes, mode couleur ou noir & blanc |
+| **Preview vidéo** | YouTube / Vimeo — 3 modes : désactivé · miniature 48×48 · lecteur embarqué plein |
+| **Preview audio** | Spotify / Deezer / Qobuz — 3 modes : désactivé · miniature 48×48 · pochette + lecteur |
 
 ### Réseaux sociaux supportés
 
@@ -156,7 +159,6 @@ Avec `MULTI_TENANT=false` (self-hosted) :
 
 **V3**
 - Collecte d'emails intégrée
-- Pages multilingues
 - Génération statique des pages publiques
 
 ## Licence
