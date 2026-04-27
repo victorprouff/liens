@@ -173,7 +173,19 @@
     "activeLinks": "Liens actifs",
     "totalLinks": "Liens totaux",
     "linkColumn": "Lien",
-    "clicksColumn": "Clics"
+    "clicksColumn": "Clics",
+    "last30Days": "30 derniers jours",
+    "last7Days": "7 derniers jours",
+    "chartTitle": "Évolution · 30 jours",
+    "noData": "Aucun clic sur cette période",
+    "trendVsLastWeek": "{sign}{pct} % vs semaine préc.",
+    "period24h": "24 h",
+    "period3d": "3 j",
+    "period7d": "7 j",
+    "period30d": "30 j",
+    "selectedChartTitle": "Évolution — liens sélectionnés",
+    "clearSelection": "Effacer la sélection",
+    "clickToFilter": "cliquez pour filtrer"
   },
   "profile": {
     "hours": {
