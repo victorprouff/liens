@@ -1,12 +1,15 @@
 import { parseSocialsData, getFilledNetworks } from "@/lib/socials";
+import type { Theme } from "@/lib/themes";
 
 interface Props {
   metadata: unknown;
+  theme?: Theme;
 }
 
-export function SocialsBlock({ metadata }: Props) {
+export function SocialsBlock({ metadata, theme }: Props) {
   const data = parseSocialsData(metadata);
   const networks = getFilledNetworks(data);
+  const mono = (metadata as { monochrome?: boolean } | null)?.monochrome ?? false;
 
   if (networks.length === 0) return null;
 
@@ -19,14 +22,19 @@ export function SocialsBlock({ metadata }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           title={n.name}
-          className="w-11 h-11 rounded-full flex items-center justify-center transition-transform hover:scale-110 hover:shadow-md"
-          style={{ backgroundColor: n.color }}
+          className={
+            mono
+              ? "w-9 h-9 flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
+              : "w-11 h-11 rounded-full flex items-center justify-center transition-transform hover:scale-110 hover:shadow-md"
+          }
+          style={mono ? undefined : { backgroundColor: n.color }}
         >
           <svg
-            width={20}
-            height={20}
+            width={mono ? 22 : 20}
+            height={mono ? 22 : 20}
             viewBox="0 0 24 24"
-            fill={n.lightIcon ? "#000000" : "#ffffff"}
+            fill={mono ? "currentColor" : (n.lightIcon ? "#000000" : "#ffffff")}
+            className={mono ? (theme?.text ?? "text-gray-700") : undefined}
             aria-label={n.name}
           >
             <path d={n.icon} />

@@ -82,7 +82,7 @@ export function ProfilePage({ user, theme }: Props) {
             ) : link.type === "address" ? (
               <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "socials" ? (
-              <SocialsBlock key={link.id} metadata={link.metadata} />
+              <SocialsBlock key={link.id} metadata={link.metadata} theme={theme} />
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} opacity-60`}>
                 <div className="flex-1 h-px bg-current opacity-40" />

@@ -23,6 +23,10 @@ function SocialIcon({ path, size = 14 }: { path: string; size?: number }) {
   );
 }
 
+function readMonochrome(metadata: unknown): boolean {
+  return (metadata as { monochrome?: boolean } | null)?.monochrome ?? false;
+}
+
 export function SortableSocials({ link, onDelete, onUpdate }: Props) {
   const t = useTranslations("socials");
   const tLink = useTranslations("link");
@@ -31,6 +35,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
 
   const [editing, setEditing] = useState(false);
   const [socials, setSocials] = useState(parseSocialsData(link.metadata));
+  const [monochrome, setMonochrome] = useState(() => readMonochrome(link.metadata));
   const [saving, setSaving] = useState(false);
   const firstRef = useRef<HTMLInputElement>(null);
 
@@ -40,6 +45,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
 
   function handleCancel() {
     setSocials(parseSocialsData(link.metadata));
+    setMonochrome(readMonochrome(link.metadata));
     setEditing(false);
   }
 
@@ -49,10 +55,10 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ metadata: { socials: cleaned } }),
+      body: JSON.stringify({ metadata: { socials: cleaned, monochrome } }),
     });
     if (res.ok) {
-      onUpdate(link.id, { metadata: { socials: cleaned } });
+      onUpdate(link.id, { metadata: { socials: cleaned, monochrome } });
       setSocials(cleaned);
       setEditing(false);
     }
@@ -65,6 +71,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
   }
 
   const filled = getFilledNetworks(parseSocialsData(link.metadata));
+  const displayMono = readMonochrome(link.metadata);
 
   return (
     <div ref={setNodeRef} style={style}>
@@ -76,7 +83,9 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
               <label key={network.id} className="flex items-center gap-3">
                 <span
                   className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center"
-                  style={{ backgroundColor: network.color, color: network.lightIcon ? "#000" : "#fff" }}
+                  style={monochrome
+                    ? { backgroundColor: "rgba(0,0,0,0.08)", color: "#374151" }
+                    : { backgroundColor: network.color, color: network.lightIcon ? "#000" : "#fff" }}
                 >
                   <SocialIcon path={network.icon} size={14} />
                 </span>
@@ -92,6 +101,18 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
               </label>
             ))}
           </div>
+
+          {/* Monochrome toggle */}
+          <label className="flex items-center gap-2 cursor-pointer pt-1 border-t border-gray-100">
+            <input
+              type="checkbox"
+              checked={monochrome}
+              onChange={(e) => setMonochrome(e.target.checked)}
+              className="rounded accent-gray-900"
+            />
+            <span className="text-xs text-gray-600">{t("monochrome")}</span>
+          </label>
+
           <div className="flex gap-2 pt-1">
             <button
               onClick={handleSave}
@@ -131,14 +152,20 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
           {filled.length > 0 ? (
             <div className="pl-6 flex flex-wrap gap-1.5">
               {filled.map((n) => (
-                <span
-                  key={n.id}
-                  title={n.name}
-                  className="w-6 h-6 rounded-full flex items-center justify-center"
-                  style={{ backgroundColor: n.color, color: n.lightIcon ? "#000" : "#fff" }}
-                >
-                  <SocialIcon path={n.icon} size={12} />
-                </span>
+                displayMono ? (
+                  <span key={n.id} title={n.name} className="w-6 h-6 flex items-center justify-center text-gray-400">
+                    <SocialIcon path={n.icon} size={14} />
+                  </span>
+                ) : (
+                  <span
+                    key={n.id}
+                    title={n.name}
+                    className="w-6 h-6 rounded-full flex items-center justify-center"
+                    style={{ backgroundColor: n.color, color: n.lightIcon ? "#000" : "#fff" }}
+                  >
+                    <SocialIcon path={n.icon} size={12} />
+                  </span>
+                )
               ))}
             </div>
           ) : (

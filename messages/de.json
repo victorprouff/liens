@@ -80,8 +80,24 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "days": {
-      "labels": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
-      "short": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+      "labels": [
+        "Montag",
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag",
+        "Samstag",
+        "Sonntag"
+      ],
+      "short": [
+        "Mo",
+        "Di",
+        "Mi",
+        "Do",
+        "Fr",
+        "Sa",
+        "So"
+      ]
     }
   },
   "address": {
@@ -114,7 +130,8 @@
     "noNetworks": "Keine Netzwerke hinzugefügt",
     "saving": "Speichern…",
     "save": "Speichern",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "monochrome": "Schwarzweiß"
   },
   "appearance": {
     "pageTitle": "Aussehen",
@@ -163,7 +180,15 @@
       "open": "Geöffnet",
       "closed": "Geschlossen",
       "days": {
-        "labels": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+        "labels": [
+          "Montag",
+          "Dienstag",
+          "Mittwoch",
+          "Donnerstag",
+          "Freitag",
+          "Samstag",
+          "Sonntag"
+        ]
       }
     },
     "address": {

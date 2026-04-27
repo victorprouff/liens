@@ -72,21 +72,33 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
             links.map((link) =>
               link.type === "socials" ? (
                 <div key={link.id} className="flex flex-wrap justify-center gap-1.5">
-                  {getFilledNetworks(parseSocialsData(link.metadata)).map((n) => (
-                    <span
-                      key={n.id}
-                      title={n.name}
-                      className="w-6 h-6 rounded-full flex items-center justify-center"
-                      style={{ backgroundColor: n.color }}
-                    >
-                      <svg width={11} height={11} viewBox="0 0 24 24" fill={n.lightIcon ? "#000" : "#fff"}>
-                        <path d={n.icon} />
-                      </svg>
-                    </span>
-                  ))}
-                  {getFilledNetworks(parseSocialsData(link.metadata)).length === 0 && (
-                    <span className={`text-[10px] ${theme.subtext} opacity-40 italic`}>Réseaux sociaux</span>
-                  )}
+                  {(() => {
+                    const mono = (link.metadata as { monochrome?: boolean } | null)?.monochrome ?? false;
+                    const nets = getFilledNetworks(parseSocialsData(link.metadata));
+                    if (nets.length === 0) {
+                      return <span className={`text-[10px] ${theme.subtext} opacity-40 italic`}>Réseaux sociaux</span>;
+                    }
+                    return nets.map((n) => (
+                      mono ? (
+                        <span key={n.id} title={n.name} className={`w-5 h-5 flex items-center justify-center opacity-60 ${theme.text}`}>
+                          <svg width={13} height={13} viewBox="0 0 24 24" fill="currentColor">
+                            <path d={n.icon} />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span
+                          key={n.id}
+                          title={n.name}
+                          className="w-6 h-6 rounded-full flex items-center justify-center"
+                          style={{ backgroundColor: n.color }}
+                        >
+                          <svg width={11} height={11} viewBox="0 0 24 24" fill={n.lightIcon ? "#000" : "#fff"}>
+                            <path d={n.icon} />
+                          </svg>
+                        </span>
+                      )
+                    ));
+                  })()}
                 </div>
               ) : link.type === "address" ? (
                 <div key={link.id} className={`rounded-lg overflow-hidden text-[10px] ${theme.card}`}>

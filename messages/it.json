@@ -80,8 +80,24 @@
     "save": "Salva",
     "cancel": "Annulla",
     "days": {
-      "labels": ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"],
-      "short": ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"]
+      "labels": [
+        "Lunedì",
+        "Martedì",
+        "Mercoledì",
+        "Giovedì",
+        "Venerdì",
+        "Sabato",
+        "Domenica"
+      ],
+      "short": [
+        "Lun",
+        "Mar",
+        "Mer",
+        "Gio",
+        "Ven",
+        "Sab",
+        "Dom"
+      ]
     }
   },
   "address": {
@@ -114,7 +130,8 @@
     "noNetworks": "Nessun social aggiunto",
     "saving": "Salvataggio…",
     "save": "Salva",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "monochrome": "Bianco e nero"
   },
   "appearance": {
     "pageTitle": "Aspetto",
@@ -163,7 +180,15 @@
       "open": "Aperto",
       "closed": "Chiuso",
       "days": {
-        "labels": ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
+        "labels": [
+          "Lunedì",
+          "Martedì",
+          "Mercoledì",
+          "Giovedì",
+          "Venerdì",
+          "Sabato",
+          "Domenica"
+        ]
       }
     },
     "address": {
