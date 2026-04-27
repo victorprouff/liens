@@ -15,7 +15,7 @@ interface Props {
   link: LinkWithClicks;
   onDelete: (id: string) => void;
   onToggle: (id: string, enabled: boolean) => void;
-  onUpdate: (id: string, data: { title?: string; url?: string; showPreview?: boolean }) => void;
+  onUpdate: (id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown }) => void;
 }
 
 export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
@@ -74,13 +74,26 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
     if (e.key === "Escape") handleCancel();
   }
 
+  // none → thumbnail → full → none (video & audio)
+  function getPreviewMode(): "none" | "thumbnail" | "full" {
+    if (!link.showPreview) return "none";
+    const m = link.metadata as { previewMode?: string } | null;
+    return m?.previewMode === "thumbnail" ? "thumbnail" : "full";
+  }
+
   async function handleTogglePreview() {
+    const current = getPreviewMode();
+    const payload =
+      current === "none"      ? { showPreview: true,  metadata: { previewMode: "thumbnail" } } :
+      current === "thumbnail" ? { showPreview: true,  metadata: { previewMode: "full" } } :
+                                { showPreview: false, metadata: { previewMode: "none" } };
+
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ showPreview: !link.showPreview }),
+      body: JSON.stringify(payload),
     });
-    if (res.ok) onUpdate(link.id, { showPreview: !link.showPreview });
+    if (res.ok) onUpdate(link.id, payload);
   }
 
   async function handleDelete() {
@@ -178,26 +191,51 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
             {t("clicks", { count: link._count.clicks })}
           </span>
 
-          {isPreviewable && (
-            <button
-              onClick={handleTogglePreview}
-              title={link.showPreview ? t("hidePreview") : t("showPreview")}
-              className={`transition-colors ${link.showPreview ? "text-blue-500 hover:text-blue-700" : "text-gray-300 hover:text-gray-600"}`}
-            >
-              {videoInfo ? (
-                /* icône play vidéo */
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-              ) : (
-                /* icône note de musique */
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path d="M9 18V5l12-2v13" />
-                  <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
-                </svg>
-              )}
-            </button>
-          )}
+          {isPreviewable && (() => {
+            const mode = getPreviewMode();
+            const colorCls =
+              mode === "full"      ? "text-blue-500 hover:text-blue-700" :
+              mode === "thumbnail" ? "text-amber-500 hover:text-amber-700" :
+                                     "text-gray-300 hover:text-gray-600";
+            const titleKey =
+              mode === "none"      ? "previewEnableThumbnail" :
+              mode === "thumbnail" ? "previewEnableFull" :
+                                     "previewDisable";
+            return (
+              <button onClick={handleTogglePreview} title={t(titleKey)} className={`transition-colors ${colorCls}`}>
+                {videoInfo ? (
+                  mode === "thumbnail" ? (
+                    /* miniature vidéo + texte */
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <rect x="2" y="5" width="9" height="8" rx="1.5" fill="currentColor" stroke="none" opacity="0.8"/>
+                      <polygon points="4 7 4 11 8 9" fill="white" stroke="none"/>
+                      <path d="M13 8h9M13 12h7" strokeLinecap="round"/>
+                    </svg>
+                  ) : (
+                    /* play vidéo plein écran */
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                  )
+                ) : (
+                  mode === "thumbnail" ? (
+                    /* miniature audio + texte */
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <rect x="2" y="5" width="9" height="8" rx="1.5" fill="currentColor" stroke="none" opacity="0.8"/>
+                      <path d="M5 7.5v3M7 7v4" strokeLinecap="round"/>
+                      <path d="M13 8h9M13 12h7" strokeLinecap="round"/>
+                    </svg>
+                  ) : (
+                    /* note de musique plein */
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path d="M9 18V5l12-2v13" />
+                      <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+                    </svg>
+                  )
+                )}
+              </button>
+            );
+          })()}
 
           <button
             onClick={handleEdit}

@@ -94,23 +94,81 @@ export function ProfilePage({ user, theme }: Props) {
                 <div className="flex-1 h-px bg-current opacity-40" />
               </div>
             ) : link.showPreview && link.url && getVideoInfo(link.url) ? (
-              <VideoBlock
-                key={link.id}
-                linkId={link.id}
-                title={link.title}
-                url={link.url}
-                theme={theme}
-              />
+              (link.metadata as { previewMode?: string } | null)?.previewMode === "thumbnail" ? (
+                /* ── Bouton miniature 48×48 ─── */
+                <button
+                  key={link.id}
+                  onClick={() => link.url && handleClick(link.id, link.url)}
+                  className={`w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                >
+                  {(() => {
+                    const thumb = getVideoInfo(link.url!)?.thumbnailUrl;
+                    return (
+                      <div className="w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center">
+                        {thumb ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={thumb} alt="" className="w-full h-full object-cover" />
+                        ) : (
+                          <svg className="w-5 h-5 opacity-60" fill="currentColor" viewBox="0 0 24 24">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                          </svg>
+                        )}
+                      </div>
+                    );
+                  })()}
+                  <span className="flex-1 text-center px-3 text-sm font-medium">{link.title}</span>
+                  <div className="w-12 shrink-0" aria-hidden />
+                </button>
+              ) : (
+                <VideoBlock
+                  key={link.id}
+                  linkId={link.id}
+                  title={link.title}
+                  url={link.url}
+                  theme={theme}
+                />
+              )
             ) : link.showPreview && link.url && getAudioInfo(link.url) ? (
-              <AudioBlock
-                key={link.id}
-                linkId={link.id}
-                title={link.title}
-                url={link.url}
-                audioThumb={link.audioThumb ?? null}
-                audioEmbedUrl={link.audioEmbedUrl ?? null}
-                theme={theme}
-              />
+              (link.metadata as { previewMode?: string } | null)?.previewMode === "thumbnail" ? (
+                /* ── Bouton miniature audio 48×48 ─── */
+                <button
+                  key={link.id}
+                  onClick={() => link.url && handleClick(link.id, link.url)}
+                  className={`w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                >
+                  <div className="w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center">
+                    {link.audioThumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={link.audioThumb} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      (() => {
+                        const svcFavicon = getFaviconUrl(link.url);
+                        return svcFavicon ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={svcFavicon} alt="" className="w-8 h-8 rounded object-contain" />
+                        ) : (
+                          <svg className="w-5 h-5 opacity-60" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                            <path d="M9 18V5l12-2v13" strokeLinecap="round" strokeLinejoin="round" />
+                            <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+                          </svg>
+                        );
+                      })()
+                    )}
+                  </div>
+                  <span className="flex-1 text-center px-3 text-sm font-medium">{link.title}</span>
+                  <div className="w-12 shrink-0" aria-hidden />
+                </button>
+              ) : (
+                <AudioBlock
+                  key={link.id}
+                  linkId={link.id}
+                  title={link.title}
+                  url={link.url}
+                  audioThumb={link.audioThumb ?? null}
+                  audioEmbedUrl={link.audioEmbedUrl ?? null}
+                  theme={theme}
+                />
+              )
             ) : (
               <button
                 key={link.id}

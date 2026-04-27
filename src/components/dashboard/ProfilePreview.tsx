@@ -139,6 +139,30 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               ) : (() => {
                   const video = link.showPreview && link.url ? getVideoInfo(link.url) : null;
                   if (video) {
+                    const previewMode = (link.metadata as { previewMode?: string } | null)?.previewMode;
+                    if (previewMode === "thumbnail") {
+                      return (
+                        <div
+                          key={link.id}
+                          className={`w-full rounded-lg overflow-hidden flex items-center ${theme.button} ${theme.buttonText}`}
+                        >
+                          <div className="w-8 h-8 shrink-0 overflow-hidden flex items-center justify-center">
+                            {video.thumbnailUrl ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={video.thumbnailUrl} alt="" className="w-full h-full object-cover" />
+                            ) : (
+                              <svg className="w-3 h-3 opacity-60" fill="currentColor" viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                              </svg>
+                            )}
+                          </div>
+                          <span className={`flex-1 text-center px-2 ${mode === "mobile" ? "text-[10px]" : "text-xs"} font-medium truncate`}>
+                            {link.title}
+                          </span>
+                          <div className="w-8 shrink-0" />
+                        </div>
+                      );
+                    }
                     return (
                       <div key={link.id} className="space-y-1">
                         {link.title && (
@@ -170,6 +194,34 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                   }
                   const audioInfo = link.showPreview && link.url ? getAudioInfo(link.url) : null;
                   if (audioInfo) {
+                    const audioPreviewMode = (link.metadata as { previewMode?: string } | null)?.previewMode;
+                    if (audioPreviewMode === "thumbnail") {
+                      return (
+                        <div
+                          key={link.id}
+                          className={`w-full rounded-lg overflow-hidden flex items-center ${theme.button} ${theme.buttonText}`}
+                        >
+                          <div className="w-8 h-8 shrink-0 overflow-hidden flex items-center justify-center">
+                            {(() => {
+                              const svcFavicon = getFaviconUrl(link.url);
+                              return svcFavicon ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={svcFavicon} alt="" className="w-full h-full object-contain p-0.5" />
+                              ) : (
+                                <svg className="w-3 h-3 opacity-60" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                                  <path d="M9 18V5l12-2v13" strokeLinecap="round" strokeLinejoin="round" />
+                                  <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+                                </svg>
+                              );
+                            })()}
+                          </div>
+                          <span className={`flex-1 text-center px-2 ${mode === "mobile" ? "text-[10px]" : "text-xs"} font-medium truncate`}>
+                            {link.title}
+                          </span>
+                          <div className="w-8 shrink-0" />
+                        </div>
+                      );
+                    }
                     return (
                       <div key={link.id} className="space-y-1">
                         {link.title && (
