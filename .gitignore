@@ -17,6 +17,9 @@ prisma/migrations/
 build/
 dist/
 
+# Uploads (user files, never commit)
+uploads/
+
 # Misc
 .DS_Store
 *.pem
