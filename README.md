@@ -25,7 +25,7 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 | UI | Tailwind CSS + dnd-kit |
 | Validation | Zod |
 | i18n | next-intl (fr / en / es / de / it) |
-| Déploiement | Docker multi-stage (standalone) |
+| Déploiement | Docker + Docker Compose |
 
 ## Types de blocs
 
@@ -63,7 +63,7 @@ cp .env.example .env
 Éditer `.env` :
 
 ```env
-DATABASE_URL="postgresql://liens:MOT_DE_PASSE@db:5432/liens"
+POSTGRES_PASSWORD="$(openssl rand -hex 24)"
 AUTH_SECRET="$(openssl rand -base64 32)"
 AUTH_URL="https://votre-domaine.com"
 EMAIL_SERVER_HOST="votre-serveur-smtp"
@@ -72,15 +72,15 @@ EMAIL_SERVER_USER="user@votre-domaine.com"
 EMAIL_SERVER_PASSWORD="mot-de-passe-smtp"
 EMAIL_FROM="noreply@votre-domaine.com"
 NEXT_PUBLIC_APP_URL="https://votre-domaine.com"
+UPLOAD_DIR="/app/uploads"
 MULTI_TENANT="false"
 ```
 
-```bash
-# Lancer l'application
-docker compose up -d
+> `POSTGRES_PASSWORD` doit être généré avec `openssl rand -hex 24` (caractères hexadécimaux uniquement — évite les caractères spéciaux qui casseraient l'URL de connexion PostgreSQL).
 
-# Créer les tables (premier démarrage)
-docker compose exec app npx prisma db push
+```bash
+# Lancer l'application (migrations appliquées automatiquement au démarrage)
+docker compose up -d
 ```
 
 L'application est disponible sur le port `3000`. En self-hosted, créez votre compte via le magic link lors de la première connexion — l'inscription est automatiquement fermée ensuite.
@@ -118,7 +118,7 @@ Compte de démonstration : `demo@liens.app` / `demo1234`
 
 | Variable | Description | Défaut |
 |----------|-------------|--------|
-| `DATABASE_URL` | URL de connexion PostgreSQL | — |
+| `POSTGRES_PASSWORD` | Mot de passe PostgreSQL (`openssl rand -hex 24`) | — |
 | `AUTH_SECRET` | Clé secrète Auth.js (`openssl rand -base64 32`) | — |
 | `AUTH_URL` | URL publique de l'application | — |
 | `EMAIL_SERVER_HOST` | Hôte SMTP | — |
@@ -129,7 +129,7 @@ Compte de démonstration : `demo@liens.app` / `demo1234`
 | `NEXT_PUBLIC_APP_URL` | URL publique (routing subdomain + liens) | — |
 | `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
 | `BIO_MAX_LENGTH` | Longueur maximale de la bio | `600` |
-| `UPLOAD_DIR` | Dossier de stockage des avatars uploadés | `./uploads` |
+| `UPLOAD_DIR` | Dossier de stockage des avatars uploadés (à définir explicitement en prod) | `./uploads` |
 | `AVATAR_MAX_SIZE_MB` | Taille maximale des avatars en Mo | `2` |
 
 ## Mode SaaS (MULTI_TENANT)
