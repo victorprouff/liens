@@ -18,7 +18,7 @@ FROM base AS migrator
 WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/prisma ./prisma
-CMD ["node", "node_modules/.bin/prisma", "db", "push"]
+CMD ["node", "node_modules/prisma/build/index.js", "db", "push"]
 
 FROM base AS runner
 WORKDIR /app
