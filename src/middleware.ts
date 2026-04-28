@@ -12,7 +12,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/verify", "/api/auth", "/api/track"];
+const PUBLIC_PATHS = ["/login", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/favicon"];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
