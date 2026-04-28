@@ -3,8 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
     env_file: .env
     environment:
       DATABASE_URL: postgresql://liens:${POSTGRES_PASSWORD}@db:5432/liens
