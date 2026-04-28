@@ -11,10 +11,11 @@ type LinkWithClicks = Link & { _count: { clicks: number } };
 interface Props {
   link: LinkWithClicks;
   onDelete: (id: string) => void;
+  onToggle: (id: string, enabled: boolean) => void;
   onUpdate: (id: string, data: { title: string }) => void;
 }
 
-export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
+export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("separator");
   const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
@@ -70,10 +71,7 @@ export function SortableSeparator({ link, onDelete, onUpdate }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ enabled: !link.enabled }),
     });
-    if (res.ok) {
-      // Optimistic UI update — parent will re-render
-      window.location.reload();
-    }
+    if (res.ok) onToggle(link.id, !link.enabled);
   }
 
   return (

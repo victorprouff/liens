@@ -21,6 +21,7 @@ interface Props {
     tagline: string | null;
     bio: string | null;
     avatarUrl: string | null;
+    avatarSize: number;
     theme: string;
   };
   links: Link[];
@@ -36,6 +37,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
   const [tagline, setTagline] = useState(user.tagline ?? "");
   const [bio, setBio] = useState(user.bio ?? "");
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl ?? "");
+  const [avatarSize, setAvatarSize] = useState(user.avatarSize);
   const [theme, setTheme] = useState(user.theme);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -57,7 +59,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
     const res = await fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, displayName, tagline, bio, avatarUrl, theme }),
+      body: JSON.stringify({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme }),
     });
 
     setSaving(false);
@@ -208,6 +210,27 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                   </button>
                 )}
               </div>
+              <div className="flex items-center gap-2 justify-end mt-2">
+                {avatarSize !== 128 && (
+                  <button
+                    type="button"
+                    onClick={() => setAvatarSize(128)}
+                    className="text-xs text-gray-400 dark:text-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                  >
+                    ↺
+                  </button>
+                )}
+                <input
+                  type="range"
+                  min={40}
+                  max={256}
+                  step={4}
+                  value={avatarSize}
+                  onChange={(e) => setAvatarSize(Number(e.target.value))}
+                  className="w-28 accent-gray-900 dark:accent-gray-100"
+                />
+                <span className="text-xs tabular-nums text-gray-400 dark:text-gray-600 w-10 text-right">{avatarSize}px</span>
+              </div>
             </div>
 
             {editingAvatar && (
@@ -282,6 +305,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
           tagline={tagline}
           bio={bio}
           avatarUrl={avatarUrl}
+          avatarSize={avatarSize}
           theme={getTheme(theme as ThemeId)}
           links={links}
           appUrl={appUrl}

@@ -12,6 +12,7 @@ type LinkWithClicks = Link & { _count: { clicks: number } };
 interface Props {
   link: LinkWithClicks;
   onDelete: (id: string) => void;
+  onToggle: (id: string, enabled: boolean) => void;
   onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
 }
 
@@ -27,7 +28,7 @@ function readMonochrome(metadata: unknown): boolean {
   return (metadata as { monochrome?: boolean } | null)?.monochrome ?? false;
 }
 
-export function SortableSocials({ link, onDelete, onUpdate }: Props) {
+export function SortableSocials({ link, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("socials");
   const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
@@ -76,9 +77,7 @@ export function SortableSocials({ link, onDelete, onUpdate }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ enabled: !link.enabled }),
     });
-    if (res.ok) {
-      window.location.reload();
-    }
+    if (res.ok) onToggle(link.id, !link.enabled);
   }
 
   const filled = getFilledNetworks(parseSocialsData(link.metadata));

@@ -155,6 +155,7 @@
       "avatarEdit": "Modifier",
       "avatarAdd": "Ajouter",
       "avatarDelete": "Supprimer",
+      "avatarSize": "Taille de l'avatar",
       "uploading": "Upload en cours…",
       "chooseImage": "Choisir une image",
       "imageFormats": "JPG, PNG, WebP, GIF · max 2 Mo",

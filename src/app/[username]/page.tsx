@@ -48,6 +48,7 @@ export default async function UserPage({ params }: Props) {
       tagline: true,
       bio: true,
       avatarUrl: true,
+      avatarSize: true,
       theme: true,
       links: {
         where: { enabled: true },

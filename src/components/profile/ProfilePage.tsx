@@ -29,6 +29,7 @@ interface User {
   tagline: string | null;
   bio: string | null;
   avatarUrl: string | null;
+  avatarSize: number;
   theme: string;
   links: Link[];
 }
@@ -54,8 +55,9 @@ export function ProfilePage({ user, theme }: Props) {
             <img
               src={user.avatarUrl}
               alt={user.displayName ?? user.username}
-              width={80}
-              height={80}
+              width={user.avatarSize}
+              height={user.avatarSize}
+              style={{ width: user.avatarSize, height: user.avatarSize }}
               className="rounded-full mx-auto object-cover"
             />
           )}

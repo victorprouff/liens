@@ -119,13 +119,13 @@ export function LinkList({ initialLinks, onLinksChange }: Props) {
           <div className="space-y-2">
             {links.map((link) =>
               link.type === "separator" ? (
-                <SortableSeparator key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
+                <SortableSeparator key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "hours" ? (
-                <SortableHours key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
+                <SortableHours key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "address" ? (
-                <SortableAddress key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
+                <SortableAddress key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "socials" ? (
-                <SortableSocials key={link.id} link={link} onDelete={handleDelete} onUpdate={handleUpdate} />
+                <SortableSocials key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : (
                 <SortableLink key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               )

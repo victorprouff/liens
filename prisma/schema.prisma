@@ -63,6 +63,7 @@ model User {
   tagline      String?
   bio          String?  @db.Text
   avatarUrl    String?
+  avatarSize   Int      @default(128)
   theme        String   @default("default")
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())

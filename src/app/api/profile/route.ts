@@ -19,6 +19,7 @@ const schema = z.object({
     z.string().startsWith("/"), // chemin interne (/api/file/…)
     z.literal(""),
   ]).optional(),
+  avatarSize: z.number().int().min(40).max(256).optional(),
   theme: z.enum(Object.keys(THEMES) as [string, ...string[]]).optional(),
 });
 

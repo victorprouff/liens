@@ -12,10 +12,11 @@ type LinkWithClicks = Link & { _count: { clicks: number } };
 interface Props {
   link: LinkWithClicks;
   onDelete: (id: string) => void;
+  onToggle: (id: string, enabled: boolean) => void;
   onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
 }
 
-export function SortableAddress({ link, onDelete, onUpdate }: Props) {
+export function SortableAddress({ link, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("address");
   const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
@@ -75,9 +76,7 @@ export function SortableAddress({ link, onDelete, onUpdate }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ enabled: !link.enabled }),
     });
-    if (res.ok) {
-      window.location.reload();
-    }
+    if (res.ok) onToggle(link.id, !link.enabled);
   }
 
   const displayAddress = parseAddressData(link.metadata);

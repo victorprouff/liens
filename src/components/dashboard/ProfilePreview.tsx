@@ -17,6 +17,7 @@ interface Link {
   type: string;
   title: string;
   url?: string | null;
+  enabled?: boolean;
   showPreview?: boolean;
   metadata?: unknown;
 }
@@ -27,12 +28,13 @@ interface Props {
   tagline: string;
   bio: string;
   avatarUrl: string;
+  avatarSize: number;
   theme: Theme;
   links: Link[];
   appUrl: string;
 }
 
-export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, theme, links, appUrl }: Props) {
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme, links, appUrl }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
@@ -48,11 +50,15 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
             <img
               src={avatarUrl}
               alt={name}
-              className={`${mode === "mobile" ? "w-16 h-16" : "w-20 h-20"} rounded-full mx-auto object-cover`}
+              style={{ width: avatarSize * 0.5, height: avatarSize * 0.5 }}
+              className="rounded-full mx-auto object-cover"
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
           ) : (
-            <div className={`${mode === "mobile" ? "w-16 h-16 text-2xl" : "w-20 h-20 text-3xl"} rounded-full mx-auto flex items-center justify-center font-bold opacity-20 ${theme.card}`}>
+            <div
+              style={{ width: avatarSize * 0.5, height: avatarSize * 0.5 }}
+              className={`rounded-full mx-auto flex items-center justify-center font-bold opacity-20 text-xl ${theme.card}`}
+            >
               {name.charAt(0).toUpperCase()}
             </div>
           )}

@@ -14,6 +14,7 @@ interface User {
   tagline: string | null;
   bio: string | null;
   avatarUrl: string | null;
+  avatarSize: number;
   theme: string;
 }
 
@@ -25,15 +26,15 @@ interface Props {
 
 export function LinksWithPreview({ initialLinks, user, appUrl }: Props) {
   const [previewLinks, setPreviewLinks] = useState(
-    initialLinks.map(({ id, type, title, url, showPreview, metadata }) => ({
-      id, type, title, url, showPreview, metadata,
+    initialLinks.map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
+      id, type, title, url, enabled, showPreview, metadata,
     }))
   );
 
   const handleLinksChange = useCallback((links: LinkWithClicks[]) => {
     setPreviewLinks(
-      links.map(({ id, type, title, url, showPreview, metadata }) => ({
-        id, type, title, url, showPreview, metadata,
+      links.map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
+        id, type, title, url, enabled, showPreview, metadata,
       }))
     );
   }, []);
@@ -55,6 +56,7 @@ export function LinksWithPreview({ initialLinks, user, appUrl }: Props) {
           tagline={user.tagline ?? ""}
           bio={user.bio ?? ""}
           avatarUrl={user.avatarUrl ?? ""}
+          avatarSize={user.avatarSize}
           theme={getTheme(user.theme)}
           links={previewLinks}
           appUrl={appUrl}
