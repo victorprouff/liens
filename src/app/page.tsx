@@ -265,10 +265,10 @@ export default async function HomePage() {
               {t("cta.button")}
             </Link>
             <a
-              href="https://github.com/victorprouff/liens"
+              href="https://forge.victorprouff.fr/victor/liens.app"
               className="rounded-lg border border-gray-200 dark:border-gray-700 px-8 py-3 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm"
             >
-              GitHub
+              Git
             </a>
           </div>
         </div>
