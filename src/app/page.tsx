@@ -114,12 +114,12 @@ export default async function HomePage() {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{t("usecases.title")}</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">{t("usecases.subtitle")}</p>
         </div>
-        <div className="overflow-x-auto snap-x snap-mandatory pb-10">
-          <div className="flex gap-4 px-6 w-max">
+        <div className="overflow-x-auto snap-x snap-mandatory pb-10 scrollbar-hide">
+          <div className="flex justify-center gap-4 px-6 min-w-full w-max">
             {MOCK_PROFILES.map((profile) => (
               <div key={profile.id} className="flex flex-col gap-2 snap-start w-[400px] shrink-0">
-                <div className={`rounded-2xl ${profile.theme.bg} ring-1 ring-black/5 dark:ring-white/5 h-[380px] overflow-hidden`}>
-                  <div className="h-full overflow-y-auto p-5 space-y-4">
+                <div className={`rounded-2xl ${profile.theme.bg} ring-1 ring-black/5 dark:ring-white/5 h-[520px] overflow-hidden`}>
+                  <div className="h-full overflow-y-auto p-5 space-y-4 scrollbar-hide">
                     {/* Profile header */}
                     <div className="flex flex-col items-center gap-2 text-center">
                       <div className={`w-11 h-11 rounded-full ${profile.theme.card} flex items-center justify-center shrink-0`}>
