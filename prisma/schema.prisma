@@ -66,6 +66,8 @@ model User {
   avatarSize   Int      @default(128)
   theme        String   @default("default")
   isActive     Boolean  @default(true)
+  isAdmin      Boolean  @default(false)
+  isPremium    Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

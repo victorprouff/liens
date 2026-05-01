@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { requireAdmin } from "@/lib/admin";
+import { db } from "@/lib/db";
+import { AdminUsersTable } from "./_components/AdminUsersTable";
+import { AdminFilters } from "./_components/AdminFilters";
+
+export const metadata: Metadata = { title: "Administration" };
+
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; status?: string; from?: string }>;
+}) {
+  const [{ userId }, { q, status, from }] = await Promise.all([
+    requireAdmin(),
+    searchParams,
+  ]);
+
+  const startOfMonth = new Date();
+  startOfMonth.setDate(1);
+  startOfMonth.setHours(0, 0, 0, 0);
+
+  const where = {
+    AND: [
+      ...(q ? [{
+        OR: [
+          { username: { contains: q, mode: "insensitive" as const } },
+          { email: { contains: q, mode: "insensitive" as const } },
+          { displayName: { contains: q, mode: "insensitive" as const } },
+        ],
+      }] : []),
+      ...(status === "premium" ? [{ isPremium: true }] : []),
+      ...(status === "admin" ? [{ isAdmin: true }] : []),
+      ...(status === "inactive" ? [{ isActive: false }] : []),
+      ...(from ? [{ createdAt: { gte: new Date(from) } }] : []),
+    ],
+  };
+
+  const [users, totalCount, thisMonthCount, premiumCount] = await Promise.all([
+    db.user.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        username: true,
+        email: true,
+        displayName: true,
+        createdAt: true,
+        isActive: true,
+        isPremium: true,
+        isAdmin: true,
+        _count: { select: { links: true, clicks: true } },
+      },
+    }),
+    db.user.count(),
+    db.user.count({ where: { createdAt: { gte: startOfMonth } } }),
+    db.user.count({ where: { isPremium: true } }),
+  ]);
+
+  return (
+    <div className="space-y-8">
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Administration</h1>
+
+      <div className="grid grid-cols-3 gap-4">
+        {[
+          { label: "Utilisateurs", value: totalCount },
+          { label: "Ce mois", value: thisMonthCount },
+          { label: "Premium", value: premiumCount },
+        ].map(({ label, value }) => (
+          <div key={label} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5">
+            <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+            <p className="mt-1 text-3xl font-bold text-gray-900 dark:text-gray-100">{value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <AdminFilters />
+          <p className="text-sm text-gray-400 dark:text-gray-500">
+            {users.length} résultat{users.length !== 1 ? "s" : ""}
+          </p>
+        </div>
+        <AdminUsersTable users={users} currentUserId={userId} />
+      </div>
+    </div>
+  );
+}

@@ -14,6 +14,7 @@ async function main() {
       bio: "Ceci est un compte de démonstration.",
       passwordHash: await bcrypt.hash("demo1234", 10),
       theme: "default",
+      isAdmin: true,
       links: {
         create: [
           { title: "Mon site", url: "https://exemple.fr", position: 0 },

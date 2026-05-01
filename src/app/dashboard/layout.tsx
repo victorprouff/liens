@@ -18,7 +18,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const [user, t] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
-      select: { username: true },
+      select: { username: true, isAdmin: true },
     }),
     getTranslations("nav"),
   ]);
@@ -43,6 +43,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
             >
               {t("viewPage")}
             </Link>
+            {user.isAdmin && (
+              <Link href="/dashboard/admin" className="hover:text-gray-900 dark:hover:text-gray-100">
+                Admin
+              </Link>
+            )}
             <LanguageSwitcher />
             <DarkModeToggle isDark={isDark} />
             <SignOutButton />

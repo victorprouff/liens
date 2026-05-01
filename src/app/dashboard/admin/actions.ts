@@ -1,0 +1,38 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { db } from "@/lib/db";
+import { requireAdmin } from "@/lib/admin";
+
+export async function togglePremium(userId: string) {
+  await requireAdmin();
+  const user = await db.user.findUnique({ where: { id: userId }, select: { isPremium: true } });
+  if (!user) return;
+  await db.user.update({ where: { id: userId }, data: { isPremium: !user.isPremium } });
+  revalidatePath("/dashboard/admin");
+}
+
+export async function toggleAdmin(userId: string) {
+  const { userId: currentUserId } = await requireAdmin();
+  if (userId === currentUserId) return;
+  const user = await db.user.findUnique({ where: { id: userId }, select: { isAdmin: true } });
+  if (!user) return;
+  await db.user.update({ where: { id: userId }, data: { isAdmin: !user.isAdmin } });
+  revalidatePath("/dashboard/admin");
+}
+
+export async function toggleActive(userId: string) {
+  const { userId: currentUserId } = await requireAdmin();
+  if (userId === currentUserId) return;
+  const user = await db.user.findUnique({ where: { id: userId }, select: { isActive: true } });
+  if (!user) return;
+  await db.user.update({ where: { id: userId }, data: { isActive: !user.isActive } });
+  revalidatePath("/dashboard/admin");
+}
+
+export async function deleteUser(userId: string) {
+  const { userId: currentUserId } = await requireAdmin();
+  if (userId === currentUserId) return;
+  await db.user.delete({ where: { id: userId } });
+  revalidatePath("/dashboard/admin");
+}
