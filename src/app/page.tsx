@@ -1,33 +1,261 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
+import { THEMES } from "@/lib/themes";
+
+const MOCK_HOURS = [
+  { day: "Lun", slots: null },
+  { day: "Mar", slots: "12:00–14:30 · 19:00–22:30" },
+  { day: "Mer", slots: "12:00–14:30 · 19:00–22:30" },
+  { day: "Jeu", slots: "12:00–14:30 · 19:00–22:30" },
+  { day: "Ven", slots: "12:00–14:30 · 19:00–23:00" },
+  { day: "Sam", slots: "12:00–15:00 · 19:00–23:00" },
+  { day: "Dim", slots: null },
+];
+
+const MOCK_PROFILES = [
+  {
+    id: "restaurant" as const,
+    theme: THEMES.sunset,
+    initials: "LB",
+    name: "Le Petit Bistro",
+    tagline: "Cuisine française · Paris 11e",
+    links: ["Notre menu", "Réserver une table", "Instagram"],
+    hours: MOCK_HOURS,
+    address: { line1: "15 rue de la Roquette", city: "75011 Paris", country: "France" },
+  },
+  {
+    id: "artist" as const,
+    theme: THEMES.dark,
+    initials: "SM",
+    name: "Sofia Moreau",
+    tagline: "Musicienne & compositrice",
+    links: ["Nouvel EP", "Dates de concert", "Spotify", "Instagram"],
+    hours: null,
+    address: null,
+  },
+  {
+    id: "influencer" as const,
+    theme: THEMES.ocean,
+    initials: "LC",
+    name: "Lucas Chen",
+    tagline: "Lifestyle & voyage",
+    links: ["Ma boutique", "YouTube", "TikTok", "Newsletter"],
+    hours: null,
+    address: null,
+  },
+  {
+    id: "freelance" as const,
+    theme: THEMES.minimal,
+    initials: "MD",
+    name: "Marie Dupont",
+    tagline: "Développeuse web freelance",
+    links: ["Portfolio", "GitHub", "LinkedIn", "Me contacter"],
+    hours: null,
+    address: null,
+  },
+];
 
 export default async function HomePage() {
-  const t = await getTranslations();
+  const [t, cookieStore] = await Promise.all([getTranslations("home"), cookies()]);
+  const isDark = cookieStore.get("ADMIN_DARK")?.value === "1";
+
+  const features = [
+    { key: "links",      title: t("features.links.title"),      desc: t("features.links.desc") },
+    { key: "themes",     title: t("features.themes.title"),     desc: t("features.themes.desc") },
+    { key: "analytics",  title: t("features.analytics.title"),  desc: t("features.analytics.desc") },
+    { key: "opensource", title: t("features.opensource.title"), desc: t("features.opensource.desc") },
+  ];
+
+  const usecaseLabels = {
+    restaurant: t("usecases.labels.restaurant"),
+    artist:     t("usecases.labels.artist"),
+    influencer: t("usecases.labels.influencer"),
+    freelance:  t("usecases.labels.freelance"),
+  };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-white px-4">
-      <div className="max-w-lg text-center space-y-6">
-        <h1 className="text-5xl font-bold tracking-tight text-gray-900">liens.app</h1>
-        <p className="text-xl text-gray-500">{t("home.tagline")}</p>
-        <div className="flex gap-4 justify-center">
-          <Link
-            href="/login"
-            className="rounded-lg bg-gray-900 px-6 py-3 text-white font-medium hover:bg-gray-700 transition-colors"
-          >
-            {t("home.cta")}
-          </Link>
-          <a
-            href="https://github.com/victorprouff/liens"
-            className="rounded-lg border border-gray-300 px-6 py-3 text-gray-700 font-medium hover:bg-gray-50 transition-colors"
-          >
-            GitHub
-          </a>
+    <main className="min-h-screen bg-white dark:bg-gray-950">
+      {/* Header */}
+      <header className="border-b border-gray-100 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <span className="font-semibold tracking-tight text-gray-900 dark:text-gray-100">liens.app</span>
+          <div className="flex items-center gap-6">
+            <LanguageSwitcher />
+            <DarkModeToggle isDark={isDark} />
+            <Link href="/login" className="text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors">
+              {t("nav.login")}
+            </Link>
+          </div>
         </div>
-        <div className="flex justify-center">
-          <LanguageSwitcher />
+      </header>
+
+      {/* Hero */}
+      <section className="max-w-5xl mx-auto px-6 py-28 text-center">
+        <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-6 leading-tight">
+          {t("hero.title")}
+        </h1>
+        <p className="text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-10 leading-relaxed">
+          {t("hero.subtitle")}
+        </p>
+        <Link
+          href="/login"
+          className="inline-block rounded-lg bg-gray-900 dark:bg-white px-8 py-3.5 text-white dark:text-gray-900 font-medium hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors"
+        >
+          {t("hero.cta")}
+        </Link>
+      </section>
+
+      {/* Use cases */}
+      <section className="border-t border-gray-100 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 pt-20 pb-10">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{t("usecases.title")}</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{t("usecases.subtitle")}</p>
         </div>
-      </div>
+        <div className="overflow-x-auto snap-x snap-mandatory pb-10">
+          <div className="flex gap-4 px-6 w-max">
+            {MOCK_PROFILES.map((profile) => (
+              <div key={profile.id} className="flex flex-col gap-2 snap-start w-[400px] shrink-0">
+                <div className={`rounded-2xl ${profile.theme.bg} ring-1 ring-black/5 dark:ring-white/5 h-[380px] overflow-hidden`}>
+                  <div className="h-full overflow-y-auto p-5 space-y-4">
+                    {/* Profile header */}
+                    <div className="flex flex-col items-center gap-2 text-center">
+                      <div className={`w-11 h-11 rounded-full ${profile.theme.card} flex items-center justify-center shrink-0`}>
+                        <span className={`text-xs font-bold ${profile.theme.text}`}>{profile.initials}</span>
+                      </div>
+                      <div>
+                        <p className={`text-sm font-semibold leading-tight ${profile.theme.text}`}>{profile.name}</p>
+                        <p className={`text-xs mt-0.5 ${profile.theme.subtext}`}>{profile.tagline}</p>
+                      </div>
+                    </div>
+
+                    {/* Mock links */}
+                    <div className="flex flex-col gap-1.5">
+                      {profile.links.map((link) => (
+                        <div key={link} className={`rounded-lg px-3 py-1.5 text-xs text-center truncate ${profile.theme.button} ${profile.theme.buttonText}`}>
+                          {link}
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Mock hours */}
+                    {profile.hours && (
+                      <div className={`rounded-xl overflow-hidden ${profile.theme.card}`}>
+                        <div className="px-3 py-2.5 flex items-center justify-between border-b border-black/10">
+                          <span className={`text-xs font-semibold ${profile.theme.text}`}>Nos horaires</span>
+                          <span className="text-xs px-1.5 py-0.5 rounded-full font-medium bg-green-100 text-green-700">Ouvert</span>
+                        </div>
+                        <div className="px-3 py-1.5 space-y-0.5">
+                          {profile.hours.map(({ day, slots }) => (
+                            <div key={day} className="flex justify-between items-baseline gap-2 py-0.5 text-xs">
+                              <span className={profile.theme.subtext}>{day}</span>
+                              <span className={`text-right ${profile.theme.subtext} opacity-70`}>
+                                {slots ?? "Fermé"}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Mock address */}
+                    {profile.address && (
+                      <div className={`rounded-xl overflow-hidden ${profile.theme.card}`}>
+                        <div className="px-3 py-2.5 border-b border-black/10 flex items-center gap-1.5">
+                          <svg className={`w-3.5 h-3.5 shrink-0 ${profile.theme.subtext} opacity-70`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+                          </svg>
+                          <span className={`text-xs font-semibold ${profile.theme.text}`}>Notre adresse</span>
+                        </div>
+                        <div className="px-3 py-2.5 space-y-2">
+                          <div className={`text-xs space-y-0.5 ${profile.theme.subtext}`}>
+                            <p>{profile.address.line1}</p>
+                            <p>{profile.address.city}</p>
+                            <p>{profile.address.country}</p>
+                          </div>
+                          <div className={`flex items-center justify-center gap-1.5 w-full rounded-lg px-3 py-2 text-xs font-medium ${profile.theme.button} ${profile.theme.buttonText}`}>
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+                            </svg>
+                            Voir sur OpenStreetMap
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <p className="text-xs text-center text-gray-400 dark:text-gray-500">{usecaseLabels[profile.id]}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+
+      <section className="border-t border-gray-100 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 py-20">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+            {features.map((f, i) => (
+              <div key={f.key} className="space-y-2">
+                <span className="text-xs font-mono text-gray-300 dark:text-gray-600">0{i + 1}</span>
+                <h3 className="font-semibold text-gray-900 dark:text-gray-100">{f.title}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Themes */}
+      <section className="border-t border-gray-100 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 py-20">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{t("themesSection.title")}</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-10">{t("themesSection.subtitle")}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {Object.values(THEMES).map((theme) => (
+              <div key={theme.id} className="rounded-xl overflow-hidden ring-1 ring-black/5 dark:ring-white/10">
+                <div className={`p-4 h-24 ${theme.bg} flex flex-col justify-between`}>
+                  <span className={`text-xs font-medium ${theme.text}`}>{theme.name}</span>
+                  <div className="space-y-1.5">
+                    <div className={`h-1.5 rounded-full ${theme.card}`} />
+                    <div className={`h-1.5 rounded-full w-2/3 ${theme.card} opacity-60`} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
+        <div className="max-w-5xl mx-auto px-6 py-24 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-3">{t("cta.title")}</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">{t("cta.subtitle")}</p>
+          <div className="flex items-center gap-4 justify-center">
+            <Link
+              href="/login"
+              className="rounded-lg bg-gray-900 dark:bg-white px-8 py-3 text-white dark:text-gray-900 font-medium hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors text-sm"
+            >
+              {t("cta.button")}
+            </Link>
+            <a
+              href="https://github.com/victorprouff/liens"
+              className="rounded-lg border border-gray-200 dark:border-gray-700 px-8 py-3 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-100 dark:border-gray-800 py-6">
+        <p className="text-center text-xs text-gray-300 dark:text-gray-600">liens.app</p>
+      </footer>
     </main>
   );
 }

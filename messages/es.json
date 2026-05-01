@@ -1,7 +1,36 @@
 {
   "home": {
-    "tagline": "Una página de enlaces simple, rápida y ética. Open source & self-hostable.",
-    "cta": "Empezar gratis"
+    "nav": { "login": "Iniciar sesión" },
+    "hero": {
+      "title": "Todos tus enlaces, una página.",
+      "subtitle": "Crea una página personalizada con tus enlaces más importantes. Simple, rápido y open source.",
+      "cta": "Empezar gratis"
+    },
+    "features": {
+      "links":      { "title": "Enlaces ilimitados", "desc": "Añade, reordena y personaliza tus enlaces en segundos." },
+      "themes":     { "title": "6 temas",             "desc": "Elige entre 6 temas cuidadosamente diseñados para mostrar tu contenido." },
+      "analytics":  { "title": "Analíticas",          "desc": "Sigue los clics en tus enlaces con estadísticas claras y visuales." },
+      "opensource": { "title": "Open source",         "desc": "Código disponible públicamente. Alójalo en tu propio servidor." }
+    },
+    "themesSection": {
+      "title": "Un tema para cada estilo",
+      "subtitle": "De lo más sobrio a lo más colorido, encuentra el que te representa."
+    },
+    "usecases": {
+      "title": "Para todos los usos",
+      "subtitle": "Restaurantes, artistas, creadores, profesionales — liens.app se adapta a tu mundo.",
+      "labels": {
+        "restaurant": "Restaurante",
+        "artist":     "Artista",
+        "influencer": "Influencer",
+        "freelance":  "Freelance"
+      }
+    },
+    "cta": {
+      "title": "¿Listo para crear tu página?",
+      "subtitle": "Únete a liens.app y comparte lo que importa con un solo enlace.",
+      "button": "Empezar gratis"
+    }
   },
   "auth": {
     "loginSubtitle": "Inicia sesión en tu cuenta",

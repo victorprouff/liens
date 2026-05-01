@@ -1,7 +1,36 @@
 {
   "home": {
-    "tagline": "Una pagina di link semplice, veloce ed etica. Open source & self-hostable.",
-    "cta": "Inizia gratis"
+    "nav": { "login": "Accedi" },
+    "hero": {
+      "title": "Tutti i tuoi link, una pagina.",
+      "subtitle": "Crea una pagina personalizzata con i tuoi link più importanti. Semplice, veloce e open source.",
+      "cta": "Inizia gratis"
+    },
+    "features": {
+      "links":      { "title": "Link illimitati",  "desc": "Aggiungi, riordina e personalizza i tuoi link in pochi secondi." },
+      "themes":     { "title": "6 temi",            "desc": "Scegli tra 6 temi accuratamente progettati per valorizzare i tuoi contenuti." },
+      "analytics":  { "title": "Statistiche",       "desc": "Monitora i clic sui tuoi link con statistiche chiare e visive." },
+      "opensource": { "title": "Open source",       "desc": "Codice disponibile pubblicamente. Ospitabile sul tuo server." }
+    },
+    "themesSection": {
+      "title": "Un tema per ogni stile",
+      "subtitle": "Dal più sobrio al più colorato, trova quello che ti rappresenta."
+    },
+    "usecases": {
+      "title": "Per ogni esigenza",
+      "subtitle": "Ristoranti, artisti, creator, professionisti — liens.app si adatta al tuo mondo.",
+      "labels": {
+        "restaurant": "Ristorante",
+        "artist":     "Artista",
+        "influencer": "Influencer",
+        "freelance":  "Freelance"
+      }
+    },
+    "cta": {
+      "title": "Pronto a creare la tua pagina?",
+      "subtitle": "Unisciti a liens.app e condividi ciò che conta con un unico link.",
+      "button": "Inizia gratis"
+    }
   },
   "auth": {
     "loginSubtitle": "Accedi al tuo account",

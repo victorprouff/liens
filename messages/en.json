@@ -1,7 +1,36 @@
 {
   "home": {
-    "tagline": "A simple, fast and ethical link page. Open source & self-hostable.",
-    "cta": "Get started for free"
+    "nav": { "login": "Log in" },
+    "hero": {
+      "title": "All your links, one page.",
+      "subtitle": "Create a personalised page with your most important links. Simple, fast, and open source.",
+      "cta": "Get started for free"
+    },
+    "features": {
+      "links":      { "title": "Unlimited links",  "desc": "Add, reorder and customise your links in seconds." },
+      "themes":     { "title": "6 themes",          "desc": "Choose from 6 carefully crafted themes to showcase your content." },
+      "analytics":  { "title": "Analytics",         "desc": "Track clicks on your links with clear, visual stats." },
+      "opensource": { "title": "Open source",       "desc": "Publicly available code. Self-hostable on your own server." }
+    },
+    "themesSection": {
+      "title": "A theme for every style",
+      "subtitle": "From minimal to bold, find the one that suits you."
+    },
+    "usecases": {
+      "title": "For every use case",
+      "subtitle": "Restaurants, artists, creators, professionals — liens.app adapts to your world.",
+      "labels": {
+        "restaurant": "Restaurant",
+        "artist":     "Artist",
+        "influencer": "Influencer",
+        "freelance":  "Freelancer"
+      }
+    },
+    "cta": {
+      "title": "Ready to create your page?",
+      "subtitle": "Join liens.app and share what matters with a single link.",
+      "button": "Get started for free"
+    }
   },
   "auth": {
     "loginSubtitle": "Sign in to your account",

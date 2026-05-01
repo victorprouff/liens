@@ -1,7 +1,36 @@
 {
   "home": {
-    "tagline": "Eine einfache, schnelle und ethische Link-Seite. Open Source & selbst gehostet.",
-    "cta": "Kostenlos starten"
+    "nav": { "login": "Anmelden" },
+    "hero": {
+      "title": "Alle Links, eine Seite.",
+      "subtitle": "Erstelle eine personalisierte Seite mit deinen wichtigsten Links. Einfach, schnell und open source.",
+      "cta": "Kostenlos starten"
+    },
+    "features": {
+      "links":      { "title": "Unbegrenzte Links", "desc": "Füge Links in Sekunden hinzu, sortiere und passe sie an." },
+      "themes":     { "title": "6 Themes",           "desc": "Wähle aus 6 sorgfältig gestalteten Themes für deine Inhalte." },
+      "analytics":  { "title": "Statistiken",        "desc": "Verfolge Klicks auf deine Links mit klaren, visuellen Daten." },
+      "opensource": { "title": "Open Source",        "desc": "Öffentlich verfügbarer Code. Auf deinem eigenen Server betreibbar." }
+    },
+    "themesSection": {
+      "title": "Ein Theme für jeden Stil",
+      "subtitle": "Von schlicht bis farbenfroh – finde das passende."
+    },
+    "usecases": {
+      "title": "Für jeden Anwendungsfall",
+      "subtitle": "Restaurants, Künstler, Creator, Freelancer — liens.app passt sich deiner Welt an.",
+      "labels": {
+        "restaurant": "Restaurant",
+        "artist":     "Künstler·in",
+        "influencer": "Influencer·in",
+        "freelance":  "Freelancer·in"
+      }
+    },
+    "cta": {
+      "title": "Bereit, deine Seite zu erstellen?",
+      "subtitle": "Werde Teil von liens.app und teile alles Wichtige mit einem einzigen Link.",
+      "button": "Kostenlos starten"
+    }
   },
   "auth": {
     "loginSubtitle": "Melde dich bei deinem Konto an",

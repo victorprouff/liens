@@ -1,7 +1,36 @@
 {
   "home": {
-    "tagline": "Une page de liens simple, rapide et éthique. Open source & self-hostable.",
-    "cta": "Commencer gratuitement"
+    "nav": { "login": "Se connecter" },
+    "hero": {
+      "title": "Tous vos liens, une page.",
+      "subtitle": "Créez une page personnalisée avec vos liens importants. Simple, rapide et open source.",
+      "cta": "Commencer gratuitement"
+    },
+    "features": {
+      "links":      { "title": "Liens illimités",  "desc": "Ajoutez, réorganisez et personnalisez vos liens en quelques secondes." },
+      "themes":     { "title": "6 thèmes",          "desc": "Choisissez parmi 6 thèmes pour mettre en valeur votre contenu." },
+      "analytics":  { "title": "Analytics",         "desc": "Suivez les clics sur vos liens avec des statistiques claires." },
+      "opensource": { "title": "Open source",       "desc": "Code disponible publiquement. Auto-hébergeable sur votre propre serveur." }
+    },
+    "themesSection": {
+      "title": "Un thème pour chaque style",
+      "subtitle": "Du plus sobre au plus coloré, trouvez celui qui vous ressemble."
+    },
+    "usecases": {
+      "title": "Pour tous les usages",
+      "subtitle": "Restaurants, artistes, créateurs, professionnels — liens.app s'adapte à votre univers.",
+      "labels": {
+        "restaurant": "Restaurant",
+        "artist":     "Artiste",
+        "influencer": "Influenceur·se",
+        "freelance":  "Freelance"
+      }
+    },
+    "cta": {
+      "title": "Prêt à créer votre page ?",
+      "subtitle": "Rejoignez liens.app et partagez ce qui compte en un seul lien.",
+      "button": "Commencer gratuitement"
+    }
   },
   "auth": {
     "loginSubtitle": "Connectez-vous à votre compte",
