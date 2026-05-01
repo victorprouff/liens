@@ -19,9 +19,12 @@ const MOCK_PROFILES = [
   {
     id: "restaurant" as const,
     theme: THEMES.sunset,
-    initials: "LB",
+    avatarUrl: "images/exemples/restaurant.svg",
+    avatarSize: 128,
+    avatar: { bg: "#FDBA74", hair: "#7C2D12", skin: "#FDE8D8" },
     name: "Le Petit Bistro",
     tagline: "Cuisine française · Paris 11e",
+    bio: "Une table conviviale au cœur du 11e, autour de produits frais du marché et d'une carte qui change chaque semaine.",
     links: ["Notre menu", "Réserver une table", "Instagram"],
     hours: MOCK_HOURS,
     address: { line1: "15 rue de la Roquette", city: "75011 Paris", country: "France" },
@@ -29,9 +32,12 @@ const MOCK_PROFILES = [
   {
     id: "artist" as const,
     theme: THEMES.dark,
-    initials: "SM",
+    avatarUrl: "images/exemples/sofia_moreau_avatar.svg",
+    avatarSize: 100,
+    avatar: { bg: "#3B0764", hair: "#A78BFA", skin: "#F5F3FF" },
     name: "Sofia Moreau",
     tagline: "Musicienne & compositrice",
+    bio: "Entre folk et électro, je compose des paysages sonores depuis Lyon. Mon nouvel EP \"Éclipse\" est disponible partout.",
     links: ["Nouvel EP", "Dates de concert", "Spotify", "Instagram"],
     hours: null,
     address: null,
@@ -39,9 +45,12 @@ const MOCK_PROFILES = [
   {
     id: "influencer" as const,
     theme: THEMES.ocean,
-    initials: "LC",
+    avatarUrl: "images/exemples/lucas_chen_avatar.svg",
+    avatarSize: 200,
+    avatar: { bg: "#0369A1", hair: "#0F172A", skin: "#FDE8D8" },
     name: "Lucas Chen",
     tagline: "Lifestyle & voyage",
+    bio: "Je partage mes aventures à travers le monde, mes coups de cœur mode et les bonnes adresses que je découvre chemin faisant.",
     links: ["Ma boutique", "YouTube", "TikTok", "Newsletter"],
     hours: null,
     address: null,
@@ -49,9 +58,12 @@ const MOCK_PROFILES = [
   {
     id: "freelance" as const,
     theme: THEMES.minimal,
-    initials: "MD",
+    avatarUrl: "images/exemples/marie_dupont_avatar.svg",
+    avatarSize: 156,
+    avatar: { bg: "#E2E8F0", hair: "#1E293B", skin: "#FDE8D8" },
     name: "Marie Dupont",
     tagline: "Développeuse web freelance",
+    bio: "Je conçois des interfaces rapides et accessibles pour les startups et PME. Disponible pour de nouvelles missions.",
     links: ["Portfolio", "GitHub", "LinkedIn", "Me contacter"],
     hours: null,
     address: null,
@@ -122,12 +134,22 @@ export default async function HomePage() {
                   <div className="h-full overflow-y-auto p-5 space-y-4 scrollbar-hide">
                     {/* Profile header */}
                     <div className="flex flex-col items-center gap-2 text-center">
-                      <div className={`w-11 h-11 rounded-full ${profile.theme.card} flex items-center justify-center shrink-0`}>
-                        <span className={`text-xs font-bold ${profile.theme.text}`}>{profile.initials}</span>
+                      <div className="rounded-full overflow-hidden shrink-0" style={{ width: profile.avatarSize, height: profile.avatarSize }}>
+                        {profile.avatarUrl ? (
+                          <img src={profile.avatarUrl} alt={profile.name} className="w-full h-full object-cover" />
+                        ) : (
+                          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                            <circle cx="20" cy="20" r="20" fill={profile.avatar.bg} />
+                            <circle cx="20" cy="13" r="9.5" fill={profile.avatar.hair} />
+                            <circle cx="20" cy="15.5" r="7.5" fill={profile.avatar.skin} />
+                            <path d="M4 40 C4 29 12 26 20 26 C28 26 36 29 36 40Z" fill={profile.avatar.skin} />
+                          </svg>
+                        )}
                       </div>
                       <div>
                         <p className={`text-sm font-semibold leading-tight ${profile.theme.text}`}>{profile.name}</p>
                         <p className={`text-xs mt-0.5 ${profile.theme.subtext}`}>{profile.tagline}</p>
+                        <p className={`text-xs mt-2 leading-relaxed ${profile.theme.subtext} opacity-80`}>{profile.bio}</p>
                       </div>
                     </div>
 
