@@ -187,7 +187,7 @@
       "avatarSize": "Taille de l'avatar",
       "uploading": "Upload en cours…",
       "chooseImage": "Choisir une image",
-      "imageFormats": "JPG, PNG, WebP, GIF · max 2 Mo",
+      "imageFormats": "JPG, PNG, WebP, GIF, SVG · max 2 Mo",
       "orEnterUrl": "Ou entrer une URL",
       "uploadError": "Erreur lors de l'upload."
     },

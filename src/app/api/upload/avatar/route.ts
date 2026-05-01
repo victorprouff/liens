@@ -12,6 +12,7 @@ const MIME_TO_EXT: Record<string, string> = {
   "image/png": "png",
   "image/webp": "webp",
   "image/gif": "gif",
+  "image/svg+xml": "svg",
 };
 
 export async function POST(req: Request) {
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
   const ext = MIME_TO_EXT[file.type];
   if (!ext) {
     return NextResponse.json(
-      { error: "Format non supporté. JPG, PNG, WebP ou GIF uniquement." },
+      { error: "Format non supporté. JPG, PNG, WebP, GIF ou SVG uniquement." },
       { status: 400 }
     );
   }

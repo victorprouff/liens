@@ -242,7 +242,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                     </span>
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
                       className="sr-only"
                       onChange={handleAvatarUpload}
                       disabled={uploading}
