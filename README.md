@@ -149,6 +149,25 @@ Avec `MULTI_TENANT=false` (self-hosted) :
 
 6 thèmes disponibles : **Default**, **Dark**, **Sunset**, **Forest**, **Ocean**, **Minimal**.
 
+## Administration (self-hosted)
+
+Une page `/dashboard/admin` est disponible pour les comptes marqués `isAdmin = true` en base de données.
+
+| Fonctionnalité | Description |
+|---|---|
+| **Stats** | Total utilisateurs, inscrits ce mois, comptes premium |
+| **Recherche** | Par nom d'utilisateur, email, date d'inscription, statut |
+| **Toggle Premium** | Active / retire le statut premium sur un compte |
+| **Toggle Admin** | Délègue ou retire les droits d'administration |
+| **Suspendre / Réactiver** | Masque la page publique sans supprimer le compte |
+| **Supprimer** | Suppression définitive du compte et de ses données |
+
+Le premier compte admin doit être défini manuellement (Prisma Studio ou seed) :
+
+```bash
+npm run db:studio   # modifier isAdmin = true sur votre compte
+```
+
 ## Roadmap
 
 **V2**
