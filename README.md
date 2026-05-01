@@ -4,10 +4,11 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 
 ## Fonctionnalités
 
+- **Page d'accueil** de présentation avec carousel de cas d'usages, aperçu des thèmes et mode sombre
 - **Page de liens publique** sur `username.liens.app` (SaaS) ou `votre-domaine.com/username` (self-hosted)
 - **Authentification** par magic link (email) ou email / mot de passe
 - **Dashboard** : 6 types de blocs, drag & drop, preview live mobile/bureau
-- **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload ou URL), 6 thèmes visuels
+- **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload JPG/PNG/WebP/GIF/SVG ou URL), 6 thèmes visuels
 - **Blocs riches** : liens, séparateurs, horaires, adresse, réseaux sociaux, previews vidéo et audio
 - **Favicon automatique** : icônes SVG inline pour 25+ services connus, proxy HTML pour les autres — zéro appel à un tiers
 - **Multilingue** : interface en français, anglais, espagnol, allemand et italien — détection automatique via le navigateur
@@ -130,7 +131,7 @@ Compte de démonstration : `demo@liens.app` / `demo1234`
 | `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
 | `BIO_MAX_LENGTH` | Longueur maximale de la bio | `600` |
 | `UPLOAD_DIR` | Dossier de stockage des avatars uploadés (à définir explicitement en prod) | `./uploads` |
-| `AVATAR_MAX_SIZE_MB` | Taille maximale des avatars en Mo | `2` |
+| `AVATAR_MAX_SIZE_MB` | Taille maximale des avatars en Mo (JPG, PNG, WebP, GIF, SVG) | `2` |
 
 ## Mode SaaS (MULTI_TENANT)
 
