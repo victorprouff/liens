@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
+import { Logo } from "@/components/Logo";
 import { THEMES } from "@/lib/themes";
 
 const MOCK_HOURS = [
@@ -93,7 +94,7 @@ export default async function HomePage() {
       {/* Header */}
       <header className="border-b border-gray-100 dark:border-gray-800">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="font-semibold tracking-tight text-gray-900 dark:text-gray-100">liens.app</span>
+          <Logo size={28} textClassName="text-gray-900 dark:text-gray-100" />
           <div className="flex items-center gap-6">
             <LanguageSwitcher />
             <DarkModeToggle isDark={isDark} />
@@ -276,7 +277,10 @@ export default async function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-gray-100 dark:border-gray-800 py-6">
-        <p className="text-center text-xs text-gray-300 dark:text-gray-600">liens.app</p>
+        <div className="flex items-center justify-center gap-1.5">
+          <Logo size={14} showText={false} />
+          <span className="text-xs text-gray-300 dark:text-gray-600">liens.app</span>
+        </div>
       </footer>
     </main>
   );
