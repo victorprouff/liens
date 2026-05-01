@@ -34,6 +34,9 @@
   },
   "auth": {
     "loginSubtitle": "Sign in to your account",
+    "errorAccessDenied": "Registrations are closed on this instance.",
+    "errorVerification": "This sign-in link has expired or has already been used.",
+    "errorDefault": "An error occurred. Please try again.",
     "or": "or",
     "noAccount": "No account yet? Request a magic link with your email.",
     "magicLink": {

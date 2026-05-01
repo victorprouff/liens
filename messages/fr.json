@@ -34,6 +34,9 @@
   },
   "auth": {
     "loginSubtitle": "Connectez-vous à votre compte",
+    "errorAccessDenied": "Les inscriptions sont fermées sur cette instance.",
+    "errorVerification": "Ce lien de connexion a expiré ou a déjà été utilisé.",
+    "errorDefault": "Une erreur est survenue. Veuillez réessayer.",
     "or": "ou",
     "noAccount": "Pas encore de compte ? Demandez un lien magique avec votre email.",
     "magicLink": {

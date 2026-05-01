@@ -34,6 +34,9 @@
   },
   "auth": {
     "loginSubtitle": "Melde dich bei deinem Konto an",
+    "errorAccessDenied": "Registrierungen sind auf dieser Instanz geschlossen.",
+    "errorVerification": "Dieser Anmelde-Link ist abgelaufen oder wurde bereits verwendet.",
+    "errorDefault": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
     "or": "oder",
     "noAccount": "Noch kein Konto? Fordere einen Magic Link mit deiner E-Mail an.",
     "magicLink": {

@@ -34,6 +34,9 @@
   },
   "auth": {
     "loginSubtitle": "Accedi al tuo account",
+    "errorAccessDenied": "Le registrazioni sono chiuse su questa istanza.",
+    "errorVerification": "Questo link di accesso è scaduto o è già stato utilizzato.",
+    "errorDefault": "Si è verificato un errore. Riprova.",
     "or": "oppure",
     "noAccount": "Non hai un account? Richiedi un link magico con la tua email.",
     "magicLink": {

@@ -34,6 +34,9 @@
   },
   "auth": {
     "loginSubtitle": "Inicia sesión en tu cuenta",
+    "errorAccessDenied": "Los registros están cerrados en esta instancia.",
+    "errorVerification": "Este enlace de inicio de sesión ha caducado o ya ha sido utilizado.",
+    "errorDefault": "Se produjo un error. Por favor, inténtalo de nuevo.",
     "or": "o",
     "noAccount": "¿No tienes cuenta? Solicita un enlace mágico con tu email.",
     "magicLink": {

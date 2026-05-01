@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { auth } from "@/lib/auth";
 import { MagicLinkForm } from "@/components/auth/MagicLinkForm";
 import { CredentialsForm } from "@/components/auth/CredentialsForm";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -10,15 +12,38 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("login") };
 }
 
-export default async function LoginPage() {
-  const t = await getTranslations();
+function errorKey(error?: string): string | null {
+  if (!error) return null;
+  if (error === "AccessDenied") return "auth.errorAccessDenied";
+  if (error === "Verification") return "auth.errorVerification";
+  return "auth.errorDefault";
+}
+
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const [session, params, t] = await Promise.all([
+    auth(),
+    searchParams,
+    getTranslations(),
+  ]);
+
+  if (session) redirect("/dashboard");
+
+  const key = errorKey(params.error);
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
       <div className="w-full max-w-sm space-y-8">
         <div className="flex flex-col items-center gap-3">
           <Logo size={52} textClassName="text-3xl font-bold text-gray-900 dark:text-gray-100" />
-          <p className="text-gray-500 dark:text-gray-400">{t("auth.loginSubtitle")}</p>
+          {key ? (
+            <p className="text-sm text-red-600 dark:text-red-400 text-center">{t(key)}</p>
+          ) : (
+            <p className="text-gray-500 dark:text-gray-400">{t("auth.loginSubtitle")}</p>
+          )}
         </div>
 
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8 space-y-6">
