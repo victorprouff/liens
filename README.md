@@ -164,4 +164,4 @@ Avec `MULTI_TENANT=false` (self-hosted) :
 
 ## Licence
 
-MIT
+[AGPL-3.0](LICENSE) — le code source de toute instance déployée (y compris en SaaS) doit rester accessible.
