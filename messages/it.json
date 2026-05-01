@@ -38,7 +38,8 @@
     "errorVerification": "Questo link di accesso è scaduto o è già stato utilizzato.",
     "errorDefault": "Si è verificato un errore. Riprova.",
     "or": "oppure",
-    "noAccount": "Non hai un account? Richiedi un link magico con la tua email.",
+    "noAccount": "Non hai un account?",
+    "registerLink": "Crea un account",
     "magicLink": {
       "emailPlaceholder": "tu@esempio.it",
       "sending": "Invio…",
@@ -55,7 +56,21 @@
       "description": "Ti è stato inviato un link di accesso. Clicca su di esso per accedere al tuo account.",
       "back": "Torna all'accesso"
     },
-    "signOut": "Disconnetti"
+    "signOut": "Disconnetti",
+    "register": {
+      "subtitle": "Crea la tua pagina di link",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Conferma password",
+      "submit": "Crea account",
+      "loading": "Creazione…",
+      "loginLink": "Hai già un account? Accedi",
+      "errorEmailTaken": "Questo indirizzo email è già in uso.",
+      "errorPasswordMismatch": "Le password non corrispondono.",
+      "errorPasswordTooShort": "La password deve contenere almeno 8 caratteri.",
+      "errorRegistrationClosed": "Le registrazioni sono chiuse su questa istanza.",
+      "errorGeneric": "Si è verificato un errore. Riprova."
+    }
   },
   "nav": {
     "links": "Link",
@@ -248,6 +263,7 @@
   },
   "meta": {
     "login": "Accesso",
+    "register": "Crea un account",
     "verify": "Controlla la tua email",
     "links": "I miei link",
     "appearance": "Aspetto",

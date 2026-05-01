@@ -1,0 +1,86 @@
+"use client";
+
+import { useActionState, useEffect, useRef } from "react";
+import { signIn } from "next-auth/react";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { registerAction } from "../actions";
+
+const inputClass =
+  "mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400";
+
+export function RegisterForm() {
+  const t = useTranslations("auth.register");
+  const [state, action, isPending] = useActionState(registerAction, null);
+  const emailRef = useRef("");
+  const passwordRef = useRef("");
+
+  useEffect(() => {
+    if (state && "success" in state) {
+      signIn("credentials", {
+        email: emailRef.current,
+        password: passwordRef.current,
+        callbackUrl: "/dashboard",
+      });
+    }
+  }, [state]);
+
+  return (
+    <form action={action} className="space-y-3">
+      {state && "error" in state && (
+        <p className="text-sm text-red-600 dark:text-red-400">{t(state.error)}</p>
+      )}
+
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+        {t("email")}
+        <input
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          onChange={(e) => (emailRef.current = e.target.value)}
+          className={inputClass}
+        />
+      </label>
+
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+        {t("password")}
+        <input
+          type="password"
+          name="password"
+          required
+          minLength={8}
+          autoComplete="new-password"
+          onChange={(e) => (passwordRef.current = e.target.value)}
+          className={inputClass}
+        />
+      </label>
+
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+        {t("confirmPassword")}
+        <input
+          type="password"
+          name="confirmPassword"
+          required
+          minLength={8}
+          autoComplete="new-password"
+          className={inputClass}
+        />
+      </label>
+
+      <button
+        type="submit"
+        disabled={isPending}
+        className="w-full rounded-lg bg-gray-900 dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 disabled:opacity-50 transition-colors"
+      >
+        {isPending ? t("loading") : t("submit")}
+      </button>
+
+      <p className="text-center text-sm text-gray-500 dark:text-gray-400">
+        <Link href="/login" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
+          {t("loginLink")}
+        </Link>
+      </p>
+    </form>
+  );
+}

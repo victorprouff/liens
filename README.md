@@ -6,7 +6,7 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 
 - **Page d'accueil** de présentation avec carousel de cas d'usages, aperçu des thèmes et mode sombre
 - **Page de liens publique** sur `username.liens.app` (SaaS) ou `votre-domaine.com/username` (self-hosted)
-- **Authentification** par magic link (email) ou email / mot de passe
+- **Authentification** par magic link (email), email / mot de passe, ou inscription classique via `/register`
 - **Dashboard** : 6 types de blocs, drag & drop, preview live mobile/bureau
 - **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload JPG/PNG/WebP/GIF/SVG ou URL), 6 thèmes visuels
 - **Blocs riches** : liens, séparateurs, horaires, adresse, réseaux sociaux, previews vidéo et audio
@@ -84,7 +84,7 @@ MULTI_TENANT="false"
 docker compose up -d
 ```
 
-L'application est disponible sur le port `3000`. En self-hosted, créez votre compte via le magic link lors de la première connexion — l'inscription est automatiquement fermée ensuite.
+L'application est disponible sur le port `3000`. En self-hosted, créez votre compte via `/register` ou le magic link lors de la première connexion — l'inscription est automatiquement fermée ensuite.
 
 ## Développement local
 

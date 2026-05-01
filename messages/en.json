@@ -38,7 +38,8 @@
     "errorVerification": "This sign-in link has expired or has already been used.",
     "errorDefault": "An error occurred. Please try again.",
     "or": "or",
-    "noAccount": "No account yet? Request a magic link with your email.",
+    "noAccount": "No account yet?",
+    "registerLink": "Create an account",
     "magicLink": {
       "emailPlaceholder": "you@example.com",
       "sending": "Sending…",
@@ -55,7 +56,21 @@
       "description": "A sign-in link has been sent to you. Click it to access your account.",
       "back": "Back to sign in"
     },
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "register": {
+      "subtitle": "Create your links page",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "loading": "Creating…",
+      "loginLink": "Already have an account? Sign in",
+      "errorEmailTaken": "This email address is already in use.",
+      "errorPasswordMismatch": "Passwords do not match.",
+      "errorPasswordTooShort": "Password must be at least 8 characters.",
+      "errorRegistrationClosed": "Registrations are closed on this instance.",
+      "errorGeneric": "An error occurred. Please try again."
+    }
   },
   "nav": {
     "links": "Links",
@@ -248,6 +263,7 @@
   },
   "meta": {
     "login": "Sign in",
+    "register": "Create an account",
     "verify": "Check your email",
     "links": "My links",
     "appearance": "Appearance",

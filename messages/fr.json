@@ -38,7 +38,8 @@
     "errorVerification": "Ce lien de connexion a expiré ou a déjà été utilisé.",
     "errorDefault": "Une erreur est survenue. Veuillez réessayer.",
     "or": "ou",
-    "noAccount": "Pas encore de compte ? Demandez un lien magique avec votre email.",
+    "noAccount": "Pas encore de compte ?",
+    "registerLink": "Créer un compte",
     "magicLink": {
       "emailPlaceholder": "vous@exemple.fr",
       "sending": "Envoi…",
@@ -55,7 +56,21 @@
       "description": "Un lien de connexion vous a été envoyé. Cliquez dessus pour accéder à votre compte.",
       "back": "Retour à la connexion"
     },
-    "signOut": "Déconnexion"
+    "signOut": "Déconnexion",
+    "register": {
+      "subtitle": "Créez votre page de liens",
+      "email": "Email",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "submit": "Créer mon compte",
+      "loading": "Création en cours…",
+      "loginLink": "Déjà un compte ? Se connecter",
+      "errorEmailTaken": "Cette adresse email est déjà utilisée.",
+      "errorPasswordMismatch": "Les mots de passe ne correspondent pas.",
+      "errorPasswordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+      "errorRegistrationClosed": "Les inscriptions sont fermées sur cette instance.",
+      "errorGeneric": "Une erreur est survenue. Veuillez réessayer."
+    }
   },
   "nav": {
     "links": "Liens",
@@ -248,6 +263,7 @@
   },
   "meta": {
     "login": "Connexion",
+    "register": "Créer un compte",
     "verify": "Vérifiez votre email",
     "links": "Mes liens",
     "appearance": "Apparence",

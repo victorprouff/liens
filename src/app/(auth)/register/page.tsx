@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { auth } from "@/lib/auth";
+import { Logo } from "@/components/Logo";
+import { RegisterForm } from "./_components/RegisterForm";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
+  return { title: t("register") };
+}
+
+export default async function RegisterPage() {
+  const [session, t] = await Promise.all([auth(), getTranslations("auth.register")]);
+  if (session) redirect("/dashboard");
+
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
+      <div className="w-full max-w-sm space-y-8">
+        <div className="flex flex-col items-center gap-3">
+          <Logo size={52} textClassName="text-3xl font-bold text-gray-900 dark:text-gray-100" />
+          <p className="text-gray-500 dark:text-gray-400">{t("subtitle")}</p>
+        </div>
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8">
+          <RegisterForm />
+        </div>
+      </div>
+    </main>
+  );
+}

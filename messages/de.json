@@ -38,7 +38,8 @@
     "errorVerification": "Dieser Anmelde-Link ist abgelaufen oder wurde bereits verwendet.",
     "errorDefault": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
     "or": "oder",
-    "noAccount": "Noch kein Konto? Fordere einen Magic Link mit deiner E-Mail an.",
+    "noAccount": "Noch kein Konto?",
+    "registerLink": "Konto erstellen",
     "magicLink": {
       "emailPlaceholder": "du@beispiel.de",
       "sending": "Senden…",
@@ -55,7 +56,21 @@
       "description": "Ein Anmelde-Link wurde dir zugeschickt. Klicke darauf, um auf dein Konto zuzugreifen.",
       "back": "Zurück zur Anmeldung"
     },
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "register": {
+      "subtitle": "Erstelle deine Linkseite",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "confirmPassword": "Passwort bestätigen",
+      "submit": "Konto erstellen",
+      "loading": "Erstelle…",
+      "loginLink": "Bereits ein Konto? Anmelden",
+      "errorEmailTaken": "Diese E-Mail-Adresse wird bereits verwendet.",
+      "errorPasswordMismatch": "Die Passwörter stimmen nicht überein.",
+      "errorPasswordTooShort": "Das Passwort muss mindestens 8 Zeichen lang sein.",
+      "errorRegistrationClosed": "Registrierungen sind auf dieser Instanz geschlossen.",
+      "errorGeneric": "Ein Fehler ist aufgetreten. Bitte versuche es erneut."
+    }
   },
   "nav": {
     "links": "Links",
@@ -248,6 +263,7 @@
   },
   "meta": {
     "login": "Anmelden",
+    "register": "Konto erstellen",
     "verify": "E-Mail überprüfen",
     "links": "Meine Links",
     "appearance": "Aussehen",

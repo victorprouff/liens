@@ -38,7 +38,8 @@
     "errorVerification": "Este enlace de inicio de sesión ha caducado o ya ha sido utilizado.",
     "errorDefault": "Se produjo un error. Por favor, inténtalo de nuevo.",
     "or": "o",
-    "noAccount": "¿No tienes cuenta? Solicita un enlace mágico con tu email.",
+    "noAccount": "¿No tienes cuenta?",
+    "registerLink": "Crear una cuenta",
     "magicLink": {
       "emailPlaceholder": "tú@ejemplo.es",
       "sending": "Enviando…",
@@ -55,7 +56,21 @@
       "description": "Se te ha enviado un enlace de inicio de sesión. Haz clic en él para acceder a tu cuenta.",
       "back": "Volver al inicio de sesión"
     },
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "register": {
+      "subtitle": "Crea tu página de enlaces",
+      "email": "Email",
+      "password": "Contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "submit": "Crear cuenta",
+      "loading": "Creando…",
+      "loginLink": "¿Ya tienes cuenta? Inicia sesión",
+      "errorEmailTaken": "Esta dirección de email ya está en uso.",
+      "errorPasswordMismatch": "Las contraseñas no coinciden.",
+      "errorPasswordTooShort": "La contraseña debe tener al menos 8 caracteres.",
+      "errorRegistrationClosed": "Los registros están cerrados en esta instancia.",
+      "errorGeneric": "Se produjo un error. Por favor, inténtalo de nuevo."
+    }
   },
   "nav": {
     "links": "Enlaces",
@@ -248,6 +263,7 @@
   },
   "meta": {
     "login": "Iniciar sesión",
+    "register": "Crear una cuenta",
     "verify": "Revisa tu email",
     "links": "Mis enlaces",
     "appearance": "Apariencia",

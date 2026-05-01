@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { MagicLinkForm } from "@/components/auth/MagicLinkForm";
 import { CredentialsForm } from "@/components/auth/CredentialsForm";
+import Link from "next/link";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 
@@ -62,7 +63,12 @@ export default async function LoginPage({
         </div>
 
         <div className="flex items-center justify-between">
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t("auth.noAccount")}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {t("auth.noAccount")}{" "}
+            <Link href="/register" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
+              {t("auth.registerLink")}
+            </Link>
+          </p>
           <LanguageSwitcher />
         </div>
       </div>
