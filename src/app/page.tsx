@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
+import { auth } from "@/lib/auth";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
 import { Logo } from "@/components/Logo";
@@ -72,6 +74,11 @@ const MOCK_PROFILES = [
 ];
 
 export default async function HomePage() {
+  if (process.env.MULTI_TENANT !== "true") {
+    const session = await auth();
+    redirect(session ? "/dashboard" : "/login");
+  }
+
   const [t, cookieStore] = await Promise.all([getTranslations("home"), cookies()]);
   const isDark = cookieStore.get("ADMIN_DARK")?.value === "1";
 
