@@ -4,7 +4,7 @@ Alternative open source et éthique à Linktree. Une page de liens simple, rapid
 
 ## Fonctionnalités
 
-- **Page d'accueil** de présentation avec carousel de cas d'usages, aperçu des thèmes et mode sombre
+- **Page d'accueil** de présentation avec carousel de cas d'usages, aperçu des thèmes et mode sombre (SaaS uniquement — redirige en self-hosted)
 - **Page de liens publique** sur `username.liens.app` (SaaS) ou `votre-domaine.com/username` (self-hosted)
 - **Authentification** par magic link (email), email / mot de passe, ou inscription classique via `/register`
 - **Dashboard** : 6 types de blocs, drag & drop, preview live mobile/bureau
@@ -144,6 +144,8 @@ Avec `MULTI_TENANT=true` :
 Avec `MULTI_TENANT=false` (self-hosted) :
 - Seul le premier compte peut être créé (propriétaire de l'instance)
 - Pages publiques sur `votre-domaine.com/username`
+- La page d'accueil redirige vers `/login` (visiteur) ou `/dashboard` (connecté)
+- Le lien "Créer un compte" et la page `/register` sont masqués/inaccessibles une fois le premier compte créé
 
 ## Thèmes
 
