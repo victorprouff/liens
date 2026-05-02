@@ -48,7 +48,7 @@ export default async function LoginPage({
         </div>
 
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8 space-y-6">
-          <MagicLinkForm />
+          <CredentialsForm />
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
@@ -59,7 +59,7 @@ export default async function LoginPage({
             </div>
           </div>
 
-          <CredentialsForm />
+          <MagicLinkForm />
         </div>
 
         <div className="flex items-center justify-between">
