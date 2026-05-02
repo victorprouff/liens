@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { isRegistrationOpen } from "@/lib/registration";
 import { MagicLinkForm } from "@/components/auth/MagicLinkForm";
 import { CredentialsForm } from "@/components/auth/CredentialsForm";
 import Link from "next/link";
@@ -25,10 +26,11 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const [session, params, t] = await Promise.all([
+  const [session, params, t, registrationOpen] = await Promise.all([
     auth(),
     searchParams,
     getTranslations(),
+    isRegistrationOpen(),
   ]);
 
   if (session) redirect("/dashboard");
@@ -63,12 +65,16 @@ export default async function LoginPage({
         </div>
 
         <div className="flex items-center justify-between">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            {t("auth.noAccount")}{" "}
-            <Link href="/register" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
-              {t("auth.registerLink")}
-            </Link>
-          </p>
+          {registrationOpen ? (
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              {t("auth.noAccount")}{" "}
+              <Link href="/register" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
+                {t("auth.registerLink")}
+              </Link>
+            </p>
+          ) : (
+            <span />
+          )}
           <LanguageSwitcher />
         </div>
       </div>

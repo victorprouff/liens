@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { isRegistrationOpen } from "@/lib/registration";
 import { Logo } from "@/components/Logo";
 import { RegisterForm } from "./_components/RegisterForm";
 
@@ -11,8 +12,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RegisterPage() {
-  const [session, t] = await Promise.all([auth(), getTranslations("auth.register")]);
+  const [session, registrationOpen, t] = await Promise.all([
+    auth(),
+    isRegistrationOpen(),
+    getTranslations("auth.register"),
+  ]);
   if (session) redirect("/dashboard");
+  if (!registrationOpen) redirect("/login");
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
