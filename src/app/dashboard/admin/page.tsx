@@ -36,7 +36,7 @@ export default async function AdminPage({
     ],
   };
 
-  const [users, totalCount, thisMonthCount, premiumCount] = await Promise.all([
+  const [users, totalCount, thisMonthCount, premiumCount, languageStats] = await Promise.all([
     db.user.findMany({
       where,
       orderBy: { createdAt: "desc" },
@@ -55,6 +55,11 @@ export default async function AdminPage({
     db.user.count(),
     db.user.count({ where: { createdAt: { gte: startOfMonth } } }),
     db.user.count({ where: { isPremium: true } }),
+    db.user.groupBy({
+      by: ["language"],
+      _count: { language: true },
+      orderBy: { _count: { language: "desc" } },
+    }),
   ]);
 
   return (
@@ -72,6 +77,25 @@ export default async function AdminPage({
             <p className="mt-1 text-3xl font-bold text-gray-900 dark:text-gray-100">{value}</p>
           </div>
         ))}
+      </div>
+
+      <div className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-3">
+        <p className="text-sm text-gray-500 dark:text-gray-400">Langues</p>
+        <div className="flex flex-wrap gap-2">
+          {languageStats.map(({ language, _count }) => (
+            <div key={language ?? "unknown"} className="flex items-center gap-2">
+              <span className="text-sm font-medium text-gray-900 dark:text-gray-100 uppercase">
+                {language ?? "—"}
+              </span>
+              <span className="rounded-full bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-600 dark:text-gray-300">
+                {_count.language}
+              </span>
+            </div>
+          ))}
+          {languageStats.length === 0 && (
+            <p className="text-sm text-gray-400 dark:text-gray-500">Aucune donnée</p>
+          )}
+        </div>
       </div>
 
       <div className="space-y-4">

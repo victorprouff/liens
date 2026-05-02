@@ -1,6 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 
@@ -25,12 +26,15 @@ export async function registerAction(
   const existing = await db.user.findUnique({ where: { email } });
   if (existing) return { error: "errorEmailTaken" };
 
+  const cookieStore = await cookies();
+  const language = cookieStore.get("NEXT_LOCALE")?.value ?? "fr";
+
   const [username, passwordHash] = await Promise.all([
     uniqueUsername(email),
     bcrypt.hash(password, 10),
   ]);
 
-  await db.user.create({ data: { email, username, passwordHash } });
+  await db.user.create({ data: { email, username, passwordHash, language } });
 
   return { success: true };
 }

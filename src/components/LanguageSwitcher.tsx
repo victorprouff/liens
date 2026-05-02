@@ -3,6 +3,7 @@
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import { updateLanguage } from "@/lib/actions/language";
 
 const LOCALES = [
   { code: "fr", label: "FR" },
@@ -19,6 +20,7 @@ export function LanguageSwitcher() {
 
   function handleChange(newLocale: string) {
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
+    updateLanguage(newLocale);
     startTransition(() => {
       router.refresh();
     });
