@@ -284,7 +284,11 @@
     "invalidPassword": "Falsches Passwort.",
     "invalidCurrentPassword": "Aktuelles Passwort falsch.",
     "passwordTooShort": "Das Passwort muss mindestens 8 Zeichen lang sein.",
-    "passwordMismatch": "Die Passwörter stimmen nicht überein."
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "deleteTitle": "Gefahrenzone",
+    "deleteDescription": "Das Löschen des Kontos ist endgültig. Deine Links, Daten und Statistiken werden sofort gelöscht.",
+    "deleteButton": "Konto löschen",
+    "deleteConfirm": "Bist du sicher, dass du dein Konto löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden."
   },
   "meta": {
     "login": "Anmelden",

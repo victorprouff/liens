@@ -284,7 +284,11 @@
     "invalidPassword": "Mot de passe incorrect.",
     "invalidCurrentPassword": "Mot de passe actuel incorrect.",
     "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
-    "passwordMismatch": "Les mots de passe ne correspondent pas."
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "deleteTitle": "Zone de danger",
+    "deleteDescription": "La suppression de votre compte est définitive. Vos liens, données et statistiques seront effacés immédiatement.",
+    "deleteButton": "Supprimer mon compte",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible."
   },
   "meta": {
     "login": "Connexion",

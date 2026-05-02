@@ -284,7 +284,11 @@
     "invalidPassword": "Incorrect password.",
     "invalidCurrentPassword": "Incorrect current password.",
     "passwordTooShort": "Password must be at least 8 characters.",
-    "passwordMismatch": "Passwords do not match."
+    "passwordMismatch": "Passwords do not match.",
+    "deleteTitle": "Danger zone",
+    "deleteDescription": "Account deletion is permanent. Your links, data and statistics will be immediately erased.",
+    "deleteButton": "Delete my account",
+    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone."
   },
   "meta": {
     "login": "Sign in",

@@ -36,7 +36,7 @@ export default async function AdminPage({
     ],
   };
 
-  const [users, totalCount, thisMonthCount, premiumCount, languageStats] = await Promise.all([
+  const [users, totalCount, thisMonthCount, premiumCount, deletedCount, deletedThisMonthCount, languageStats] = await Promise.all([
     db.user.findMany({
       where,
       orderBy: { createdAt: "desc" },
@@ -55,6 +55,8 @@ export default async function AdminPage({
     db.user.count(),
     db.user.count({ where: { createdAt: { gte: startOfMonth } } }),
     db.user.count({ where: { isPremium: true } }),
+    db.deletedUser.count(),
+    db.deletedUser.count({ where: { deletedAt: { gte: startOfMonth } } }),
     db.user.groupBy({
       by: ["language"],
       _count: { language: true },
@@ -68,9 +70,21 @@ export default async function AdminPage({
 
       <div className="grid grid-cols-3 gap-4">
         {[
-          { label: "Utilisateurs", value: totalCount },
-          { label: "Ce mois", value: thisMonthCount },
+          { label: "Utilisateurs actifs", value: totalCount },
+          { label: "Inscrits ce mois", value: thisMonthCount },
           { label: "Premium", value: premiumCount },
+        ].map(({ label, value }) => (
+          <div key={label} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5">
+            <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
+            <p className="mt-1 text-3xl font-bold text-gray-900 dark:text-gray-100">{value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        {[
+          { label: "Comptes supprimés (total)", value: deletedCount },
+          { label: "Supprimés ce mois", value: deletedThisMonthCount },
         ].map(({ label, value }) => (
           <div key={label} className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5">
             <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>

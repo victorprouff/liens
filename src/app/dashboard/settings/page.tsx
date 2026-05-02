@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { ChangeEmailForm } from "./_components/ChangeEmailForm";
 import { ChangePasswordForm } from "./_components/ChangePasswordForm";
+import { DeleteAccountSection } from "./_components/DeleteAccountSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -29,6 +30,7 @@ export default async function SettingsPage() {
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("title")}</h1>
       <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} />
       <ChangePasswordForm hasPassword={hasPassword} />
+      <DeleteAccountSection />
     </div>
   );
 }

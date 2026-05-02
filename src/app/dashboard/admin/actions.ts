@@ -33,6 +33,19 @@ export async function toggleActive(userId: string) {
 export async function deleteUser(userId: string) {
   const { userId: currentUserId } = await requireAdmin();
   if (userId === currentUserId) return;
-  await db.user.delete({ where: { id: userId } });
+
+  const user = await db.user.findUnique({
+    where: { id: userId },
+    select: { createdAt: true, language: true },
+  });
+  if (!user) return;
+
+  await db.$transaction([
+    db.deletedUser.create({
+      data: { joinedAt: user.createdAt, language: user.language },
+    }),
+    db.user.delete({ where: { id: userId } }),
+  ]);
+
   revalidatePath("/dashboard/admin");
 }

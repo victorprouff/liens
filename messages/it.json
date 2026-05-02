@@ -284,7 +284,11 @@
     "invalidPassword": "Password errata.",
     "invalidCurrentPassword": "Password attuale errata.",
     "passwordTooShort": "La password deve contenere almeno 8 caratteri.",
-    "passwordMismatch": "Le password non corrispondono."
+    "passwordMismatch": "Le password non corrispondono.",
+    "deleteTitle": "Zona pericolosa",
+    "deleteDescription": "L'eliminazione dell'account è permanente. I tuoi link, dati e statistiche verranno cancellati immediatamente.",
+    "deleteButton": "Elimina il mio account",
+    "deleteConfirm": "Sei sicuro di voler eliminare il tuo account? Questa azione è irreversibile."
   },
   "meta": {
     "login": "Accesso",

@@ -100,6 +100,15 @@ model Link {
   @@index([userId, position])
 }
 
+model DeletedUser {
+  id        String   @id @default(cuid())
+  joinedAt  DateTime
+  deletedAt DateTime @default(now())
+  language  String?
+
+  @@index([deletedAt])
+}
+
 model Click {
   id        String   @id @default(cuid())
   linkId    String

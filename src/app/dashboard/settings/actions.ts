@@ -2,7 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
+import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export type SettingsState = { error: string } | { success: string } | null;
@@ -65,4 +65,24 @@ export async function changePasswordAction(
   const passwordHash = await bcrypt.hash(newPassword, 10);
   await db.user.update({ where: { id: session.user.id }, data: { passwordHash } });
   return { success: "passwordUpdated" };
+}
+
+export async function deleteAccountAction() {
+  const session = await auth();
+  if (!session) redirect("/login");
+
+  const user = await db.user.findUnique({
+    where: { id: session.user.id },
+    select: { createdAt: true, language: true },
+  });
+  if (!user) redirect("/login");
+
+  await db.$transaction([
+    db.deletedUser.create({
+      data: { joinedAt: user.createdAt, language: user.language },
+    }),
+    db.user.delete({ where: { id: session.user.id } }),
+  ]);
+
+  await signOut({ redirectTo: "/login" });
 }
