@@ -2,8 +2,33 @@
 
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
+
+const LinkImportSchema = z.object({
+  type: z.string(),
+  title: z.string(),
+  url: z.string().nullable().optional(),
+  position: z.number().int(),
+  enabled: z.boolean().default(true),
+  showPreview: z.boolean().default(false),
+  metadata: z.unknown().optional(),
+  iconUrl: z.string().nullable().optional(),
+});
+
+const ImportSchema = z.object({
+  version: z.string(),
+  profile: z.object({
+    displayName: z.string().nullable().optional(),
+    tagline: z.string().nullable().optional(),
+    bio: z.string().nullable().optional(),
+    theme: z.string().optional(),
+    avatarSize: z.number().int().optional(),
+    avatarUrl: z.string().nullable().optional(),
+  }).optional(),
+  links: z.array(LinkImportSchema).optional(),
+});
 
 export type SettingsState = { error: string } | { success: string } | null;
 
@@ -65,6 +90,68 @@ export async function changePasswordAction(
   const passwordHash = await bcrypt.hash(newPassword, 10);
   await db.user.update({ where: { id: session.user.id }, data: { passwordHash } });
   return { success: "passwordUpdated" };
+}
+
+export async function importDataAction(
+  _prev: SettingsState,
+  formData: FormData
+): Promise<SettingsState> {
+  const session = await auth();
+  if (!session) redirect("/login");
+
+  const file = formData.get("file") as File;
+  if (!file || file.size === 0) return { error: "importNoFile" };
+  if (file.size > 1024 * 1024) return { error: "importFileTooLarge" };
+
+  let raw: unknown;
+  try {
+    raw = JSON.parse(await file.text());
+  } catch {
+    return { error: "importInvalidJson" };
+  }
+
+  const result = ImportSchema.safeParse(raw);
+  if (!result.success) return { error: "importInvalidFormat" };
+
+  const { profile, links } = result.data;
+
+  await db.$transaction(async (tx) => {
+    if (profile) {
+      await tx.user.update({
+        where: { id: session.user.id },
+        data: {
+          ...(profile.displayName !== undefined && { displayName: profile.displayName }),
+          ...(profile.tagline !== undefined && { tagline: profile.tagline }),
+          ...(profile.bio !== undefined && { bio: profile.bio }),
+          ...(profile.theme !== undefined && { theme: profile.theme }),
+          ...(profile.avatarSize !== undefined && { avatarSize: profile.avatarSize }),
+          ...(profile.avatarUrl !== undefined && { avatarUrl: profile.avatarUrl }),
+        },
+      });
+    }
+
+    if (links !== undefined) {
+      await tx.link.deleteMany({ where: { userId: session.user.id } });
+      if (links.length > 0) {
+        await tx.link.createMany({
+          data: links.map((link, i) => ({
+            userId: session.user.id,
+            type: link.type,
+            title: link.title,
+            url: link.url ?? null,
+            position: link.position ?? i,
+            enabled: link.enabled,
+            showPreview: link.showPreview,
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            metadata: (link.metadata as any) ?? null,
+            iconUrl: link.iconUrl ?? null,
+          })),
+        });
+      }
+    }
+  });
+
+  return { success: "importSuccess" };
 }
 
 export async function deleteAccountAction() {

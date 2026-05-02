@@ -7,6 +7,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Landing page** with use case carousel, theme preview and dark mode (SaaS only — redirects in self-hosted mode)
 - **Public links page** at `username.liens.app` (SaaS) or `your-domain.com/username` (self-hosted)
 - **Authentication** via magic link (email), email / password, or classic sign-up at `/register`
+- **Account settings**: change email, change/set password, delete account (GDPR right to erasure)
 - **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
 - **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 6 visual themes
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
@@ -157,7 +158,8 @@ A `/dashboard/admin` page is available for accounts marked `isAdmin = true` in t
 
 | Feature | Description |
 |---------|-------------|
-| **Stats** | Total users, registered this month, premium accounts |
+| **Stats** | Active users, registered this month, premium accounts, deleted accounts (total + this month) |
+| **Languages** | Language breakdown of registered users |
 | **Search** | By username, email, registration date, status |
 | **Toggle Premium** | Enable / remove premium status on an account |
 | **Toggle Admin** | Grant or revoke administration rights |
