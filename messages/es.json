@@ -64,6 +64,8 @@
       "confirmPassword": "Confirmar contraseña",
       "submit": "Crear cuenta",
       "loading": "Creando…",
+      "consentPrefix": "He leído y acepto la",
+      "consentLink": "política de privacidad",
       "loginLink": "¿Ya tienes cuenta? Inicia sesión",
       "errorEmailTaken": "Esta dirección de email ya está en uso.",
       "errorPasswordMismatch": "Las contraseñas no coinciden.",

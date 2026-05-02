@@ -64,6 +64,8 @@
       "confirmPassword": "Passwort bestätigen",
       "submit": "Konto erstellen",
       "loading": "Erstelle…",
+      "consentPrefix": "Ich habe die",
+      "consentLink": "Datenschutzrichtlinie gelesen und akzeptiere sie",
       "loginLink": "Bereits ein Konto? Anmelden",
       "errorEmailTaken": "Diese E-Mail-Adresse wird bereits verwendet.",
       "errorPasswordMismatch": "Die Passwörter stimmen nicht überein.",

@@ -7,7 +7,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Landing page** with use case carousel, theme preview and dark mode (SaaS only — redirects in self-hosted mode)
 - **Public links page** at `username.liens.app` (SaaS) or `your-domain.com/username` (self-hosted)
 - **Authentication** via magic link (email), email / password, or classic sign-up at `/register`
-- **Account settings**: change email, change/set password, delete account (GDPR right to erasure)
+- **Account settings**: change email, change/set password, export data (JSON), import data, delete account (GDPR right to erasure + portability)
 - **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
 - **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 6 visual themes
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
@@ -133,6 +133,7 @@ Demo account: `demo@liens.app` / `demo1234`
 | `BIO_MAX_LENGTH` | Maximum bio length | `600` |
 | `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
 | `AVATAR_MAX_SIZE_MB` | Maximum avatar size in MB (JPG, PNG, WebP, GIF, SVG) | `2` |
+| `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
 
 ## SaaS mode (MULTI_TENANT)
 

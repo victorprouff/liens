@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { registerAction } from "../actions";
 
+
 const inputClass =
   "mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400";
 
@@ -66,6 +67,21 @@ export function RegisterForm() {
           autoComplete="new-password"
           className={inputClass}
         />
+      </label>
+
+      <label className="flex items-start gap-2.5 cursor-pointer">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 dark:border-gray-600 accent-gray-900 dark:accent-white cursor-pointer"
+        />
+        <span className="text-sm text-gray-600 dark:text-gray-400">
+          {t("consentPrefix")}{" "}
+          <Link href="/privacy" target="_blank" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
+            {t("consentLink")}
+          </Link>
+        </span>
       </label>
 
       <button

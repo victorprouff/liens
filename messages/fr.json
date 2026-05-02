@@ -64,6 +64,8 @@
       "confirmPassword": "Confirmer le mot de passe",
       "submit": "Créer mon compte",
       "loading": "Création en cours…",
+      "consentPrefix": "J'ai lu et j'accepte la",
+      "consentLink": "politique de confidentialité",
       "loginLink": "Déjà un compte ? Se connecter",
       "errorEmailTaken": "Cette adresse email est déjà utilisée.",
       "errorPasswordMismatch": "Les mots de passe ne correspondent pas.",

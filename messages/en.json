@@ -64,6 +64,8 @@
       "confirmPassword": "Confirm password",
       "submit": "Create account",
       "loading": "Creating…",
+      "consentPrefix": "I have read and agree to the",
+      "consentLink": "privacy policy",
       "loginLink": "Already have an account? Sign in",
       "errorEmailTaken": "This email address is already in use.",
       "errorPasswordMismatch": "Passwords do not match.",

@@ -284,9 +284,14 @@ export default async function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-gray-100 dark:border-gray-800 py-6">
-        <div className="flex items-center justify-center gap-1.5">
-          <Logo size={14} showText={false} />
-          <span className="text-xs text-gray-300 dark:text-gray-600">liens.app</span>
+        <div className="flex items-center justify-center gap-4">
+          <div className="flex items-center gap-1.5">
+            <Logo size={14} showText={false} />
+            <span className="text-xs text-gray-300 dark:text-gray-600">liens.app</span>
+          </div>
+          <Link href="/privacy" className="text-xs text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 transition-colors">
+            Politique de confidentialité
+          </Link>
         </div>
       </footer>
     </main>
