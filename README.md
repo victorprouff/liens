@@ -1,55 +1,55 @@
 # liens.app
 
-Alternative open source et éthique à Linktree. Une page de liens simple, rapide, sans tracking tiers et self-hostable.
+An open source, privacy-respecting alternative to Linktree. A simple, fast, self-hostable links page — no third-party tracking.
 
-## Fonctionnalités
+## Features
 
-- **Page d'accueil** de présentation avec carousel de cas d'usages, aperçu des thèmes et mode sombre (SaaS uniquement — redirige en self-hosted)
-- **Page de liens publique** sur `username.liens.app` (SaaS) ou `votre-domaine.com/username` (self-hosted)
-- **Authentification** par magic link (email), email / mot de passe, ou inscription classique via `/register`
-- **Dashboard** : 6 types de blocs, drag & drop, preview live mobile/bureau
-- **Personnalisation** : nom, titre professionnel, bio en Markdown, avatar (upload JPG/PNG/WebP/GIF/SVG ou URL), 6 thèmes visuels
-- **Blocs riches** : liens, séparateurs, horaires, adresse, réseaux sociaux, previews vidéo et audio
-- **Favicon automatique** : icônes SVG inline pour 25+ services connus, proxy HTML pour les autres — zéro appel à un tiers
-- **Multilingue** : interface en français, anglais, espagnol, allemand et italien — détection automatique via le navigateur
-- **Analytics** : nombre de clics par lien
-- **Self-hostable** : déploiement en une commande avec Docker Compose
-- **Éthique** : aucun tracker, aucune police Google, cartes OpenStreetMap
+- **Landing page** with use case carousel, theme preview and dark mode (SaaS only — redirects in self-hosted mode)
+- **Public links page** at `username.liens.app` (SaaS) or `your-domain.com/username` (self-hosted)
+- **Authentication** via magic link (email), email / password, or classic sign-up at `/register`
+- **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
+- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 6 visual themes
+- **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
+- **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
+- **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
+- **Analytics**: click count per link
+- **Self-hostable**: one-command deployment with Docker Compose
+- **Privacy-first**: no trackers, no Google Fonts, OpenStreetMap for maps
 
 ## Stack
 
-| Couche | Technologie |
-|--------|-------------|
+| Layer | Technology |
+|-------|------------|
 | Framework | Next.js 15 (App Router) |
 | Auth | Auth.js v5 — magic link + credentials |
 | ORM | Prisma 6 + PostgreSQL 16 |
 | UI | Tailwind CSS + dnd-kit |
 | Validation | Zod |
 | i18n | next-intl (fr / en / es / de / it) |
-| Déploiement | Docker + Docker Compose |
+| Deployment | Docker + Docker Compose |
 
-## Types de blocs
+## Block types
 
 | Type | Description |
 |------|-------------|
-| **Lien** | Bouton cliquable avec favicon automatique et tracking des clics |
-| **Séparateur** | Ligne de section avec texte optionnel |
-| **Horaires** | Tableau d'ouverture par jour, badge Ouvert/Fermé en temps réel, multi-créneaux (max 3/jour) |
-| **Adresse** | Adresse formatée + lien OpenStreetMap auto-généré + téléphone cliquable |
-| **Réseaux sociaux** | Rangée d'icônes — 16 plateformes, mode couleur ou noir & blanc |
-| **Preview vidéo** | YouTube / Vimeo — 3 modes : désactivé · miniature 48×48 · lecteur embarqué plein |
-| **Preview audio** | Spotify / Deezer / Qobuz — 3 modes : désactivé · miniature 48×48 · pochette + lecteur |
+| **Link** | Clickable button with automatic favicon and click tracking |
+| **Separator** | Section divider with optional label |
+| **Opening hours** | Day-by-day schedule, real-time Open/Closed badge, multiple slots (up to 3/day) |
+| **Address** | Formatted address + auto-generated OpenStreetMap link + clickable phone number |
+| **Social networks** | Icon row — 16 platforms, colour or black & white mode |
+| **Video preview** | YouTube / Vimeo — 3 modes: disabled · 48×48 thumbnail · full embedded player |
+| **Audio preview** | Spotify / Deezer / Qobuz — 3 modes: disabled · 48×48 thumbnail · cover + player |
 
-### Réseaux sociaux supportés
+### Supported social networks
 
 YouTube · Instagram · TikTok · Facebook · X · Snapchat · Bluesky · Mastodon · LinkedIn · GitHub · Discord · Twitch · Threads · Pinterest · WhatsApp · Telegram
 
-## Démarrage rapide (self-hosted)
+## Quick start (self-hosted)
 
-### Prérequis
+### Prerequisites
 
-- Docker et Docker Compose
-- Un serveur avec un nom de domaine (optionnel pour les tests en local)
+- Docker and Docker Compose
+- A server with a domain name (optional for local testing)
 
 ### Installation
 
@@ -57,53 +57,53 @@ YouTube · Instagram · TikTok · Facebook · X · Snapchat · Bluesky · Mastod
 git clone https://github.com/victorprouff/liens
 cd liens
 
-# Copier et remplir les variables d'environnement
+# Copy and fill in environment variables
 cp .env.example .env
 ```
 
-Éditer `.env` :
+Edit `.env`:
 
 ```env
 POSTGRES_PASSWORD="$(openssl rand -hex 24)"
 AUTH_SECRET="$(openssl rand -base64 32)"
-AUTH_URL="https://votre-domaine.com"
-EMAIL_SERVER_HOST="votre-serveur-smtp"
+AUTH_URL="https://your-domain.com"
+EMAIL_SERVER_HOST="your-smtp-server"
 EMAIL_SERVER_PORT="587"
-EMAIL_SERVER_USER="user@votre-domaine.com"
-EMAIL_SERVER_PASSWORD="mot-de-passe-smtp"
-EMAIL_FROM="noreply@votre-domaine.com"
-NEXT_PUBLIC_APP_URL="https://votre-domaine.com"
+EMAIL_SERVER_USER="user@your-domain.com"
+EMAIL_SERVER_PASSWORD="smtp-password"
+EMAIL_FROM="noreply@your-domain.com"
+NEXT_PUBLIC_APP_URL="https://your-domain.com"
 UPLOAD_DIR="/app/uploads"
 MULTI_TENANT="false"
 ```
 
-> `POSTGRES_PASSWORD` doit être généré avec `openssl rand -hex 24` (caractères hexadécimaux uniquement — évite les caractères spéciaux qui casseraient l'URL de connexion PostgreSQL).
+> `POSTGRES_PASSWORD` must be generated with `openssl rand -hex 24` (hexadecimal characters only — avoids special characters that would break the PostgreSQL connection URL).
 
 ```bash
-# Lancer l'application (migrations appliquées automatiquement au démarrage)
+# Start the application (migrations applied automatically on startup)
 docker compose up -d
 ```
 
-L'application est disponible sur le port `3000`. En self-hosted, créez votre compte via `/register` ou le magic link lors de la première connexion — l'inscription est automatiquement fermée ensuite.
+The application is available on port `3000`. In self-hosted mode, create your account via `/register` or the magic link on first login — registration is automatically closed afterwards.
 
-## Développement local
+## Local development
 
 ```bash
-# Dépendances
+# Dependencies
 npm install
 
-# Infrastructure locale (PostgreSQL + Mailpit)
+# Local infrastructure (PostgreSQL + Mailpit)
 docker compose -f docker-compose.dev.yml up -d
 
-# Variables d'environnement
+# Environment variables
 cp .env.example .env
-# Remplir AUTH_SECRET : openssl rand -base64 32
+# Fill in AUTH_SECRET: openssl rand -base64 32
 
-# Base de données + données de démo
+# Database + demo data
 npm run db:push
 npm run db:seed
 
-# Serveur de développement
+# Development server
 npm run dev
 ```
 
@@ -113,76 +113,76 @@ npm run dev
 | Emails (Mailpit) | http://localhost:8025 |
 | Prisma Studio | `npm run db:studio` |
 
-Compte de démonstration : `demo@liens.app` / `demo1234`
+Demo account: `demo@liens.app` / `demo1234`
 
-## Variables d'environnement
+## Environment variables
 
-| Variable | Description | Défaut |
-|----------|-------------|--------|
-| `POSTGRES_PASSWORD` | Mot de passe PostgreSQL (`openssl rand -hex 24`) | — |
-| `AUTH_SECRET` | Clé secrète Auth.js (`openssl rand -base64 32`) | — |
-| `AUTH_URL` | URL publique de l'application | — |
-| `EMAIL_SERVER_HOST` | Hôte SMTP | — |
-| `EMAIL_SERVER_PORT` | Port SMTP | `587` |
-| `EMAIL_SERVER_USER` | Utilisateur SMTP | — |
-| `EMAIL_SERVER_PASSWORD` | Mot de passe SMTP | — |
-| `EMAIL_FROM` | Adresse d'expédition | — |
-| `NEXT_PUBLIC_APP_URL` | URL publique (routing subdomain + liens) | — |
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `POSTGRES_PASSWORD` | PostgreSQL password (`openssl rand -hex 24`) | — |
+| `AUTH_SECRET` | Auth.js secret key (`openssl rand -base64 32`) | — |
+| `AUTH_URL` | Public application URL | — |
+| `EMAIL_SERVER_HOST` | SMTP host | — |
+| `EMAIL_SERVER_PORT` | SMTP port | `587` |
+| `EMAIL_SERVER_USER` | SMTP username | — |
+| `EMAIL_SERVER_PASSWORD` | SMTP password | — |
+| `EMAIL_FROM` | Sender address | — |
+| `NEXT_PUBLIC_APP_URL` | Public URL (subdomain routing + links) | — |
 | `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
-| `BIO_MAX_LENGTH` | Longueur maximale de la bio | `600` |
-| `UPLOAD_DIR` | Dossier de stockage des avatars uploadés (à définir explicitement en prod) | `./uploads` |
-| `AVATAR_MAX_SIZE_MB` | Taille maximale des avatars en Mo (JPG, PNG, WebP, GIF, SVG) | `2` |
+| `BIO_MAX_LENGTH` | Maximum bio length | `600` |
+| `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
+| `AVATAR_MAX_SIZE_MB` | Maximum avatar size in MB (JPG, PNG, WebP, GIF, SVG) | `2` |
 
-## Mode SaaS (MULTI_TENANT)
+## SaaS mode (MULTI_TENANT)
 
-Avec `MULTI_TENANT=true` :
-- Inscriptions ouvertes à tous
-- Pages publiques sur `username.liens.app`
-- Wildcard DNS `*.liens.app → serveur` requis
-- `NEXT_PUBLIC_APP_URL` doit pointer vers le domaine racine
+With `MULTI_TENANT=true`:
+- Open registration for everyone
+- Public pages at `username.liens.app`
+- Wildcard DNS `*.liens.app → server` required
+- `NEXT_PUBLIC_APP_URL` must point to the root domain
 
-Avec `MULTI_TENANT=false` (self-hosted) :
-- Seul le premier compte peut être créé (propriétaire de l'instance)
-- Pages publiques sur `votre-domaine.com/username`
-- La page d'accueil redirige vers `/login` (visiteur) ou `/dashboard` (connecté)
-- Le lien "Créer un compte" et la page `/register` sont masqués/inaccessibles une fois le premier compte créé
+With `MULTI_TENANT=false` (self-hosted):
+- Only the first account can be created (instance owner)
+- Public pages at `your-domain.com/username`
+- The landing page redirects to `/login` (visitor) or `/dashboard` (logged in)
+- The "Create an account" link and `/register` page are hidden/inaccessible once the first account exists
 
-## Thèmes
+## Themes
 
-6 thèmes disponibles : **Default**, **Dark**, **Sunset**, **Forest**, **Ocean**, **Minimal**.
+6 available themes: **Default**, **Dark**, **Sunset**, **Forest**, **Ocean**, **Minimal**.
 
 ## Administration (self-hosted)
 
-Une page `/dashboard/admin` est disponible pour les comptes marqués `isAdmin = true` en base de données.
+A `/dashboard/admin` page is available for accounts marked `isAdmin = true` in the database.
 
-| Fonctionnalité | Description |
-|---|---|
-| **Stats** | Total utilisateurs, inscrits ce mois, comptes premium |
-| **Recherche** | Par nom d'utilisateur, email, date d'inscription, statut |
-| **Toggle Premium** | Active / retire le statut premium sur un compte |
-| **Toggle Admin** | Délègue ou retire les droits d'administration |
-| **Suspendre / Réactiver** | Masque la page publique sans supprimer le compte |
-| **Supprimer** | Suppression définitive du compte et de ses données |
+| Feature | Description |
+|---------|-------------|
+| **Stats** | Total users, registered this month, premium accounts |
+| **Search** | By username, email, registration date, status |
+| **Toggle Premium** | Enable / remove premium status on an account |
+| **Toggle Admin** | Grant or revoke administration rights |
+| **Suspend / Reactivate** | Hides the public page without deleting the account |
+| **Delete** | Permanently delete an account and all its data |
 
-Le premier compte admin doit être défini manuellement (Prisma Studio ou seed) :
+The first admin account must be set manually (Prisma Studio or seed):
 
 ```bash
-npm run db:studio   # modifier isAdmin = true sur votre compte
+npm run db:studio   # set isAdmin = true on your account
 ```
 
 ## Roadmap
 
 **V2**
-- Domaine personnalisé avec certificat SSL automatique
-- Analytics enrichis (provenance, device, courbes temporelles)
-- Thèmes avancés et personnalisation des couleurs
-- Liens programmés (actif / inactif selon des dates)
-- Suppression du branding "liens.app"
+- Custom domain with automatic SSL certificate
+- Enhanced analytics (referrer, device, time series)
+- Advanced themes and colour customisation
+- Scheduled links (active / inactive based on dates)
+- Remove liens.app branding
 
 **V3**
-- Collecte d'emails intégrée
-- Génération statique des pages publiques
+- Built-in email collection
+- Static generation of public pages
 
 ## Licence
 
-[AGPL-3.0](LICENSE) — le code source de toute instance déployée (y compris en SaaS) doit rester accessible.
+[AGPL-3.0](LICENSE) — the source code of any deployed instance (including SaaS) must remain publicly accessible.
