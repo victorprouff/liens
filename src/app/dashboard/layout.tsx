@@ -43,6 +43,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             >
               {t("viewPage")}
             </Link>
+            <Link href="/dashboard/settings" className="hover:text-gray-900 dark:hover:text-gray-100">{t("settings")}</Link>
             {user.isAdmin && (
               <Link href="/dashboard/admin" className="hover:text-gray-900 dark:hover:text-gray-100">
                 Admin
