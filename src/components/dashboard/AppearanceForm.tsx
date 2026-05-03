@@ -71,7 +71,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
     }
 
     setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    setTimeout(() => setSaved(false), 3000);
     if (usernameChanged) router.refresh();
   }
 
@@ -291,7 +291,11 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-gray-900 dark:bg-gray-100 px-6 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors"
+          className={`rounded-lg px-6 py-2 text-sm font-medium transition-colors disabled:opacity-50 ${
+            saved
+              ? "bg-green-600 dark:bg-green-500 text-white cursor-default"
+              : "bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white"
+          }`}
         >
           {saved ? t("saved") : saving ? t("saving") : t("save")}
         </button>
