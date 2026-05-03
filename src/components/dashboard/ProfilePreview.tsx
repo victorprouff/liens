@@ -32,9 +32,18 @@ interface Props {
   theme: Theme;
   links: Link[];
   appUrl: string;
+  isMultiTenant?: boolean;
 }
 
-export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme, links, appUrl }: Props) {
+function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
+  if (isMultiTenant) {
+    const { protocol, hostname } = new URL(appUrl);
+    return `${protocol}//${username}.${hostname}`;
+  }
+  return `${appUrl}/${username}`;
+}
+
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme, links, appUrl, isMultiTenant = false }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
@@ -347,7 +356,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               <div className="w-3 h-3 rounded-full bg-green-400" />
             </div>
             <div className="flex-1 min-w-0 bg-white rounded-md px-3 py-1 text-xs text-gray-400 font-mono truncate">
-              {appUrl}/{username}
+              {buildProfileUrl(appUrl, username, isMultiTenant)}
             </div>
           </div>
           <div className="h-[600px]">{screen}</div>

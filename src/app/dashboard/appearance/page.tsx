@@ -31,11 +31,12 @@ export default async function AppearancePage() {
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   const bioMaxLength = Number(process.env.BIO_MAX_LENGTH ?? 600);
+  const isMultiTenant = process.env.MULTI_TENANT === "true";
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("pageTitle")}</h1>
-      <AppearanceForm user={user} links={links} appUrl={appUrl} bioMaxLength={bioMaxLength} />
+      <AppearanceForm user={user} links={links} appUrl={appUrl} bioMaxLength={bioMaxLength} isMultiTenant={isMultiTenant} />
     </div>
   );
 }

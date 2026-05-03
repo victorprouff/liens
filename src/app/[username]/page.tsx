@@ -4,6 +4,7 @@ import { getTheme } from "@/lib/themes";
 import { ProfilePage } from "@/components/profile/ProfilePage";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
 import { getTranslations } from "next-intl/server";
+import { getProfileUrl } from "@/lib/utils";
 
 async function resolveShortLink(url: string): Promise<string> {
   try {
@@ -32,10 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   if (!user) return { title: t("notFound") };
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
   const title = user.displayName ?? username;
   const description = user.bio ?? undefined;
-  const profileUrl = `${appUrl}/${username}`;
+  const profileUrl = getProfileUrl(username);
 
   return {
     title,

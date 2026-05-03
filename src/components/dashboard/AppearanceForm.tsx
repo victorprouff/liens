@@ -28,9 +28,18 @@ interface Props {
   links: Link[];
   appUrl: string;
   bioMaxLength: number;
+  isMultiTenant?: boolean;
 }
 
-export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
+function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
+  if (isMultiTenant) {
+    const { protocol, hostname } = new URL(appUrl);
+    return `${protocol}//${username}.${hostname}`;
+  }
+  return `${appUrl}/${username}`;
+}
+
+export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenant = false }: Props) {
   const t = useTranslations("appearance");
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
@@ -115,9 +124,11 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t("publicAddress.usernameLabel")}</label>
             <div className="flex items-center rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent dark:bg-gray-800 focus-within:border-gray-900 dark:focus-within:border-gray-400 focus-within:ring-1 focus-within:ring-gray-900 dark:focus-within:ring-gray-400 overflow-hidden">
-              <span className="pl-3 pr-1 text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap select-none">
-                {appUrl}/
-              </span>
+              {!isMultiTenant && (
+                <span className="pl-3 pr-1 text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap select-none">
+                  {appUrl}/
+                </span>
+              )}
               <input
                 type="text"
                 value={username}
@@ -127,18 +138,28 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
                 minLength={3}
                 maxLength={30}
                 required
-                className="flex-1 pr-3 py-2 text-sm bg-transparent outline-none text-gray-900 dark:text-gray-100"
+                className={`flex-1 py-2 text-sm bg-transparent outline-none text-gray-900 dark:text-gray-100 ${isMultiTenant ? "pl-3" : ""} pr-1`}
               />
+              {isMultiTenant && (
+                <span className="pr-3 pl-1 text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap select-none">
+                  .{new URL(appUrl).hostname}
+                </span>
+              )}
             </div>
             <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("publicAddress.usernameHint")}</p>
           </div>
+          {isMultiTenant && new URL(appUrl).hostname === "localhost" && (
+            <p className="text-xs text-amber-600 dark:text-amber-400">
+              ⚠ Les sous-domaines ne fonctionnent pas en localhost. Testez en production.
+            </p>
+          )}
           <a
-            href={`${appUrl}/${username}`}
+            href={buildProfileUrl(appUrl, username, isMultiTenant)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
           >
-            {appUrl}/{username} ↗
+            {buildProfileUrl(appUrl, username, isMultiTenant)} ↗
           </a>
         </div>
 
@@ -313,6 +334,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength }: Props) {
           theme={getTheme(theme as ThemeId)}
           links={links}
           appUrl={appUrl}
+          isMultiTenant={isMultiTenant}
         />
       </div>
     </div>

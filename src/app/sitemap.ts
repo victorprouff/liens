@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { getProfileUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
     { url: `${appUrl}/privacy`, lastModified: new Date(), priority: 0.3 },
     ...users.map((u) => ({
-      url: `${appUrl}/${u.username}`,
+      url: getProfileUrl(u.username),
       lastModified: u.updatedAt,
       priority: 0.8,
     })),
