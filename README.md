@@ -134,6 +134,8 @@ Demo account: `demo@liens.app` / `demo1234`
 | `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
 | `AVATAR_MAX_SIZE_MB` | Maximum avatar size in MB (JPG, PNG, WebP, GIF, SVG) | `2` |
 | `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
+| `NEXT_PUBLIC_UMAMI_URL` | Umami script URL — if set, analytics are enabled | — |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
 
 ## SaaS mode (MULTI_TENANT)
 
