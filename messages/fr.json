@@ -1,16 +1,30 @@
 {
   "home": {
-    "nav": { "login": "Se connecter" },
+    "nav": {
+      "login": "Se connecter"
+    },
     "hero": {
       "title": "Tous vos liens, une page.",
       "subtitle": "Créez une page personnalisée avec vos liens importants. Simple, rapide et open source.",
       "cta": "Commencer gratuitement"
     },
     "features": {
-      "links":      { "title": "Liens illimités",  "desc": "Ajoutez, réorganisez et personnalisez vos liens en quelques secondes." },
-      "themes":     { "title": "6 thèmes",          "desc": "Choisissez parmi 6 thèmes pour mettre en valeur votre contenu." },
-      "analytics":  { "title": "Analytics",         "desc": "Suivez les clics sur vos liens avec des statistiques claires." },
-      "opensource": { "title": "Open source",       "desc": "Code disponible publiquement. Auto-hébergeable sur votre propre serveur." }
+      "links": {
+        "title": "Liens illimités",
+        "desc": "Ajoutez, réorganisez et personnalisez vos liens en quelques secondes."
+      },
+      "themes": {
+        "title": "6 thèmes",
+        "desc": "Choisissez parmi 6 thèmes pour mettre en valeur votre contenu."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "desc": "Suivez les clics sur vos liens avec des statistiques claires."
+      },
+      "opensource": {
+        "title": "Open source",
+        "desc": "Code disponible publiquement. Auto-hébergeable sur votre propre serveur."
+      }
     },
     "themesSection": {
       "title": "Un thème pour chaque style",
@@ -21,9 +35,9 @@
       "subtitle": "Restaurants, artistes, créateurs, professionnels — liens.app s'adapte à votre univers.",
       "labels": {
         "restaurant": "Restaurant",
-        "artist":     "Artiste",
+        "artist": "Artiste",
         "influencer": "Influenceur·se",
-        "freelance":  "Freelance"
+        "freelance": "Freelance"
       }
     },
     "cta": {
@@ -388,5 +402,11 @@
     "s6Footer": "Aucun cookie de tracking ou publicitaire n'est utilisé. Aucun consentement au dépôt de cookies n'est requis.",
     "s7Title": "7. Contact",
     "s7Text": "Pour exercer vos droits ou pour toute question relative à cette politique :"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "joke": "Une app de liens… avec un lien cassé. Ironique, non ?",
+    "back_home": "Retour à l'accueil",
+    "back_dashboard": "Retour au dashboard"
   }
 }

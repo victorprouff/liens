@@ -1,16 +1,30 @@
 {
   "home": {
-    "nav": { "login": "Anmelden" },
+    "nav": {
+      "login": "Anmelden"
+    },
     "hero": {
       "title": "Alle Links, eine Seite.",
       "subtitle": "Erstelle eine personalisierte Seite mit deinen wichtigsten Links. Einfach, schnell und open source.",
       "cta": "Kostenlos starten"
     },
     "features": {
-      "links":      { "title": "Unbegrenzte Links", "desc": "Füge Links in Sekunden hinzu, sortiere und passe sie an." },
-      "themes":     { "title": "6 Themes",           "desc": "Wähle aus 6 sorgfältig gestalteten Themes für deine Inhalte." },
-      "analytics":  { "title": "Statistiken",        "desc": "Verfolge Klicks auf deine Links mit klaren, visuellen Daten." },
-      "opensource": { "title": "Open Source",        "desc": "Öffentlich verfügbarer Code. Auf deinem eigenen Server betreibbar." }
+      "links": {
+        "title": "Unbegrenzte Links",
+        "desc": "Füge Links in Sekunden hinzu, sortiere und passe sie an."
+      },
+      "themes": {
+        "title": "6 Themes",
+        "desc": "Wähle aus 6 sorgfältig gestalteten Themes für deine Inhalte."
+      },
+      "analytics": {
+        "title": "Statistiken",
+        "desc": "Verfolge Klicks auf deine Links mit klaren, visuellen Daten."
+      },
+      "opensource": {
+        "title": "Open Source",
+        "desc": "Öffentlich verfügbarer Code. Auf deinem eigenen Server betreibbar."
+      }
     },
     "themesSection": {
       "title": "Ein Theme für jeden Stil",
@@ -21,9 +35,9 @@
       "subtitle": "Restaurants, Künstler, Creator, Freelancer — liens.app passt sich deiner Welt an.",
       "labels": {
         "restaurant": "Restaurant",
-        "artist":     "Künstler·in",
+        "artist": "Künstler·in",
         "influencer": "Influencer·in",
-        "freelance":  "Freelancer·in"
+        "freelance": "Freelancer·in"
       }
     },
     "cta": {
@@ -388,5 +402,11 @@
     "s6Footer": "Es werden keine Tracking- oder Werbe-Cookies verwendet. Eine Cookie-Einwilligung ist nicht erforderlich.",
     "s7Title": "7. Kontakt",
     "s7Text": "Zur Ausübung Ihrer Rechte oder bei Fragen zu dieser Richtlinie:"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "joke": "Eine Link-App… mit einem kaputten Link. Wie ironisch.",
+    "back_home": "Zur Startseite",
+    "back_dashboard": "Zum Dashboard"
   }
 }

@@ -1,16 +1,30 @@
 {
   "home": {
-    "nav": { "login": "Log in" },
+    "nav": {
+      "login": "Log in"
+    },
     "hero": {
       "title": "All your links, one page.",
       "subtitle": "Create a personalised page with your most important links. Simple, fast, and open source.",
       "cta": "Get started for free"
     },
     "features": {
-      "links":      { "title": "Unlimited links",  "desc": "Add, reorder and customise your links in seconds." },
-      "themes":     { "title": "6 themes",          "desc": "Choose from 6 carefully crafted themes to showcase your content." },
-      "analytics":  { "title": "Analytics",         "desc": "Track clicks on your links with clear, visual stats." },
-      "opensource": { "title": "Open source",       "desc": "Publicly available code. Self-hostable on your own server." }
+      "links": {
+        "title": "Unlimited links",
+        "desc": "Add, reorder and customise your links in seconds."
+      },
+      "themes": {
+        "title": "6 themes",
+        "desc": "Choose from 6 carefully crafted themes to showcase your content."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "desc": "Track clicks on your links with clear, visual stats."
+      },
+      "opensource": {
+        "title": "Open source",
+        "desc": "Publicly available code. Self-hostable on your own server."
+      }
     },
     "themesSection": {
       "title": "A theme for every style",
@@ -21,9 +35,9 @@
       "subtitle": "Restaurants, artists, creators, professionals — liens.app adapts to your world.",
       "labels": {
         "restaurant": "Restaurant",
-        "artist":     "Artist",
+        "artist": "Artist",
         "influencer": "Influencer",
-        "freelance":  "Freelancer"
+        "freelance": "Freelancer"
       }
     },
     "cta": {
@@ -388,5 +402,11 @@
     "s6Footer": "No tracking or advertising cookies are used. No cookie consent is required.",
     "s7Title": "7. Contact",
     "s7Text": "To exercise your rights or for any question regarding this policy:"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "joke": "A links app… with a broken link. How ironic.",
+    "back_home": "Back to home",
+    "back_dashboard": "Back to dashboard"
   }
 }

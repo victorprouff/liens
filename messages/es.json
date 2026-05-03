@@ -1,16 +1,30 @@
 {
   "home": {
-    "nav": { "login": "Iniciar sesión" },
+    "nav": {
+      "login": "Iniciar sesión"
+    },
     "hero": {
       "title": "Todos tus enlaces, una página.",
       "subtitle": "Crea una página personalizada con tus enlaces más importantes. Simple, rápido y open source.",
       "cta": "Empezar gratis"
     },
     "features": {
-      "links":      { "title": "Enlaces ilimitados", "desc": "Añade, reordena y personaliza tus enlaces en segundos." },
-      "themes":     { "title": "6 temas",             "desc": "Elige entre 6 temas cuidadosamente diseñados para mostrar tu contenido." },
-      "analytics":  { "title": "Analíticas",          "desc": "Sigue los clics en tus enlaces con estadísticas claras y visuales." },
-      "opensource": { "title": "Open source",         "desc": "Código disponible públicamente. Alójalo en tu propio servidor." }
+      "links": {
+        "title": "Enlaces ilimitados",
+        "desc": "Añade, reordena y personaliza tus enlaces en segundos."
+      },
+      "themes": {
+        "title": "6 temas",
+        "desc": "Elige entre 6 temas cuidadosamente diseñados para mostrar tu contenido."
+      },
+      "analytics": {
+        "title": "Analíticas",
+        "desc": "Sigue los clics en tus enlaces con estadísticas claras y visuales."
+      },
+      "opensource": {
+        "title": "Open source",
+        "desc": "Código disponible públicamente. Alójalo en tu propio servidor."
+      }
     },
     "themesSection": {
       "title": "Un tema para cada estilo",
@@ -21,9 +35,9 @@
       "subtitle": "Restaurantes, artistas, creadores, profesionales — liens.app se adapta a tu mundo.",
       "labels": {
         "restaurant": "Restaurante",
-        "artist":     "Artista",
+        "artist": "Artista",
         "influencer": "Influencer",
-        "freelance":  "Freelance"
+        "freelance": "Freelance"
       }
     },
     "cta": {
@@ -388,5 +402,11 @@
     "s6Footer": "No se utilizan cookies de seguimiento ni publicitarias. No se requiere consentimiento para el uso de cookies.",
     "s7Title": "7. Contacto",
     "s7Text": "Para ejercer sus derechos o para cualquier pregunta relacionada con esta política:"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "joke": "Una app de enlaces… con un enlace roto. Qué irónico.",
+    "back_home": "Volver al inicio",
+    "back_dashboard": "Volver al panel"
   }
 }
