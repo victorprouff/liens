@@ -16,6 +16,7 @@ prisma/migrations/
 # Build
 build/
 dist/
+*.tsbuildinfo
 
 # Uploads (user files, never commit)
 uploads/
