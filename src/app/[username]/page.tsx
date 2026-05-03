@@ -26,14 +26,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [user, t] = await Promise.all([
     db.user.findUnique({
       where: { username, isActive: true },
-      select: { displayName: true, bio: true },
+      select: { displayName: true, bio: true, avatarUrl: true },
     }),
     getTranslations("meta"),
   ]);
   if (!user) return { title: t("notFound") };
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+  const title = user.displayName ?? username;
+  const description = user.bio ?? undefined;
+  const profileUrl = `${appUrl}/${username}`;
+
   return {
-    title: user.displayName ?? username,
-    description: user.bio ?? undefined,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: profileUrl,
+      type: "profile",
+      ...(user.avatarUrl ? { images: [{ url: user.avatarUrl }] } : {}),
+    },
+    twitter: {
+      card: user.avatarUrl ? "summary_large_image" : "summary",
+      title,
+      description,
+      ...(user.avatarUrl ? { images: [user.avatarUrl] } : {}),
+    },
   };
 }
 

@@ -10,9 +10,20 @@ import "./globals.css";
 const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_URL;
 const umamiId  = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+
 export const metadata: Metadata = {
   title: { default: "liens.app", template: "%s | liens.app" },
-  description: "Your links, your way.",
+  description: "Create your personalised links page. Simple, fast and open source.",
+  metadataBase: new URL(appUrl),
+  openGraph: {
+    siteName: "liens.app",
+    type: "website",
+    locale: "fr_FR",
+  },
+  twitter: {
+    card: "summary",
+  },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
