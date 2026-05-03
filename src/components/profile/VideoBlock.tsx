@@ -30,6 +30,7 @@ export function VideoBlock({ linkId, title, url, theme }: Props) {
         {playing ? (
           <iframe
             src={embedUrl}
+            title={title || "Vidéo intégrée"}
             className="w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -40,6 +41,7 @@ export function VideoBlock({ linkId, title, url, theme }: Props) {
               fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
               setPlaying(true);
             }}
+            aria-label={`Lire : ${title}`}
             className="relative w-full h-full group"
           >
             {video.thumbnailUrl ? (

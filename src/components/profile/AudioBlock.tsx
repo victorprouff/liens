@@ -36,6 +36,7 @@ export function AudioBlock({ linkId, title, url, audioThumb, audioEmbedUrl, them
       {playing && audioEmbedUrl ? (
         <iframe
           src={audioEmbedUrl}
+          title={title || "Lecteur audio"}
           width="100%"
           height={352}
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"

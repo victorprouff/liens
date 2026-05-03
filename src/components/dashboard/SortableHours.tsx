@@ -224,7 +224,7 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
             <button
               onClick={() => setEditing(true)}
               className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors"
-              title={tLink("edit")}
+              aria-label={tLink("edit")}
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
@@ -234,14 +234,14 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
             <button
               onClick={handleToggle}
               className={link.enabled ? "text-green-500 hover:text-green-700" : "text-gray-300 dark:text-gray-700 hover:text-gray-500"}
-              title={link.enabled ? tLink("disable") : tLink("enable")}
+              aria-label={link.enabled ? tLink("disable") : tLink("enable")}
             >
               {link.enabled ? "●" : "○"}
             </button>
             <button
               onClick={handleDelete}
               className="text-gray-300 dark:text-gray-700 hover:text-red-500 transition-colors"
-              title={tLink("delete")}
+              aria-label={tLink("delete")}
             >
               ✕
             </button>
