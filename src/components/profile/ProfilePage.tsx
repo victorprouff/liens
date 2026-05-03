@@ -10,6 +10,7 @@ import { SocialsBlock } from "./SocialsBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
+import { Logo } from "@/components/Logo";
 
 interface Link {
   id: string;
@@ -37,9 +38,11 @@ interface User {
 interface Props {
   user: User;
   theme: Theme;
+  isPremium: boolean;
+  appUrl: string;
 }
 
-export function ProfilePage({ user, theme }: Props) {
+export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
   function handleClick(linkId: string, url: string) {
     fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
     window.open(url, "_blank", "noopener,noreferrer");
@@ -204,9 +207,17 @@ export function ProfilePage({ user, theme }: Props) {
         </div>
 
         {/* Footer */}
-        <p className={`text-center text-xs ${theme.subtext} opacity-60`}>
-          liens.app
-        </p>
+        {!isPremium && (
+          <a
+            href={appUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`flex items-center justify-center gap-1.5 text-xs ${theme.subtext} opacity-50 hover:opacity-90 transition-opacity`}
+          >
+            <Logo size={14} showText={false} />
+            <span>Créer ma page · liens.app</span>
+          </a>
+        )}
       </div>
     </main>
   );

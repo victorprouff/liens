@@ -50,6 +50,7 @@ export default async function UserPage({ params }: Props) {
       avatarUrl: true,
       avatarSize: true,
       theme: true,
+      isPremium: true,
       links: {
         where: { enabled: true },
         orderBy: { position: "asc" },
@@ -84,5 +85,7 @@ export default async function UserPage({ params }: Props) {
 
   const theme = getTheme(user.theme);
 
-  return <ProfilePage user={{ ...user, links }} theme={theme} />;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+
+  return <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} />;
 }
