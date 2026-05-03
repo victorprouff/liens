@@ -14,7 +14,6 @@ const STATUS_LABELS: Record<string, { label: string; className: string }> = {
   closed:      { label: "Fermé",    className: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400" },
 };
 
-const TYPE_LABELS: Record<string, string> = { bug: "🐛 Bug", feature: "✨ Amélioration" };
 
 function UserReplyForm({ feedbackId }: { feedbackId: string }) {
   const [state, formAction, isPending] = useActionState(submitUserReply, null);
@@ -47,6 +46,7 @@ function UserReplyForm({ feedbackId }: { feedbackId: string }) {
 
 export function FeedbackClient({ feedbacks }: { feedbacks: FeedbackWithMessages[] }) {
   const t = useTranslations("feedback");
+  const typeLabels: Record<string, string> = { bug: t("typeBug"), feature: t("typeFeature") };
   const [state, action, isPending] = useActionState(submitFeedback, null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -78,7 +78,7 @@ export function FeedbackClient({ feedbacks }: { feedbacks: FeedbackWithMessages[
               {(["bug", "feature"] as const).map((type) => (
                 <label key={type} className="flex items-center gap-2 cursor-pointer">
                   <input type="radio" name="type" value={type} required defaultChecked={type === "feature"} className="accent-gray-900 dark:accent-white" />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">{TYPE_LABELS[type]}</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">{typeLabels[type]}</span>
                 </label>
               ))}
             </div>
@@ -112,7 +112,7 @@ export function FeedbackClient({ feedbacks }: { feedbacks: FeedbackWithMessages[
                 {/* Header */}
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-gray-400">{TYPE_LABELS[fb.type]}</span>
+                    <span className="text-xs text-gray-400">{typeLabels[fb.type]}</span>
                     <span className="font-medium text-sm text-gray-900 dark:text-gray-100">{fb.title}</span>
                   </div>
                   <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${status.className}`}>{status.label}</span>

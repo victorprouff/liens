@@ -2,6 +2,7 @@
 
 import { updateFeedbackStatus, deleteFeedback, submitAdminReply } from "../actions";
 import { useActionState, useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import type { FeedbackState } from "@/app/dashboard/feedback/actions";
 
 type Message = {
@@ -29,7 +30,6 @@ const STATUSES = [
   { value: "closed",      label: "Fermé",    className: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400" },
 ];
 
-const TYPE_LABELS: Record<string, string> = { bug: "🐛 Bug", feature: "✨ Amélioration" };
 
 function AdminReplyForm({ feedbackId }: { feedbackId: string }) {
   const action = async (_prev: FeedbackState, formData: FormData): Promise<FeedbackState> => {
@@ -67,6 +67,9 @@ function AdminReplyForm({ feedbackId }: { feedbackId: string }) {
 }
 
 export function AdminFeedbackTable({ rows }: { rows: FeedbackRow[] }) {
+  const t = useTranslations("feedback");
+  const typeLabels: Record<string, string> = { bug: t("typeBug"), feature: t("typeFeature") };
+
   if (rows.length === 0) {
     return <p className="text-sm text-gray-400 dark:text-gray-500 py-8 text-center">Aucun retour pour l'instant.</p>;
   }
@@ -81,7 +84,7 @@ export function AdminFeedbackTable({ rows }: { rows: FeedbackRow[] }) {
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-400">{TYPE_LABELS[fb.type] ?? fb.type}</span>
+                  <span className="text-xs text-gray-400">{typeLabels[fb.type] ?? fb.type}</span>
                   <span className="font-semibold text-gray-900 dark:text-gray-100">{fb.title}</span>
                 </div>
                 <p className="text-xs text-gray-400 dark:text-gray-500">
