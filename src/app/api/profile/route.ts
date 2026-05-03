@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { THEMES } from "@/lib/themes";
+import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 
 const schema = z.object({
   username: z
@@ -37,6 +38,9 @@ export async function PATCH(req: Request) {
   const { username, ...rest } = parsed.data;
 
   if (username) {
+    if (RESERVED_USERNAMES.has(username)) {
+      return NextResponse.json({ error: "Ce username est réservé." }, { status: 409 });
+    }
     const existing = await db.user.findUnique({ where: { username } });
     if (existing && existing.id !== session.user.id) {
       return NextResponse.json({ error: "Ce username est déjà pris." }, { status: 409 });
