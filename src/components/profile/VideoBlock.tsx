@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { getVideoInfo } from "@/lib/video";
 import type { Theme } from "@/lib/themes";
 
@@ -26,7 +27,7 @@ export function VideoBlock({ linkId, title, url, theme }: Props) {
         </p>
       )}
 
-      <div className="aspect-video rounded-xl overflow-hidden shadow-md">
+      <div className="relative aspect-video rounded-xl overflow-hidden shadow-md">
         {playing ? (
           <iframe
             src={embedUrl}
@@ -45,11 +46,11 @@ export function VideoBlock({ linkId, title, url, theme }: Props) {
             className="relative w-full h-full group"
           >
             {video.thumbnailUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 src={video.thumbnailUrl}
                 alt={title}
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
               />
             ) : (
               <div className="w-full h-full bg-gray-900" />

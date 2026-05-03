@@ -11,6 +11,7 @@ import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
 import { Logo } from "@/components/Logo";
+import Image from "next/image";
 
 interface Link {
   id: string;
@@ -54,8 +55,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
         {/* Header */}
         <div className="text-center space-y-3">
           {user.avatarUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <Image
               src={user.avatarUrl}
               alt={user.displayName ?? user.username}
               width={user.avatarSize}
@@ -111,8 +111,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
                     return (
                       <div className="w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center">
                         {thumb ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={thumb} alt="" className="w-full h-full object-cover" />
+                          <Image src={thumb} alt="" width={48} height={48} className="w-full h-full object-cover" />
                         ) : (
                           <svg className="w-5 h-5 opacity-60" fill="currentColor" viewBox="0 0 24 24">
                             <polygon points="5 3 19 12 5 21 5 3" />
@@ -143,8 +142,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
                 >
                   <div className="w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center">
                     {link.audioThumb ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={link.audioThumb} alt="" className="w-full h-full object-cover" />
+                      <Image src={link.audioThumb} alt="" width={48} height={48} className="w-full h-full object-cover" />
                     ) : (
                       (() => {
                         const svcFavicon = getFaviconUrl(link.url);

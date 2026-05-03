@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { Theme } from "@/lib/themes";
 
 interface Props {
@@ -50,12 +51,14 @@ export function AudioBlock({ linkId, title, url, audioThumb, audioEmbedUrl, them
           className="w-full rounded-xl overflow-hidden shadow-md group relative block"
         >
           {audioThumb ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={audioThumb}
-              alt={title}
-              className="w-full aspect-square object-cover"
-            />
+            <div className="relative w-full aspect-square">
+              <Image
+                src={audioThumb}
+                alt={title}
+                fill
+                className="object-cover"
+              />
+            </div>
           ) : (
             <div className={`w-full aspect-square flex items-center justify-center ${theme.card}`}>
               <svg className={`w-12 h-12 opacity-20 ${theme.text}`} fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
