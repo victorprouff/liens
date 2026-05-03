@@ -5,6 +5,7 @@ import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
+import { sendVerificationRequest } from "@/lib/magic-link-email";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
@@ -43,6 +44,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         },
       },
       from: process.env.EMAIL_FROM,
+      sendVerificationRequest,
     }),
     Credentials({
       credentials: {

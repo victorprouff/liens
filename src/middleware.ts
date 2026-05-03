@@ -13,11 +13,26 @@ const appHostname = (() => {
 })();
 
 const PUBLIC_PATHS = ["/login", "/register", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/favicon", "/images"];
+const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const host = req.headers.get("host") ?? "";
   const hostname = host.split(":")[0]; // strip port
+
+  // ── Locale from magic link ─────────────────────────────────────────────────
+  const localeParam = req.nextUrl.searchParams.get("locale");
+  if (localeParam && VALID_LOCALES.includes(localeParam)) {
+    const url = req.nextUrl.clone();
+    url.searchParams.delete("locale");
+    const response = NextResponse.redirect(url);
+    response.cookies.set("NEXT_LOCALE", localeParam, {
+      path: "/",
+      maxAge: 365 * 24 * 60 * 60,
+      sameSite: "lax",
+    });
+    return response;
+  }
 
   // ── Subdomain routing (SaaS / MULTI_TENANT only) ──────────────────────────
   // demo.liens.app/* → rewrite internally to /demo/*
