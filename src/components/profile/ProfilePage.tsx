@@ -212,9 +212,9 @@ export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
             href={appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center justify-center gap-1.5 text-xs ${theme.subtext} opacity-50 hover:opacity-90 transition-opacity`}
+            className={`flex items-center justify-center gap-2 py-1 text-sm font-medium ${theme.subtext} opacity-70 hover:opacity-100 transition-opacity`}
           >
-            <Logo size={14} showText={false} />
+            <Logo size={18} showText={false} />
             <span>Créer ma page · liens.app</span>
           </a>
         )}
