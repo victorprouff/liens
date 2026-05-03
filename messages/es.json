@@ -206,7 +206,8 @@
     "publicAddress": {
       "title": "Dirección pública",
       "usernameLabel": "Username",
-      "usernameHint": "3 a 30 caracteres · letras minúsculas, dígitos y _"
+      "usernameHint": "3 a 30 caracteres · letras minúsculas, dígitos y _",
+      "localhostWarning": "Los subdominios no funcionan en localhost. Prueba en producción."
     },
     "profile": {
       "title": "Perfil",

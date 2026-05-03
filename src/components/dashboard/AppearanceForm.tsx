@@ -150,7 +150,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           </div>
           {isMultiTenant && new URL(appUrl).hostname === "localhost" && (
             <p className="text-xs text-amber-600 dark:text-amber-400">
-              ⚠ Les sous-domaines ne fonctionnent pas en localhost. Testez en production.
+              ⚠ {t("publicAddress.localhostWarning")}
             </p>
           )}
           <a

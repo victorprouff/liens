@@ -206,7 +206,8 @@
     "publicAddress": {
       "title": "Adresse publique",
       "usernameLabel": "Username",
-      "usernameHint": "3 à 30 caractères · lettres minuscules, chiffres et _"
+      "usernameHint": "3 à 30 caractères · lettres minuscules, chiffres et _",
+      "localhostWarning": "Les sous-domaines ne fonctionnent pas en localhost. Testez en production."
     },
     "profile": {
       "title": "Profil",
