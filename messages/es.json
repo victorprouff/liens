@@ -80,6 +80,7 @@
     "analytics": "Analytics",
     "viewPage": "Ver mi página ↗",
     "settings": "Configuración",
+    "feedback": "Comentarios",
     "darkMode": "Modo oscuro",
     "lightMode": "Modo claro"
   },
@@ -303,6 +304,22 @@
     "deleteDescription": "La eliminación de la cuenta es permanente. Tus enlaces, datos y estadísticas serán borrados inmediatamente.",
     "deleteButton": "Eliminar mi cuenta",
     "deleteConfirm": "¿Estás seguro de que quieres eliminar tu cuenta? Esta acción es irreversible."
+  },
+  "feedback": {
+    "title": "Comentarios y sugerencias",
+    "formTitle": "Enviar comentario",
+    "typeLabel": "Tipo",
+    "typeBug": "🐛 Error",
+    "typeFeature": "✨ Mejora",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Describe el problema o la funcionalidad en pocas palabras",
+    "descriptionLabel": "Descripción",
+    "descriptionPlaceholder": "Da todos los detalles posibles…",
+    "submit": "Enviar",
+    "sending": "Enviando…",
+    "success": "¡Comentario enviado, gracias!",
+    "error": "Formulario inválido. Revisa los campos.",
+    "historyTitle": "Mis comentarios"
   },
   "meta": {
     "login": "Iniciar sesión",

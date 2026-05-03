@@ -76,6 +76,8 @@ model User {
   sessions  Session[]
   links     Link[]
   clicks    Click[]
+  feedbacks        Feedback[]
+  feedbackMessages FeedbackMessage[]
 
   @@index([username])
 }
@@ -98,6 +100,36 @@ model Link {
   clicks Click[]
 
   @@index([userId, position])
+}
+
+model Feedback {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String   // "bug" | "feature"
+  title       String
+  description String   @db.Text
+  status      String   @default("open") // "open" | "in_progress" | "done" | "closed"
+  createdAt   DateTime @default(now())
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages FeedbackMessage[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([type])
+}
+
+model FeedbackMessage {
+  id         String   @id @default(cuid())
+  feedbackId String
+  userId     String?  // null = message de l'admin
+  content    String   @db.Text
+  createdAt  DateTime @default(now())
+
+  feedback Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+  user     User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([feedbackId])
 }
 
 model DeletedUser {

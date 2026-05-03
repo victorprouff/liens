@@ -80,6 +80,7 @@
     "analytics": "Analytics",
     "viewPage": "View my page ↗",
     "settings": "Settings",
+    "feedback": "Feedback",
     "darkMode": "Dark mode",
     "lightMode": "Light mode"
   },
@@ -303,6 +304,22 @@
     "deleteDescription": "Account deletion is permanent. Your links, data and statistics will be immediately erased.",
     "deleteButton": "Delete my account",
     "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone."
+  },
+  "feedback": {
+    "title": "Feedback & suggestions",
+    "formTitle": "Submit feedback",
+    "typeLabel": "Type",
+    "typeBug": "🐛 Bug",
+    "typeFeature": "✨ Improvement",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Describe the issue or feature in a few words",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Give as much detail as possible…",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Feedback sent, thank you!",
+    "error": "Invalid form. Please check the fields.",
+    "historyTitle": "My feedback"
   },
   "meta": {
     "login": "Sign in",

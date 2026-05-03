@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
 import { AdminUsersTable } from "./_components/AdminUsersTable";
@@ -36,7 +37,7 @@ export default async function AdminPage({
     ],
   };
 
-  const [users, totalCount, thisMonthCount, premiumCount, deletedCount, deletedThisMonthCount, languageStats] = await Promise.all([
+  const [users, totalCount, thisMonthCount, premiumCount, deletedCount, deletedThisMonthCount, openFeedbackCount, languageStats] = await Promise.all([
     db.user.findMany({
       where,
       orderBy: { createdAt: "desc" },
@@ -57,6 +58,7 @@ export default async function AdminPage({
     db.user.count({ where: { isPremium: true } }),
     db.deletedUser.count(),
     db.deletedUser.count({ where: { deletedAt: { gte: startOfMonth } } }),
+    db.feedback.count({ where: { status: "open" } }),
     db.user.groupBy({
       by: ["language"],
       _count: { language: true },
@@ -66,7 +68,20 @@ export default async function AdminPage({
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Administration</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Administration</h1>
+        <Link
+          href="/dashboard/admin/feedback"
+          className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-gray-700 px-4 py-2 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        >
+          Retours utilisateurs
+          {openFeedbackCount > 0 && (
+            <span className="rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-medium px-1.5 py-0.5">
+              {openFeedbackCount}
+            </span>
+          )}
+        </Link>
+      </div>
 
       <div className="grid grid-cols-3 gap-4">
         {[

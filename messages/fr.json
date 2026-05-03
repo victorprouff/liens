@@ -80,6 +80,7 @@
     "analytics": "Analytics",
     "viewPage": "Voir ma page ↗",
     "settings": "Paramètres",
+    "feedback": "Retours",
     "darkMode": "Mode sombre",
     "lightMode": "Mode clair"
   },
@@ -303,6 +304,22 @@
     "deleteDescription": "La suppression de votre compte est définitive. Vos liens, données et statistiques seront effacés immédiatement.",
     "deleteButton": "Supprimer mon compte",
     "deleteConfirm": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible."
+  },
+  "feedback": {
+    "title": "Retours & suggestions",
+    "formTitle": "Soumettre un retour",
+    "typeLabel": "Type",
+    "typeBug": "🐛 Bug",
+    "typeFeature": "✨ Amélioration",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Décrivez le problème ou la fonctionnalité en quelques mots",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Donnez le plus de détails possible…",
+    "submit": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Retour envoyé, merci !",
+    "error": "Formulaire invalide. Vérifiez les champs.",
+    "historyTitle": "Mes retours"
   },
   "meta": {
     "login": "Connexion",
