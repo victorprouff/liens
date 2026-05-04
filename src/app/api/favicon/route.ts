@@ -3,8 +3,32 @@ import { headers as nextHeaders } from "next/headers";
 import { safeFetch, isUrlSafe } from "@/lib/safe-fetch";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 
-// In-memory cache: origin → resolved favicon URL (null = not found)
-const cache = new Map<string, string | null>();
+// In-memory LRU cache: origin → { url, expiresAt }
+// Bounded to MAX_ENTRIES to prevent unbounded memory growth.
+const MAX_ENTRIES = 2000;
+const CACHE_TTL_MS = 24 * 60 * 60_000; // 24 h
+
+type CacheEntry = { url: string | null; expiresAt: number };
+const cache = new Map<string, CacheEntry>();
+
+function cacheGet(origin: string): string | null | undefined {
+  const entry = cache.get(origin);
+  if (!entry) return undefined;
+  if (entry.expiresAt < Date.now()) { cache.delete(origin); return undefined; }
+  // LRU: re-insert to move to end
+  cache.delete(origin);
+  cache.set(origin, entry);
+  return entry.url;
+}
+
+function cacheSet(origin: string, url: string | null) {
+  if (cache.has(origin)) cache.delete(origin);
+  else if (cache.size >= MAX_ENTRIES) {
+    // Evict oldest entry (first key in insertion order)
+    cache.delete(cache.keys().next().value!);
+  }
+  cache.set(origin, { url, expiresAt: Date.now() + CACHE_TTL_MS });
+}
 
 const TIMEOUT_MS = 1500;
 
@@ -59,12 +83,13 @@ async function findInHtml(origin: string): Promise<string | null> {
 }
 
 async function resolveFaviconUrl(origin: string): Promise<string | null> {
-  if (cache.has(origin)) return cache.get(origin)!;
+  const cached = cacheGet(origin);
+  if (cached !== undefined) return cached;
 
   // 1. Try /favicon.ico directly — works for most sites, rarely blocked
   const directRes = await fetchImage(`${origin}/favicon.ico`);
   if (directRes) {
-    cache.set(origin, `${origin}/favicon.ico`);
+    cacheSet(origin, `${origin}/favicon.ico`);
     return `${origin}/favicon.ico`;
   }
 
@@ -74,12 +99,12 @@ async function resolveFaviconUrl(origin: string): Promise<string | null> {
     // Verify the discovered URL actually returns an image (and is safe)
     const htmlRes = await fetchImage(htmlHref);
     if (htmlRes) {
-      cache.set(origin, htmlHref);
+      cacheSet(origin, htmlHref);
       return htmlHref;
     }
   }
 
-  cache.set(origin, null);
+  cacheSet(origin, null);
   return null;
 }
 
