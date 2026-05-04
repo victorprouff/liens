@@ -1,12 +1,15 @@
 {
   "home": {
     "nav": {
-      "login": "Log in"
+      "login": "Log in",
+      "register": "Sign up"
     },
     "hero": {
       "title": "All your links, one page.",
       "subtitle": "Create a personalised page with your most important links. Simple, fast, and open source.",
-      "cta": "Get started for free"
+      "cta": "Get started for free",
+      "usernamePlaceholder": "your-username",
+      "usernameSubmit": "Create my page"
     },
     "features": {
       "links": {
@@ -85,7 +88,10 @@
       "errorPasswordMismatch": "Passwords do not match.",
       "errorPasswordTooShort": "Password must be at least 8 characters.",
       "errorRegistrationClosed": "Registrations are closed on this instance.",
-      "errorGeneric": "An error occurred. Please try again."
+      "errorGeneric": "An error occurred. Please try again.",
+      "username": "Username",
+      "errorUsernameTaken": "This username is already taken.",
+      "errorUsernameInvalid": "Username must be 3–30 characters (lowercase letters, numbers, _)."
     }
   },
   "nav": {

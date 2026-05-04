@@ -10,7 +10,7 @@ import { registerAction } from "../actions";
 const inputClass =
   "mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400";
 
-export function RegisterForm() {
+export function RegisterForm({ defaultUsername = "" }: { defaultUsername?: string }) {
   const t = useTranslations("auth.register");
   const [state, action, isPending] = useActionState(registerAction, null);
   const emailRef = useRef("");
@@ -31,6 +31,24 @@ export function RegisterForm() {
       {state && "error" in state && (
         <p className="text-sm text-red-600 dark:text-red-400">{t(state.error)}</p>
       )}
+
+      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+        {t("username")}
+        <div className="mt-1 flex items-stretch rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 overflow-hidden focus-within:border-gray-900 dark:focus-within:border-gray-400 focus-within:ring-1 focus-within:ring-gray-900 dark:focus-within:ring-gray-400">
+          <input
+            type="text"
+            name="username"
+            defaultValue={defaultUsername}
+            required
+            minLength={3}
+            maxLength={30}
+            pattern="[a-z0-9_]+"
+            onChange={(e) => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""); }}
+            className="flex-1 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 bg-transparent outline-none min-w-0"
+          />
+          <span className="flex items-center pr-3 text-sm text-gray-400 dark:text-gray-500 select-none">.liens.app</span>
+        </div>
+      </label>
 
       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
         {t("email")}

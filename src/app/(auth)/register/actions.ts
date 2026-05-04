@@ -4,8 +4,11 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
+import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 
 export type RegisterState = { error: string } | { success: true } | null;
+
+const USERNAME_RE = /^[a-z0-9_]{3,30}$/;
 
 export async function registerAction(
   _prev: RegisterState,
@@ -14,23 +17,31 @@ export async function registerAction(
   const email = (formData.get("email") as string).trim().toLowerCase();
   const password = formData.get("password") as string;
   const confirm = formData.get("confirmPassword") as string;
+  const rawUsername = ((formData.get("username") as string) ?? "").trim().toLowerCase();
 
   if (password.length < 8) return { error: "errorPasswordTooShort" };
   if (password !== confirm) return { error: "errorPasswordMismatch" };
+
+  if (!USERNAME_RE.test(rawUsername)) return { error: "errorUsernameInvalid" };
+  if (RESERVED_USERNAMES.has(rawUsername)) return { error: "errorUsernameInvalid" };
 
   const isMultiTenant = process.env.MULTI_TENANT === "true";
   if (!isMultiTenant && (await db.user.count()) > 0) {
     return { error: "errorRegistrationClosed" };
   }
 
-  const existing = await db.user.findUnique({ where: { email } });
+  const [existing, usernameTaken] = await Promise.all([
+    db.user.findUnique({ where: { email } }),
+    db.user.findUnique({ where: { username: rawUsername } }),
+  ]);
   if (existing) return { error: "errorEmailTaken" };
+  if (usernameTaken) return { error: "errorUsernameTaken" };
 
   const cookieStore = await cookies();
   const language = cookieStore.get("NEXT_LOCALE")?.value ?? "fr";
 
   const [username, passwordHash] = await Promise.all([
-    uniqueUsername(email),
+    rawUsername || uniqueUsername(email),
     bcrypt.hash(password, 10),
   ]);
 

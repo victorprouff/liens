@@ -1,12 +1,15 @@
 {
   "home": {
     "nav": {
-      "login": "Accedi"
+      "login": "Accedi",
+      "register": "Registrati"
     },
     "hero": {
       "title": "Tutti i tuoi link, una pagina.",
       "subtitle": "Crea una pagina personalizzata con i tuoi link più importanti. Semplice, veloce e open source.",
-      "cta": "Inizia gratis"
+      "cta": "Inizia gratis",
+      "usernamePlaceholder": "il-tuo-username",
+      "usernameSubmit": "Crea la mia pagina"
     },
     "features": {
       "links": {
@@ -85,7 +88,10 @@
       "errorPasswordMismatch": "Le password non corrispondono.",
       "errorPasswordTooShort": "La password deve contenere almeno 8 caratteri.",
       "errorRegistrationClosed": "Le registrazioni sono chiuse su questa istanza.",
-      "errorGeneric": "Si è verificato un errore. Riprova."
+      "errorGeneric": "Si è verificato un errore. Riprova.",
+      "username": "Nome utente",
+      "errorUsernameTaken": "Questo nome utente è già in uso.",
+      "errorUsernameInvalid": "Il nome utente deve avere tra 3 e 30 caratteri (minuscole, numeri, _)."
     }
   },
   "nav": {
