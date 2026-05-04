@@ -3,8 +3,12 @@ import { auth } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
 import Link from "next/link";
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
 export default async function NotFound() {
   const [session, t] = await Promise.all([auth(), getTranslations("notFound")]);
+
+  const href = session ? `${appUrl}/dashboard` : appUrl;
 
   return (
     <main className="min-h-screen flex items-center justify-center px-4 bg-white dark:bg-gray-950">
@@ -26,7 +30,7 @@ export default async function NotFound() {
         </div>
 
         <Link
-          href={session ? "/dashboard" : "/"}
+          href={href}
           className="inline-flex items-center justify-center w-full rounded-xl bg-gray-900 dark:bg-white px-4 py-2.5 text-sm font-medium text-white dark:text-gray-900 transition-colors hover:bg-gray-700 dark:hover:bg-gray-100"
         >
           {session ? t("back_dashboard") : t("back_home")}
