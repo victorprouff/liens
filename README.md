@@ -4,13 +4,14 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 
 ## Features
 
-- **Landing page** with use case carousel, theme preview and dark mode (SaaS only — redirects in self-hosted mode)
+- **Landing page** with username claim input, use case carousel, theme preview and dark mode (SaaS only — redirects in self-hosted mode)
 - **Public links page** at `username.liens.app` (SaaS) or `your-domain.com/username` (self-hosted)
-- **Authentication** via magic link (email, multilingual HTML template), email / password, or classic sign-up at `/register`
+- **Authentication** via magic link (email, multilingual HTML template), email / password, or classic sign-up at `/register` with username pre-selection
 - **Account settings**: change email, change/set password, export data (JSON), import data, delete account (GDPR right to erasure + portability)
 - **Feedback system**: users submit bug reports and feature requests with threaded conversation — admin replies from the interface, emails sent both ways
+- **Onboarding**: 3 example links created on registration (dismissible banner, auto-cleared when edited)
 - **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
-- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 6 visual themes
+- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 6 visual themes (default: Sunset)
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
@@ -138,7 +139,7 @@ Demo account: `demo@liens.app` / `demo1234`
 | `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
 | `NEXT_PUBLIC_UMAMI_URL` | Umami script URL — if set, analytics are enabled | — |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
-| `ADMIN_NOTIFY_EMAIL` | Email address for admin notifications (new feedback, user replies) — falls back to `CONTACT_EMAIL` | — |
+| `ADMIN_NOTIFY_EMAIL` | Email address for admin notifications (account creation, account deletion, new feedback, user replies) — falls back to `CONTACT_EMAIL` | — |
 
 ## SaaS mode (MULTI_TENANT)
 
@@ -159,7 +160,7 @@ With `MULTI_TENANT=false` (self-hosted):
 
 ## Themes
 
-6 available themes: **Default**, **Dark**, **Sunset**, **Forest**, **Ocean**, **Minimal**.
+6 available themes: **Default**, **Dark**, **Sunset** *(default for new accounts)*, **Forest**, **Ocean**, **Minimal**.
 
 ## Administration (self-hosted)
 
