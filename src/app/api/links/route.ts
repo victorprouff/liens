@@ -49,7 +49,7 @@ export async function POST(req: Request) {
   const body = await req.json();
   const parsed = createSchema.safeParse({ type: "link", ...body });
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.errors[0]?.message ?? "Données invalides." }, { status: 422 });
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Données invalides." }, { status: 422 });
   }
 
   const maxPosition = await db.link.aggregate({

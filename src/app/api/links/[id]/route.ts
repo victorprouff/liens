@@ -8,7 +8,7 @@ const updateSchema = z.object({
   url: z.string().url().optional(),
   enabled: z.boolean().optional(),
   showPreview: z.boolean().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 async function ownsLink(userId: string, linkId: string) {

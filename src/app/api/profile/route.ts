@@ -31,7 +31,7 @@ export async function PATCH(req: Request) {
   const body = await req.json();
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    const message = parsed.error.errors[0]?.message ?? "Données invalides.";
+    const message = parsed.error.issues[0]?.message ?? "Données invalides.";
     return NextResponse.json({ error: message }, { status: 422 });
   }
 
