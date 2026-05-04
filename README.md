@@ -160,7 +160,14 @@ With `MULTI_TENANT=false` (self-hosted):
 
 ## Themes
 
-6 available themes: **Default**, **Dark**, **Sunset** *(default for new accounts)*, **Forest**, **Ocean**, **Minimal**.
+| Theme | Style |
+|-------|-------|
+| **Default** | Light gray background, white cards |
+| **Dark** | Slate gradient, frosted-glass cards |
+| **Sunset** *(default)* | Warm orange-to-pink gradient, translucent cards |
+| **Forest** | Soft green-to-emerald gradient, translucent cards |
+| **Ocean** | Sky-to-cyan gradient, translucent cards |
+| **Minimal** | Clean zinc background, white cards, black/white button inversion |
 
 ## Administration (self-hosted)
 
