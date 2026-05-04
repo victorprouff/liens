@@ -62,14 +62,36 @@ export function rateLimit(key: string, max: number, windowMs: number): RateLimit
 
 /**
  * Extract the client IP from request headers, anonymized to /24 for IPv4.
- * Falls back to "unknown" — at which point the limiter applies globally to
- * unknown clients (which is intentional, prevents bypass via spoofing).
+ *
+ * Trust model: assumes a single trusted reverse proxy (nginx/Caddy) that:
+ *   - sets X-Real-IP to the actual client IP, OR
+ *   - appends the client IP to X-Forwarded-For (rightmost = added by proxy)
+ *
+ * We read X-Real-IP first, then the rightmost X-Forwarded-For entry.
+ * Never read the leftmost XFF entry — it can be injected by the client.
+ *
+ * Falls back to "unknown" which applies the limit globally to all unknown
+ * clients (intentional: prevents bypass by omitting headers entirely).
  */
 export function clientIpKey(headers: Headers): string {
+  const realIp = headers.get("x-real-ip")?.trim();
+  if (realIp) {
+    return anonymize(realIp);
+  }
+
   const xff = headers.get("x-forwarded-for");
-  const ip = xff?.split(",")[0]?.trim() ?? headers.get("x-real-ip")?.trim() ?? null;
-  if (!ip) return "unknown";
-  // Anonymize to /24 to bucket close-by clients together (still mostly unique)
+  if (xff) {
+    const parts = xff.split(",");
+    // Rightmost entry is added by the trusted proxy — not client-controlled
+    const ip = parts[parts.length - 1]?.trim();
+    if (ip) return anonymize(ip);
+  }
+
+  return "unknown";
+}
+
+function anonymize(ip: string): string {
+  // Anonymize IPv4 to /24 (last octet removed)
   if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) return ip.replace(/\.\d+$/, ".0");
   return ip;
 }
