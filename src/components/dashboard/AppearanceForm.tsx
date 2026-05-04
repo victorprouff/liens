@@ -33,8 +33,8 @@ interface Props {
 
 function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
   if (isMultiTenant) {
-    const { protocol, hostname } = new URL(appUrl);
-    return `${protocol}//${username}.${hostname}`;
+    const { protocol, host } = new URL(appUrl);
+    return `${protocol}//${username}.${host}`;
   }
   return `${appUrl}/${username}`;
 }
@@ -142,17 +142,13 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
               />
               {isMultiTenant && (
                 <span className="pr-3 pl-1 text-sm text-gray-400 dark:text-gray-600 whitespace-nowrap select-none">
-                  .{new URL(appUrl).hostname}
+                  .{new URL(appUrl).host}
                 </span>
               )}
             </div>
             <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("publicAddress.usernameHint")}</p>
           </div>
-          {isMultiTenant && new URL(appUrl).hostname === "localhost" && (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
-              ⚠ {t("publicAddress.localhostWarning")}
-            </p>
-          )}
+
           <a
             href={buildProfileUrl(appUrl, username, isMultiTenant)}
             target="_blank"
