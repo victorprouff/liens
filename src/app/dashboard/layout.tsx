@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
+import { getProfileUrl } from "@/lib/utils";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -37,7 +38,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <Link href="/dashboard/appearance" className="hover:text-gray-900 dark:hover:text-gray-100">{t("appearance")}</Link>
             <Link href="/dashboard/analytics" className="hover:text-gray-900 dark:hover:text-gray-100">{t("analytics")}</Link>
             <Link
-              href={`/${user.username}`}
+              href={getProfileUrl(user.username)}
               target="_blank"
               className="hover:text-gray-900 dark:hover:text-gray-100"
             >

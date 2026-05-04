@@ -8,8 +8,8 @@ export function cn(...inputs: ClassValue[]) {
 export function getProfileUrl(username: string): string {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
   if (process.env.MULTI_TENANT === "true") {
-    const { protocol, hostname } = new URL(appUrl);
-    return `${protocol}//${username}.${hostname}`;
+    const { protocol, host } = new URL(appUrl);
+    return `${protocol}//${username}.${host}`;
   }
   return `${appUrl}/${username}`;
 }
