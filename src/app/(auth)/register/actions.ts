@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
+import { sendMail, adminEmail } from "@/lib/mailer";
 
 export type RegisterState = { error: string } | { success: true } | null;
 
@@ -54,6 +55,14 @@ export async function registerAction(
       { userId: user.id, type: "link", title: "Me contacter",  url: "",                                   position: 2, isExample: true, enabled: true },
     ],
   });
+
+  if (adminEmail) {
+    sendMail({
+      to: adminEmail,
+      subject: "Nouveau compte créé — liens.app",
+      text: `Un nouveau compte vient d'être créé :\n\nEmail : ${email}\nPseudo : ${username}`,
+    }).catch(() => {});
+  }
 
   return { success: true };
 }

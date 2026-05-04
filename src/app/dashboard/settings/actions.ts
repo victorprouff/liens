@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { sendMail, adminEmail } from "@/lib/mailer";
 
 const LinkImportSchema = z.object({
   type: z.string(),
@@ -160,7 +161,7 @@ export async function deleteAccountAction() {
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { createdAt: true, language: true },
+    select: { email: true, username: true, createdAt: true, language: true },
   });
   if (!user) redirect("/login");
 
@@ -170,6 +171,14 @@ export async function deleteAccountAction() {
     }),
     db.user.delete({ where: { id: session.user.id } }),
   ]);
+
+  if (adminEmail) {
+    sendMail({
+      to: adminEmail,
+      subject: "Compte supprimé — liens.app",
+      text: `Un compte vient d'être supprimé (auto-suppression) :\n\nEmail : ${user.email}\nPseudo : ${user.username}`,
+    }).catch(() => {});
+  }
 
   await signOut({ redirectTo: "/login" });
 }

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
+import { sendMail, adminEmail } from "@/lib/mailer";
 
 export async function togglePremium(userId: string) {
   await requireAdmin();
@@ -36,7 +37,7 @@ export async function deleteUser(userId: string) {
 
   const user = await db.user.findUnique({
     where: { id: userId },
-    select: { createdAt: true, language: true },
+    select: { email: true, username: true, createdAt: true, language: true },
   });
   if (!user) return;
 
@@ -46,6 +47,14 @@ export async function deleteUser(userId: string) {
     }),
     db.user.delete({ where: { id: userId } }),
   ]);
+
+  if (adminEmail) {
+    sendMail({
+      to: adminEmail,
+      subject: "Compte supprimé — liens.app",
+      text: `Un compte vient d'être supprimé (suppression admin) :\n\nEmail : ${user.email}\nPseudo : ${user.username}`,
+    }).catch(() => {});
+  }
 
   revalidatePath("/dashboard/admin");
 }
