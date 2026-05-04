@@ -34,7 +34,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   const { metadata, ...rest } = parsed.data;
   const link = await db.link.update({
     where: { id },
-    data: { ...rest, ...(metadata !== undefined ? { metadata: metadata as object } : {}) },
+    data: { ...rest, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
   });
   return NextResponse.json(link);
 }

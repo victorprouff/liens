@@ -4,7 +4,9 @@ import { useCallback, useState } from "react";
 import { LinkList } from "./LinkList";
 import { ProfilePreview } from "./ProfilePreview";
 import { getTheme } from "@/lib/themes";
+import { useTranslations } from "next-intl";
 import type { Link } from "@prisma/client";
+import { dismissExampleLinksAction } from "@/app/dashboard/links/actions";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -22,9 +24,12 @@ interface Props {
   initialLinks: LinkWithClicks[];
   user: User;
   appUrl: string;
+  initialHasExampleLinks: boolean;
 }
 
-export function LinksWithPreview({ initialLinks, user, appUrl }: Props) {
+export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExampleLinks }: Props) {
+  const t = useTranslations("links");
+  const [hasExampleLinks, setHasExampleLinks] = useState(initialHasExampleLinks);
   const [previewLinks, setPreviewLinks] = useState(
     initialLinks.map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
       id, type, title, url, enabled, showPreview, metadata,
@@ -37,11 +42,28 @@ export function LinksWithPreview({ initialLinks, user, appUrl }: Props) {
         id, type, title, url, enabled, showPreview, metadata,
       }))
     );
+    if (!links.some((l) => l.isExample)) setHasExampleLinks(false);
   }, []);
+
+  async function handleDismiss() {
+    setHasExampleLinks(false);
+    await dismissExampleLinksAction();
+  }
 
   return (
     <div className="flex gap-10 items-start">
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 space-y-4">
+        {hasExampleLinks && (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3">
+            <p className="text-sm text-amber-800 dark:text-amber-300">{t("exampleBanner")}</p>
+            <button
+              onClick={handleDismiss}
+              className="shrink-0 text-xs font-medium text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-200 transition-colors"
+            >
+              {t("exampleBannerDismiss")}
+            </button>
+          </div>
+        )}
         <LinkList
           initialLinks={initialLinks}
           userId={user.username}

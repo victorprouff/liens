@@ -45,7 +45,15 @@ export async function registerAction(
     bcrypt.hash(password, 10),
   ]);
 
-  await db.user.create({ data: { email, username, passwordHash, language } });
+  const user = await db.user.create({ data: { email, username, passwordHash, language } });
+
+  await db.link.createMany({
+    data: [
+      { userId: user.id, type: "link", title: "Mon site web",  url: "",                                   position: 0, isExample: true, enabled: true },
+      { userId: user.id, type: "link", title: "Instagram",     url: "https://instagram.com/username",     position: 1, isExample: true, enabled: true },
+      { userId: user.id, type: "link", title: "Me contacter",  url: "",                                   position: 2, isExample: true, enabled: true },
+    ],
+  });
 
   return { success: true };
 }

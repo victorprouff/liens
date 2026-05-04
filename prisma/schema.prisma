@@ -64,7 +64,7 @@ model User {
   bio          String?  @db.Text
   avatarUrl    String?
   avatarSize   Int      @default(128)
-  theme        String   @default("default")
+  theme        String   @default("sunset")
   isActive     Boolean  @default(true)
   isAdmin      Boolean  @default(false)
   isPremium    Boolean  @default(false)
@@ -91,6 +91,7 @@ model Link {
   position  Int
   enabled     Boolean  @default(true)
   showPreview Boolean  @default(false)
+  isExample   Boolean  @default(false)
   metadata    Json?
   iconUrl     String?
   createdAt DateTime @default(now())

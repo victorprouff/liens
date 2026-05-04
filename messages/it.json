@@ -107,6 +107,8 @@
   "links": {
     "pageTitle": "I miei link",
     "empty": "Nessun link per ora. Aggiungine uno!",
+    "exampleBanner": "Questi sono link di esempio — modificali per iniziare!",
+    "exampleBannerDismiss": "Ignora",
     "addLink": "+ Link",
     "addSeparator": "+ Separatore",
     "addHours": "+ Orari",

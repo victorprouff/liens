@@ -29,12 +29,13 @@ export default async function LinksPage() {
 
   if (!user) redirect("/login");
 
+  const hasExampleLinks = links.some((l) => l.isExample);
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("pageTitle")}</h1>
-      <LinksWithPreview initialLinks={links} user={user} appUrl={appUrl} />
+      <LinksWithPreview initialLinks={links} user={user} appUrl={appUrl} initialHasExampleLinks={hasExampleLinks} />
     </div>
   );
 }

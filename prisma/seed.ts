@@ -13,7 +13,7 @@ async function main() {
       displayName: "Demo User",
       bio: "Ceci est un compte de démonstration.",
       passwordHash: await bcrypt.hash("demo1234", 10),
-      theme: "default",
+      theme: "sunset",
       isAdmin: true,
       links: {
         create: [
