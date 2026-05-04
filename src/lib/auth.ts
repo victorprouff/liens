@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 import { sendVerificationRequest } from "@/lib/magic-link-email";
+import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
@@ -51,8 +52,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { type: "email" },
         password: { type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         if (!credentials?.email || !credentials?.password) return null;
+
+        const ipKey = clientIpKey(new Headers(request?.headers));
+        const byIp = rateLimit(`creds:ip:${ipKey}`, 10, 10 * 60_000);
+        const byEmail = rateLimit(`creds:email:${credentials.email}`, 5, 10 * 60_000);
+        if (!byIp.allowed || !byEmail.allowed) return null;
 
         const user = await db.user.findUnique({
           where: { email: credentials.email as string },

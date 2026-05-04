@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { rateLimit, clientIpKey } from "./rate-limit";
 
 const translations = {
   fr: {
@@ -98,6 +99,11 @@ export async function sendVerificationRequest({
   provider: { server?: unknown; from?: string };
   request: Request;
 }) {
+  const ipKey = clientIpKey(new Headers(request.headers));
+  const byIp = rateLimit(`magic:ip:${ipKey}`, 5, 10 * 60_000);
+  const byEmail = rateLimit(`magic:email:${identifier}`, 3, 10 * 60_000);
+  if (!byIp.allowed || !byEmail.allowed) throw new Error("Too many requests");
+
   const cookieHeader = request.headers.get("cookie") ?? "";
   const localeCookie = cookieHeader.match(/NEXT_LOCALE=([^;]+)/);
   const locale = (localeCookie?.[1] ?? "fr") as Locale;
