@@ -26,7 +26,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 |-------|------------|
 | Framework | Next.js 15 (App Router) |
 | Auth | Auth.js v5 — magic link + credentials |
-| ORM | Prisma 6 + PostgreSQL 16 |
+| ORM | Prisma 7 + PostgreSQL 16 |
 | UI | Tailwind CSS + dnd-kit |
 | Validation | Zod |
 | i18n | next-intl (fr / en / es / de / it) |

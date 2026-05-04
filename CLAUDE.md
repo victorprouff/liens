@@ -22,7 +22,7 @@ Compte démo : `demo@liens.app` / `demo1234`
 |--------|--------|
 | Framework | Next.js 15 (App Router, Turbopack) |
 | Auth | Auth.js v5 — magic link (nodemailer) + credentials |
-| ORM | Prisma 6 + PostgreSQL 16 |
+| ORM | Prisma 7 + PostgreSQL 16 (driver adapter `@prisma/adapter-pg`) |
 | UI | Tailwind CSS + dnd-kit (drag & drop) |
 | Validation | Zod |
 | Deploy | Docker multi-stage (standalone) |
