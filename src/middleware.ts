@@ -57,6 +57,7 @@ export function middleware(req: NextRequest) {
       const url = req.nextUrl.clone();
       url.hostname = `${username}.${appHostname}`;
       url.pathname = "/";
+      if (appHostname !== "localhost") url.port = "";
       return NextResponse.redirect(url, 301);
     }
   }
