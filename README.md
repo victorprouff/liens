@@ -11,7 +11,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Feedback system**: users submit bug reports and feature requests with threaded conversation — admin replies from the interface, emails sent both ways
 - **Onboarding**: 3 example links created on registration (dismissible banner, auto-cleared when edited)
 - **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
-- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 6 visual themes (default: Sunset)
+- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 9 visual themes (default: Sunset)
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
@@ -167,6 +167,9 @@ With `MULTI_TENANT=false` (self-hosted):
 | **Sunset** *(default)* | Warm orange-to-pink gradient, translucent cards |
 | **Forest** | Soft green-to-emerald gradient, translucent cards |
 | **Ocean** | Sky-to-cyan gradient, translucent cards |
+| **Chocolat** | Dark chocolate — deep stone-to-amber gradient, amber-tinted cards |
+| **Chocolat Noir** | Intense near-black with subtle warm accents |
+| **Chocolat au Lait** | Creamy beige gradient, translucent cards, warm tones |
 | **Minimal** | Clean zinc background, white cards, black/white button inversion |
 
 ## Administration (self-hosted)
