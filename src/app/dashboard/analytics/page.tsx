@@ -27,6 +27,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const period = (VALID_PERIODS.includes(sp.period as Period) ? sp.period : "30d") as Period;
   const days = PERIOD_DAYS[period];
   const hourly = period === "24h" || period === "3d";
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
 
   const thirtyDaysAgo = new Date(now - 30 * 86_400_000);

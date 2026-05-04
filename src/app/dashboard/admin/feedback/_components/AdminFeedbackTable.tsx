@@ -46,7 +46,7 @@ function AdminReplyForm({ feedbackId }: { feedbackId: string }) {
 
   return (
     <form ref={formRef} action={formAction} className="space-y-2 pt-2 border-t border-gray-100 dark:border-gray-800">
-      <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Répondre à l'utilisateur</p>
+      <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{"Répondre à l'utilisateur"}</p>
       <textarea
         name="content"
         required
@@ -71,7 +71,7 @@ export function AdminFeedbackTable({ rows }: { rows: FeedbackRow[] }) {
   const typeLabels: Record<string, string> = { bug: t("typeBug"), feature: t("typeFeature") };
 
   if (rows.length === 0) {
-    return <p className="text-sm text-gray-400 dark:text-gray-500 py-8 text-center">Aucun retour pour l'instant.</p>;
+    return <p className="text-sm text-gray-400 dark:text-gray-500 py-8 text-center">{"Aucun retour pour l'instant."}</p>;
   }
 
   return (

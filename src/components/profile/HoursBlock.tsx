@@ -18,7 +18,9 @@ export function HoursBlock({ title, metadata, theme }: Props) {
   const [openNow, setOpenNow] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setToday(todayIndex());
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpenNow(isOpenNow(hours));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
