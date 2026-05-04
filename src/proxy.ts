@@ -16,7 +16,7 @@ const appHostname = (() => {
 const PUBLIC_PATHS = ["/login", "/register", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/favicon", "/images"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const host = req.headers.get("host") ?? "";
   const hostname = host.split(":")[0]; // strip port
