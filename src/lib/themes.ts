@@ -5,7 +5,9 @@ export type ThemeId =
   | "forest"
   | "ocean"
   | "minimal"
-  | "chocolate";
+  | "chocolate"
+  | "chocolatenoir"
+  | "chocolatlait";
 
 export interface Theme {
   id: ThemeId;
@@ -85,6 +87,28 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-amber-800/40 hover:border-amber-500",
     buttonText: "text-amber-100",
     buttonHover: "hover:bg-white/15",
+  },
+  chocolatenoir: {
+    id: "chocolatenoir",
+    name: "Chocolat Noir",
+    bg: "bg-gradient-to-br from-stone-950 to-neutral-900",
+    card: "bg-amber-950/20 backdrop-blur border border-amber-900/20",
+    text: "text-stone-50",
+    subtext: "text-amber-200",
+    button: "bg-amber-950/30 border border-amber-900/30 hover:border-amber-700",
+    buttonText: "text-stone-100",
+    buttonHover: "hover:bg-amber-950/40",
+  },
+  chocolatlait: {
+    id: "chocolatlait",
+    name: "Chocolat au Lait",
+    bg: "bg-gradient-to-br from-amber-50 to-stone-100",
+    card: "bg-white/80 backdrop-blur border border-amber-200",
+    text: "text-stone-800",
+    subtext: "text-amber-700",
+    button: "bg-white/70 border border-amber-200 hover:border-amber-400",
+    buttonText: "text-stone-700",
+    buttonHover: "hover:bg-amber-50",
   },
   minimal: {
     id: "minimal",
