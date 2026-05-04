@@ -16,9 +16,11 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // Next.js inline scripts + Turbopack HMR require unsafe-inline in dev;
-      // in prod Next injects a nonce — keep unsafe-inline for now, tighten later
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      // unsafe-inline required by Next.js for inline event handlers and styles.
+      // unsafe-eval removed: not needed in prod; Turbopack only uses it in dev HMR.
+      process.env.NODE_ENV === "development"
+        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
+        : "script-src 'self' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline'",
       // Images: self + data URIs + any https source (user avatars, favicons, thumbnails)
       "img-src 'self' data: https:",
