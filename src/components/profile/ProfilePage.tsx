@@ -51,7 +51,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
 
   return (
     <main className={`min-h-screen ${theme.bg} py-16 px-4`}>
-      <div className="max-w-sm mx-auto space-y-8">
+      <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center space-y-3">
           {user.avatarUrl && (
