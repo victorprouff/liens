@@ -8,14 +8,14 @@ import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
 
 const LinkImportSchema = z.object({
-  type: z.string(),
-  title: z.string(),
-  url: z.string().nullable().optional(),
+  type: z.enum(["link", "separator", "hours", "address", "socials"]),
+  title: z.string().max(100),
+  url: z.string().max(2048).nullable().optional(),
   position: z.number().int(),
   enabled: z.boolean().default(true),
   showPreview: z.boolean().default(false),
   metadata: z.unknown().optional(),
-  iconUrl: z.string().nullable().optional(),
+  iconUrl: z.string().max(2048).nullable().optional(),
 });
 
 const ImportSchema = z.object({

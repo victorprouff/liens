@@ -88,6 +88,16 @@ export async function fetchAudioThumb(url: string, info: AudioInfo): Promise<str
     }
 
     if (info.provider === "qobuz") {
+      // Validate hostname strictly — the regex in getAudioInfo can match
+      // `qobuz.com` as a substring anywhere in a URL
+      let hostname: string;
+      try {
+        hostname = new URL(url).hostname;
+      } catch {
+        return null;
+      }
+      if (hostname !== "qobuz.com" && !hostname.endsWith(".qobuz.com")) return null;
+
       // No public API — try og:image from the page HTML
       const r = await fetch(url, {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; liens-app/1.0)" },

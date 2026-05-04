@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
+import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 
 function anonymizeIp(ip: string | null): string | null {
   if (!ip) return null;
@@ -22,6 +23,12 @@ export async function POST(
 ) {
   const { linkId } = await params;
 
+  const headersList = await headers();
+  // 30 clicks per link per /24 IP per minute (mitigates analytics flooding)
+  const ipKey = clientIpKey(headersList);
+  const rl = rateLimit(`track:${linkId}:${ipKey}`, 30, 60_000);
+  if (!rl.allowed) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+
   const link = await db.link.findUnique({
     where: { id: linkId, enabled: true },
     select: { id: true, url: true, userId: true },
@@ -29,7 +36,6 @@ export async function POST(
 
   if (!link) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-  const headersList = await headers();
   const rawIp = headersList.get("x-forwarded-for")?.split(",")[0] ?? null;
   const ip = anonymizeIp(rawIp);
   const userAgent = headersList.get("user-agent") ?? null;

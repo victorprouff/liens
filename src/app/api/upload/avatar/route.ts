@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { writeFile, mkdir, unlink } from "fs/promises";
 import path from "path";
 import { db } from "@/lib/db";
+import { rateLimit } from "@/lib/rate-limit";
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 const MAX_MB = Number(process.env.AVATAR_MAX_SIZE_MB ?? 2);
@@ -18,6 +19,10 @@ const MIME_TO_EXT: Record<string, string> = {
 export async function POST(req: Request) {
   const session = await auth();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  // 10 uploads per user per minute
+  const rl = rateLimit(`avatar:${session.user.id}`, 10, 60_000);
+  if (!rl.allowed) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
 
   const formData = await req.formData();
   const file = formData.get("file") as File | null;

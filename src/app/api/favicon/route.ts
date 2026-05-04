@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { headers as nextHeaders } from "next/headers";
+import { safeFetch, isUrlSafe } from "@/lib/safe-fetch";
+import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 
 // In-memory cache: origin → resolved favicon URL (null = not found)
 const cache = new Map<string, string | null>();
@@ -12,52 +15,47 @@ function withTimeout(ms: number): AbortController {
 }
 
 async function fetchImage(url: string): Promise<Response | null> {
-  try {
-    const res = await fetch(url, {
-      signal: withTimeout(TIMEOUT_MS).signal,
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; liens-app/1.0)" },
-    });
-    if (!res.ok) return null;
-    const ct = res.headers.get("content-type") ?? "";
-    if (!ct.startsWith("image/")) return null;
-    return res;
-  } catch {
-    return null;
-  }
+  const res = await safeFetch(url, {
+    signal: withTimeout(TIMEOUT_MS).signal,
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; liens-app/1.0)" },
+  });
+  if (!res || !res.ok) return null;
+  const ct = res.headers.get("content-type") ?? "";
+  if (!ct.startsWith("image/")) return null;
+  return res;
 }
 
 async function findInHtml(origin: string): Promise<string | null> {
-  try {
-    const res = await fetch(origin, {
-      signal: withTimeout(TIMEOUT_MS).signal,
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; liens-app/1.0)" },
-    });
-    if (!res.ok) return null;
+  const res = await safeFetch(origin, {
+    signal: withTimeout(TIMEOUT_MS).signal,
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; liens-app/1.0)" },
+  });
+  if (!res || !res.ok) return null;
 
-    // Read only the first 8 KB to find <head>
-    const reader = res.body?.getReader();
-    if (!reader) return null;
-    let html = "";
+  // Read only the first 8 KB to find <head>
+  const reader = res.body?.getReader();
+  if (!reader) return null;
+  let html = "";
+  try {
     while (html.length < 8192) {
       const { value, done } = await reader.read();
       if (done) break;
       html += new TextDecoder().decode(value);
     }
-    reader.cancel();
-
-    const match =
-      html.match(/<link[^>]+rel=["'][^"']*icon[^"']*["'][^>]+href=["']([^"']+)["']/i) ??
-      html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["'][^"']*icon[^"']*["']/i);
-
-    if (!match?.[1]) return null;
-    const href = match[1];
-    if (href.startsWith("http")) return href;
-    if (href.startsWith("//")) return `https:${href}`;
-    if (href.startsWith("/")) return `${origin}${href}`;
-    return `${origin}/${href}`;
-  } catch {
-    return null;
+  } finally {
+    reader.cancel().catch(() => {});
   }
+
+  const match =
+    html.match(/<link[^>]+rel=["'][^"']*icon[^"']*["'][^>]+href=["']([^"']+)["']/i) ??
+    html.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["'][^"']*icon[^"']*["']/i);
+
+  if (!match?.[1]) return null;
+  const href = match[1];
+  if (href.startsWith("http")) return href;
+  if (href.startsWith("//")) return `https:${href}`;
+  if (href.startsWith("/")) return `${origin}${href}`;
+  return `${origin}/${href}`;
 }
 
 async function resolveFaviconUrl(origin: string): Promise<string | null> {
@@ -73,7 +71,7 @@ async function resolveFaviconUrl(origin: string): Promise<string | null> {
   // 2. Only if that fails: parse HTML to find <link rel="icon">
   const htmlHref = await findInHtml(origin);
   if (htmlHref) {
-    // Verify the discovered URL actually returns an image
+    // Verify the discovered URL actually returns an image (and is safe)
     const htmlRes = await fetchImage(htmlHref);
     if (htmlRes) {
       cache.set(origin, htmlHref);
@@ -86,6 +84,11 @@ async function resolveFaviconUrl(origin: string): Promise<string | null> {
 }
 
 export async function GET(req: Request) {
+  // 60 favicon proxy requests per /24 IP per minute
+  const ipKey = clientIpKey(await nextHeaders());
+  const rl = rateLimit(`favicon:${ipKey}`, 60, 60_000);
+  if (!rl.allowed) return new NextResponse(null, { status: 429 });
+
   const { searchParams } = new URL(req.url);
   const url = searchParams.get("url");
 
@@ -94,31 +97,29 @@ export async function GET(req: Request) {
   let origin: string;
   try {
     const parsed = new URL(url);
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      return new NextResponse(null, { status: 400 });
-    }
     origin = parsed.origin;
   } catch {
+    return new NextResponse(null, { status: 400 });
+  }
+
+  // Validate the origin resolves to a public IP (SSRF protection)
+  if (!(await isUrlSafe(origin))) {
     return new NextResponse(null, { status: 400 });
   }
 
   const faviconUrl = await resolveFaviconUrl(origin);
   if (!faviconUrl) return new NextResponse(null, { status: 404 });
 
-  try {
-    const res = await fetchImage(faviconUrl);
-    if (!res) return new NextResponse(null, { status: 404 });
+  const res = await fetchImage(faviconUrl);
+  if (!res) return new NextResponse(null, { status: 404 });
 
-    const buffer = await res.arrayBuffer();
-    if (buffer.byteLength === 0) return new NextResponse(null, { status: 404 });
+  const buffer = await res.arrayBuffer();
+  if (buffer.byteLength === 0) return new NextResponse(null, { status: 404 });
 
-    return new NextResponse(buffer, {
-      headers: {
-        "Content-Type": res.headers.get("content-type") ?? "image/x-icon",
-        "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-      },
-    });
-  } catch {
-    return new NextResponse(null, { status: 404 });
-  }
+  return new NextResponse(buffer, {
+    headers: {
+      "Content-Type": res.headers.get("content-type") ?? "image/x-icon",
+      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+    },
+  });
 }
