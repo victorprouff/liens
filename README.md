@@ -15,6 +15,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
 - **Analytics**: click count per link
+- **Custom 404 page**: branded error page with a joke and a redirect button (dashboard or home depending on auth state)
 - **Self-hostable**: one-command deployment with Docker Compose
 - **Privacy-first**: no trackers, no Google Fonts, OpenStreetMap for maps
 
@@ -144,8 +145,11 @@ Demo account: `demo@liens.app` / `demo1234`
 With `MULTI_TENANT=true`:
 - Open registration for everyone
 - Public pages at `username.liens.app`
-- Wildcard DNS `*.liens.app → server` required
+- Wildcard DNS `*.liens.app → server` required (in addition to `@` and `www` A records)
 - `NEXT_PUBLIC_APP_URL` must point to the root domain
+- Profile URLs in the dashboard, sitemap and OpenGraph metadata automatically use the subdomain format
+
+> **Note for `.app` domains:** if DNSSEC is enabled on your registrar without DS records published to the registry, all DNS queries will return `SERVFAIL`. Disable DNSSEC or configure it properly before pointing your domain to the server.
 
 With `MULTI_TENANT=false` (self-hosted):
 - Only the first account can be created (instance owner)

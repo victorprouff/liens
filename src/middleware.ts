@@ -48,6 +48,16 @@ export function middleware(req: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
+  // ── Redirect path-based profile URLs to subdomains (SaaS only) ───────────
+  // liens.app/username → username.liens.app
+  if (isMultiTenant && hostname === appHostname && /^\/[a-z0-9_-]+$/.test(pathname)) {
+    const username = pathname.slice(1);
+    const url = req.nextUrl.clone();
+    url.hostname = `${username}.${appHostname}`;
+    url.pathname = "/";
+    return NextResponse.redirect(url, 301);
+  }
+
   // ── Standard path-based routing ───────────────────────────────────────────
   const isPublic =
     pathname === "/" ||
