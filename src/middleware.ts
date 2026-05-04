@@ -41,7 +41,8 @@ export function middleware(req: NextRequest) {
     isMultiTenant &&
     hostname !== appHostname &&
     hostname !== `www.${appHostname}` &&
-    hostname.endsWith(`.${appHostname}`)
+    hostname.endsWith(`.${appHostname}`) &&
+    !pathname.startsWith("/api/")
   ) {
     const username = hostname.slice(0, -(appHostname.length + 1));
     const url = req.nextUrl.clone();

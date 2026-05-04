@@ -55,14 +55,24 @@ export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
         {/* Header */}
         <div className="text-center space-y-3">
           {user.avatarUrl && (
-            <Image
-              src={user.avatarUrl}
-              alt={user.displayName ?? user.username}
-              width={user.avatarSize}
-              height={user.avatarSize}
-              style={{ width: user.avatarSize, height: user.avatarSize }}
-              className="rounded-full mx-auto object-cover"
-            />
+            user.avatarUrl.endsWith(".svg") ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={user.avatarUrl}
+                alt={user.displayName ?? user.username}
+                style={{ width: user.avatarSize, height: user.avatarSize }}
+                className="rounded-full mx-auto object-cover"
+              />
+            ) : (
+              <Image
+                src={user.avatarUrl}
+                alt={user.displayName ?? user.username}
+                width={user.avatarSize}
+                height={user.avatarSize}
+                style={{ width: user.avatarSize, height: user.avatarSize }}
+                className="rounded-full mx-auto object-cover"
+              />
+            )
           )}
           <h1 className={`text-2xl font-bold ${theme.text}`}>
             {user.displayName ?? user.username}
