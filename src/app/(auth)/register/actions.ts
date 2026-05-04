@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { sendMail, adminEmail } from "@/lib/mailer";
+import { DEFAULT_HOURS } from "@/lib/hours";
 
 export type RegisterState = { error: string } | { success: true } | null;
 
@@ -50,9 +51,11 @@ export async function registerAction(
 
   await db.link.createMany({
     data: [
-      { userId: user.id, type: "link", title: "Mon site web",  url: "",                                   position: 0, isExample: true, enabled: true },
-      { userId: user.id, type: "link", title: "Instagram",     url: "https://instagram.com/username",     position: 1, isExample: true, enabled: true },
-      { userId: user.id, type: "link", title: "Me contacter",  url: "",                                   position: 2, isExample: true, enabled: true },
+      { userId: user.id, type: "link",    title: "Mon site web",   url: "",                               position: 0, isExample: true, enabled: true },
+      { userId: user.id, type: "link",    title: "Instagram",      url: "https://instagram.com/username", position: 1, isExample: true, enabled: true },
+      { userId: user.id, type: "link",    title: "Me contacter",   url: "",                               position: 2, isExample: true, enabled: true },
+      { userId: user.id, type: "hours",   title: "Nos horaires",   url: null,                             position: 3, isExample: true, enabled: true, metadata: { hours: DEFAULT_HOURS } },
+      { userId: user.id, type: "address", title: "Notre adresse",  url: null,                             position: 4, isExample: true, enabled: true, metadata: { address: { line1: "12 rue de la Paix", line2: "", postalCode: "75001", city: "Paris", country: "France", phone: "" } } },
     ],
   });
 
