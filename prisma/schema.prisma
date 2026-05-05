@@ -63,7 +63,13 @@ model User {
   bio          String?  @db.Text
   avatarUrl    String?
   avatarSize   Int      @default(128)
-  theme        String   @default("sunset")
+  theme                 String   @default("sunset")
+  customBgColor         String?
+  customBgImage         String?
+  customTextColor       String?
+  customButtonColor     String?
+  customButtonTextColor String?
+  customCss             String?  @db.Text
   isActive     Boolean  @default(true)
   isAdmin      Boolean  @default(false)
   isPremium    Boolean  @default(false)

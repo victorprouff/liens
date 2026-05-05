@@ -1,6 +1,8 @@
 "use client";
 
-import type { Theme } from "@/lib/themes";
+import type React from "react";
+import type { Theme, CustomThemeData } from "@/lib/themes";
+import { buildCustomThemeVars } from "@/lib/themes";
 import { MarkdownBio } from "./MarkdownBio";
 import { VideoBlock } from "./VideoBlock";
 import { AudioBlock } from "./AudioBlock";
@@ -41,16 +43,20 @@ interface Props {
   theme: Theme;
   isPremium: boolean;
   appUrl: string;
+  customTheme?: CustomThemeData;
 }
 
-export function ProfilePage({ user, theme, isPremium, appUrl }: Props) {
+export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Props) {
   function handleClick(linkId: string, url: string) {
     fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <main className={`min-h-screen ${theme.bg} py-16 px-4`}>
+    <main
+      className={`min-h-screen ${theme.bg} py-16 px-4`}
+      style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
+    >
       <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
         <div className="text-center space-y-3">

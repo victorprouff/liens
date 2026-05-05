@@ -23,6 +23,12 @@ const schema = z.object({
   ]).optional(),
   avatarSize: z.number().int().min(40).max(256).optional(),
   theme: z.enum(Object.keys(THEMES) as [string, ...string[]]).optional(),
+  customBgColor: z.string().max(50).optional().nullable(),
+  customBgImage: z.union([z.string().url(), z.string().startsWith("/"), z.literal(""), z.null()]).optional(),
+  customTextColor: z.string().max(50).optional().nullable(),
+  customButtonColor: z.string().max(50).optional().nullable(),
+  customButtonTextColor: z.string().max(50).optional().nullable(),
+  customCss: z.string().max(10000).optional().nullable(),
 });
 
 export async function PATCH(req: Request) {
@@ -38,9 +44,14 @@ export async function PATCH(req: Request) {
 
   const { username, ...rest } = parsed.data;
 
-  if (rest.theme && PREMIUM_THEME_IDS.has(rest.theme as never)) {
+  const needsPremium =
+    (rest.theme && PREMIUM_THEME_IDS.has(rest.theme as never)) ||
+    rest.customBgColor || rest.customBgImage || rest.customTextColor ||
+    rest.customButtonColor || rest.customButtonTextColor || rest.customCss;
+
+  if (needsPremium) {
     const premium = await getPremiumStatus(session.user.id);
-    if (!premium) return NextResponse.json({ error: "Thème réservé aux comptes Premium." }, { status: 403 });
+    if (!premium) return NextResponse.json({ error: "Fonctionnalité réservée aux comptes Premium." }, { status: 403 });
   }
 
   if (username) {
@@ -56,7 +67,7 @@ export async function PATCH(req: Request) {
   const user = await db.user.update({
     where: { id: session.user.id },
     data: { ...(username ? { username } : {}), ...rest },
-    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true },
+    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true, customBgColor: true, customBgImage: true, customTextColor: true, customButtonColor: true, customButtonTextColor: true, customCss: true },
   });
 
   return NextResponse.json(user);

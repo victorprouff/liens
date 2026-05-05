@@ -12,7 +12,35 @@ export type ThemeId =
   | "rose"
   | "aurora"
   | "sable"
-  | "ecarlate";
+  | "ecarlate"
+  | "custom";
+
+export interface CustomThemeData {
+  bgColor?: string | null;
+  bgImage?: string | null;
+  textColor?: string | null;
+  buttonColor?: string | null;
+  buttonTextColor?: string | null;
+  css?: string | null;
+}
+
+export function buildCustomThemeCSS(data: CustomThemeData): string {
+  return data.css?.trim() ?? "";
+}
+
+export function buildCustomThemeVars(data: CustomThemeData): Record<string, string> {
+  return {
+    "--cc-text": data.textColor || "#111111",
+    "--cc-btn": data.buttonColor || "#111111",
+    "--cc-btn-text": data.buttonTextColor || "#ffffff",
+    backgroundColor: data.bgColor || "#ffffff",
+    ...(data.bgImage ? {
+      backgroundImage: `url('${data.bgImage.replace(/'/g, "\\'")}')`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    } : {}),
+  };
+}
 
 export interface Theme {
   id: ThemeId;
@@ -188,6 +216,18 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-red-700/40 hover:border-red-400",
     buttonText: "text-red-100",
     buttonHover: "hover:bg-red-900/30",
+  },
+  custom: {
+    id: "custom",
+    name: "Personnalisé",
+    premium: true,
+    bg: "",
+    card: "cc-card backdrop-blur",
+    text: "cc-text",
+    subtext: "cc-sub",
+    button: "cc-btn",
+    buttonText: "cc-btn-text",
+    buttonHover: "",
   },
 };
 

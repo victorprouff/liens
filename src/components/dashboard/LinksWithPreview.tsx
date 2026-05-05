@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { LinkList } from "./LinkList";
 import { ProfilePreview } from "./ProfilePreview";
-import { getTheme } from "@/lib/themes";
+import { getTheme, type CustomThemeData } from "@/lib/themes";
 import { useTranslations } from "next-intl";
 import type { Link } from "@prisma/client";
 import { dismissExampleLinksAction } from "@/app/dashboard/links/actions";
@@ -18,6 +18,12 @@ interface User {
   avatarUrl: string | null;
   avatarSize: number;
   theme: string;
+  customBgColor?: string | null;
+  customBgImage?: string | null;
+  customTextColor?: string | null;
+  customButtonColor?: string | null;
+  customButtonTextColor?: string | null;
+  customCss?: string | null;
 }
 
 interface Props {
@@ -82,6 +88,14 @@ export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExample
           theme={getTheme(user.theme)}
           links={previewLinks}
           appUrl={appUrl}
+          customTheme={user.theme === "custom" ? {
+            bgColor: user.customBgColor,
+            bgImage: user.customBgImage,
+            textColor: user.customTextColor,
+            buttonColor: user.customButtonColor,
+            buttonTextColor: user.customButtonTextColor,
+            css: user.customCss,
+          } as CustomThemeData : undefined}
         />
       </div>
     </div>

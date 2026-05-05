@@ -237,7 +237,22 @@
       "uploadError": "Upload error."
     },
     "theme": {
-      "title": "Theme"
+      "title": "Theme",
+      "custom": {
+        "sectionTitle": "Customization",
+        "bgColor": "Background color",
+        "bgImage": "Background image (URL)",
+        "bgImagePlaceholder": "https://example.com/bg.jpg",
+        "textColor": "Text color",
+        "buttonColor": "Button color",
+        "buttonTextColor": "Button text color",
+        "css": "Custom CSS",
+        "cssPlaceholder": "/* Your CSS here */\\n.cc-btn '{ border-radius: 0; }'",
+        "cssHint": "Injected on your public page. Use classes cc-bg, cc-text, cc-btn…",
+        "bgImageChoose": "Choose an image",
+        "bgImageUploading": "Uploading…",
+        "bgImageFormats": "JPG, PNG, WebP, GIF · max 5 MB"
+      }
     },
     "save": "Save",
     "saving": "Saving…",

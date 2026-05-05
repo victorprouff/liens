@@ -237,7 +237,22 @@
       "uploadError": "Upload-Fehler."
     },
     "theme": {
-      "title": "Theme"
+      "title": "Theme",
+      "custom": {
+        "sectionTitle": "Anpassung",
+        "bgColor": "Hintergrundfarbe",
+        "bgImage": "Hintergrundbild (URL)",
+        "bgImagePlaceholder": "https://example.com/bg.jpg",
+        "textColor": "Textfarbe",
+        "buttonColor": "Schaltflächenfarbe",
+        "buttonTextColor": "Schaltflächentextfarbe",
+        "css": "Benutzerdefiniertes CSS",
+        "cssPlaceholder": "/* Ihr CSS hier */\\n.cc-btn '{ border-radius: 0; }'",
+        "cssHint": "Wird auf Ihrer öffentlichen Seite eingefügt. Verwenden Sie die Klassen cc-bg, cc-text, cc-btn…",
+        "bgImageChoose": "Bild auswählen",
+        "bgImageUploading": "Hochladen…",
+        "bgImageFormats": "JPG, PNG, WebP, GIF · max 5 MB"
+      }
     },
     "save": "Speichern",
     "saving": "Speichern…",

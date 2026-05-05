@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
-import { getTheme } from "@/lib/themes";
+import { getTheme, buildCustomThemeCSS, type CustomThemeData } from "@/lib/themes";
+
 import { ProfilePage } from "@/components/profile/ProfilePage";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
 import { getTranslations } from "next-intl/server";
@@ -70,6 +71,12 @@ export default async function UserPage({ params }: Props) {
       avatarSize: true,
       theme: true,
       isPremium: true,
+      customBgColor: true,
+      customBgImage: true,
+      customTextColor: true,
+      customButtonColor: true,
+      customButtonTextColor: true,
+      customCss: true,
       links: {
         where: { enabled: true },
         orderBy: { position: "asc" },
@@ -106,5 +113,21 @@ export default async function UserPage({ params }: Props) {
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
 
-  return <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} />;
+  const customTheme: CustomThemeData | undefined = user.theme === "custom" ? {
+    bgColor: user.customBgColor,
+    bgImage: user.customBgImage,
+    textColor: user.customTextColor,
+    buttonColor: user.customButtonColor,
+    buttonTextColor: user.customButtonTextColor,
+    css: user.customCss,
+  } : undefined;
+
+  const userCss = customTheme ? buildCustomThemeCSS(customTheme) : "";
+
+  return (
+    <>
+      {userCss && <style dangerouslySetInnerHTML={{ __html: userCss }} />}
+      <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} customTheme={customTheme} />
+    </>
+  );
 }

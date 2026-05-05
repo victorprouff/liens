@@ -14,6 +14,17 @@
   --color-brand-900: #0c4a6e;
 }
 
+/* ── Custom theme — CSS variable mappings ─────────────────────────────────── */
+.cc-text { color: var(--cc-text, inherit) }
+.cc-sub  { color: var(--cc-text, inherit); opacity: 0.65 }
+.cc-card {
+  background-color: color-mix(in srgb, var(--cc-text, #888) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cc-text, #888) 20%, transparent)
+}
+.cc-btn { background-color: var(--cc-btn, #333); border: 1px solid color-mix(in srgb, var(--cc-btn, #333) 70%, #000) }
+.cc-btn:hover { filter: brightness(0.92) }
+.cc-btn-text { color: var(--cc-btn-text, #fff) }
+
 @layer utilities {
   .scrollbar-hide {
     -ms-overflow-style: none;

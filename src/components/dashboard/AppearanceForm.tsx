@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { THEMES, getTheme, type ThemeId, PREMIUM_THEME_IDS } from "@/lib/themes";
+import { THEMES, getTheme, buildCustomThemeCSS, type ThemeId, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { ProfilePreview } from "./ProfilePreview";
 import { useTranslations } from "next-intl";
 
@@ -24,6 +24,12 @@ interface Props {
     avatarUrl: string | null;
     avatarSize: number;
     theme: string;
+    customBgColor?: string | null;
+    customBgImage?: string | null;
+    customTextColor?: string | null;
+    customButtonColor?: string | null;
+    customButtonTextColor?: string | null;
+    customCss?: string | null;
   };
   links: Link[];
   appUrl: string;
@@ -50,6 +56,14 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl ?? "");
   const [avatarSize, setAvatarSize] = useState(user.avatarSize);
   const [theme, setTheme] = useState(user.theme);
+  const [customBgColor, setCustomBgColor] = useState(user.customBgColor ?? "");
+  const [customBgImage, setCustomBgImage] = useState(user.customBgImage ?? "");
+  const [uploadingBg, setUploadingBg] = useState(false);
+  const [uploadBgError, setUploadBgError] = useState("");
+  const [customTextColor, setCustomTextColor] = useState(user.customTextColor ?? "");
+  const [customButtonColor, setCustomButtonColor] = useState(user.customButtonColor ?? "");
+  const [customButtonTextColor, setCustomButtonTextColor] = useState(user.customButtonTextColor ?? "");
+  const [customCss, setCustomCss] = useState(user.customCss ?? "");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -70,7 +84,17 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
     const res = await fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme }),
+      body: JSON.stringify({
+        username, displayName, tagline, bio, avatarUrl, avatarSize, theme,
+        ...(theme === "custom" ? {
+          customBgColor: customBgColor || null,
+          customBgImage: customBgImage || null,
+          customTextColor: customTextColor || null,
+          customButtonColor: customButtonColor || null,
+          customButtonTextColor: customButtonTextColor || null,
+          customCss: customCss || null,
+        } : {}),
+      }),
     });
 
     setSaving(false);
@@ -84,6 +108,24 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
     setSaved(true);
     setTimeout(() => setSaved(false), 3000);
     if (usernameChanged) router.refresh();
+  }
+
+  async function handleBgUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadBgError("");
+    setUploadingBg(true);
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/upload/bg", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) {
+      setUploadBgError(data.error ?? t("profile.uploadError"));
+    } else {
+      setCustomBgImage(data.url);
+    }
+    setUploadingBg(false);
+    e.target.value = "";
   }
 
   async function handleAvatarUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -323,6 +365,89 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           )}
         </div>
 
+        {/* Custom theme panel */}
+        {theme === "custom" && isPremium && (
+          <div className={cardCls}>
+            <h2 className="font-semibold text-gray-900 dark:text-gray-100">{t("theme.custom.sectionTitle")}</h2>
+
+            <div className="grid grid-cols-2 gap-4">
+              {(
+                [
+                  { label: t("theme.custom.bgColor"), value: customBgColor, set: setCustomBgColor, default: "#ffffff" },
+                  { label: t("theme.custom.textColor"), value: customTextColor, set: setCustomTextColor, default: "#111111" },
+                  { label: t("theme.custom.buttonColor"), value: customButtonColor, set: setCustomButtonColor, default: "#111111" },
+                  { label: t("theme.custom.buttonTextColor"), value: customButtonTextColor, set: setCustomButtonTextColor, default: "#ffffff" },
+                ] as { label: string; value: string; set: (v: string) => void; default: string }[]
+              ).map(({ label, value, set, default: def }) => (
+                <div key={label}>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{label}</label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={value || def}
+                      onChange={(e) => set(e.target.value)}
+                      className="h-9 w-12 cursor-pointer rounded border border-gray-300 dark:border-gray-700 bg-transparent p-0.5 shrink-0"
+                    />
+                    <input
+                      type="text"
+                      value={value}
+                      onChange={(e) => set(e.target.value)}
+                      placeholder={def}
+                      maxLength={50}
+                      className={inputCls + " font-mono text-xs"}
+                    />
+                    {value && (
+                      <button type="button" onClick={() => set("")} className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 shrink-0 text-xs">✕</button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t("theme.custom.bgImage")}</label>
+              <div className="flex items-center gap-2">
+                <label className={`cursor-pointer shrink-0 rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${uploadingBg ? "opacity-50 pointer-events-none" : ""}`}>
+                  {uploadingBg ? t("theme.custom.bgImageUploading") : t("theme.custom.bgImageChoose")}
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    className="sr-only"
+                    onChange={handleBgUpload}
+                    disabled={uploadingBg}
+                  />
+                </label>
+                <input
+                  type="text"
+                  value={customBgImage}
+                  onChange={(e) => setCustomBgImage(e.target.value)}
+                  placeholder={t("theme.custom.bgImagePlaceholder")}
+                  className={inputCls}
+                />
+                {customBgImage && (
+                  <button type="button" onClick={() => setCustomBgImage("")} className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 shrink-0 text-xs">✕</button>
+                )}
+              </div>
+              {uploadBgError && <p className="mt-1 text-xs text-red-500">{uploadBgError}</p>}
+              <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("theme.custom.bgImageFormats")}</p>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t("theme.custom.css")}</label>
+              <textarea
+                value={customCss}
+                onChange={(e) => setCustomCss(e.target.value)}
+                maxLength={10000}
+                rows={6}
+                placeholder={t("theme.custom.cssPlaceholder")}
+                spellCheck={false}
+                className={inputCls + " resize-y font-mono text-xs"}
+              />
+              <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("theme.custom.cssHint")}</p>
+            </div>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={saving}
@@ -349,6 +474,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           links={links}
           appUrl={appUrl}
           isMultiTenant={isMultiTenant}
+          customTheme={theme === "custom" ? { bgColor: customBgColor || null, bgImage: customBgImage || null, textColor: customTextColor || null, buttonColor: customButtonColor || null, buttonTextColor: customButtonTextColor || null, css: customCss || null } : undefined}
         />
       </div>
     </div>

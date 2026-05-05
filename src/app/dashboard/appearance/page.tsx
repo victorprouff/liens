@@ -18,7 +18,7 @@ export default async function AppearancePage() {
   const [user, links, t, isPremium] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
-      select: { username: true, displayName: true, tagline: true, bio: true, avatarUrl: true, avatarSize: true, theme: true },
+      select: { username: true, displayName: true, tagline: true, bio: true, avatarUrl: true, avatarSize: true, theme: true, customBgColor: true, customBgImage: true, customTextColor: true, customButtonColor: true, customButtonTextColor: true, customCss: true },
     }),
     db.link.findMany({
       where: { userId: session.user.id, enabled: true },

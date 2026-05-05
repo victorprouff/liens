@@ -13,7 +13,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/register", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/favicon", "/images"];
+const PUBLIC_PATHS = ["/login", "/register", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/file/bg", "/api/favicon", "/images"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 export function proxy(req: NextRequest) {

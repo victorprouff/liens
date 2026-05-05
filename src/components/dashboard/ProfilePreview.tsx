@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { Theme } from "@/lib/themes";
+import type React from "react";
+import type { Theme, CustomThemeData } from "@/lib/themes";
+import { buildCustomThemeVars } from "@/lib/themes";
 import { MarkdownBio } from "@/components/profile/MarkdownBio";
 import { getVideoInfo } from "@/lib/video";
 import { getFaviconUrl } from "@/lib/favicon";
@@ -33,6 +35,7 @@ interface Props {
   links: Link[];
   appUrl: string;
   isMultiTenant?: boolean;
+  customTheme?: CustomThemeData;
 }
 
 function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
@@ -43,14 +46,17 @@ function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolea
   return `${appUrl}/${username}`;
 }
 
-export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme, links, appUrl, isMultiTenant = false }: Props) {
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme, links, appUrl, isMultiTenant = false, customTheme }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
   const screen = (
     <div
       className={`h-full overflow-y-auto overscroll-contain ${theme.bg}`}
-      style={{ scrollbarWidth: "none" }}
+      style={{
+        scrollbarWidth: "none",
+        ...(theme.id === "custom" && customTheme ? buildCustomThemeVars(customTheme) : {}),
+      } as React.CSSProperties}
     >
       <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
         <div className="text-center space-y-2">
