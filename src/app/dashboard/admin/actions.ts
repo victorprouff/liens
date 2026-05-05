@@ -4,12 +4,23 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { sendMail, adminEmail } from "@/lib/mailer";
+import { PREMIUM_THEME_IDS } from "@/lib/themes";
 
 export async function togglePremium(userId: string) {
   await requireAdmin();
-  const user = await db.user.findUnique({ where: { id: userId }, select: { isPremium: true } });
+  const user = await db.user.findUnique({ where: { id: userId }, select: { isPremium: true, theme: true } });
   if (!user) return;
-  await db.user.update({ where: { id: userId }, data: { isPremium: !user.isPremium } });
+
+  const newIsPremium = !user.isPremium;
+  const shouldResetTheme = !newIsPremium && PREMIUM_THEME_IDS.has(user.theme);
+
+  await db.user.update({
+    where: { id: userId },
+    data: {
+      isPremium: newIsPremium,
+      ...(shouldResetTheme && { theme: "default" }),
+    },
+  });
   revalidatePath("/dashboard/admin");
 }
 
