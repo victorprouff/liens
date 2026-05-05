@@ -192,18 +192,51 @@ The first admin account must be set manually (Prisma Studio or seed):
 npm run db:studio   # set isAdmin = true on your account
 ```
 
-## Roadmap
+## Business model
 
-**V2**
-- Custom domain with automatic SSL certificate
-- Enhanced analytics (referrer, device, time series)
-- Advanced themes and colour customisation
-- Scheduled links (active / inactive based on dates)
-- Remove liens.app branding
+liens.app uses an **open-core SaaS model**:
 
-**V3**
-- Built-in email collection
-- Static generation of public pages
+- **Self-hosted**: all features, including all premium features, forever free.
+- **SaaS (liens.app)**: free tier with core features; premium subscription unlocks advanced features.
+
+The premium plan funds the project. Self-hosters get everything as a thank-you for running their own infrastructure.
+
+## Premium features
+
+### Already implemented
+- [x] `isPremium` flag on User model, togglable from admin panel
+- [x] "Made with liens.app" branding hidden on public pages for premium users
+
+### Infrastructure (required before feature rollout)
+- [ ] Feature-flag helper (`isPremiumUser()`) to gate features in Server Actions and API routes
+- [ ] Upgrade CTA in the dashboard for free users (banner / locked UI hints)
+- [ ] Payment integration (Stripe) — checkout, webhooks, subscription management
+- [ ] Pricing page
+
+### Phase 1 — Personalisation
+- [ ] **Additional premium themes** — new exclusive themes (existing 9 themes stay free)
+- [ ] **Custom colours** — accent colour and background colour pickers
+- [ ] **Custom CSS** — free-form CSS injection for full control
+- [ ] **Background image** — upload an image as page background
+
+### Phase 2 — Content & blocks
+- [ ] **File link block** — attach a PDF or image (menus for restaurants, price lists, …)
+- [ ] **Event block** — list events (concerts, shows) with date, venue, description and ticket link
+- [ ] **Scheduled links** — set a start and/or end date for any link (promotions, launches, …)
+
+### Phase 3 — Growth & analytics
+- [ ] **Advanced analytics** — referrer, device breakdown, geo, click time series
+- [ ] **Remove branding** — no "Made with liens.app" footer (already gated, UI toggle needed)
+- [ ] **Custom domain** — use `links.yourdomain.com` instead of `liens.app/username`
+
+### Phase 4 — Future
+- [ ] Built-in email collection
+- [ ] Static generation of public pages
+
+## Roadmap (free / self-hosted)
+
+- [ ] Static generation of public pages (performance)
+- [ ] More block types (based on community feedback)
 
 ## Licence
 
