@@ -2,8 +2,9 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { THEMES } from "@/lib/themes";
+import { THEMES, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
+import { getPremiumStatus } from "@/lib/premium";
 
 const schema = z.object({
   username: z
@@ -36,6 +37,11 @@ export async function PATCH(req: Request) {
   }
 
   const { username, ...rest } = parsed.data;
+
+  if (rest.theme && PREMIUM_THEME_IDS.has(rest.theme as never)) {
+    const premium = await getPremiumStatus(session.user.id);
+    if (!premium) return NextResponse.json({ error: "Thème réservé aux comptes Premium." }, { status: 403 });
+  }
 
   if (username) {
     if (RESERVED_USERNAMES.has(username)) {

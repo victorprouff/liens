@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { AppearanceForm } from "@/components/dashboard/AppearanceForm";
+import { getPremiumStatus } from "@/lib/premium";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -14,7 +15,7 @@ export default async function AppearancePage() {
   const session = await auth();
   if (!session) redirect("/login");
 
-  const [user, links, t] = await Promise.all([
+  const [user, links, t, isPremium] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
       select: { username: true, displayName: true, tagline: true, bio: true, avatarUrl: true, avatarSize: true, theme: true },
@@ -25,6 +26,7 @@ export default async function AppearancePage() {
       select: { id: true, type: true, title: true, url: true, showPreview: true },
     }),
     getTranslations("appearance"),
+    getPremiumStatus(session.user.id),
   ]);
 
   if (!user) redirect("/login");
@@ -36,7 +38,7 @@ export default async function AppearancePage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("pageTitle")}</h1>
-      <AppearanceForm user={user} links={links} appUrl={appUrl} bioMaxLength={bioMaxLength} isMultiTenant={isMultiTenant} />
+      <AppearanceForm user={user} links={links} appUrl={appUrl} bioMaxLength={bioMaxLength} isMultiTenant={isMultiTenant} isPremium={isPremium} />
     </div>
   );
 }

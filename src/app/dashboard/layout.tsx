@@ -5,9 +5,12 @@ import Link from "next/link";
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
+import { PremiumBanner } from "@/components/dashboard/PremiumBanner";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import { getProfileUrl } from "@/lib/utils";
+
+const isMultiTenant = process.env.MULTI_TENANT === "true";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
@@ -19,12 +22,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const [user, t] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
-      select: { username: true, isAdmin: true },
+      select: { username: true, isAdmin: true, isPremium: true },
     }),
     getTranslations("nav"),
   ]);
 
   if (!user) redirect("/login");
+
+  const showPremiumBanner = isMultiTenant && !user.isPremium;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
@@ -57,6 +62,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </nav>
         </div>
       </header>
+      {showPremiumBanner && <PremiumBanner />}
       <main className="max-w-6xl mx-auto px-4 py-8">{children}</main>
     </div>
   );

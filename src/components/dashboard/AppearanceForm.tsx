@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { THEMES, getTheme, type ThemeId } from "@/lib/themes";
+import { THEMES, getTheme, type ThemeId, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { ProfilePreview } from "./ProfilePreview";
 import { useTranslations } from "next-intl";
 
@@ -29,6 +29,7 @@ interface Props {
   appUrl: string;
   bioMaxLength: number;
   isMultiTenant?: boolean;
+  isPremium?: boolean;
 }
 
 function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
@@ -39,7 +40,7 @@ function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolea
   return `${appUrl}/${username}`;
 }
 
-export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenant = false }: Props) {
+export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenant = false, isPremium = false }: Props) {
   const t = useTranslations("appearance");
   const router = useRouter();
   const [username, setUsername] = useState(user.username);
@@ -288,21 +289,38 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
         <div className={cardCls}>
           <h2 className="font-semibold text-gray-900 dark:text-gray-100">{t("theme.title")}</h2>
           <div className="grid grid-cols-3 gap-3">
-            {Object.values(THEMES).map((th) => (
-              <button
-                key={th.id}
-                type="button"
-                onClick={() => setTheme(th.id)}
-                className={`rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
-                  theme === th.id
-                    ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100"
-                    : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500"
-                }`}
-              >
-                {th.name}
-              </button>
-            ))}
+            {Object.values(THEMES).map((th) => {
+              const isLocked = th.premium && !isPremium;
+              return (
+                <button
+                  key={th.id}
+                  type="button"
+                  onClick={() => !isLocked && setTheme(th.id)}
+                  title={isLocked ? "Thème Premium — passez à Premium pour le débloquer" : undefined}
+                  className={`relative rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
+                    theme === th.id
+                      ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100"
+                      : isLocked
+                        ? "border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-600 cursor-not-allowed opacity-60"
+                        : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500"
+                  }`}
+                >
+                  {th.name}
+                  {isLocked && (
+                    <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center w-4 h-4 rounded-full bg-amber-400 text-amber-900 text-[9px] leading-none">
+                      ★
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
+          {!isPremium && PREMIUM_THEME_IDS.size > 0 && (
+            <p className="text-xs text-gray-400 dark:text-gray-600">
+              Les thèmes <span className="inline-flex items-center gap-0.5"><span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-400 text-amber-900 text-[8px]">★</span> Premium</span> sont réservés aux abonnés.{" "}
+              <a href="/premium" className="underline hover:text-amber-500 transition-colors">Passer à Premium</a>
+            </p>
+          )}
         </div>
 
         <button

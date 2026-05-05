@@ -7,7 +7,12 @@ export type ThemeId =
   | "minimal"
   | "chocolate"
   | "chocolatenoir"
-  | "chocolatlait";
+  | "chocolatlait"
+  | "nuit"
+  | "rose"
+  | "aurora"
+  | "sable"
+  | "ecarlate";
 
 export interface Theme {
   id: ThemeId;
@@ -19,6 +24,7 @@ export interface Theme {
   button: string;
   buttonText: string;
   buttonHover: string;
+  premium?: boolean;
 }
 
 export const THEMES: Record<ThemeId, Theme> = {
@@ -121,7 +127,75 @@ export const THEMES: Record<ThemeId, Theme> = {
     buttonText: "text-zinc-900 hover:text-white",
     buttonHover: "",
   },
+
+  // ── Premium themes ────────────────────────────────────────────────────
+  nuit: {
+    id: "nuit",
+    name: "Nuit",
+    premium: true,
+    bg: "bg-gradient-to-br from-violet-950 to-indigo-950",
+    card: "bg-white/5 backdrop-blur border border-violet-800/30",
+    text: "text-violet-50",
+    subtext: "text-violet-300",
+    button: "bg-white/10 border border-violet-700/40 hover:border-violet-400",
+    buttonText: "text-violet-100",
+    buttonHover: "hover:bg-violet-900/30",
+  },
+  rose: {
+    id: "rose",
+    name: "Rose",
+    premium: true,
+    bg: "bg-gradient-to-br from-rose-50 to-pink-100",
+    card: "bg-white/80 backdrop-blur border border-rose-200",
+    text: "text-rose-950",
+    subtext: "text-rose-600",
+    button: "bg-white/70 border border-rose-200 hover:border-rose-400",
+    buttonText: "text-rose-900",
+    buttonHover: "hover:bg-rose-50",
+  },
+  aurora: {
+    id: "aurora",
+    name: "Aurora",
+    premium: true,
+    bg: "bg-gradient-to-br from-teal-900 via-emerald-900 to-purple-950",
+    card: "bg-white/5 backdrop-blur border border-teal-600/20",
+    text: "text-teal-50",
+    subtext: "text-teal-300",
+    button: "bg-white/10 border border-teal-600/30 hover:border-teal-400",
+    buttonText: "text-teal-100",
+    buttonHover: "hover:bg-teal-900/30",
+  },
+  sable: {
+    id: "sable",
+    name: "Sable",
+    premium: true,
+    bg: "bg-gradient-to-br from-amber-100 to-yellow-50",
+    card: "bg-white/80 backdrop-blur border border-amber-200",
+    text: "text-amber-950",
+    subtext: "text-amber-700",
+    button: "bg-white/70 border border-amber-300 hover:border-amber-500",
+    buttonText: "text-amber-900",
+    buttonHover: "hover:bg-amber-50",
+  },
+  ecarlate: {
+    id: "ecarlate",
+    name: "Écarlate",
+    premium: true,
+    bg: "bg-gradient-to-br from-red-950 to-rose-900",
+    card: "bg-white/5 backdrop-blur border border-red-800/30",
+    text: "text-red-50",
+    subtext: "text-red-300",
+    button: "bg-white/10 border border-red-700/40 hover:border-red-400",
+    buttonText: "text-red-100",
+    buttonHover: "hover:bg-red-900/30",
+  },
 };
+
+export const PREMIUM_THEME_IDS = new Set(
+  Object.values(THEMES)
+    .filter((t) => t.premium)
+    .map((t) => t.id)
+);
 
 export function getTheme(id: string): Theme {
   return THEMES[id as ThemeId] ?? THEMES.default;
