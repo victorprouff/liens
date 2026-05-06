@@ -5,6 +5,7 @@ import path from "path";
 import { db } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import sharp from "sharp";
+import { revalidatePath } from "next/cache";
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 const MAX_INPUT_MB = 10;
@@ -62,8 +63,10 @@ export async function POST(req: Request) {
 
   await writeFile(path.join(avatarsDir, filename), buffer);
 
-  const url = `/api/file/avatars/${filename}`;
+  const url = `/api/file/avatars/${filename}?t=${Date.now()}`;
   await db.user.update({ where: { id: session.user.id }, data: { avatarUrl: url } });
+
+  revalidatePath("/dashboard", "layout");
 
   return NextResponse.json({ url });
 }

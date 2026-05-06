@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { THEMES, getTheme, buildCustomThemeCSS, type ThemeId, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { ProfilePreview } from "./ProfilePreview";
@@ -86,7 +85,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        username, displayName, tagline, bio, avatarUrl, avatarSize, theme,
+        username, displayName, tagline, bio, avatarUrl: avatarUrl || null, avatarSize, theme,
         ...(theme === "custom" ? {
           customBgColor: customBgColor || null,
           customBgImage: customBgImage || null,
@@ -245,18 +244,6 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("profile.avatar")}</p>
 
             <div className="flex items-center gap-2">
-              <div className="relative w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700">
-                {avatarUrl ? (
-                  <Image src={avatarUrl} alt="Avatar" fill className="object-cover" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-300 dark:text-gray-700">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                    </svg>
-                  </div>
-                )}
-              </div>
-
               <label className={`cursor-pointer shrink-0 rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
                 {uploading ? t("profile.uploading") : avatarUrl ? t("profile.avatarEdit") : t("profile.chooseImage")}
                 <input
@@ -417,10 +404,6 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t("theme.custom.bgImage")}</label>
               <div className="flex items-center gap-2">
-                {customBgImage && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={customBgImage} alt="" className="w-14 h-10 rounded-lg object-cover shrink-0 border border-gray-200 dark:border-gray-700" />
-                )}
                 <label className={`cursor-pointer shrink-0 rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${uploadingBg ? "opacity-50 pointer-events-none" : ""}`}>
                   {uploadingBg ? t("theme.custom.bgImageUploading") : customBgImage ? t("theme.custom.bgImageChange") : t("theme.custom.bgImageChoose")}
                   <input
