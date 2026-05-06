@@ -59,7 +59,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
     >
       <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
-        <div className="text-center space-y-3">
+        <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
           {user.avatarUrl && (
             user.avatarUrl.endsWith(".svg") ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -105,7 +105,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
             ) : link.type === "socials" ? (
               <SocialsBlock key={link.id} metadata={link.metadata} theme={theme} />
             ) : link.type === "separator" ? (
-              <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} opacity-60`}>
+              <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />
                 {link.title && (
                   <span className="text-xs font-medium uppercase tracking-wider whitespace-nowrap">

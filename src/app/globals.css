@@ -15,11 +15,13 @@
 }
 
 /* ── Custom theme — CSS variable mappings ─────────────────────────────────── */
-.cc-text { color: var(--cc-text, inherit) }
-.cc-sub  { color: var(--cc-text, inherit); opacity: 0.65 }
+.cc-text { color: var(--cc-text, inherit); text-shadow: var(--cc-text-shadow, none) }
+.cc-sub  { color: var(--cc-text, inherit); opacity: 0.65; text-shadow: var(--cc-text-shadow, none) }
 .cc-card {
-  background-color: color-mix(in srgb, var(--cc-text, #888) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--cc-text, #888) 20%, transparent)
+  background-color: var(--cc-card-bg, rgba(255,255,255,0.82));
+  border: 1px solid var(--cc-card-border, rgba(255,255,255,0.55));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .cc-btn { background-color: var(--cc-btn, #333); border: 1px solid color-mix(in srgb, var(--cc-btn, #333) 70%, #000) }
 .cc-btn:hover { filter: brightness(0.92) }

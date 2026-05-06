@@ -59,7 +59,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
       } as React.CSSProperties}
     >
       <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
-        <div className="text-center space-y-2">
+        <div className={`text-center space-y-2 ${customTheme?.bgImage ? "cc-card rounded-2xl px-4 py-6" : ""}`}>
           {avatarUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -160,7 +160,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                   </div>
                 </div>
               ) : link.type === "separator" ? (
-                <div key={link.id} className={`flex items-center gap-2 py-0.5 ${theme.subtext} opacity-60`}>
+                <div key={link.id} className={`flex items-center gap-2 py-0.5 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                   <div className="flex-1 h-px bg-current opacity-40" />
                   {link.title && (
                     <span className="text-[10px] font-medium uppercase tracking-wider whitespace-nowrap">

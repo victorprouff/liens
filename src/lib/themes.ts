@@ -29,12 +29,16 @@ export function buildCustomThemeCSS(data: CustomThemeData): string {
 }
 
 export function buildCustomThemeVars(data: CustomThemeData): Record<string, string> {
+  const bgColor = data.bgColor || "#ffffff";
   return {
-    "--cc-text": data.textColor || "#111111",
+    "--cc-text": data.textColor || (data.bgImage ? "#ffffff" : "#111111"),
     "--cc-btn": data.buttonColor || "#111111",
     "--cc-btn-text": data.buttonTextColor || "#ffffff",
-    backgroundColor: data.bgColor || "#ffffff",
+    "--cc-card-bg": `color-mix(in srgb, ${bgColor} 82%, transparent)`,
+    "--cc-card-border": `color-mix(in srgb, ${bgColor} 55%, transparent)`,
+    backgroundColor: bgColor,
     ...(data.bgImage ? {
+      "--cc-text-shadow": "0 1px 4px rgba(0,0,0,0.65), 0 0 16px rgba(0,0,0,0.3)",
       backgroundImage: `url('${data.bgImage.replace(/'/g, "\\'")}')`,
       backgroundSize: "cover",
       backgroundPosition: "center",
@@ -222,7 +226,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     name: "Personnalisé",
     premium: true,
     bg: "",
-    card: "cc-card backdrop-blur",
+    card: "cc-card",
     text: "cc-text",
     subtext: "cc-sub",
     button: "cc-btn",
