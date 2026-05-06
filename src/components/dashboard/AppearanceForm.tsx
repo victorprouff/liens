@@ -114,6 +114,11 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadBgError("");
+    if (file.size > 15 * 1024 * 1024) {
+      setUploadBgError(t("theme.custom.bgImageTooLarge"));
+      e.target.value = "";
+      return;
+    }
     setUploadingBg(true);
     const form = new FormData();
     form.append("file", file);
@@ -132,6 +137,11 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadError("");
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadError(t("profile.fileTooLarge"));
+      e.target.value = "";
+      return;
+    }
     setUploading(true);
     const form = new FormData();
     form.append("file", file);

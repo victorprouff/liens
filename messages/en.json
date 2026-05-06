@@ -232,9 +232,10 @@
       "avatarSize": "Avatar size",
       "uploading": "Uploading…",
       "chooseImage": "Choose an image",
-      "imageFormats": "JPG, PNG, WebP, GIF, SVG · max 2 MB",
+      "imageFormats": "JPG, PNG, WebP, GIF, SVG · converted to WebP · max 10 MB",
       "orEnterUrl": "Or enter a URL",
-      "uploadError": "Upload error."
+      "uploadError": "Upload error.",
+      "fileTooLarge": "File too large (max 10 MB). Please choose a smaller image."
     },
     "theme": {
       "title": "Theme",
@@ -251,7 +252,8 @@
         "cssHint": "Injected on your public page. Use classes cc-bg, cc-text, cc-btn…",
         "bgImageChoose": "Choose an image",
         "bgImageUploading": "Uploading…",
-        "bgImageFormats": "JPG, PNG, WebP, GIF · max 5 MB"
+        "bgImageFormats": "JPG, PNG, WebP, GIF · converted to WebP · max 15 MB",
+        "bgImageTooLarge": "File too large (max 15 MB). Please choose a smaller image."
       }
     },
     "save": "Save",
