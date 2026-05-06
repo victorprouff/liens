@@ -160,6 +160,8 @@ With `MULTI_TENANT=false` (self-hosted):
 
 ## Themes
 
+### Free themes
+
 | Theme | Style |
 |-------|-------|
 | **Default** | Light gray background, white cards |
@@ -171,6 +173,17 @@ With `MULTI_TENANT=false` (self-hosted):
 | **Chocolat Noir** | Intense near-black with subtle warm accents |
 | **Chocolat au Lait** | Creamy beige gradient, translucent cards, warm tones |
 | **Minimal** | Clean zinc background, white cards, black/white button inversion |
+
+### Premium themes
+
+| Theme | Style |
+|-------|-------|
+| **Nuit** | Deep violet-to-indigo gradient, frosted-glass cards |
+| **Rose** | Soft rose-to-pink gradient, translucent cards |
+| **Aurora** | Teal-to-emerald-to-purple gradient, frosted-glass cards |
+| **Sable** | Warm amber-to-yellow gradient, translucent cards |
+| **Écarlate** | Deep red-to-rose gradient, frosted-glass cards |
+| **Custom** *(★)* | Full control — background colour, background image, text colour, button colour, custom CSS. When a background image is set, the header section (name, tagline, bio) is displayed in a frosted-glass card for readability. |
 
 ## Administration (self-hosted)
 
@@ -213,11 +226,11 @@ The premium plan funds the project. Self-hosters get everything as a thank-you f
 - [ ] Payment integration (Stripe) — checkout, webhooks, subscription management
 - [ ] Pricing page
 
-### Phase 1 — Personalisation
-- [ ] **Additional premium themes** — new exclusive themes (existing 9 themes stay free)
-- [ ] **Custom colours** — accent colour and background colour pickers
-- [ ] **Custom CSS** — free-form CSS injection for full control
-- [ ] **Background image** — upload an image as page background
+### Phase 1 — Personalisation ✅ Complete
+- [x] **Additional premium themes** — 5 exclusive themes (Nuit, Rose, Aurora, Sable, Écarlate)
+- [x] **Custom colours** — background colour, text colour, and button colour pickers
+- [x] **Custom CSS** — free-form CSS injection for full control
+- [x] **Background image** — URL-based background image with automatic frosted-glass header overlay
 
 ### Phase 2 — Content & blocks
 - [ ] **File link block** — attach a PDF or image (menus for restaurants, price lists, …)
