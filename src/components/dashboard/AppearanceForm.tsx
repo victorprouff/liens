@@ -60,6 +60,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
   const [customBgImage, setCustomBgImage] = useState(user.customBgImage ?? "");
   const [uploadingBg, setUploadingBg] = useState(false);
   const [uploadBgError, setUploadBgError] = useState("");
+  const [confirmRemoveBg, setConfirmRemoveBg] = useState(false);
   const [customTextColor, setCustomTextColor] = useState(user.customTextColor ?? "");
   const [customButtonColor, setCustomButtonColor] = useState(user.customButtonColor ?? "");
   const [customButtonTextColor, setCustomButtonTextColor] = useState(user.customButtonTextColor ?? "");
@@ -69,7 +70,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
-  const [editingAvatar, setEditingAvatar] = useState(false);
+  const [confirmRemoveAvatar, setConfirmRemoveAvatar] = useState(false);
 
   const [avatarUrlInput, setAvatarUrlInput] = useState(
     user.avatarUrl?.startsWith("/api/file/") ? "" : (user.avatarUrl ?? "")
@@ -152,7 +153,6 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
     } else {
       setAvatarUrl(data.url);
       setAvatarUrlInput("");
-      setEditingAvatar(false);
     }
     setUploading(false);
     e.target.value = "";
@@ -244,96 +244,96 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           <div>
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("profile.avatar")}</p>
 
-            <div className="flex items-center gap-4">
-              <div className="relative w-16 h-16 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700">
+            <div className="flex items-center gap-2">
+              <div className="relative w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700">
                 {avatarUrl ? (
-                  <Image
-                    src={avatarUrl}
-                    alt="Avatar"
-                    fill
-                    className="object-cover"
-                  />
+                  <Image src={avatarUrl} alt="Avatar" fill className="object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-gray-300 dark:text-gray-700">
-                    <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
                     </svg>
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => { setEditingAvatar(!editingAvatar); setUploadError(""); }}
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 underline underline-offset-2 transition-colors"
-                >
-                  {editingAvatar ? t("profile.avatarCancel") : avatarUrl ? t("profile.avatarEdit") : t("profile.avatarAdd")}
-                </button>
-                {avatarUrl && !editingAvatar && (
+              <label className={`cursor-pointer shrink-0 rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
+                {uploading ? t("profile.uploading") : avatarUrl ? t("profile.avatarEdit") : t("profile.chooseImage")}
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+                  className="sr-only"
+                  onChange={handleAvatarUpload}
+                  disabled={uploading}
+                />
+              </label>
+
+              {avatarUrl && (
+                confirmRemoveAvatar ? (
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => { setAvatarUrl(""); setAvatarUrlInput(""); setConfirmRemoveAvatar(false); }}
+                      className="text-sm text-red-500 hover:text-red-700 dark:hover:text-red-400 font-medium transition-colors"
+                    >
+                      {t("profile.avatarDeleteConfirm")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmRemoveAvatar(false)}
+                      className="text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                    >
+                      {t("profile.avatarDeleteCancel")}
+                    </button>
+                  </div>
+                ) : (
                   <button
                     type="button"
-                    onClick={() => { setAvatarUrl(""); setAvatarUrlInput(""); }}
-                    className="text-sm text-red-400 hover:text-red-600 underline underline-offset-2 transition-colors"
+                    onClick={() => setConfirmRemoveAvatar(true)}
+                    className="text-sm text-red-500 hover:text-red-700 dark:hover:text-red-400 transition-colors shrink-0"
                   >
                     {t("profile.avatarDelete")}
                   </button>
-                )}
-              </div>
-              <div className="flex items-center gap-2 justify-end mt-2">
-                {avatarSize !== 128 && (
-                  <button
-                    type="button"
-                    onClick={() => setAvatarSize(128)}
-                    className="text-xs text-gray-400 dark:text-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-                  >
-                    ↺
-                  </button>
-                )}
-                <input
-                  type="range"
-                  min={40}
-                  max={256}
-                  step={4}
-                  value={avatarSize}
-                  onChange={(e) => setAvatarSize(Number(e.target.value))}
-                  className="w-28 accent-gray-900 dark:accent-gray-100"
-                />
-                <span className="text-xs tabular-nums text-gray-400 dark:text-gray-600 w-10 text-right">{avatarSize}px</span>
-              </div>
+                )
+              )}
             </div>
 
-            {editingAvatar && (
-              <div className="mt-3 space-y-3 pl-20">
-                <div className="flex flex-col gap-1.5">
-                  <label className="cursor-pointer">
-                    <span className={`inline-block rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
-                      {uploading ? t("profile.uploading") : t("profile.chooseImage")}
-                    </span>
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
-                      className="sr-only"
-                      onChange={handleAvatarUpload}
-                      disabled={uploading}
-                    />
-                  </label>
-                  <p className="text-xs text-gray-400 dark:text-gray-600">{t("profile.imageFormats")}</p>
-                  {uploadError && <p className="text-xs text-red-500">{uploadError}</p>}
-                </div>
+            {uploadError && <p className="mt-1 text-xs text-red-500">{uploadError}</p>}
+            <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("profile.imageFormats")}</p>
 
-                <div>
-                  <label className="block text-xs text-gray-500 dark:text-gray-500 mb-1">{t("profile.orEnterUrl")}</label>
-                  <input
-                    type="url"
-                    value={avatarUrlInput}
-                    onChange={(e) => { setAvatarUrlInput(e.target.value); setAvatarUrl(e.target.value); }}
-                    placeholder="https://…"
-                    className={inputCls}
-                  />
-                </div>
-              </div>
-            )}
+            <div className="mt-3">
+              <label className="block text-xs text-gray-500 dark:text-gray-500 mb-1">{t("profile.orEnterUrl")}</label>
+              <input
+                type="url"
+                value={avatarUrlInput}
+                onChange={(e) => { setAvatarUrlInput(e.target.value); setAvatarUrl(e.target.value); }}
+                placeholder="https://…"
+                className={inputCls}
+              />
+            </div>
+
+            <div className="mt-3 flex items-center gap-2">
+              <span className="text-xs text-gray-500 dark:text-gray-500 shrink-0">{t("profile.avatarSize")}</span>
+              {avatarSize !== 128 && (
+                <button
+                  type="button"
+                  onClick={() => setAvatarSize(128)}
+                  className="text-xs text-gray-400 dark:text-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                >
+                  ↺
+                </button>
+              )}
+              <input
+                type="range"
+                min={40}
+                max={256}
+                step={4}
+                value={avatarSize}
+                onChange={(e) => setAvatarSize(Number(e.target.value))}
+                className="w-20 accent-gray-900 dark:accent-gray-100"
+              />
+              <span className="text-xs tabular-nums text-gray-400 dark:text-gray-600 w-10">{avatarSize}px</span>
+            </div>
           </div>
         </div>
 
@@ -417,8 +417,12 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t("theme.custom.bgImage")}</label>
               <div className="flex items-center gap-2">
+                {customBgImage && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={customBgImage} alt="" className="w-14 h-10 rounded-lg object-cover shrink-0 border border-gray-200 dark:border-gray-700" />
+                )}
                 <label className={`cursor-pointer shrink-0 rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors ${uploadingBg ? "opacity-50 pointer-events-none" : ""}`}>
-                  {uploadingBg ? t("theme.custom.bgImageUploading") : t("theme.custom.bgImageChoose")}
+                  {uploadingBg ? t("theme.custom.bgImageUploading") : customBgImage ? t("theme.custom.bgImageChange") : t("theme.custom.bgImageChoose")}
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/gif"
@@ -427,15 +431,33 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
                     disabled={uploadingBg}
                   />
                 </label>
-                <input
-                  type="text"
-                  value={customBgImage}
-                  onChange={(e) => setCustomBgImage(e.target.value)}
-                  placeholder={t("theme.custom.bgImagePlaceholder")}
-                  className={inputCls}
-                />
                 {customBgImage && (
-                  <button type="button" onClick={() => setCustomBgImage("")} className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 shrink-0 text-xs">✕</button>
+                  confirmRemoveBg ? (
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => { setCustomBgImage(""); setConfirmRemoveBg(false); }}
+                        className="text-sm text-red-500 hover:text-red-700 dark:hover:text-red-400 font-medium transition-colors"
+                      >
+                        {t("theme.custom.bgImageRemoveConfirm")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmRemoveBg(false)}
+                        className="text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                      >
+                        {t("theme.custom.bgImageRemoveCancel")}
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmRemoveBg(true)}
+                      className="text-sm text-red-500 hover:text-red-700 dark:hover:text-red-400 transition-colors shrink-0"
+                    >
+                      {t("theme.custom.bgImageRemove")}
+                    </button>
+                  )
                 )}
               </div>
               {uploadBgError && <p className="mt-1 text-xs text-red-500">{uploadBgError}</p>}
