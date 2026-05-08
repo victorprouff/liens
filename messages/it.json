@@ -114,6 +114,8 @@
     "addHours": "+ Orari",
     "addAddress": "+ Indirizzo",
     "addSocials": "+ Social",
+    "addMedia": "★ Menu / File",
+    "defaultMediaTitle": "Il nostro menu",
     "form": {
       "titlePlaceholder": "Titolo",
       "urlPlaceholder": "https://esempio.it",
@@ -208,6 +210,17 @@
     "save": "Salva",
     "cancel": "Annulla",
     "monochrome": "Bianco e nero"
+  },
+  "media": {
+    "defaultTitle": "Menu",
+    "titlePlaceholder": "Titolo (es. Il nostro menu)",
+    "noFile": "Nessun file caricato",
+    "imageLabel": "Immagine",
+    "uploadLabel": "Clicca per caricare",
+    "uploadHint": "Immagine (JPG, PNG, WebP) o PDF · max 10 / 15 MB",
+    "uploading": "Caricamento…",
+    "save": "Salva",
+    "cancel": "Annulla"
   },
   "appearance": {
     "pageTitle": "Aspetto",

@@ -11,6 +11,7 @@ const EXT_TO_MIME: Record<string, string> = {
   webp: "image/webp",
   gif: "image/gif",
   svg: "image/svg+xml",
+  pdf: "application/pdf",
 };
 
 export async function GET(
@@ -31,12 +32,17 @@ export async function GET(
     const ext = path.extname(filePath).slice(1).toLowerCase();
     const contentType = EXT_TO_MIME[ext] ?? "application/octet-stream";
 
+    const isPdf = contentType === "application/pdf";
     const headers: Record<string, string> = {
       "Content-Type": contentType,
       "Cache-Control": "public, max-age=31536000, immutable",
-      // Block scripts and same-origin embedding for served files
-      "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
       "X-Content-Type-Options": "nosniff",
+      ...(isPdf
+        ? { "Content-Disposition": "inline" }
+        : {
+            "Content-Security-Policy":
+              "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
+          }),
     };
 
     return new NextResponse(data, { headers });

@@ -9,6 +9,7 @@ import { AudioBlock } from "./AudioBlock";
 import { HoursBlock } from "./HoursBlock";
 import { AddressBlock } from "./AddressBlock";
 import { SocialsBlock } from "./SocialsBlock";
+import { MediaBlock } from "./MediaBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
@@ -61,7 +62,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
         {/* Header */}
         <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
           {user.avatarUrl && (
-            user.avatarUrl.endsWith(".svg") ? (
+            (user.avatarUrl.startsWith("/api/") || user.avatarUrl.endsWith(".svg")) ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={user.avatarUrl}
@@ -104,6 +105,14 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
               <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "socials" ? (
               <SocialsBlock key={link.id} metadata={link.metadata} theme={theme} />
+            ) : link.type === "media" ? (
+              <MediaBlock
+                key={link.id}
+                title={link.title}
+                metadata={link.metadata}
+                theme={theme}
+                onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
+              />
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />

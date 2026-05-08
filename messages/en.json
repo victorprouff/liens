@@ -114,6 +114,8 @@
     "addHours": "+ Hours",
     "addAddress": "+ Address",
     "addSocials": "+ Socials",
+    "addMedia": "★ Menu / File",
+    "defaultMediaTitle": "Our menu",
     "form": {
       "titlePlaceholder": "Title",
       "urlPlaceholder": "https://example.com",
@@ -208,6 +210,17 @@
     "save": "Save",
     "cancel": "Cancel",
     "monochrome": "Black & white"
+  },
+  "media": {
+    "defaultTitle": "Menu",
+    "titlePlaceholder": "Title (e.g. Our menu)",
+    "noFile": "No file uploaded",
+    "imageLabel": "Image",
+    "uploadLabel": "Click to upload",
+    "uploadHint": "Image (JPG, PNG, WebP) or PDF · max 10 / 15 MB",
+    "uploading": "Uploading…",
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "appearance": {
     "pageTitle": "Appearance",

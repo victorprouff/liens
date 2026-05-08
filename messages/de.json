@@ -114,6 +114,8 @@
     "addHours": "+ Öffnungszeiten",
     "addAddress": "+ Adresse",
     "addSocials": "+ Netzwerke",
+    "addMedia": "★ Menü / Datei",
+    "defaultMediaTitle": "Unsere Speisekarte",
     "form": {
       "titlePlaceholder": "Titel",
       "urlPlaceholder": "https://beispiel.de",
@@ -208,6 +210,17 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "monochrome": "Schwarzweiß"
+  },
+  "media": {
+    "defaultTitle": "Menü",
+    "titlePlaceholder": "Titel (z. B. Unsere Speisekarte)",
+    "noFile": "Keine Datei hochgeladen",
+    "imageLabel": "Bild",
+    "uploadLabel": "Zum Hochladen klicken",
+    "uploadHint": "Bild (JPG, PNG, WebP) oder PDF · max. 10 / 15 MB",
+    "uploading": "Hochladen…",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
   },
   "appearance": {
     "pageTitle": "Aussehen",

@@ -27,6 +27,10 @@ const createSchema = z.discriminatedUnion("type", [
     type: z.literal("socials"),
     title: z.string().max(100).default(""),
   }),
+  z.object({
+    type: z.literal("media"),
+    title: z.string().min(1).max(100),
+  }),
 ]);
 
 export async function GET() {
@@ -68,6 +72,7 @@ export async function POST(req: Request) {
         data.type === "hours" ? ({ hours: DEFAULT_HOURS } as object)
         : data.type === "address" ? ({ address: DEFAULT_ADDRESS } as object)
         : data.type === "socials" ? ({ socials: {} } as object)
+        : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,
       position: (maxPosition._max.position ?? -1) + 1,
     },

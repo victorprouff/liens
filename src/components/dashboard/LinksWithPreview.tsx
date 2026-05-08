@@ -31,9 +31,10 @@ interface Props {
   user: User;
   appUrl: string;
   initialHasExampleLinks: boolean;
+  isPremium: boolean;
 }
 
-export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExampleLinks }: Props) {
+export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExampleLinks, isPremium }: Props) {
   const t = useTranslations("links");
   const [hasExampleLinks, setHasExampleLinks] = useState(initialHasExampleLinks);
   const [previewLinks, setPreviewLinks] = useState(
@@ -73,6 +74,7 @@ export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExample
         <LinkList
           initialLinks={initialLinks}
           userId={user.username}
+          isPremium={isPremium}
           onLinksChange={handleLinksChange}
         />
       </div>
