@@ -10,7 +10,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Account settings**: change email, change/set password, export data (JSON), import data, delete account (GDPR right to erasure + portability)
 - **Feedback system**: users submit bug reports and feature requests with threaded conversation — admin replies from the interface, emails sent both ways
 - **Onboarding**: 3 example links created on registration (dismissible banner, auto-cleared when edited)
-- **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
+- **Dashboard**: 7 block types, drag & drop, live mobile/desktop preview
 - **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG, auto-compressed to WebP ≤512px, or URL), 9 visual themes (default: Sunset)
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
@@ -43,6 +43,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 | **Social networks** | Icon row — 16 platforms, colour or black & white mode |
 | **Video preview** | YouTube / Vimeo — 3 modes: disabled · 48×48 thumbnail · full embedded player |
 | **Audio preview** | Spotify / Deezer / Qobuz — 3 modes: disabled · 48×48 thumbnail · cover + player |
+| **File / Menu** *(★ premium)* | Upload an image or PDF (restaurant menu, price list…) — images open in a full-screen lightbox modal, PDFs open in a new tab. Max 10 MB (image) / 15 MB (PDF). |
 
 ### Supported social networks
 
@@ -233,7 +234,7 @@ The premium plan funds the project. Self-hosters get everything as a thank-you f
 - [x] **Background image** — URL-based background image with automatic frosted-glass header overlay
 
 ### Phase 2 — Content & blocks
-- [ ] **File link block** — attach a PDF or image (menus for restaurants, price lists, …)
+- [x] **File / Menu block** — attach a PDF or image (restaurant menus, price lists, …). Images open in a full-screen lightbox; PDFs open in a new tab. Non-premium users see the block grayed out in their dashboard and it is hidden on the public page.
 - [ ] **Event block** — list events (concerts, shows) with date, venue, description and ticket link
 - [ ] **Scheduled links** — set a start and/or end date for any link (promotions, launches, …)
 
