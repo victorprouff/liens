@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { sendMail, adminEmail } from "@/lib/mailer";
-import { PREMIUM_THEME_IDS } from "@/lib/themes";
+import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
 
 export async function togglePremium(userId: string) {
   await requireAdmin();
@@ -12,7 +12,7 @@ export async function togglePremium(userId: string) {
   if (!user) return;
 
   const newIsPremium = !user.isPremium;
-  const shouldResetTheme = !newIsPremium && PREMIUM_THEME_IDS.has(user.theme);
+  const shouldResetTheme = !newIsPremium && PREMIUM_THEME_IDS.has(user.theme as ThemeId);
 
   await db.user.update({
     where: { id: userId },
