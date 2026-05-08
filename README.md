@@ -11,7 +11,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Feedback system**: users submit bug reports and feature requests with threaded conversation — admin replies from the interface, emails sent both ways
 - **Onboarding**: 3 example links created on registration (dismissible banner, auto-cleared when edited)
 - **Dashboard**: 6 block types, drag & drop, live mobile/desktop preview
-- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG or URL), 9 visual themes (default: Sunset)
+- **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG, auto-compressed to WebP ≤512px, or URL), 9 visual themes (default: Sunset)
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
@@ -135,7 +135,7 @@ Demo account: `demo@liens.app` / `demo1234`
 | `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
 | `BIO_MAX_LENGTH` | Maximum bio length | `600` |
 | `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
-| `AVATAR_MAX_SIZE_MB` | Maximum avatar size in MB (JPG, PNG, WebP, GIF, SVG) | `2` |
+| `AVATAR_MAX_SIZE_MB` | ~~Maximum avatar size~~ — unused, input limit is hardcoded (10 MB avatar / 15 MB background). Uploads are auto-compressed to WebP. | — |
 | `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
 | `NEXT_PUBLIC_UMAMI_URL` | Umami script URL — if set, analytics are enabled | — |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
@@ -183,7 +183,7 @@ With `MULTI_TENANT=false` (self-hosted):
 | **Aurora** | Teal-to-emerald-to-purple gradient, frosted-glass cards |
 | **Sable** | Warm amber-to-yellow gradient, translucent cards |
 | **Écarlate** | Deep red-to-rose gradient, frosted-glass cards |
-| **Custom** *(★)* | Full control — background colour, background image, text colour, button colour, custom CSS. When a background image is set, the header section (name, tagline, bio) is displayed in a frosted-glass card for readability. |
+| **Custom** *(★)* | Full control — background colour, background image (upload or URL, auto-compressed to WebP), text colour, button colour, custom CSS. Header section displayed in a frosted-glass card when a background image is set. |
 
 ## Administration (self-hosted)
 
