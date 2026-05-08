@@ -106,13 +106,15 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
             ) : link.type === "socials" ? (
               <SocialsBlock key={link.id} metadata={link.metadata} theme={theme} />
             ) : link.type === "media" ? (
-              <MediaBlock
-                key={link.id}
-                title={link.title}
-                metadata={link.metadata}
-                theme={theme}
-                onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
-              />
+              isPremium ? (
+                <MediaBlock
+                  key={link.id}
+                  title={link.title}
+                  metadata={link.metadata}
+                  theme={theme}
+                  onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
+                />
+              ) : null
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />

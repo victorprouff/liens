@@ -129,7 +129,7 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
               ) : link.type === "socials" ? (
                 <SortableSocials key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "media" ? (
-                <SortableMedia key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+                <SortableMedia key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : (
                 <SortableLink key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               )
