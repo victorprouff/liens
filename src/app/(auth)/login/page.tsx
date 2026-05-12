@@ -11,7 +11,7 @@ import { Logo } from "@/components/Logo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
-  return { title: t("login") };
+  return { title: t("login"), robots: { index: false, follow: false } };
 }
 
 function errorKey(error?: string): string | null {

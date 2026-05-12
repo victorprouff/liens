@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
-  return { title: t("verify") };
+  return { title: t("verify"), robots: { index: false, follow: false } };
 }
 
 export default async function VerifyPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
@@ -8,6 +9,21 @@ import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
 import { Logo } from "@/components/Logo";
 import { THEMES } from "@/lib/themes";
 import { HeroUsernameForm } from "@/components/HeroUsernameForm";
+
+export const metadata: Metadata = {
+  title: "liens.app – Votre page de liens personnalisée",
+  description: "Créez votre page de liens en 30 secondes. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+  openGraph: {
+    title: "liens.app – Votre page de liens personnalisée",
+    description: "Créez votre page de liens en 30 secondes. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+    url: "https://liens.app",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "liens.app – Votre page de liens personnalisée",
+    description: "Créez votre page de liens en 30 secondes. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+  },
+};
 
 const MOCK_HOURS = [
   { day: "Lun", slots: null },
@@ -97,8 +113,23 @@ export default async function HomePage() {
     freelance:  t("usecases.labels.freelance"),
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "liens.app",
+    applicationCategory: "SocialNetworkingApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    description: "Créez votre page de liens personnalisée. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+    url: "https://liens.app",
+  };
+
   return (
     <main className="min-h-screen bg-white dark:bg-gray-950">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Header */}
       <header className="border-b border-gray-100 dark:border-gray-800">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
