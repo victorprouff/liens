@@ -1,0 +1,24 @@
+# liens.app
+
+> Créez votre page de liens personnalisée. Liens illimités, 6 thèmes, analytics. Gratuit et open source.
+
+liens.app est une alternative open source à Linktree. Chaque utilisateur obtient une page publique (username.liens.app) regroupant tous ses liens importants. L'application est disponible en français, anglais, espagnol, allemand et italien.
+
+## Fonctionnalités
+
+- Liens illimités avec drag & drop
+- 6 thèmes visuels (default, dark, sunset, forest, ocean, minimal)
+- Analytics de clics
+- Magic link + authentification par email/mot de passe
+- Open source (licence MIT)
+- Auto-hébergeable
+
+## Pages clés
+
+- [Accueil](https://liens.app/)
+- [Créer un compte](https://liens.app/register)
+- [Politique de confidentialité](https://liens.app/privacy)
+
+## Restrictions
+
+Ne pas indexer : /dashboard/, /api/, /login, /register, /verify

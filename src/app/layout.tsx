@@ -12,19 +12,30 @@ const umamiId  = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
 
-export const metadata: Metadata = {
-  title: { default: "liens.app", template: "%s | liens.app" },
-  description: "Create your personalised links page. Simple, fast and open source.",
-  metadataBase: new URL(appUrl),
-  openGraph: {
-    siteName: "liens.app",
-    type: "website",
-    locale: "fr_FR",
-  },
-  twitter: {
-    card: "summary",
-  },
+const OG_LOCALES: Record<string, string> = {
+  fr: "fr_FR",
+  en: "en_US",
+  es: "es_ES",
+  de: "de_DE",
+  it: "it_IT",
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    title: { default: "liens.app", template: "%s | liens.app" },
+    description: "Create your personalised links page. Simple, fast and open source.",
+    metadataBase: new URL(appUrl),
+    openGraph: {
+      siteName: "liens.app",
+      type: "website",
+      locale: OG_LOCALES[locale] ?? "fr_FR",
+    },
+    twitter: {
+      card: "summary",
+    },
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
