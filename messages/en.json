@@ -47,6 +47,35 @@
       "title": "Ready to create your page?",
       "subtitle": "Join liens.app and share what matters with a single link.",
       "button": "Get started for free"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "What is liens.app?",
+          "a": "liens.app is a free tool to create a personalised link page — a single URL to share in your Instagram, TikTok, or Twitter bio that groups all your important links together."
+        },
+        {
+          "q": "Is it really free?",
+          "a": "Yes. All current features are free and will stay free. A premium version is in the works with advanced features — that is the model that helps fund the project."
+        },
+        {
+          "q": "What makes it different from Linktree?",
+          "a": "liens.app is open source and ad-free. You can self-host it on your own server and keep full control over your data."
+        },
+        {
+          "q": "How many links can I add?",
+          "a": "As many as you want. There is no limit on the number of links, sections, or social networks you can display."
+        },
+        {
+          "q": "Can I use my own domain?",
+          "a": "Every profile is available at username.liens.app. Custom domain support is planned as part of the upcoming premium offer."
+        },
+        {
+          "q": "How do I self-host liens.app?",
+          "a": "The source code is available on our Git repository. A Docker image is provided for one-command deployment. Check the documentation to get started."
+        }
+      ]
     }
   },
   "auth": {

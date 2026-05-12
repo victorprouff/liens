@@ -47,6 +47,35 @@
       "title": "Prêt à créer votre page ?",
       "subtitle": "Rejoignez liens.app et partagez ce qui compte en un seul lien.",
       "button": "Commencer gratuitement"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "q": "C'est quoi liens.app ?",
+          "a": "liens.app est un outil gratuit pour créer une page de liens personnalisée — une seule URL à partager dans votre bio Instagram, TikTok ou Twitter qui regroupe tous vos liens importants."
+        },
+        {
+          "q": "C'est vraiment gratuit ?",
+          "a": "Oui. Toutes les fonctionnalités actuelles sont gratuites et le resteront. Une version premium est en préparation avec des fonctionnalités avancées — c'est le modèle qui permet de financer le projet."
+        },
+        {
+          "q": "Quelle est la différence avec Linktree ?",
+          "a": "liens.app est open source et sans publicité. Vous pouvez l'auto-héberger sur votre propre serveur et garder le contrôle total de vos données."
+        },
+        {
+          "q": "Combien de liens puis-je ajouter ?",
+          "a": "Autant que vous voulez. Il n'y a aucune limite sur le nombre de liens, de sections ou de réseaux sociaux que vous pouvez afficher."
+        },
+        {
+          "q": "Puis-je utiliser mon propre domaine ?",
+          "a": "Chaque profil est accessible sur username.liens.app. Le domaine personnalisé est prévu dans la future offre premium."
+        },
+        {
+          "q": "Comment auto-héberger liens.app ?",
+          "a": "Le code source est disponible sur notre dépôt Git. Une image Docker est fournie pour un déploiement en une commande. Consultez la documentation pour commencer."
+        }
+      ]
     }
   },
   "auth": {

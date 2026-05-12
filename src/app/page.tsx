@@ -113,6 +113,11 @@ export default async function HomePage() {
     freelance:  t("usecases.labels.freelance"),
   };
 
+  const faqItems = [0, 1, 2, 3, 4, 5].map((i) => ({
+    q: t(`faq.items.${i}.q`),
+    a: t(`faq.items.${i}.a`),
+  }));
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -309,6 +314,21 @@ export default async function HomePage() {
               Git
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-gray-100 dark:border-gray-800">
+        <div className="max-w-2xl mx-auto px-6 py-20">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-10">{t("faq.title")}</h2>
+          <dl className="space-y-6">
+            {faqItems.map(({ q, a }) => (
+              <div key={q} className="border-b border-gray-100 dark:border-gray-800 pb-6 last:border-0 last:pb-0">
+                <dt className="font-medium text-gray-900 dark:text-gray-100 mb-2">{q}</dt>
+                <dd className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

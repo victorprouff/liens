@@ -47,6 +47,35 @@
       "title": "¿Listo para crear tu página?",
       "subtitle": "Únete a liens.app y comparte lo que importa con un solo enlace.",
       "button": "Empezar gratis"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Qué es liens.app?",
+          "a": "liens.app es una herramienta gratuita para crear una página de enlaces personalizada — una sola URL para compartir en tu bio de Instagram, TikTok o Twitter que agrupa todos tus enlaces importantes."
+        },
+        {
+          "q": "¿Es realmente gratis?",
+          "a": "Sí. Todas las funcionalidades actuales son gratuitas y lo seguirán siendo. Hay una versión premium en preparación con funcionalidades avanzadas — ese es el modelo que permite financiar el proyecto."
+        },
+        {
+          "q": "¿En qué se diferencia de Linktree?",
+          "a": "liens.app es de código abierto y sin publicidad. Puedes alojarlo en tu propio servidor y mantener el control total sobre tus datos."
+        },
+        {
+          "q": "¿Cuántos enlaces puedo añadir?",
+          "a": "Los que quieras. No hay límite en el número de enlaces, secciones o redes sociales que puedes mostrar."
+        },
+        {
+          "q": "¿Puedo usar mi propio dominio?",
+          "a": "Cada perfil está disponible en username.liens.app. El dominio personalizado está previsto en la futura oferta premium."
+        },
+        {
+          "q": "¿Cómo puedo autoalojar liens.app?",
+          "a": "El código fuente está disponible en nuestro repositorio Git. Se incluye una imagen Docker para un despliegue con un solo comando."
+        }
+      ]
     }
   },
   "auth": {
