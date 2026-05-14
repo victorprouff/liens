@@ -21,4 +21,4 @@ liens.app est une alternative open source à Linktree. Chaque utilisateur obtien
 
 ## Restrictions
 
-Ne pas indexer : /dashboard/, /api/, /login, /register, /verify
+Ne pas indexer : /dashboard/, /api/, /admin/, /login, /register, /verify

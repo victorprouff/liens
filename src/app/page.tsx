@@ -118,16 +118,27 @@ export default async function HomePage() {
     a: t(`faq.items.${i}.a`),
   }));
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "liens.app",
-    applicationCategory: "SocialNetworkingApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-    description: "Créez votre page de liens personnalisée. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
-    url: "https://liens.app",
-  };
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "liens.app",
+      applicationCategory: "SocialNetworkingApplication",
+      operatingSystem: "Web",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      description: "Créez votre page de liens personnalisée. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+      url: "https://liens.app",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqItems.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ];
 
   return (
     <main className="min-h-screen bg-white dark:bg-gray-950">

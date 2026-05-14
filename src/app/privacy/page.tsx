@@ -4,7 +4,10 @@ import { getTranslations } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("privacy");
-  return { title: t("title") };
+  return {
+    title: t("title"),
+    description: t("s1Text"),
+  };
 }
 
 const LAST_UPDATED = "2 mai 2026";

@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return {
     title: { default: "liens.app", template: "%s | liens.app" },
-    description: "Create your personalised links page. Simple, fast and open source.",
+    description: "Créez votre page de liens personnalisée. Simple, rapide et open source.",
     metadataBase: new URL(appUrl),
     openGraph: {
       siteName: "liens.app",
