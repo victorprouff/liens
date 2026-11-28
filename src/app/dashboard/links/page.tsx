@@ -5,6 +5,7 @@ import { LinksWithPreview } from "@/components/dashboard/LinksWithPreview";
 import { getPremiumStatus } from "@/lib/premium";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { getAppUrl } from "@/lib/app-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -32,7 +33,7 @@ export default async function LinksPage() {
   if (!user) redirect("/login");
 
   const hasExampleLinks = links.some((l) => l.isExample);
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const appUrl = getAppUrl("http://localhost:3000");
 
   return (
     <div className="space-y-6">

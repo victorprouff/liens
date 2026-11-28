@@ -6,6 +6,7 @@ import { ProfilePage } from "@/components/profile/ProfilePage";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
 import { getTranslations } from "next-intl/server";
 import { getProfileUrl } from "@/lib/utils";
+import { buildProfileStructuredData, toJsonLd } from "@/lib/structured-data";
 
 async function resolveShortLink(url: string): Promise<string> {
   try {
@@ -18,6 +19,7 @@ async function resolveShortLink(url: string): Promise<string> {
 
 const SHORT_LINK_PATTERN = /link\.deezer\.com|spotify\.link/;
 import type { Metadata } from "next";
+import { getAppUrl } from "@/lib/app-url";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -80,7 +82,7 @@ export default async function UserPage({ params }: Props) {
       links: {
         where: { enabled: true },
         orderBy: { position: "asc" },
-        select: { id: true, type: true, title: true, url: true, showPreview: true, metadata: true, iconUrl: true },
+        select: { id: true, type: true, title: true, url: true, showPreview: true, metadata: true, iconUrl: true, isExample: true },
       },
     },
   });
@@ -111,7 +113,7 @@ export default async function UserPage({ params }: Props) {
 
   const theme = getTheme(user.theme);
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+  const appUrl = getAppUrl();
 
   const customTheme: CustomThemeData | undefined = user.theme === "custom" ? {
     bgColor: user.customBgColor,
@@ -124,8 +126,11 @@ export default async function UserPage({ params }: Props) {
 
   const userCss = customTheme ? buildCustomThemeCSS(customTheme) : "";
 
+  const structuredDataJson = toJsonLd(buildProfileStructuredData(user, getProfileUrl(user.username), appUrl));
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
       {userCss && <style dangerouslySetInnerHTML={{ __html: userCss }} />}
       <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} customTheme={customTheme} />
     </>

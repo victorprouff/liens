@@ -335,7 +335,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
                   key={th.id}
                   type="button"
                   onClick={() => !isLocked && setTheme(th.id)}
-                  title={isLocked ? "Thème Premium — passez à Premium pour le débloquer" : undefined}
+                  title={isLocked ? t("theme.lockedTooltip") : undefined}
                   className={`relative rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
                     theme === th.id
                       ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100"
@@ -356,8 +356,9 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           </div>
           {!isPremium && PREMIUM_THEME_IDS.size > 0 && (
             <p className="text-xs text-gray-400 dark:text-gray-600">
-              Les thèmes <span className="inline-flex items-center gap-0.5"><span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-400 text-amber-900 text-[8px]">★</span> Premium</span> sont réservés aux abonnés.{" "}
-              <a href="/premium" className="underline hover:text-amber-500 transition-colors">Passer à Premium</a>
+              <span className="inline-flex items-center gap-0.5 mr-1"><span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-amber-400 text-amber-900 text-[8px]">★</span></span>
+              {t("theme.premiumNotice")}{" "}
+              <a href="/premium" className="underline hover:text-amber-500 transition-colors">{t("theme.premiumCta")}</a>
             </p>
           )}
         </div>

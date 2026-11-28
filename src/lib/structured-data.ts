@@ -1,0 +1,94 @@
+import { parseSocialsData } from "@/lib/socials";
+import { parseAddressData } from "@/lib/address";
+import { parseHoursData } from "@/lib/hours";
+
+const SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const TIME_RE = /^\d{2}:\d{2}$/;
+
+interface ProfileInput {
+  username: string;
+  displayName: string | null;
+  tagline: string | null;
+  bio: string | null;
+  avatarUrl: string | null;
+  links: { type: string; metadata: unknown; isExample?: boolean }[];
+}
+
+/**
+ * schema.org data for a public profile page.
+ *
+ * A profile with an address or opening hours block is described as a
+ * LocalBusiness (restaurants, shops, venues…), which lets search engines show
+ * its hours and location in local results. Any other profile is a Person.
+ */
+export function buildProfileStructuredData(user: ProfileInput, profileUrl: string, appUrl: string) {
+  // Example blocks created at sign-up hold placeholder data (fake address, default hours).
+  const links = user.links.filter((l) => !l.isExample);
+
+  const sameAs = links
+    .filter((l) => l.type === "socials")
+    .flatMap((l) => Object.values(parseSocialsData(l.metadata)))
+    .filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u));
+
+  const address = links
+    .filter((l) => l.type === "address")
+    .map((l) => parseAddressData(l.metadata))
+    .find((a) => a.line1 || a.city);
+
+  const hoursLink = links.find((l) => l.type === "hours");
+  const openingHours = hoursLink
+    ? parseHoursData(hoursLink.metadata).flatMap((day, i) =>
+        day.closed
+          ? []
+          : day.slots
+              .filter((s) => TIME_RE.test(s.open) && TIME_RE.test(s.close))
+              .map((s) => ({
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: `https://schema.org/${SCHEMA_DAYS[i]}`,
+                opens: s.open,
+                closes: s.close,
+              }))
+      )
+    : [];
+
+  const isBusiness = !!address || openingHours.length > 0;
+  const description = user.tagline ?? (user.bio ? user.bio.slice(0, 300) : undefined);
+  const image = user.avatarUrl
+    ? user.avatarUrl.startsWith("http") ? user.avatarUrl : `${appUrl}${user.avatarUrl}`
+    : undefined;
+
+  const entity = {
+    "@type": isBusiness ? "LocalBusiness" : "Person",
+    name: user.displayName ?? user.username,
+    ...(isBusiness ? {} : { alternateName: user.username }),
+    url: profileUrl,
+    ...(description ? { description } : {}),
+    ...(image ? { image } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: [address.line1, address.line2].filter(Boolean).join(", "),
+            ...(address.postalCode ? { postalCode: address.postalCode } : {}),
+            ...(address.city ? { addressLocality: address.city } : {}),
+            ...(address.country ? { addressCountry: address.country } : {}),
+          },
+          ...(address.phone ? { telephone: address.phone } : {}),
+        }
+      : {}),
+    ...(openingHours.length ? { openingHoursSpecification: openingHours } : {}),
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: profileUrl,
+    mainEntity: entity,
+  };
+}
+
+/** Serialises JSON-LD for a <script> tag. "<" is escaped because profile fields are user input. */
+export function toJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

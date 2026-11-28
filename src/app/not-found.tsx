@@ -3,13 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
 import Link from "next/link";
+import { getAppUrl } from "@/lib/app-url";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
   robots: { index: false, follow: false },
 };
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+const appUrl = getAppUrl("http://localhost:3000");
 
 export default async function NotFound() {
   const [session, t] = await Promise.all([auth(), getTranslations("notFound")]);

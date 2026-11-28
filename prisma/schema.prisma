@@ -73,6 +73,15 @@ model User {
   isActive     Boolean  @default(true)
   isAdmin      Boolean  @default(false)
   isPremium    Boolean  @default(false)
+  // Paddle subscription (SaaS only). isPremium stays the source of truth for
+  // feature gating; webhooks keep it in sync with the subscription status.
+  paddleCustomerId     String?
+  paddleSubscriptionId String?
+  subscriptionStatus   String?   // active | trialing | past_due | paused | canceled
+  subscriptionInterval String?   // month | year
+  premiumUntil         DateTime? // end of the current billing period
+  cancelAtPeriodEnd    Boolean   @default(false)
+  paddleEventAt        DateTime? // occurred_at of the last applied webhook (ignores out-of-order events)
   language     String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -85,6 +94,10 @@ model User {
   feedbackMessages FeedbackMessage[]
 
   @@index([username])
+  // Plain indexes, not @unique: adding a unique constraint makes the
+  // `prisma db push` run at container start-up require --accept-data-loss.
+  @@index([paddleCustomerId])
+  @@index([paddleSubscriptionId])
 }
 
 model Link {

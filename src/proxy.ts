@@ -1,19 +1,20 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
+import { getAppUrl } from "@/lib/app-url";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
 // Hostname of the main app (e.g. "liens.app" in prod, "localhost" in dev)
 const appHostname = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").hostname;
+    return new URL(getAppUrl("http://localhost:3000")).hostname;
   } catch {
     return "localhost";
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/register", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 export function proxy(req: NextRequest) {

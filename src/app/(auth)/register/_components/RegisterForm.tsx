@@ -68,7 +68,7 @@ export function RegisterForm({ defaultUsername = "" }: { defaultUsername?: strin
           type="password"
           name="password"
           required
-          minLength={8}
+          minLength={10}
           autoComplete="new-password"
           onChange={(e) => (passwordRef.current = e.target.value)}
           className={inputClass}
@@ -81,7 +81,7 @@ export function RegisterForm({ defaultUsername = "" }: { defaultUsername?: strin
           type="password"
           name="confirmPassword"
           required
-          minLength={8}
+          minLength={10}
           autoComplete="new-password"
           className={inputClass}
         />
@@ -98,6 +98,10 @@ export function RegisterForm({ defaultUsername = "" }: { defaultUsername?: strin
           {t("consentPrefix")}{" "}
           <Link href="/privacy" target="_blank" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
             {t("consentLink")}
+          </Link>{" "}
+          {t("consentAnd")}{" "}
+          <Link href="/terms" target="_blank" className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors">
+            {t("termsLink")}
           </Link>
         </span>
       </label>

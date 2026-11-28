@@ -16,6 +16,8 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
 - **Analytics**: click count per link
+- **Share page**: copy your page URL and download a QR code (SVG for print, PNG for screens) — for tables, shop windows, flyers
+- **Local SEO**: public pages with an address or opening hours block publish schema.org `LocalBusiness` data (address, phone, opening hours)
 - **Custom 404 page**: branded error page with a joke and a redirect button (dashboard or home depending on auth state)
 - **Self-hostable**: one-command deployment with Docker Compose
 - **Privacy-first**: no trackers, no Google Fonts, OpenStreetMap for maps
@@ -77,7 +79,7 @@ EMAIL_SERVER_PORT="587"
 EMAIL_SERVER_USER="user@your-domain.com"
 EMAIL_SERVER_PASSWORD="smtp-password"
 EMAIL_FROM="noreply@your-domain.com"
-NEXT_PUBLIC_APP_URL="https://your-domain.com"
+APP_URL="https://your-domain.com"
 UPLOAD_DIR="/app/uploads"
 MULTI_TENANT="false"
 ```
@@ -132,7 +134,7 @@ Demo account: `demo@liens.app` / `demo1234`
 | `EMAIL_SERVER_USER` | SMTP username | — |
 | `EMAIL_SERVER_PASSWORD` | SMTP password | — |
 | `EMAIL_FROM` | Sender address | — |
-| `NEXT_PUBLIC_APP_URL` | Public URL (subdomain routing + links) | — |
+| `APP_URL` | Public URL (subdomain routing + links), read at runtime | — |
 | `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
 | `BIO_MAX_LENGTH` | Maximum bio length | `600` |
 | `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
@@ -140,6 +142,15 @@ Demo account: `demo@liens.app` / `demo1234`
 | `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
 | `NEXT_PUBLIC_UMAMI_URL` | Umami script URL — if set, analytics are enabled | — |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
+| `LEGAL_PUBLISHER_NAME` / `LEGAL_PUBLISHER_DETAILS` / `LEGAL_PUBLISHER_ADDRESS` | Publisher shown on the `/legal` page (company name, legal form / registration, address) | — |
+| `LEGAL_PUBLICATION_DIRECTOR` | Publication director shown on `/legal` | — |
+| `LEGAL_HOST_NAME` / `LEGAL_HOST_ADDRESS` | Hosting provider shown on `/legal` | — |
+| `PAYMENTS_ENABLED` | `true` to turn on the Paddle checkout (SaaS only) — until then `/premium` shows a "coming soon" call to action | `false` |
+| `PADDLE_ENV` | `sandbox` or `production`. In sandbox, only admins see the checkout | `sandbox` |
+| `PADDLE_CLIENT_TOKEN` | Paddle client-side token (Paddle.js) | — |
+| `PADDLE_PRICE_MONTHLY` / `PADDLE_PRICE_YEARLY` | Paddle price IDs (`pri_…`) | — |
+| `PADDLE_API_KEY` | Paddle API key (customer portal, cancellation on account deletion) | — |
+| `PADDLE_WEBHOOK_SECRET` | Secret key of the Paddle notification destination | — |
 | `ADMIN_NOTIFY_EMAIL` | Email address for admin notifications (account creation, account deletion, new feedback, user replies) — falls back to `CONTACT_EMAIL` | — |
 
 
@@ -153,7 +164,7 @@ With `MULTI_TENANT=true`:
 - Open registration for everyone
 - Public pages at `username.liens.app`
 - Wildcard DNS `*.liens.app → server` required (in addition to `@` and `www` A records)
-- `NEXT_PUBLIC_APP_URL` must point to the root domain
+- `APP_URL` must point to the root domain
 - Profile URLs in the dashboard, sitemap and OpenGraph metadata automatically use the subdomain format
 
 > **Note for `.app` domains:** if DNSSEC is enabled on your registrar without DS records published to the registry, all DNS queries will return `SERVFAIL`. Disable DNSSEC or configure it properly before pointing your domain to the server.
@@ -228,9 +239,18 @@ The premium plan funds the project. Self-hosters get everything as a thank-you f
 
 ### Infrastructure (required before feature rollout)
 - [ ] Feature-flag helper (`isPremiumUser()`) to gate features in Server Actions and API routes
-- [ ] Upgrade CTA in the dashboard for free users (banner / locked UI hints)
-- [ ] Payment integration (Stripe) — checkout, webhooks, subscription management
-- [ ] Pricing page
+- [x] Upgrade CTA in the dashboard for free users (banner / locked UI hints)
+- [x] Payment integration (Paddle Billing, Merchant of Record) — checkout, webhooks, customer portal
+
+### Paddle setup
+
+1. Create a product (tax category *SaaS*) with a monthly and a yearly price.
+2. Create a client-side token and an API key (Developer tools → Authentication).
+3. Add a notification destination to `https://<your-domain>/api/paddle/webhook` with the `subscription.*` events, and copy its secret key.
+4. Fill the `PADDLE_*` variables (read at runtime: no rebuild needed, a restart is enough), set `PAYMENTS_ENABLED=true`, and test with `PADDLE_ENV=sandbox` (checkout visible to admins only) before switching to `production`.
+
+Webhooks keep `User.isPremium` in sync: `active`, `trialing` and `past_due` give Premium; `paused` and `canceled` remove it (a premium theme falls back to the default one). Deleting an account cancels its subscription immediately.
+- [x] Pricing page (`/premium`), terms of sale (`/terms`) and legal notice (`/legal`)
 
 ### Phase 1 — Personalisation ✅ Complete
 - [x] **Additional premium themes** — 5 exclusive themes (Nuit, Rose, Aurora, Sable, Écarlate)
