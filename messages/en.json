@@ -542,7 +542,8 @@
       "dashboard": "Go to my dashboard",
       "upgrade": "Upgrade to Premium",
       "alreadyPremium": "You're Premium. Thanks for your support!",
-      "soon": "Online payment opens very soon. Create your page for free now: you'll be able to upgrade in one click without losing anything."
+      "soon": "Online payment opens very soon. Create your page for free now: you'll be able to upgrade in one click without losing anything.",
+      "registerThenUpgrade": "Create my account and go Premium"
     },
     "taxNote": "Prices include VAT. Cancel anytime. 14-day money-back guarantee.",
     "table": {
@@ -599,7 +600,8 @@
       ],
       "more": "All the details are in the",
       "termsLink": "terms of service"
-    }
+    },
+    "businessNote": "Businesses: enter your VAT number at checkout to get a VAT-free invoice in your company's name."
   },
   "share": {
     "title": "Share my page",
@@ -619,5 +621,25 @@
       "Stick the QR code on your menu, counter or shop window.",
       "Put the link in your email signature and on your Google Business profile."
     ]
+  },
+  "subscription": {
+    "title": "Subscription",
+    "statusFree": "You're on the free plan.",
+    "statusGifted": "Premium was given to you. Thanks for supporting liens.app!",
+    "statusRenews": "{interval} subscription, renews on {date}.",
+    "statusEnding": "Subscription cancelled: Premium stays active until {date}.",
+    "statusPastDue": "The last payment failed. Update your payment method to keep Premium.",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "checkoutPending": "Payment received, thank you! Premium takes a few seconds to activate: refresh the page if needed.",
+    "manage": "Manage my subscription",
+    "manageHint": "Change card, download invoices, switch to yearly or cancel.",
+    "pitch": "Exclusive themes, custom theme, File/Menu block and no liens.app branding.",
+    "seeAll": "See everything",
+    "buyYearly": "Yearly · {price}/year",
+    "buyMonthly": "Monthly · {price}/month",
+    "yearlyBadge": "4 months free",
+    "loading": "Loading…",
+    "legal": "Secure payment by Paddle, our Merchant of Record, which issues the invoice and applies VAT. Cancel anytime, refunded within 14 days on request."
   }
 }

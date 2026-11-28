@@ -542,7 +542,8 @@
       "dashboard": "Aller à mon tableau de bord",
       "upgrade": "Passer à Premium",
       "alreadyPremium": "Vous êtes Premium. Merci pour votre soutien !",
-      "soon": "Le paiement en ligne ouvre très bientôt. Créez votre page gratuitement dès maintenant : vous pourrez passer à Premium en un clic, sans rien perdre."
+      "soon": "Le paiement en ligne ouvre très bientôt. Créez votre page gratuitement dès maintenant : vous pourrez passer à Premium en un clic, sans rien perdre.",
+      "registerThenUpgrade": "Créer mon compte et passer à Premium"
     },
     "taxNote": "Prix TTC. Résiliable à tout moment. Satisfait ou remboursé pendant 14 jours.",
     "table": {
@@ -599,7 +600,8 @@
       ],
       "more": "Tous les détails sont dans les",
       "termsLink": "conditions générales"
-    }
+    },
+    "businessNote": "Professionnels : indiquez votre numéro de TVA au paiement pour recevoir une facture hors taxes à votre nom."
   },
   "share": {
     "title": "Partager ma page",
@@ -619,5 +621,25 @@
       "Collez le QR code sur votre menu, votre comptoir ou votre vitrine.",
       "Mettez le lien dans votre signature email et sur votre fiche Google."
     ]
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "statusFree": "Vous êtes sur le plan gratuit.",
+    "statusGifted": "Premium vous a été offert. Merci de faire vivre liens.app !",
+    "statusRenews": "Abonnement {interval}, renouvelé le {date}.",
+    "statusEnding": "Abonnement résilié : Premium reste actif jusqu'au {date}.",
+    "statusPastDue": "Le dernier paiement a échoué. Mettez à jour votre moyen de paiement pour garder Premium.",
+    "monthly": "mensuel",
+    "yearly": "annuel",
+    "checkoutPending": "Paiement reçu, merci ! L'activation de Premium prend quelques secondes : actualisez la page si besoin.",
+    "manage": "Gérer mon abonnement",
+    "manageHint": "Changer de carte, télécharger vos factures, passer à l'annuel ou résilier.",
+    "pitch": "Thèmes exclusifs, thème personnalisé, bloc Fichier/Menu et sans mention liens.app.",
+    "seeAll": "Tout voir",
+    "buyYearly": "Annuel · {price}/an",
+    "buyMonthly": "Mensuel · {price}/mois",
+    "yearlyBadge": "4 mois offerts",
+    "loading": "Chargement…",
+    "legal": "Paiement sécurisé par Paddle, revendeur officiel, qui émet la facture et applique la TVA. Résiliable à tout moment, remboursé sous 14 jours sur simple demande."
   }
 }

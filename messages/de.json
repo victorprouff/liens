@@ -542,7 +542,8 @@
       "dashboard": "Zu meinem Dashboard",
       "upgrade": "Zu Premium wechseln",
       "alreadyPremium": "Du bist Premium. Danke für deine Unterstützung!",
-      "soon": "Die Online-Zahlung startet in Kürze. Erstelle deine Seite jetzt kostenlos: Du kannst später mit einem Klick zu Premium wechseln, ohne etwas zu verlieren."
+      "soon": "Die Online-Zahlung startet in Kürze. Erstelle deine Seite jetzt kostenlos: Du kannst später mit einem Klick zu Premium wechseln, ohne etwas zu verlieren.",
+      "registerThenUpgrade": "Konto erstellen und zu Premium wechseln"
     },
     "taxNote": "Preise inkl. MwSt. Jederzeit kündbar. 14 Tage Geld-zurück-Garantie.",
     "table": {
@@ -599,7 +600,8 @@
       ],
       "more": "Alle Details findest du in den",
       "termsLink": "AGB"
-    }
+    },
+    "businessNote": "Unternehmen: Gib bei der Zahlung deine USt-IdNr. an, um eine Rechnung ohne MwSt. auf deinen Firmennamen zu erhalten."
   },
   "share": {
     "title": "Meine Seite teilen",
@@ -619,5 +621,25 @@
       "Klebe den QR-Code auf deine Speisekarte, deine Theke oder dein Schaufenster.",
       "Setze den Link in deine E-Mail-Signatur und in dein Google-Unternehmensprofil."
     ]
+  },
+  "subscription": {
+    "title": "Abonnement",
+    "statusFree": "Du nutzt den kostenlosen Tarif.",
+    "statusGifted": "Premium wurde dir geschenkt. Danke, dass du liens.app unterstützt!",
+    "statusRenews": "{interval} Abo, Verlängerung am {date}.",
+    "statusEnding": "Abo gekündigt: Premium bleibt bis zum {date} aktiv.",
+    "statusPastDue": "Die letzte Zahlung ist fehlgeschlagen. Aktualisiere deine Zahlungsmethode, um Premium zu behalten.",
+    "monthly": "Monatliches",
+    "yearly": "Jährliches",
+    "checkoutPending": "Zahlung erhalten, danke! Premium wird in wenigen Sekunden aktiviert: Lade die Seite bei Bedarf neu.",
+    "manage": "Abo verwalten",
+    "manageHint": "Karte ändern, Rechnungen herunterladen, auf jährlich wechseln oder kündigen.",
+    "pitch": "Exklusive Themes, eigenes Theme, Datei/Menü-Block und ohne liens.app-Hinweis.",
+    "seeAll": "Alles ansehen",
+    "buyYearly": "Jährlich · {price}/Jahr",
+    "buyMonthly": "Monatlich · {price}/Monat",
+    "yearlyBadge": "4 Monate gratis",
+    "loading": "Wird geladen…",
+    "legal": "Sichere Zahlung über Paddle, unseren offiziellen Wiederverkäufer, der die Rechnung ausstellt und die MwSt. berechnet. Jederzeit kündbar, Erstattung innerhalb von 14 Tagen auf Anfrage."
   }
 }
