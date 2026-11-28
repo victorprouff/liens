@@ -134,7 +134,8 @@
     "settings": "Einstellungen",
     "feedback": "Feedback",
     "darkMode": "Dunkelmodus",
-    "lightMode": "Hellmodus"
+    "lightMode": "Hellmodus",
+    "share": "Teilen"
   },
   "links": {
     "pageTitle": "Meine Links",
@@ -599,5 +600,24 @@
       "more": "Alle Details findest du in den",
       "termsLink": "AGB"
     }
+  },
+  "share": {
+    "title": "Meine Seite teilen",
+    "subtitle": "Deine Adresse und dein QR-Code, bereit zum Teilen.",
+    "linkTitle": "Adresse deiner Seite",
+    "copy": "Kopieren",
+    "copied": "Kopiert!",
+    "qrTitle": "QR-Code",
+    "qrDescription": "Drucke ihn auf Tische, Schaufenster, Flyer, Visitenkarten oder Konzertplakate: Ein Scan öffnet deine Seite.",
+    "qrAlt": "QR-Code, der zu {url} führt",
+    "downloadSvg": "Herunterladen (SVG)",
+    "downloadPng": "Herunterladen (PNG)",
+    "formatHint": "SVG für den Druck (verlustfrei), PNG für soziale Netzwerke und Dokumente.",
+    "tipsTitle": "Ideen, um deine Seite zu verbreiten",
+    "tips": [
+      "Füge die Adresse in die Bio deiner sozialen Netzwerke ein (Instagram, TikTok, LinkedIn…).",
+      "Klebe den QR-Code auf deine Speisekarte, deine Theke oder dein Schaufenster.",
+      "Setze den Link in deine E-Mail-Signatur und in dein Google-Unternehmensprofil."
+    ]
   }
 }

@@ -16,6 +16,8 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
 - **Analytics**: click count per link
+- **Share page**: copy your page URL and download a QR code (SVG for print, PNG for screens) — for tables, shop windows, flyers
+- **Local SEO**: public pages with an address or opening hours block publish schema.org `LocalBusiness` data (address, phone, opening hours)
 - **Custom 404 page**: branded error page with a joke and a redirect button (dashboard or home depending on auth state)
 - **Self-hostable**: one-command deployment with Docker Compose
 - **Privacy-first**: no trackers, no Google Fonts, OpenStreetMap for maps

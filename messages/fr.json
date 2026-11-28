@@ -134,7 +134,8 @@
     "settings": "Paramètres",
     "feedback": "Retours",
     "darkMode": "Mode sombre",
-    "lightMode": "Mode clair"
+    "lightMode": "Mode clair",
+    "share": "Partager"
   },
   "links": {
     "pageTitle": "Mes liens",
@@ -599,5 +600,24 @@
       "more": "Tous les détails sont dans les",
       "termsLink": "conditions générales"
     }
+  },
+  "share": {
+    "title": "Partager ma page",
+    "subtitle": "Votre adresse et votre QR code, prêts à diffuser partout.",
+    "linkTitle": "Adresse de votre page",
+    "copy": "Copier",
+    "copied": "Copié !",
+    "qrTitle": "QR code",
+    "qrDescription": "Imprimez-le sur vos tables, vitrines, flyers, cartes de visite ou affiches de concert : un scan suffit pour ouvrir votre page.",
+    "qrAlt": "QR code menant à {url}",
+    "downloadSvg": "Télécharger (SVG)",
+    "downloadPng": "Télécharger (PNG)",
+    "formatHint": "SVG pour l'impression (aucune perte de qualité), PNG pour les réseaux sociaux et les documents.",
+    "tipsTitle": "Idées pour diffuser votre page",
+    "tips": [
+      "Ajoutez l'adresse dans la bio de vos réseaux sociaux (Instagram, TikTok, LinkedIn…).",
+      "Collez le QR code sur votre menu, votre comptoir ou votre vitrine.",
+      "Mettez le lien dans votre signature email et sur votre fiche Google."
+    ]
   }
 }

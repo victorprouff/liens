@@ -134,7 +134,8 @@
     "settings": "Settings",
     "feedback": "Feedback",
     "darkMode": "Dark mode",
-    "lightMode": "Light mode"
+    "lightMode": "Light mode",
+    "share": "Share"
   },
   "links": {
     "pageTitle": "My links",
@@ -599,5 +600,24 @@
       "more": "All the details are in the",
       "termsLink": "terms of service"
     }
+  },
+  "share": {
+    "title": "Share my page",
+    "subtitle": "Your address and QR code, ready to share everywhere.",
+    "linkTitle": "Your page address",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "qrTitle": "QR code",
+    "qrDescription": "Print it on your tables, shop window, flyers, business cards or gig posters: one scan opens your page.",
+    "qrAlt": "QR code linking to {url}",
+    "downloadSvg": "Download (SVG)",
+    "downloadPng": "Download (PNG)",
+    "formatHint": "SVG for print (no quality loss), PNG for social media and documents.",
+    "tipsTitle": "Ideas to share your page",
+    "tips": [
+      "Add the address to your social media bio (Instagram, TikTok, LinkedIn…).",
+      "Stick the QR code on your menu, counter or shop window.",
+      "Put the link in your email signature and on your Google Business profile."
+    ]
   }
 }
