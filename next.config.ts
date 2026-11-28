@@ -19,19 +19,22 @@ const securityHeaders = [
       // unsafe-inline required by Next.js for inline event handlers and styles.
       // unsafe-eval removed: not needed in prod; Turbopack only uses it in dev HMR.
       process.env.NODE_ENV === "development"
-        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-        : "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline'",
+        ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.paddle.com"
+        : "script-src 'self' 'unsafe-inline' https://cdn.paddle.com",
+      // Paddle.js (checkout overlay) loads its stylesheet from its CDN.
+      "style-src 'self' 'unsafe-inline' https://cdn.paddle.com",
       // Images: self + data URIs + any https source (user avatars, favicons, thumbnails)
       "img-src 'self' data: https:",
-      // Embeds: Spotify, YouTube, Vimeo, Deezer, Qobuz players
-      "frame-src 'self' https://open.spotify.com https://www.youtube.com https://player.vimeo.com https://widget.deezer.com https://play.qobuz.com",
+      // Embeds: Spotify, YouTube, Vimeo, Deezer, Qobuz players, Paddle checkout
+      "frame-src 'self' https://open.spotify.com https://www.youtube.com https://player.vimeo.com https://widget.deezer.com https://play.qobuz.com https://buy.paddle.com https://sandbox-buy.paddle.com",
       // Fetch / XHR — OpenStreetMap for maps, Deezer/Spotify APIs
-      "connect-src 'self' https://api.deezer.com https://open.spotify.com",
+      // Paddle.js talks to the Paddle checkout service.
+      "connect-src 'self' https://api.deezer.com https://open.spotify.com https://*.paddle.com",
       "font-src 'self'",
       "object-src 'none'",
       "base-uri 'self'",
-      "form-action 'self'",
+      // Paddle customer portal: the "manage subscription" form redirects there.
+      "form-action 'self' https://*.paddle.com",
       "frame-ancestors 'none'",
     ].join("; "),
   },

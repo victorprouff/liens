@@ -11,12 +11,6 @@ export const PRICING = {
 /** Monthly equivalent of the yearly plan, rounded to cents. */
 export const YEARLY_PER_MONTH = Math.round((PRICING.yearly / 12) * 100) / 100;
 
-/**
- * Online checkout is not wired yet. While false, /premium shows the offer
- * with a "coming soon" call to action instead of a checkout button.
- */
-export const PAYMENTS_ENABLED = process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
-
 export function formatPrice(amount: number, locale: string): string {
   return new Intl.NumberFormat(locale, {
     style: "currency",

@@ -2,6 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { isStrongPassword } from "@/lib/password";
+import { cancelSubscriptionNow, createPortalUrl } from "@/lib/paddle";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { auth, signOut } from "@/lib/auth";
@@ -162,9 +163,12 @@ export async function deleteAccountAction() {
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { email: true, username: true, createdAt: true, language: true },
+    select: { email: true, username: true, createdAt: true, language: true, paddleSubscriptionId: true, subscriptionStatus: true },
   });
   if (!user) redirect("/login");
+
+  // Stop billing before the account disappears.
+  if (user.subscriptionStatus !== "canceled") await cancelSubscriptionNow(user.paddleSubscriptionId);
 
   await db.$transaction([
     db.deletedUser.create({
@@ -182,4 +186,24 @@ export async function deleteAccountAction() {
   }
 
   await signOut({ redirectTo: "/login" });
+}
+
+export async function openBillingPortalAction() {
+  const session = await auth();
+  if (!session) redirect("/login");
+
+  const user = await db.user.findUnique({
+    where: { id: session.user.id },
+    select: { paddleCustomerId: true, paddleSubscriptionId: true },
+  });
+  if (!user?.paddleCustomerId) redirect("/dashboard/settings#subscription");
+
+  let url: string;
+  try {
+    url = await createPortalUrl(user.paddleCustomerId, user.paddleSubscriptionId);
+  } catch (err) {
+    console.error("[paddle] portal session failed:", err);
+    redirect("/dashboard/settings?portal=error#subscription");
+  }
+  redirect(url);
 }

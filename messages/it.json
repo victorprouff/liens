@@ -542,7 +542,8 @@
       "dashboard": "Vai alla mia dashboard",
       "upgrade": "Passa a Premium",
       "alreadyPremium": "Sei Premium. Grazie per il tuo sostegno!",
-      "soon": "Il pagamento online apre a breve. Crea subito la tua pagina gratis: potrai passare a Premium con un clic, senza perdere nulla."
+      "soon": "Il pagamento online apre a breve. Crea subito la tua pagina gratis: potrai passare a Premium con un clic, senza perdere nulla.",
+      "registerThenUpgrade": "Crea il mio account e passa a Premium"
     },
     "taxNote": "Prezzi IVA inclusa. Disdici quando vuoi. Soddisfatti o rimborsati per 14 giorni.",
     "table": {
@@ -599,7 +600,8 @@
       ],
       "more": "Tutti i dettagli sono nelle",
       "termsLink": "condizioni generali"
-    }
+    },
+    "businessNote": "Aziende: inserisci la tua partita IVA al pagamento per ricevere una fattura senza IVA intestata alla tua azienda."
   },
   "share": {
     "title": "Condividi la mia pagina",
@@ -619,5 +621,25 @@
       "Attacca il QR code sul menu, sul bancone o in vetrina.",
       "Metti il link nella firma email e nella tua scheda Google."
     ]
+  },
+  "subscription": {
+    "title": "Abbonamento",
+    "statusFree": "Sei sul piano gratuito.",
+    "statusGifted": "Premium ti è stato regalato. Grazie per sostenere liens.app!",
+    "statusRenews": "Abbonamento {interval}, si rinnova il {date}.",
+    "statusEnding": "Abbonamento disdetto: Premium resta attivo fino al {date}.",
+    "statusPastDue": "L'ultimo pagamento non è andato a buon fine. Aggiorna il metodo di pagamento per mantenere Premium.",
+    "monthly": "mensile",
+    "yearly": "annuale",
+    "checkoutPending": "Pagamento ricevuto, grazie! Premium si attiva in pochi secondi: aggiorna la pagina se serve.",
+    "manage": "Gestisci il mio abbonamento",
+    "manageHint": "Cambia carta, scarica le fatture, passa all'annuale o disdici.",
+    "pitch": "Temi esclusivi, tema personalizzato, blocco File/Menu e senza la dicitura liens.app.",
+    "seeAll": "Vedi tutto",
+    "buyYearly": "Annuale · {price}/anno",
+    "buyMonthly": "Mensile · {price}/mese",
+    "yearlyBadge": "4 mesi in regalo",
+    "loading": "Caricamento…",
+    "legal": "Pagamento sicuro con Paddle, rivenditore ufficiale, che emette la fattura e applica l'IVA. Disdici quando vuoi, rimborso entro 14 giorni su richiesta."
   }
 }

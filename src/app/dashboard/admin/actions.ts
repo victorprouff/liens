@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
+import { cancelSubscriptionNow } from "@/lib/paddle";
 
 export async function togglePremium(userId: string) {
   await requireAdmin();
@@ -48,9 +49,11 @@ export async function deleteUser(userId: string) {
 
   const user = await db.user.findUnique({
     where: { id: userId },
-    select: { email: true, username: true, createdAt: true, language: true },
+    select: { email: true, username: true, createdAt: true, language: true, paddleSubscriptionId: true, subscriptionStatus: true },
   });
   if (!user) return;
+
+  if (user.subscriptionStatus !== "canceled") await cancelSubscriptionNow(user.paddleSubscriptionId);
 
   await db.$transaction([
     db.deletedUser.create({

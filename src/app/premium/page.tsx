@@ -5,7 +5,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { THEMES } from "@/lib/themes";
-import { PRICING, YEARLY_PER_MONTH, PAYMENTS_ENABLED, formatPrice } from "@/lib/pricing";
+import { PRICING, YEARLY_PER_MONTH, formatPrice } from "@/lib/pricing";
+import { isPaddleConfigured, paddleEnv } from "@/lib/paddle";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
@@ -37,6 +38,7 @@ export default async function PremiumPage() {
     ? (await db.user.findUnique({ where: { id: session.user.id }, select: { isPremium: true } }))?.isPremium ?? false
     : false;
 
+  const paymentsEnabled = isPaddleConfigured() && paddleEnv === "production";
   const monthly = formatPrice(PRICING.monthly, locale);
   const yearly = formatPrice(PRICING.yearly, locale);
   const yearlyPerMonth = formatPrice(YEARLY_PER_MONTH, locale);
@@ -155,9 +157,9 @@ export default async function PremiumPage() {
               <p className="mt-8 rounded-lg bg-amber-100 dark:bg-amber-900/40 px-4 py-2.5 text-center text-sm font-medium text-amber-900 dark:text-amber-200">
                 {t("cta.alreadyPremium")}
               </p>
-            ) : PAYMENTS_ENABLED ? (
-              <Link href="/dashboard/settings#subscription" className="mt-8 block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
-                {t("cta.upgrade")}
+            ) : paymentsEnabled ? (
+              <Link href={session ? "/dashboard/settings#subscription" : "/register"} className="mt-8 block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+                {session ? t("cta.upgrade") : t("cta.registerThenUpgrade")}
               </Link>
             ) : (
               <div className="mt-8 space-y-3">
@@ -172,6 +174,7 @@ export default async function PremiumPage() {
           </div>
         </div>
         <p className="mt-6 text-center text-xs text-gray-400 dark:text-gray-500">{t("taxNote")}</p>
+        <p className="mt-1 text-center text-xs text-gray-400 dark:text-gray-500">{t("businessNote")}</p>
       </section>
 
       {/* Comparison table */}
