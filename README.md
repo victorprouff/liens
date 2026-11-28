@@ -142,6 +142,11 @@ Demo account: `demo@liens.app` / `demo1234`
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
 | `ADMIN_NOTIFY_EMAIL` | Email address for admin notifications (account creation, account deletion, new feedback, user replies) — falls back to `CONTACT_EMAIL` | — |
 
+
+### Dev / staging environment
+
+`docker-compose.staging.yml` is the stack for the `develop` branch: the same app and database as `docker-compose.yml`, plus [Mailpit](https://mailpit.axllent.org/), which catches every email the app sends (web UI on port 8025). Use a separate database, Paddle sandbox credentials and `APP_URL` set to the dev domain.
+
 ## SaaS mode (MULTI_TENANT)
 
 With `MULTI_TENANT=true`:
