@@ -134,7 +134,8 @@
     "settings": "Impostazioni",
     "feedback": "Feedback",
     "darkMode": "Modalità scura",
-    "lightMode": "Modalità chiara"
+    "lightMode": "Modalità chiara",
+    "share": "Condividi"
   },
   "links": {
     "pageTitle": "I miei link",
@@ -599,5 +600,24 @@
       "more": "Tutti i dettagli sono nelle",
       "termsLink": "condizioni generali"
     }
+  },
+  "share": {
+    "title": "Condividi la mia pagina",
+    "subtitle": "Il tuo indirizzo e il tuo QR code, pronti da diffondere ovunque.",
+    "linkTitle": "Indirizzo della tua pagina",
+    "copy": "Copia",
+    "copied": "Copiato!",
+    "qrTitle": "QR code",
+    "qrDescription": "Stampalo su tavoli, vetrine, volantini, biglietti da visita o locandine dei concerti: basta una scansione per aprire la tua pagina.",
+    "qrAlt": "QR code che porta a {url}",
+    "downloadSvg": "Scarica (SVG)",
+    "downloadPng": "Scarica (PNG)",
+    "formatHint": "SVG per la stampa (nessuna perdita di qualità), PNG per i social e i documenti.",
+    "tipsTitle": "Idee per diffondere la tua pagina",
+    "tips": [
+      "Aggiungi l'indirizzo nella bio dei tuoi social (Instagram, TikTok, LinkedIn…).",
+      "Attacca il QR code sul menu, sul bancone o in vetrina.",
+      "Metti il link nella firma email e nella tua scheda Google."
+    ]
   }
 }
