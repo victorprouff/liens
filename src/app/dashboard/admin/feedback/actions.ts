@@ -4,9 +4,10 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { sendMail } from "@/lib/mailer";
+import { getAppUrl } from "@/lib/app-url";
 
 const VALID_STATUSES = ["open", "in_progress", "done", "closed"] as const;
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+const appUrl = getAppUrl();
 
 export async function submitAdminReply(
   feedbackId: string,

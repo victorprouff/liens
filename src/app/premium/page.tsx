@@ -9,8 +9,9 @@ import { PRICING, YEARLY_PER_MONTH, formatPrice } from "@/lib/pricing";
 import { isPaddleConfigured, paddleEnv } from "@/lib/paddle";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { getAppUrl } from "@/lib/app-url";
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+const appUrl = getAppUrl();
 
 const FREE_THEME_COUNT = Object.values(THEMES).filter((th) => !th.premium).length;
 const PREMIUM_THEME_COUNT = Object.values(THEMES).filter((th) => th.premium && th.id !== "custom").length;

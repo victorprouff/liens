@@ -6,11 +6,12 @@ import { getLocale, getMessages } from "next-intl/server";
 import { cookies } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
+import { getAppUrl } from "@/lib/app-url";
 
 const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_URL;
 const umamiId  = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+const appUrl = getAppUrl();
 
 const OG_LOCALES: Record<string, string> = {
   fr: "fr_FR",

@@ -79,7 +79,7 @@ EMAIL_SERVER_PORT="587"
 EMAIL_SERVER_USER="user@your-domain.com"
 EMAIL_SERVER_PASSWORD="smtp-password"
 EMAIL_FROM="noreply@your-domain.com"
-NEXT_PUBLIC_APP_URL="https://your-domain.com"
+APP_URL="https://your-domain.com"
 UPLOAD_DIR="/app/uploads"
 MULTI_TENANT="false"
 ```
@@ -134,7 +134,7 @@ Demo account: `demo@liens.app` / `demo1234`
 | `EMAIL_SERVER_USER` | SMTP username | — |
 | `EMAIL_SERVER_PASSWORD` | SMTP password | — |
 | `EMAIL_FROM` | Sender address | — |
-| `NEXT_PUBLIC_APP_URL` | Public URL (subdomain routing + links) | — |
+| `APP_URL` | Public URL (subdomain routing + links), read at runtime | — |
 | `MULTI_TENANT` | `true` = SaaS / `false` = self-hosted | `false` |
 | `BIO_MAX_LENGTH` | Maximum bio length | `600` |
 | `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
@@ -159,7 +159,7 @@ With `MULTI_TENANT=true`:
 - Open registration for everyone
 - Public pages at `username.liens.app`
 - Wildcard DNS `*.liens.app → server` required (in addition to `@` and `www` A records)
-- `NEXT_PUBLIC_APP_URL` must point to the root domain
+- `APP_URL` must point to the root domain
 - Profile URLs in the dashboard, sitemap and OpenGraph metadata automatically use the subdomain format
 
 > **Note for `.app` domains:** if DNSSEC is enabled on your registrar without DS records published to the registry, all DNS queries will return `SERVFAIL`. Disable DNSSEC or configure it properly before pointing your domain to the server.

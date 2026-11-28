@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 import { getProfileUrl } from "@/lib/utils";
+import { getAppUrl } from "@/lib/app-url";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+  const appUrl = getAppUrl();
   const isMultiTenant = process.env.MULTI_TENANT === "true";
 
   const users = await db.user.findMany({

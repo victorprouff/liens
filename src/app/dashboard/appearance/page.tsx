@@ -5,6 +5,7 @@ import { AppearanceForm } from "@/components/dashboard/AppearanceForm";
 import { getPremiumStatus } from "@/lib/premium";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { getAppUrl } from "@/lib/app-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -31,7 +32,7 @@ export default async function AppearancePage() {
 
   if (!user) redirect("/login");
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const appUrl = getAppUrl("http://localhost:3000");
   const bioMaxLength = Number(process.env.BIO_MAX_LENGTH ?? 600);
   const isMultiTenant = process.env.MULTI_TENANT === "true";
 

@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { sendMail } from "@/lib/mailer";
 import { getProfileUrl } from "@/lib/utils";
+import { getAppUrl } from "@/lib/app-url";
 
 const LOCALES = ["fr", "en", "es", "de", "it"];
 
@@ -12,7 +13,7 @@ export async function sendWelcomeEmail({ email, username, language }: { email: s
   try {
     const locale = language && LOCALES.includes(language) ? language : "fr";
     const t = await getTranslations({ locale, namespace: "welcomeEmail" });
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+    const appUrl = getAppUrl();
 
     await sendMail({
       to: email,

@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
+import { getAppUrl } from "@/lib/app-url";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
 // Hostname of the main app (e.g. "liens.app" in prod, "localhost" in dev)
 const appHostname = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").hostname;
+    return new URL(getAppUrl("http://localhost:3000")).hostname;
   } catch {
     return "localhost";
   }
