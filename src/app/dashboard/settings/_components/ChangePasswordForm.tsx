@@ -47,7 +47,7 @@ export function ChangePasswordForm({ hasPassword }: { hasPassword: boolean }) {
             type="password"
             name="newPassword"
             required
-            minLength={8}
+            minLength={10}
             autoComplete="new-password"
             className={inputClass}
           />
@@ -59,7 +59,7 @@ export function ChangePasswordForm({ hasPassword }: { hasPassword: boolean }) {
             type="password"
             name="confirmPassword"
             required
-            minLength={8}
+            minLength={10}
             autoComplete="new-password"
             className={inputClass}
           />

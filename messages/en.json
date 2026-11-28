@@ -2,7 +2,8 @@
   "home": {
     "nav": {
       "login": "Log in",
-      "register": "Sign up"
+      "register": "Sign up",
+      "premium": "Premium"
     },
     "hero": {
       "title": "All your links, one page.",
@@ -17,8 +18,8 @@
         "desc": "Add, reorder and customise your links in seconds."
       },
       "themes": {
-        "title": "6 themes",
-        "desc": "Choose from 6 carefully crafted themes to showcase your content."
+        "title": "14 themes",
+        "desc": "9 free themes to showcase your content, plus 5 exclusive Premium themes."
       },
       "analytics": {
         "title": "Analytics",
@@ -57,7 +58,7 @@
         },
         {
           "q": "Is it really free?",
-          "a": "Yes. All current features are free and will stay free. A premium version is in the works with advanced features — that is the model that helps fund the project."
+          "a": "Yes. Unlimited links, every block type, 9 themes and click statistics are free and will stay free. A low-cost Premium plan unlocks exclusive themes, full customisation and the File/Menu block: that's what funds the project."
         },
         {
           "q": "What makes it different from Linktree?",
@@ -115,12 +116,14 @@
       "loginLink": "Already have an account? Sign in",
       "errorEmailTaken": "This email address is already in use.",
       "errorPasswordMismatch": "Passwords do not match.",
-      "errorPasswordTooShort": "Password must be at least 8 characters.",
+      "errorPasswordTooShort": "Password must be at least 10 characters long and contain at least one letter and one digit.",
       "errorRegistrationClosed": "Registrations are closed on this instance.",
       "errorGeneric": "An error occurred. Please try again.",
       "username": "Username",
       "errorUsernameTaken": "This username is already taken.",
-      "errorUsernameInvalid": "Username must be 3–30 characters (lowercase letters, numbers, _)."
+      "errorUsernameInvalid": "Username must be 3–30 characters (lowercase letters, numbers, _).",
+      "consentAnd": "and the",
+      "termsLink": "terms of service"
     }
   },
   "nav": {
@@ -300,7 +303,10 @@
         "bgImageUploading": "Uploading…",
         "bgImageFormats": "JPG, PNG, WebP, GIF · converted to WebP · max 15 MB",
         "bgImageTooLarge": "File too large (max 15 MB). Please choose a smaller image."
-      }
+      },
+      "lockedTooltip": "Premium theme — upgrade to Premium to unlock it",
+      "premiumNotice": "Premium themes are reserved for subscribers.",
+      "premiumCta": "Discover Premium"
     },
     "save": "Save",
     "saving": "Saving…",
@@ -372,7 +378,7 @@
     "emailTaken": "This email address is already in use.",
     "invalidPassword": "Incorrect password.",
     "invalidCurrentPassword": "Incorrect current password.",
-    "passwordTooShort": "Password must be at least 8 characters.",
+    "passwordTooShort": "Password must be at least 10 characters long and contain at least one letter and one digit.",
     "passwordMismatch": "Passwords do not match.",
     "dataTitle": "Data",
     "exportTitle": "Export my data",
@@ -480,5 +486,118 @@
     "joke": "A links app… with a broken link. How ironic.",
     "back_home": "Back to home",
     "back_dashboard": "Back to dashboard"
+  },
+  "footer": {
+    "premium": "Premium",
+    "privacy": "Privacy",
+    "legal": "Legal notice",
+    "terms": "Terms",
+    "sourceCode": "Source code"
+  },
+  "premiumBanner": {
+    "text": "Unlock exclusive themes, full customisation and the File/Menu block.",
+    "cta": "Discover Premium"
+  },
+  "welcomeEmail": {
+    "subject": "Welcome to liens.app 👋",
+    "body": "Hi,\n\nThanks for creating your liens.app account! Your page is already online:\n{pageUrl}\n\nTo customise it, head to your dashboard:\n{dashboardUrl}\n\nA few ideas to get started:\n• Replace the example links with your own\n• Add your social networks, opening hours or address\n• Pick a theme and add a profile picture\n• Share your page address in your Instagram, TikTok or LinkedIn bio\n\nAn idea, a bug, a missing logo? Tell us here, we read everything:\n{feedbackUrl}\n\nSee you soon,\nThe liens.app team"
+  },
+  "premium": {
+    "meta": {
+      "title": "Premium — pricing",
+      "description": "liens.app Premium: exclusive themes, full customisation, File/Menu block and no liens.app branding. €{monthly}/month or €{yearly}/year. Free forever otherwise."
+    },
+    "hero": {
+      "title": "A page that truly looks like you",
+      "subtitle": "liens.app stays free for the essentials. Premium unlocks full customisation for the price of a coffee a month, with no ads and no data resale."
+    },
+    "perYear": "/ year",
+    "freePlan": {
+      "name": "Free",
+      "tagline": "Everything you need for your links page",
+      "forever": "Forever",
+      "features": [
+        "Unlimited links and blocks",
+        "Opening hours, address, social networks, video and audio",
+        "{count} themes",
+        "Click statistics"
+      ]
+    },
+    "premiumPlan": {
+      "name": "Premium",
+      "badge": "Most complete",
+      "tagline": "For a unique, professional page",
+      "yearlyDetail": "that's {perMonth}/month, {months} months free",
+      "monthlyAlt": "or {monthly}/month, cancel anytime",
+      "features": [
+        "Everything in Free",
+        "{count} exclusive themes and a fully custom theme (colours, background image, CSS)",
+        "File/Menu block: PDFs and images (menus, price lists, flyers)",
+        "No \"Made with liens.app\" footer"
+      ]
+    },
+    "cta": {
+      "register": "Create my free account",
+      "dashboard": "Go to my dashboard",
+      "upgrade": "Upgrade to Premium",
+      "alreadyPremium": "You're Premium. Thanks for your support!",
+      "soon": "Online payment opens very soon. Create your page for free now: you'll be able to upgrade in one click without losing anything."
+    },
+    "taxNote": "Prices include VAT. Cancel anytime. 14-day money-back guarantee.",
+    "table": {
+      "title": "Compare plans",
+      "feature": "Feature",
+      "yes": "Included",
+      "no": "Not included",
+      "soon": "Soon",
+      "unlimited": "Unlimited",
+      "links": "Links",
+      "blocks": "Hours, address, social, video and audio blocks",
+      "analytics": "Click statistics",
+      "freeThemes": "{count} free themes",
+      "premiumThemes": "{count} exclusive themes",
+      "customTheme": "Custom theme (colours, background image, CSS)",
+      "fileBlock": "File/Menu block (PDF, images)",
+      "noBranding": "No \"Made with liens.app\" footer",
+      "advancedAnalytics": "Advanced statistics (referrers, devices, countries)",
+      "scheduledLinks": "Scheduled links (start and end date)",
+      "events": "Events block",
+      "customDomain": "Custom domain name"
+    },
+    "why": {
+      "title": "Why a subscription?",
+      "text": "liens.app is an independent, open source project with no ads, no trackers and no data resale. Premium pays for hosting and development time. That's what keeps the free plan generous."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Will the free plan be restricted?",
+          "a": "No. Links stay unlimited and nothing that is free today will become paid. Premium adds features, it doesn't take any away."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "{monthly} per month with no commitment, or {yearly} per year. Prices include your country's VAT."
+        },
+        {
+          "q": "Can I cancel anytime?",
+          "a": "Yes, in one click, free of charge. You keep Premium until the end of the paid period. And if Premium isn't for you, you get a full refund within 14 days of your first payment."
+        },
+        {
+          "q": "What happens if I stop Premium?",
+          "a": "Your page stays online and nothing is deleted. Premium features are simply turned off and come back as they were if you subscribe again."
+        },
+        {
+          "q": "How does payment work?",
+          "a": "By card, through a secure payment provider that issues your invoice and applies your country's VAT. liens.app never has access to your card details."
+        },
+        {
+          "q": "What if I self-host liens.app?",
+          "a": "Every Premium feature is included for free in the self-hosted version. It's our way of thanking those who run their own server."
+        }
+      ],
+      "more": "All the details are in the",
+      "termsLink": "terms of service"
+    }
   }
 }

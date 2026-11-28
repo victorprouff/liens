@@ -140,6 +140,10 @@ Demo account: `demo@liens.app` / `demo1234`
 | `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
 | `NEXT_PUBLIC_UMAMI_URL` | Umami script URL — if set, analytics are enabled | — |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
+| `LEGAL_PUBLISHER_NAME` / `LEGAL_PUBLISHER_DETAILS` / `LEGAL_PUBLISHER_ADDRESS` | Publisher shown on the `/legal` page (company name, legal form / registration, address) | — |
+| `LEGAL_PUBLICATION_DIRECTOR` | Publication director shown on `/legal` | — |
+| `LEGAL_HOST_NAME` / `LEGAL_HOST_ADDRESS` | Hosting provider shown on `/legal` | — |
+| `NEXT_PUBLIC_PAYMENTS_ENABLED` | `true` once online checkout is wired — until then `/premium` shows a "coming soon" call to action | `false` |
 | `ADMIN_NOTIFY_EMAIL` | Email address for admin notifications (account creation, account deletion, new feedback, user replies) — falls back to `CONTACT_EMAIL` | — |
 
 ## SaaS mode (MULTI_TENANT)
@@ -223,9 +227,9 @@ The premium plan funds the project. Self-hosters get everything as a thank-you f
 
 ### Infrastructure (required before feature rollout)
 - [ ] Feature-flag helper (`isPremiumUser()`) to gate features in Server Actions and API routes
-- [ ] Upgrade CTA in the dashboard for free users (banner / locked UI hints)
-- [ ] Payment integration (Stripe) — checkout, webhooks, subscription management
-- [ ] Pricing page
+- [x] Upgrade CTA in the dashboard for free users (banner / locked UI hints)
+- [ ] Payment integration (Merchant of Record, e.g. Paddle) — checkout, webhooks, subscription management
+- [x] Pricing page (`/premium`), terms of sale (`/terms`) and legal notice (`/legal`)
 
 ### Phase 1 — Personalisation ✅ Complete
 - [x] **Additional premium themes** — 5 exclusive themes (Nuit, Rose, Aurora, Sable, Écarlate)

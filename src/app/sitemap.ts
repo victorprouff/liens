@@ -15,8 +15,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...(isMultiTenant
-      ? [{ url: appUrl, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 }]
+      ? [
+          { url: appUrl, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 },
+          { url: `${appUrl}/premium`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 },
+          { url: `${appUrl}/terms`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
+        ]
       : []),
+    { url: `${appUrl}/legal`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
     { url: `${appUrl}/privacy`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.3 },
     ...users.map((u) => ({
       url: getProfileUrl(u.username),
