@@ -19,6 +19,7 @@ async function resolveShortLink(url: string): Promise<string> {
 
 const SHORT_LINK_PATTERN = /link\.deezer\.com|spotify\.link/;
 import type { Metadata } from "next";
+import { getAppUrl } from "@/lib/app-url";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -112,7 +113,7 @@ export default async function UserPage({ params }: Props) {
 
   const theme = getTheme(user.theme);
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+  const appUrl = getAppUrl();
 
   const customTheme: CustomThemeData | undefined = user.theme === "custom" ? {
     bgColor: user.customBgColor,

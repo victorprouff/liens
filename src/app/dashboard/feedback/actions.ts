@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
+import { getAppUrl } from "@/lib/app-url";
 
 const schema = z.object({
   type: z.enum(["bug", "feature"]),
@@ -15,7 +16,7 @@ const schema = z.object({
 
 export type FeedbackState = { error: string } | { success: true } | null;
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://liens.app";
+const appUrl = getAppUrl();
 
 export async function submitFeedback(
   _prev: FeedbackState,
