@@ -6,6 +6,7 @@ import { ProfilePage } from "@/components/profile/ProfilePage";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
 import { getTranslations } from "next-intl/server";
 import { getProfileUrl } from "@/lib/utils";
+import { parseSocialsData } from "@/lib/socials";
 
 async function resolveShortLink(url: string): Promise<string> {
   try {
@@ -124,8 +125,32 @@ export default async function UserPage({ params }: Props) {
 
   const userCss = customTheme ? buildCustomThemeCSS(customTheme) : "";
 
+  // schema.org ProfilePage — helps search engines understand the page and link
+  // it to the person's social profiles. "<" is escaped because bio and name are user input.
+  const profileUrl = getProfileUrl(user.username);
+  const sameAs = user.links
+    .filter((l) => l.type === "socials")
+    .flatMap((l) => Object.values(parseSocialsData(l.metadata)))
+    .filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u));
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: profileUrl,
+    mainEntity: {
+      "@type": "Person",
+      name: user.displayName ?? user.username,
+      alternateName: user.username,
+      url: profileUrl,
+      ...(user.tagline ? { description: user.tagline } : user.bio ? { description: user.bio.slice(0, 300) } : {}),
+      ...(user.avatarUrl ? { image: user.avatarUrl.startsWith("http") ? user.avatarUrl : `${appUrl}${user.avatarUrl}` } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+  };
+  const structuredDataJson = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
       {userCss && <style dangerouslySetInnerHTML={{ __html: userCss }} />}
       <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} customTheme={customTheme} />
     </>

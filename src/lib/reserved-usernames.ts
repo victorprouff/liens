@@ -1,6 +1,7 @@
 export const RESERVED_USERNAMES = new Set([
   // App routes
-  "privacy", "login", "register", "verify", "dashboard", "api",
+  "privacy", "login", "register", "verify", "dashboard", "api", "premium", "legal", "terms",
+  "pricing", "tarifs", "cgv", "billing", "checkout", "subscription",
   // Common web conventions
   "www", "mail", "email", "smtp", "ftp",
   "admin", "administrator", "root", "superuser",

@@ -2,7 +2,8 @@
   "home": {
     "nav": {
       "login": "Accedi",
-      "register": "Registrati"
+      "register": "Registrati",
+      "premium": "Premium"
     },
     "hero": {
       "title": "Tutti i tuoi link, una pagina.",
@@ -17,8 +18,8 @@
         "desc": "Aggiungi, riordina e personalizza i tuoi link in pochi secondi."
       },
       "themes": {
-        "title": "6 temi",
-        "desc": "Scegli tra 6 temi accuratamente progettati per valorizzare i tuoi contenuti."
+        "title": "14 temi",
+        "desc": "9 temi gratuiti per valorizzare i tuoi contenuti, più 5 temi esclusivi in Premium."
       },
       "analytics": {
         "title": "Statistiche",
@@ -57,7 +58,7 @@
         },
         {
           "q": "È davvero gratuito?",
-          "a": "Sì. Tutte le funzionalità attuali sono gratuite e lo rimarranno. Una versione premium è in preparazione con funzionalità avanzate — è il modello che permette di finanziare il progetto."
+          "a": "Sì. Link illimitati, tutti i tipi di blocchi, 9 temi e le statistiche dei clic sono gratuiti e lo resteranno. Un piano Premium a basso costo sblocca temi esclusivi, la personalizzazione completa e il blocco File/Menu: è ciò che finanzia il progetto."
         },
         {
           "q": "Qual è la differenza con Linktree?",
@@ -115,12 +116,14 @@
       "loginLink": "Hai già un account? Accedi",
       "errorEmailTaken": "Questo indirizzo email è già in uso.",
       "errorPasswordMismatch": "Le password non corrispondono.",
-      "errorPasswordTooShort": "La password deve contenere almeno 8 caratteri.",
+      "errorPasswordTooShort": "La password deve contenere almeno 10 caratteri, di cui almeno una lettera e una cifra.",
       "errorRegistrationClosed": "Le registrazioni sono chiuse su questa istanza.",
       "errorGeneric": "Si è verificato un errore. Riprova.",
       "username": "Nome utente",
       "errorUsernameTaken": "Questo nome utente è già in uso.",
-      "errorUsernameInvalid": "Il nome utente deve avere tra 3 e 30 caratteri (minuscole, numeri, _)."
+      "errorUsernameInvalid": "Il nome utente deve avere tra 3 e 30 caratteri (minuscole, numeri, _).",
+      "consentAnd": "e le",
+      "termsLink": "condizioni generali"
     }
   },
   "nav": {
@@ -300,7 +303,10 @@
         "bgImageUploading": "Caricamento…",
         "bgImageFormats": "JPG, PNG, WebP, GIF · convertito in WebP · max 15 MB",
         "bgImageTooLarge": "File troppo grande (max 15 MB). Scegli un'immagine più piccola."
-      }
+      },
+      "lockedTooltip": "Tema Premium — passa a Premium per sbloccarlo",
+      "premiumNotice": "I temi Premium sono riservati agli abbonati.",
+      "premiumCta": "Scopri Premium"
     },
     "save": "Salva",
     "saving": "Salvataggio…",
@@ -372,7 +378,7 @@
     "emailTaken": "Questo indirizzo email è già in uso.",
     "invalidPassword": "Password errata.",
     "invalidCurrentPassword": "Password attuale errata.",
-    "passwordTooShort": "La password deve contenere almeno 8 caratteri.",
+    "passwordTooShort": "La password deve contenere almeno 10 caratteri, di cui almeno una lettera e una cifra.",
     "passwordMismatch": "Le password non corrispondono.",
     "dataTitle": "Dati",
     "exportTitle": "Esporta i miei dati",
@@ -480,5 +486,118 @@
     "joke": "Un'app di link… con un link rotto. Che ironia.",
     "back_home": "Torna alla home",
     "back_dashboard": "Torna alla dashboard"
+  },
+  "footer": {
+    "premium": "Premium",
+    "privacy": "Privacy",
+    "legal": "Note legali",
+    "terms": "Condizioni",
+    "sourceCode": "Codice sorgente"
+  },
+  "premiumBanner": {
+    "text": "Sblocca i temi esclusivi, la personalizzazione completa e il blocco File/Menu.",
+    "cta": "Scopri Premium"
+  },
+  "welcomeEmail": {
+    "subject": "Benvenuto su liens.app 👋",
+    "body": "Ciao,\n\ngrazie per aver creato il tuo account su liens.app! La tua pagina è già online:\n{pageUrl}\n\nPer personalizzarla, vai alla tua dashboard:\n{dashboardUrl}\n\nQualche idea per iniziare:\n• Sostituisci i link di esempio con i tuoi\n• Aggiungi i tuoi social, gli orari o l'indirizzo\n• Scegli un tema e aggiungi una foto profilo\n• Condividi l'indirizzo della tua pagina nella bio di Instagram, TikTok o LinkedIn\n\nUn'idea, un bug, un logo mancante? Scrivicelo qui, leggiamo tutto:\n{feedbackUrl}\n\nA presto,\nIl team di liens.app"
+  },
+  "premium": {
+    "meta": {
+      "title": "Premium — prezzi",
+      "description": "liens.app Premium: temi esclusivi, personalizzazione completa, blocco File/Menu e senza la dicitura liens.app. {monthly} €/mese o {yearly} €/anno. Altrimenti gratis per sempre."
+    },
+    "hero": {
+      "title": "Una pagina che ti somiglia davvero",
+      "subtitle": "liens.app resta gratuito per l'essenziale. Premium sblocca la personalizzazione completa al prezzo di un caffè al mese, senza pubblicità né vendita di dati."
+    },
+    "perYear": "/ anno",
+    "freePlan": {
+      "name": "Gratis",
+      "tagline": "Tutto l'essenziale per la tua pagina di link",
+      "forever": "Per sempre",
+      "features": [
+        "Link e blocchi illimitati",
+        "Orari, indirizzo, social, video e audio",
+        "{count} temi",
+        "Statistiche dei clic"
+      ]
+    },
+    "premiumPlan": {
+      "name": "Premium",
+      "badge": "Il più completo",
+      "tagline": "Per una pagina unica e professionale",
+      "yearlyDetail": "cioè {perMonth}/mese, {months} mesi in regalo",
+      "monthlyAlt": "oppure {monthly}/mese senza vincoli",
+      "features": [
+        "Tutto il piano gratuito",
+        "{count} temi esclusivi e un tema 100% personalizzato (colori, immagine di sfondo, CSS)",
+        "Blocco File/Menu: PDF e immagini (menu, listini, volantini)",
+        "Senza la dicitura «Made with liens.app»"
+      ]
+    },
+    "cta": {
+      "register": "Crea il mio account gratuito",
+      "dashboard": "Vai alla mia dashboard",
+      "upgrade": "Passa a Premium",
+      "alreadyPremium": "Sei Premium. Grazie per il tuo sostegno!",
+      "soon": "Il pagamento online apre a breve. Crea subito la tua pagina gratis: potrai passare a Premium con un clic, senza perdere nulla."
+    },
+    "taxNote": "Prezzi IVA inclusa. Disdici quando vuoi. Soddisfatti o rimborsati per 14 giorni.",
+    "table": {
+      "title": "Confronta i piani",
+      "feature": "Funzionalità",
+      "yes": "Incluso",
+      "no": "Non incluso",
+      "soon": "Presto",
+      "unlimited": "Illimitati",
+      "links": "Link",
+      "blocks": "Blocchi orari, indirizzo, social, video e audio",
+      "analytics": "Statistiche dei clic",
+      "freeThemes": "{count} temi gratuiti",
+      "premiumThemes": "{count} temi esclusivi",
+      "customTheme": "Tema personalizzato (colori, immagine di sfondo, CSS)",
+      "fileBlock": "Blocco File/Menu (PDF, immagini)",
+      "noBranding": "Senza la dicitura «Made with liens.app»",
+      "advancedAnalytics": "Statistiche avanzate (provenienza, dispositivi, paesi)",
+      "scheduledLinks": "Link programmati (data di inizio e fine)",
+      "events": "Blocco Eventi",
+      "customDomain": "Dominio personalizzato"
+    },
+    "why": {
+      "title": "Perché un abbonamento?",
+      "text": "liens.app è un progetto indipendente e open source, senza pubblicità, senza tracker e senza vendita di dati. Premium paga l'hosting e il tempo di sviluppo. È ciò che permette al piano gratuito di restare generoso."
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "items": [
+        {
+          "q": "Il piano gratuito verrà limitato?",
+          "a": "No. I link restano illimitati e nulla di ciò che oggi è gratuito diventerà a pagamento. Premium aggiunge funzionalità, non ne toglie."
+        },
+        {
+          "q": "Quanto costa?",
+          "a": "{monthly} al mese senza vincoli, oppure {yearly} all'anno. I prezzi includono l'IVA del tuo paese."
+        },
+        {
+          "q": "Posso disdire quando voglio?",
+          "a": "Sì, con un clic e senza costi. Mantieni Premium fino alla fine del periodo pagato. E se Premium non fa per te, vieni rimborsato integralmente entro 14 giorni dal primo pagamento."
+        },
+        {
+          "q": "Cosa succede se smetto Premium?",
+          "a": "La tua pagina resta online e nulla viene cancellato. Le funzionalità Premium vengono semplicemente disattivate e tornano come prima se ti riabboni."
+        },
+        {
+          "q": "Come funziona il pagamento?",
+          "a": "Con carta, tramite un fornitore di pagamenti sicuro che emette la fattura e applica l'IVA del tuo paese. liens.app non ha mai accesso ai tuoi dati bancari."
+        },
+        {
+          "q": "E se ospito liens.app da solo?",
+          "a": "Tutte le funzionalità Premium sono incluse gratuitamente nella versione self-hosted. È il nostro modo per ringraziare chi gestisce il proprio server."
+        }
+      ],
+      "more": "Tutti i dettagli sono nelle",
+      "termsLink": "condizioni generali"
+    }
   }
 }

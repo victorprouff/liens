@@ -2,7 +2,8 @@
   "home": {
     "nav": {
       "login": "Se connecter",
-      "register": "S'inscrire"
+      "register": "S'inscrire",
+      "premium": "Premium"
     },
     "hero": {
       "title": "Tous vos liens, une page.",
@@ -17,8 +18,8 @@
         "desc": "Ajoutez, réorganisez et personnalisez vos liens en quelques secondes."
       },
       "themes": {
-        "title": "6 thèmes",
-        "desc": "Choisissez parmi 6 thèmes pour mettre en valeur votre contenu."
+        "title": "14 thèmes",
+        "desc": "9 thèmes gratuits pour mettre en valeur votre contenu, et 5 thèmes exclusifs en Premium."
       },
       "analytics": {
         "title": "Analytics",
@@ -57,7 +58,7 @@
         },
         {
           "q": "C'est vraiment gratuit ?",
-          "a": "Oui. Toutes les fonctionnalités actuelles sont gratuites et le resteront. Une version premium est en préparation avec des fonctionnalités avancées — c'est le modèle qui permet de financer le projet."
+          "a": "Oui. Liens illimités, tous les types de blocs, 9 thèmes et les statistiques de clics sont gratuits et le resteront. Une offre Premium à petit prix débloque des thèmes exclusifs, la personnalisation complète et le bloc Fichier/Menu : c'est elle qui finance le projet."
         },
         {
           "q": "Quelle est la différence avec Linktree ?",
@@ -115,12 +116,14 @@
       "loginLink": "Déjà un compte ? Se connecter",
       "errorEmailTaken": "Cette adresse email est déjà utilisée.",
       "errorPasswordMismatch": "Les mots de passe ne correspondent pas.",
-      "errorPasswordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+      "errorPasswordTooShort": "Le mot de passe doit contenir au moins 10 caractères, dont au moins une lettre et un chiffre.",
       "errorRegistrationClosed": "Les inscriptions sont fermées sur cette instance.",
       "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
       "username": "Nom d'utilisateur",
       "errorUsernameTaken": "Ce nom d'utilisateur est déjà pris.",
-      "errorUsernameInvalid": "Le nom d'utilisateur doit contenir entre 3 et 30 caractères (lettres minuscules, chiffres, _)."
+      "errorUsernameInvalid": "Le nom d'utilisateur doit contenir entre 3 et 30 caractères (lettres minuscules, chiffres, _).",
+      "consentAnd": "et les",
+      "termsLink": "conditions générales"
     }
   },
   "nav": {
@@ -300,7 +303,10 @@
         "bgImageUploading": "Upload…",
         "bgImageFormats": "JPG, PNG, WebP, GIF · converti en WebP · max 15 Mo",
         "bgImageTooLarge": "Fichier trop volumineux (max 15 Mo). Choisissez une image plus petite."
-      }
+      },
+      "lockedTooltip": "Thème Premium — passez à Premium pour le débloquer",
+      "premiumNotice": "Les thèmes Premium sont réservés aux abonnés.",
+      "premiumCta": "Découvrir Premium"
     },
     "save": "Enregistrer",
     "saving": "Enregistrement…",
@@ -372,7 +378,7 @@
     "emailTaken": "Cette adresse email est déjà utilisée.",
     "invalidPassword": "Mot de passe incorrect.",
     "invalidCurrentPassword": "Mot de passe actuel incorrect.",
-    "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+    "passwordTooShort": "Le mot de passe doit contenir au moins 10 caractères, dont au moins une lettre et un chiffre.",
     "passwordMismatch": "Les mots de passe ne correspondent pas.",
     "dataTitle": "Données",
     "exportTitle": "Exporter mes données",
@@ -480,5 +486,118 @@
     "joke": "Une app de liens… avec un lien cassé. Ironique, non ?",
     "back_home": "Retour à l'accueil",
     "back_dashboard": "Retour au dashboard"
+  },
+  "footer": {
+    "premium": "Premium",
+    "privacy": "Confidentialité",
+    "legal": "Mentions légales",
+    "terms": "CGV",
+    "sourceCode": "Code source"
+  },
+  "premiumBanner": {
+    "text": "Débloquez les thèmes exclusifs, la personnalisation complète et le bloc Fichier/Menu.",
+    "cta": "Découvrir Premium"
+  },
+  "welcomeEmail": {
+    "subject": "Bienvenue sur liens.app 👋",
+    "body": "Bonjour,\n\nMerci d'avoir créé votre compte sur liens.app ! Votre page est déjà en ligne :\n{pageUrl}\n\nPour la personnaliser, rendez-vous sur votre tableau de bord :\n{dashboardUrl}\n\nQuelques idées pour bien démarrer :\n• Remplacez les liens d'exemple par les vôtres\n• Ajoutez vos réseaux sociaux, vos horaires ou votre adresse\n• Choisissez un thème et ajoutez une photo de profil\n• Partagez l'adresse de votre page dans votre bio Instagram, TikTok ou LinkedIn\n\nUne idée, un bug, un logo manquant ? Dites-le-nous ici, on lit tout :\n{feedbackUrl}\n\nÀ bientôt,\nL'équipe liens.app"
+  },
+  "premium": {
+    "meta": {
+      "title": "Premium — tarifs",
+      "description": "liens.app Premium : thèmes exclusifs, personnalisation complète, bloc Fichier/Menu et sans mention liens.app. {monthly} €/mois ou {yearly} €/an. Gratuit pour toujours sinon."
+    },
+    "hero": {
+      "title": "Une page qui vous ressemble vraiment",
+      "subtitle": "liens.app reste gratuit pour l'essentiel. Premium débloque la personnalisation complète, pour le prix d'un café par mois, sans publicité ni revente de données."
+    },
+    "perYear": "/ an",
+    "freePlan": {
+      "name": "Gratuit",
+      "tagline": "Tout l'essentiel pour votre page de liens",
+      "forever": "Pour toujours",
+      "features": [
+        "Liens et blocs illimités",
+        "Horaires, adresse, réseaux sociaux, vidéo et audio",
+        "{count} thèmes",
+        "Statistiques de clics"
+      ]
+    },
+    "premiumPlan": {
+      "name": "Premium",
+      "badge": "Le plus complet",
+      "tagline": "Pour une page unique et professionnelle",
+      "yearlyDetail": "soit {perMonth}/mois, {months} mois offerts",
+      "monthlyAlt": "ou {monthly}/mois sans engagement",
+      "features": [
+        "Tout le plan gratuit",
+        "{count} thèmes exclusifs et thème 100 % personnalisé (couleurs, image de fond, CSS)",
+        "Bloc Fichier/Menu : PDF et images (menus, tarifs, flyers)",
+        "Sans la mention « Made with liens.app »"
+      ]
+    },
+    "cta": {
+      "register": "Créer mon compte gratuit",
+      "dashboard": "Aller à mon tableau de bord",
+      "upgrade": "Passer à Premium",
+      "alreadyPremium": "Vous êtes Premium. Merci pour votre soutien !",
+      "soon": "Le paiement en ligne ouvre très bientôt. Créez votre page gratuitement dès maintenant : vous pourrez passer à Premium en un clic, sans rien perdre."
+    },
+    "taxNote": "Prix TTC. Résiliable à tout moment. Satisfait ou remboursé pendant 14 jours.",
+    "table": {
+      "title": "Comparer les offres",
+      "feature": "Fonctionnalité",
+      "yes": "Inclus",
+      "no": "Non inclus",
+      "soon": "Bientôt",
+      "unlimited": "Illimités",
+      "links": "Liens",
+      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio",
+      "analytics": "Statistiques de clics",
+      "freeThemes": "{count} thèmes gratuits",
+      "premiumThemes": "{count} thèmes exclusifs",
+      "customTheme": "Thème personnalisé (couleurs, image de fond, CSS)",
+      "fileBlock": "Bloc Fichier/Menu (PDF, images)",
+      "noBranding": "Sans mention « Made with liens.app »",
+      "advancedAnalytics": "Statistiques avancées (provenance, appareils, pays)",
+      "scheduledLinks": "Liens programmés (date de début et de fin)",
+      "events": "Bloc Événements",
+      "customDomain": "Nom de domaine personnalisé"
+    },
+    "why": {
+      "title": "Pourquoi un abonnement ?",
+      "text": "liens.app est un projet indépendant et open source, sans publicité, sans traceur et sans revente de données. Premium paie l'hébergement et le temps de développement. C'est ce qui permet au plan gratuit de rester généreux."
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "q": "Le plan gratuit va-t-il être limité ?",
+          "a": "Non. Les liens restent illimités et rien de ce qui est gratuit aujourd'hui ne deviendra payant. Premium ajoute des fonctionnalités, il n'en retire pas."
+        },
+        {
+          "q": "Combien ça coûte ?",
+          "a": "{monthly} par mois sans engagement, ou {yearly} par an. Les prix sont TTC, la TVA de votre pays est incluse."
+        },
+        {
+          "q": "Puis-je résilier quand je veux ?",
+          "a": "Oui, en un clic, sans frais. Vous gardez Premium jusqu'à la fin de la période payée. Et si Premium ne vous convient pas, vous êtes remboursé intégralement dans les 14 jours suivant votre premier paiement."
+        },
+        {
+          "q": "Que se passe-t-il si j'arrête Premium ?",
+          "a": "Votre page reste en ligne et rien n'est supprimé. Les fonctionnalités Premium sont simplement désactivées et reviennent telles quelles si vous vous réabonnez."
+        },
+        {
+          "q": "Comment se passe le paiement ?",
+          "a": "Par carte bancaire, via un prestataire de paiement sécurisé qui émet votre facture et applique la TVA de votre pays. liens.app n'a jamais accès à vos coordonnées bancaires."
+        },
+        {
+          "q": "Et si j'héberge liens.app moi-même ?",
+          "a": "Toutes les fonctionnalités Premium sont incluses gratuitement dans la version auto-hébergée. C'est notre façon de remercier celles et ceux qui gèrent leur propre serveur."
+        }
+      ],
+      "more": "Tous les détails sont dans les",
+      "termsLink": "conditions générales"
+    }
   }
 }

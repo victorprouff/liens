@@ -1,6 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { isStrongPassword } from "@/lib/password";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { auth, signOut } from "@/lib/auth";
@@ -74,7 +75,7 @@ export async function changePasswordAction(
   const newPassword = formData.get("newPassword") as string;
   const confirmPassword = formData.get("confirmPassword") as string;
 
-  if (newPassword.length < 8) return { error: "passwordTooShort" };
+  if (!isStrongPassword(newPassword)) return { error: "passwordTooShort" };
   if (newPassword !== confirmPassword) return { error: "passwordMismatch" };
 
   const user = await db.user.findUnique({

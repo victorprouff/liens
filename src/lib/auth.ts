@@ -7,6 +7,8 @@ import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 import { sendVerificationRequest } from "@/lib/magic-link-email";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
+import { sendWelcomeEmail } from "@/lib/welcome-email";
+import { cookies } from "next/headers";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
@@ -20,9 +22,12 @@ const adapter: any = {
       if (count > 0) throw new Error("Registration is closed in self-hosted mode.");
     }
     const username = await uniqueUsername(user.email);
-    return db.user.create({
-      data: { email: user.email, emailVerified: user.emailVerified, username },
+    const language = await cookies().then((c) => c.get("NEXT_LOCALE")?.value ?? null).catch(() => null);
+    const created = await db.user.create({
+      data: { email: user.email, emailVerified: user.emailVerified, username, language },
     });
+    sendWelcomeEmail({ email: created.email, username, language });
+    return created;
   },
 };
 

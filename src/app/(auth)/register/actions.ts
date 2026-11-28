@@ -7,6 +7,8 @@ import { uniqueUsername } from "@/lib/username";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { DEFAULT_HOURS } from "@/lib/hours";
+import { isStrongPassword } from "@/lib/password";
+import { sendWelcomeEmail } from "@/lib/welcome-email";
 
 export type RegisterState = { error: string } | { success: true } | null;
 
@@ -21,7 +23,7 @@ export async function registerAction(
   const confirm = formData.get("confirmPassword") as string;
   const rawUsername = ((formData.get("username") as string) ?? "").trim().toLowerCase();
 
-  if (password.length < 8) return { error: "errorPasswordTooShort" };
+  if (!isStrongPassword(password)) return { error: "errorPasswordTooShort" };
   if (password !== confirm) return { error: "errorPasswordMismatch" };
 
   if (!USERNAME_RE.test(rawUsername)) return { error: "errorUsernameInvalid" };
@@ -58,6 +60,8 @@ export async function registerAction(
       { userId: user.id, type: "address", title: "Notre adresse",  url: null,                             position: 4, isExample: true, enabled: true, metadata: { address: { line1: "12 rue de la Paix", line2: "", postalCode: "75001", city: "Paris", country: "France", phone: "" } } as object },
     ],
   });
+
+  sendWelcomeEmail({ email, username, language });
 
   if (adminEmail) {
     sendMail({

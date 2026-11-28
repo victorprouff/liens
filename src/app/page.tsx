@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
-import { Logo } from "@/components/Logo";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter, SOURCE_CODE_URL } from "@/components/site/SiteFooter";
 import { THEMES } from "@/lib/themes";
 import { HeroUsernameForm } from "@/components/HeroUsernameForm";
 
 export const metadata: Metadata = {
   title: "liens.app – Votre page de liens personnalisée",
-  description: "Créez votre page de liens en 30 secondes. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+  description: "Créez votre page de liens en 30 secondes. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
   openGraph: {
     title: "liens.app – Votre page de liens personnalisée",
-    description: "Créez votre page de liens en 30 secondes. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+    description: "Créez votre page de liens en 30 secondes. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
     url: "https://liens.app",
   },
   twitter: {
     card: "summary_large_image",
     title: "liens.app – Votre page de liens personnalisée",
-    description: "Créez votre page de liens en 30 secondes. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+    description: "Créez votre page de liens en 30 secondes. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
   },
 };
 
@@ -96,8 +94,7 @@ export default async function HomePage() {
     redirect(session ? "/dashboard" : "/login");
   }
 
-  const [t, cookieStore] = await Promise.all([getTranslations("home"), cookies()]);
-  const isDark = cookieStore.get("ADMIN_DARK")?.value === "1";
+  const t = await getTranslations("home");
 
   const features = [
     { key: "links",      title: t("features.links.title"),      desc: t("features.links.desc") },
@@ -126,8 +123,15 @@ export default async function HomePage() {
       applicationCategory: "SocialNetworkingApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-      description: "Créez votre page de liens personnalisée. Liens illimités, 6 thèmes, analytics. Gratuit et open source.",
+      description: "Créez votre page de liens personnalisée. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
       url: "https://liens.app",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "liens.app",
+      url: "https://liens.app",
+      inLanguage: ["fr", "en", "es", "de", "it"],
     },
     {
       "@context": "https://schema.org",
@@ -147,21 +151,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* Header */}
-      <header className="border-b border-gray-100 dark:border-gray-800">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Logo size={28} textClassName="text-gray-900 dark:text-gray-100" />
-          <div className="flex items-center gap-4">
-            <LanguageSwitcher />
-            <DarkModeToggle isDark={isDark} />
-            <Link href="/login" className="text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors hidden sm:block">
-              {t("nav.login")}
-            </Link>
-            <Link href="/register" className="rounded-lg bg-gray-900 dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors">
-              {t("nav.register")}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <section className="max-w-5xl mx-auto px-6 py-28 text-center">
@@ -319,7 +309,7 @@ export default async function HomePage() {
               {t("cta.button")}
             </Link>
             <a
-              href="https://forge.victorprouff.fr/victor/liens.app"
+              href={SOURCE_CODE_URL}
               className="rounded-lg border border-gray-200 dark:border-gray-700 px-8 py-3 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm"
             >
               Git
@@ -343,18 +333,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-gray-100 dark:border-gray-800 py-6">
-        <div className="flex items-center justify-center gap-4">
-          <div className="flex items-center gap-1.5">
-            <Logo size={14} showText={false} />
-            <span className="text-xs text-gray-300 dark:text-gray-600">liens.app</span>
-          </div>
-          <Link href="/privacy" className="text-xs text-gray-300 dark:text-gray-600 hover:text-gray-500 dark:hover:text-gray-400 transition-colors">
-            Politique de confidentialité
-          </Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
