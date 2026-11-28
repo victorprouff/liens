@@ -145,10 +145,10 @@ Demo account: `demo@liens.app` / `demo1234`
 | `LEGAL_PUBLISHER_NAME` / `LEGAL_PUBLISHER_DETAILS` / `LEGAL_PUBLISHER_ADDRESS` | Publisher shown on the `/legal` page (company name, legal form / registration, address) | — |
 | `LEGAL_PUBLICATION_DIRECTOR` | Publication director shown on `/legal` | — |
 | `LEGAL_HOST_NAME` / `LEGAL_HOST_ADDRESS` | Hosting provider shown on `/legal` | — |
-| `NEXT_PUBLIC_PAYMENTS_ENABLED` | `true` to turn on the Paddle checkout (SaaS only) — until then `/premium` shows a "coming soon" call to action | `false` |
-| `NEXT_PUBLIC_PADDLE_ENV` | `sandbox` or `production`. In sandbox, only admins see the checkout | `sandbox` |
-| `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN` | Paddle client-side token (Paddle.js) | — |
-| `NEXT_PUBLIC_PADDLE_PRICE_MONTHLY` / `NEXT_PUBLIC_PADDLE_PRICE_YEARLY` | Paddle price IDs (`pri_…`) | — |
+| `PAYMENTS_ENABLED` | `true` to turn on the Paddle checkout (SaaS only) — until then `/premium` shows a "coming soon" call to action | `false` |
+| `PADDLE_ENV` | `sandbox` or `production`. In sandbox, only admins see the checkout | `sandbox` |
+| `PADDLE_CLIENT_TOKEN` | Paddle client-side token (Paddle.js) | — |
+| `PADDLE_PRICE_MONTHLY` / `PADDLE_PRICE_YEARLY` | Paddle price IDs (`pri_…`) | — |
 | `PADDLE_API_KEY` | Paddle API key (customer portal, cancellation on account deletion) | — |
 | `PADDLE_WEBHOOK_SECRET` | Secret key of the Paddle notification destination | — |
 | `ADMIN_NOTIFY_EMAIL` | Email address for admin notifications (account creation, account deletion, new feedback, user replies) — falls back to `CONTACT_EMAIL` | — |
@@ -242,7 +242,7 @@ The premium plan funds the project. Self-hosters get everything as a thank-you f
 1. Create a product (tax category *SaaS*) with a monthly and a yearly price.
 2. Create a client-side token and an API key (Developer tools → Authentication).
 3. Add a notification destination to `https://<your-domain>/api/paddle/webhook` with the `subscription.*` events, and copy its secret key.
-4. Fill the `PADDLE_*` variables, set `NEXT_PUBLIC_PAYMENTS_ENABLED=true`, and test with `NEXT_PUBLIC_PADDLE_ENV=sandbox` (checkout visible to admins only) before switching to `production`.
+4. Fill the `PADDLE_*` variables (read at runtime: no rebuild needed, a restart is enough), set `PAYMENTS_ENABLED=true`, and test with `PADDLE_ENV=sandbox` (checkout visible to admins only) before switching to `production`.
 
 Webhooks keep `User.isPremium` in sync: `active`, `trialing` and `past_due` give Premium; `paused` and `canceled` remove it (a premium theme falls back to the default one). Deleting an account cancels its subscription immediately.
 - [x] Pricing page (`/premium`), terms of sale (`/terms`) and legal notice (`/legal`)

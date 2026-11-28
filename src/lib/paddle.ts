@@ -8,20 +8,25 @@ import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
  * Paddle hosts the checkout and the customer portal, collects VAT and issues
  * invoices. We only open the checkout, receive signed webhooks and keep
  * User.isPremium in sync with the subscription status.
+ *
+ * Configuration is read at runtime from server-only variables (no
+ * NEXT_PUBLIC_ prefix): Next.js inlines NEXT_PUBLIC_* at build time, and the
+ * Docker build doesn't receive the deployment's environment variables. The
+ * public values (client token, price IDs) reach the browser as props.
  */
 
-export const paddleEnv: "sandbox" | "production" = process.env.NEXT_PUBLIC_PADDLE_ENV === "production" ? "production" : "sandbox";
+export const paddleEnv: "sandbox" | "production" = process.env.PADDLE_ENV === "production" ? "production" : "sandbox";
 
 export const paddlePublicConfig = {
   environment: paddleEnv,
-  clientToken: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? "",
-  priceMonthly: process.env.NEXT_PUBLIC_PADDLE_PRICE_MONTHLY ?? "",
-  priceYearly: process.env.NEXT_PUBLIC_PADDLE_PRICE_YEARLY ?? "",
+  clientToken: process.env.PADDLE_CLIENT_TOKEN ?? "",
+  priceMonthly: process.env.PADDLE_PRICE_MONTHLY ?? "",
+  priceYearly: process.env.PADDLE_PRICE_YEARLY ?? "",
 };
 
 export function isPaddleConfigured(): boolean {
   return (
-    process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true" &&
+    process.env.PAYMENTS_ENABLED === "true" &&
     process.env.MULTI_TENANT === "true" &&
     !!paddlePublicConfig.clientToken &&
     !!paddlePublicConfig.priceMonthly &&
