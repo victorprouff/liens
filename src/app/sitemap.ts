@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           { url: appUrl, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 },
           { url: `${appUrl}/premium`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 },
           { url: `${appUrl}/terms`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
+          { url: `${appUrl}/refund`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
         ]
       : []),
     { url: `${appUrl}/legal`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
