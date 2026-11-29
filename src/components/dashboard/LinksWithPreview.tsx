@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { cropFromUser } from "@/lib/avatar-crop";
 import { LinkList } from "./LinkList";
 import { ProfilePreview } from "./ProfilePreview";
+import { parsePageStyle, DEFAULT_PAGE_STYLE } from "@/lib/page-style";
 import { getTheme, type CustomThemeData } from "@/lib/themes";
 import { useTranslations } from "next-intl";
 import type { Link } from "@prisma/client";
@@ -28,6 +29,9 @@ interface User {
   customButtonColor?: string | null;
   customButtonTextColor?: string | null;
   customCss?: string | null;
+  buttonShape?: string;
+  buttonShadow?: string;
+  fontFamily?: string;
 }
 
 interface Props {
@@ -93,6 +97,7 @@ export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExample
           avatarSize={user.avatarSize}
           avatarCrop={cropFromUser(user)}
           theme={getTheme(user.theme)}
+          pageStyle={isPremium ? parsePageStyle(user) : DEFAULT_PAGE_STYLE}
           links={previewLinks}
           appUrl={appUrl}
           customTheme={user.theme === "custom" ? {

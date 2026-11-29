@@ -1,5 +1,7 @@
 "use client";
 
+import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
+import { PAGE_FONT_CLASS } from "@/lib/page-fonts";
 import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
 import { MenuBlock } from "@/components/profile/MenuBlock";
@@ -44,6 +46,7 @@ interface Props {
   appUrl: string;
   isMultiTenant?: boolean;
   customTheme?: CustomThemeData;
+  pageStyle?: PageStyle;
 }
 
 function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
@@ -54,13 +57,15 @@ function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolea
   return `${appUrl}/${username}`;
 }
 
-export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, avatarCrop, theme, links, appUrl, isMultiTenant = false, customTheme }: Props) {
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, avatarCrop, theme, links, appUrl, isMultiTenant = false, customTheme, pageStyle = DEFAULT_PAGE_STYLE }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
   const screen = (
     <div
-      className={`h-full overflow-y-auto overscroll-contain ${theme.bg}`}
+      className={`h-full overflow-y-auto overscroll-contain ${theme.bg} ${PAGE_FONT_CLASS[pageStyle.fontFamily]}`}
+      data-btn-shape={pageStyle.buttonShape}
+      data-btn-shadow={pageStyle.buttonShadow}
       style={{
         scrollbarWidth: "none",
         ...(theme.id === "custom" && customTheme ? buildCustomThemeVars(customTheme) : {}),
@@ -171,7 +176,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               ) : link.type === "contact" ? (
                 <div
                   key={link.id}
-                  className={`relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
+                  className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
                 >
                   <svg className="absolute left-3 w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
                     <path d={CONTACT_ICON_PATH} />
@@ -301,7 +306,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                         <p className={`text-[9px] text-center px-1 ${theme.subtext} opacity-70 leading-tight`}>{desc}</p>
                       )}
                       <div
-                        className={`relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
+                        className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
                       >
                         {favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element

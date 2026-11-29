@@ -74,6 +74,10 @@ model User {
   customButtonColor     String?
   customButtonTextColor String?
   customCss             String?  @db.Text
+  // Page style (Premium): see lib/page-style.ts
+  buttonShape           String   @default("rounded")
+  buttonShadow          String   @default("none")
+  fontFamily            String   @default("default")
   isActive     Boolean  @default(true)
   isAdmin      Boolean  @default(false)
   isPremium    Boolean  @default(false)

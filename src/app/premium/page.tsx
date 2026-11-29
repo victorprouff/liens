@@ -52,6 +52,7 @@ export default async function PremiumPage() {
     { label: t("table.freeThemes", { count: FREE_THEME_COUNT }), free: true, premium: true },
     { label: t("table.premiumThemes", { count: PREMIUM_THEME_COUNT }), free: false, premium: true },
     { label: t("table.customTheme"),   free: false, premium: true },
+    { label: t("table.buttonStyles"),  free: false, premium: true },
     { label: t("table.fileBlock"),     free: false, premium: true },
     { label: t("table.noBranding"),    free: false, premium: true },
     { label: t("table.advancedAnalytics"), free: false, premium: true },

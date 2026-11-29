@@ -20,6 +20,8 @@ import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl } from "@/lib/favicon";
 import { ProfileTracker } from "./ProfileTracker";
 import { LinkFavicon } from "./LinkFavicon";
+import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
+import { PAGE_FONT_CLASS } from "@/lib/page-fonts";
 import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { Logo } from "@/components/Logo";
 import Image from "next/image";
@@ -60,9 +62,11 @@ interface Props {
   /** Public address of the page (subdomain in SaaS mode), for the Share button. */
   profileUrl: string;
   customTheme?: CustomThemeData;
+  /** Premium: button shape/shadow and font. */
+  pageStyle?: PageStyle;
 }
 
-export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme }: Props) {
+export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme, pageStyle = DEFAULT_PAGE_STYLE }: Props) {
   // Server component: only the tracker and interactive blocks ship JS to visitors.
   // Links are real <a> elements; clicks are counted by ProfileTracker (data-track).
   const linkProps = (link: { id: string; url: string | null }) => ({
@@ -74,7 +78,9 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
 
   return (
     <main
-      className={`relative min-h-screen ${theme.bg} py-16 px-4`}
+      className={`relative min-h-screen ${theme.bg} py-16 px-4 ${PAGE_FONT_CLASS[pageStyle.fontFamily]}`}
+      data-btn-shape={pageStyle.buttonShape}
+      data-btn-shadow={pageStyle.buttonShadow}
       style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
     >
       <ProfileTracker username={user.username} />
@@ -139,7 +145,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                 href={`/api/vcard/${link.id}`}
                 download
                 data-track={link.id}
-                className={`relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                className={`lb-btn relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
               >
                 <svg className="absolute left-4 w-5 h-5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
                   <path d={CONTACT_ICON_PATH} />
@@ -162,7 +168,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                 <a
                   key={link.id}
                   {...linkProps(link)}
-                  className={`w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                  className={`lb-btn w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                 >
                   {(() => {
                     const thumb = getVideoInfo(link.url!)?.thumbnailUrl;
@@ -196,7 +202,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                 <a
                   key={link.id}
                   {...linkProps(link)}
-                  className={`w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                  className={`lb-btn w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                 >
                   <div className="w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center">
                     {link.audioThumb ? (
@@ -241,7 +247,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                     )}
                     <a
                       {...linkProps(link)}
-                      className={`relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                      className={`lb-btn relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                     >
                       {favicon ? (
                         <LinkFavicon src={favicon} className="absolute left-4 w-5 h-5 rounded object-contain" />

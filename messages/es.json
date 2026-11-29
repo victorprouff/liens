@@ -351,6 +351,25 @@
       "title": "Mención liens.app",
       "label": "Mostrar «Crear mi página · liens.app» al pie de mi página",
       "hint": "Oculto por defecto con Premium. Actívalo si quieres dar a conocer liens.app."
+    },
+    "style": {
+      "title": "Botones y tipografía",
+      "shape": "Forma de los botones",
+      "shadow": "Sombra",
+      "font": "Tipografía",
+      "buttonShape_rounded": "Redondeados",
+      "buttonShape_pill": "Píldora",
+      "buttonShape_square": "Cuadrados",
+      "buttonShadow_none": "Ninguna",
+      "buttonShadow_soft": "Suave",
+      "buttonShadow_hard": "Marcada",
+      "fontFamily_default": "Estándar",
+      "fontFamily_modern": "Moderna",
+      "fontFamily_rounded": "Redondeada",
+      "fontFamily_serif": "Clásica",
+      "fontFamily_elegant": "Elegante",
+      "fontFamily_mono": "Máquina de escribir",
+      "premiumNotice": "Las formas de botones, sombras y tipografías están disponibles con Premium."
     }
   },
   "analytics": {
@@ -674,7 +693,8 @@
       "closures": "Cierres excepcionales (vacaciones, festivos)",
       "announcement": "Bloque Anuncio programable (novedad, promoción, evento)",
       "bookingEmbed": "Agenda de reservas integrada (Calendly, Cal.com)",
-      "menu": "Bloque Carta / Tarifas (secciones, precios, vegetariano, sin gluten…)"
+      "menu": "Bloque Carta / Tarifas (secciones, precios, vegetariano, sin gluten…)",
+      "buttonStyles": "Formas de botones, sombras y 6 tipografías"
     },
     "why": {
       "title": "¿Por qué una suscripción?",

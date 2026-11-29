@@ -351,6 +351,25 @@
       "title": "Menzione liens.app",
       "label": "Mostra «Crea la mia pagina · liens.app» in fondo alla mia pagina",
       "hint": "Nascosto per impostazione predefinita con Premium. Attivalo se vuoi far conoscere liens.app."
+    },
+    "style": {
+      "title": "Pulsanti e carattere",
+      "shape": "Forma dei pulsanti",
+      "shadow": "Ombra",
+      "font": "Carattere",
+      "buttonShape_rounded": "Arrotondati",
+      "buttonShape_pill": "Pillola",
+      "buttonShape_square": "Squadrati",
+      "buttonShadow_none": "Nessuna",
+      "buttonShadow_soft": "Morbida",
+      "buttonShadow_hard": "Marcata",
+      "fontFamily_default": "Standard",
+      "fontFamily_modern": "Moderno",
+      "fontFamily_rounded": "Arrotondato",
+      "fontFamily_serif": "Classico",
+      "fontFamily_elegant": "Elegante",
+      "fontFamily_mono": "Macchina da scrivere",
+      "premiumNotice": "Forme dei pulsanti, ombre e caratteri sono disponibili con Premium."
     }
   },
   "analytics": {
@@ -674,7 +693,8 @@
       "closures": "Chiusure straordinarie (ferie, festività)",
       "announcement": "Blocco Annuncio programmabile (novità, promozione, evento)",
       "bookingEmbed": "Calendario di prenotazione integrato (Calendly, Cal.com)",
-      "menu": "Blocco Menù / Prezzi (sezioni, prezzi, vegetariano, senza glutine…)"
+      "menu": "Blocco Menù / Prezzi (sezioni, prezzi, vegetariano, senza glutine…)",
+      "buttonStyles": "Forme dei pulsanti, ombre e 6 caratteri"
     },
     "why": {
       "title": "Perché un abbonamento?",

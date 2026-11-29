@@ -351,6 +351,25 @@
       "title": "liens.app mention",
       "label": "Show “Create my page · liens.app” at the bottom of my page",
       "hint": "Hidden by default with Premium. Turn it on if you want to spread the word about liens.app."
+    },
+    "style": {
+      "title": "Buttons and font",
+      "shape": "Button shape",
+      "shadow": "Shadow",
+      "font": "Font",
+      "buttonShape_rounded": "Rounded",
+      "buttonShape_pill": "Pill",
+      "buttonShape_square": "Square",
+      "buttonShadow_none": "None",
+      "buttonShadow_soft": "Soft",
+      "buttonShadow_hard": "Bold",
+      "fontFamily_default": "Standard",
+      "fontFamily_modern": "Modern",
+      "fontFamily_rounded": "Rounded",
+      "fontFamily_serif": "Classic",
+      "fontFamily_elegant": "Elegant",
+      "fontFamily_mono": "Typewriter",
+      "premiumNotice": "Button shapes, shadows and fonts are available with Premium."
     }
   },
   "analytics": {
@@ -674,7 +693,8 @@
       "closures": "Exceptional closures (holidays, bank holidays)",
       "announcement": "Scheduled Announcement block (news, offer, event)",
       "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)",
-      "menu": "Menu / price list block (sections, prices, vegetarian, gluten-free…)"
+      "menu": "Menu / price list block (sections, prices, vegetarian, gluten-free…)",
+      "buttonStyles": "Button shapes, shadows and 6 fonts"
     },
     "why": {
       "title": "Why a subscription?",
