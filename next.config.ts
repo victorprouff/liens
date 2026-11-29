@@ -25,8 +25,8 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://cdn.paddle.com",
       // Images: self + data URIs + any https source (user avatars, favicons, thumbnails)
       "img-src 'self' data: https:",
-      // Embeds: Spotify, YouTube, Vimeo, Deezer, Qobuz players, Paddle checkout
-      "frame-src 'self' https://open.spotify.com https://www.youtube.com https://player.vimeo.com https://widget.deezer.com https://play.qobuz.com https://buy.paddle.com https://sandbox-buy.paddle.com",
+      // Embeds: Spotify, YouTube, Vimeo, Deezer, Qobuz players, booking calendars (Calendly, Cal.com — see lib/booking.ts), Paddle checkout
+      "frame-src 'self' https://open.spotify.com https://www.youtube.com https://player.vimeo.com https://widget.deezer.com https://play.qobuz.com https://calendly.com https://cal.com https://app.cal.com https://cal.eu https://app.cal.eu https://buy.paddle.com https://sandbox-buy.paddle.com",
       // Fetch / XHR — OpenStreetMap for maps, Deezer/Spotify APIs
       // Paddle.js talks to the Paddle checkout service.
       "connect-src 'self' https://api.deezer.com https://open.spotify.com https://*.paddle.com",

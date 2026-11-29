@@ -64,7 +64,7 @@ export async function POST(req: Request) {
   await writeFile(path.join(avatarsDir, filename), buffer);
 
   const url = `/api/file/avatars/${filename}?t=${Date.now()}`;
-  await db.user.update({ where: { id: session.user.id }, data: { avatarUrl: url } });
+  await db.user.update({ where: { id: session.user.id }, data: { avatarUrl: url, avatarZoom: 1, avatarPosX: 50, avatarPosY: 50 } });
 
   revalidatePath("/dashboard", "layout");
 

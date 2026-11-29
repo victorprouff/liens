@@ -159,7 +159,8 @@
     },
     "addContact": "+ Contact",
     "addAnnouncement": "★ Announcement",
-    "defaultAnnouncementTitle": "New"
+    "defaultAnnouncementTitle": "New",
+    "addBooking": "+ Booking"
   },
   "link": {
     "reorder": "Reorder",
@@ -304,7 +305,13 @@
       "imageFormats": "JPG, PNG, WebP, GIF, SVG · converted to WebP · max 10 MB",
       "orEnterUrl": "Or enter a URL",
       "uploadError": "Upload error.",
-      "fileTooLarge": "File too large (max 10 MB). Please choose a smaller image."
+      "fileTooLarge": "File too large (max 10 MB). Please choose a smaller image.",
+      "crop": {
+        "frameLabel": "Photo framing: drag or use the arrow keys to move it",
+        "hint": "Drag the photo to reframe it. The original file is left untouched.",
+        "zoom": "Zoom",
+        "reset": "Reset"
+      }
     },
     "theme": {
       "title": "Theme",
@@ -436,6 +443,9 @@
       "copied": "Link copied!",
       "qrTitle": "QR code of {name}",
       "qrHint": "Scan with your phone's camera"
+    },
+    "booking": {
+      "openNewTab": "Open in a new tab"
     }
   },
   "settings": {
@@ -649,7 +659,8 @@
       "events": "Events block",
       "customDomain": "Custom domain name",
       "closures": "Exceptional closures (holidays, bank holidays)",
-      "announcement": "Scheduled Announcement block (news, offer, event)"
+      "announcement": "Scheduled Announcement block (news, offer, event)",
+      "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)"
     },
     "why": {
       "title": "Why a subscription?",
@@ -841,5 +852,25 @@
     "save": "Save",
     "cancel": "Cancel",
     "premiumOnly": "Hidden on your page without Premium."
+  },
+  "booking": {
+    "defaultTitle": "Book an appointment",
+    "urlLabel": "Your booking page address",
+    "urlHint": "Calendly, Cal.com, Calrs or any other scheduling tool.",
+    "detected": "{provider} detected",
+    "urlInvalid": "Enter a valid https:// web address",
+    "titleLabel": "Button text",
+    "displayLabel": "Display",
+    "display_button": "Button",
+    "display_buttonHint": "Opens your booking page in a new tab.",
+    "display_embed": "Inline calendar",
+    "display_embedHint": "Time slots show right on your page.",
+    "embedPremium": "The inline calendar is included in Premium.",
+    "seePremium": "See Premium",
+    "embedUnsupported": "The inline calendar works with Calendly and Cal.com. For other tools, the button opens your booking page.",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Could not save."
   }
 }

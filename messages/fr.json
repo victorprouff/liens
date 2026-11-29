@@ -159,7 +159,8 @@
     },
     "addContact": "+ Contact",
     "addAnnouncement": "★ Annonce",
-    "defaultAnnouncementTitle": "Nouveau"
+    "defaultAnnouncementTitle": "Nouveau",
+    "addBooking": "+ Rendez-vous"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -304,7 +305,13 @@
       "imageFormats": "JPG, PNG, WebP, GIF, SVG · converti en WebP · max 10 Mo",
       "orEnterUrl": "Ou entrer une URL",
       "uploadError": "Erreur lors de l'upload.",
-      "fileTooLarge": "Fichier trop volumineux (max 10 Mo). Choisissez une image plus petite."
+      "fileTooLarge": "Fichier trop volumineux (max 10 Mo). Choisissez une image plus petite.",
+      "crop": {
+        "frameLabel": "Cadrage de la photo : glissez ou utilisez les flèches pour la déplacer",
+        "hint": "Glissez la photo pour la recadrer. Le fichier d'origine n'est pas modifié.",
+        "zoom": "Zoom",
+        "reset": "Recentrer"
+      }
     },
     "theme": {
       "title": "Thème",
@@ -436,6 +443,9 @@
       "copied": "Lien copié !",
       "qrTitle": "QR code de {name}",
       "qrHint": "Scannez avec l'appareil photo de votre téléphone"
+    },
+    "booking": {
+      "openNewTab": "Ouvrir dans un nouvel onglet"
     }
   },
   "settings": {
@@ -649,7 +659,8 @@
       "events": "Bloc Événements",
       "customDomain": "Nom de domaine personnalisé",
       "closures": "Fermetures exceptionnelles (congés, jours fériés)",
-      "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)"
+      "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)",
+      "bookingEmbed": "Agenda de réservation intégré (Calendly, Cal.com)"
     },
     "why": {
       "title": "Pourquoi un abonnement ?",
@@ -841,5 +852,25 @@
     "save": "Enregistrer",
     "cancel": "Annuler",
     "premiumOnly": "Masquée sur votre page sans Premium."
+  },
+  "booking": {
+    "defaultTitle": "Prendre rendez-vous",
+    "urlLabel": "Adresse de votre page de réservation",
+    "urlHint": "Calendly, Cal.com, Calrs ou tout autre outil de prise de rendez-vous.",
+    "detected": "{provider} détecté",
+    "urlInvalid": "Entrez une adresse web valide en https://",
+    "titleLabel": "Texte du bouton",
+    "displayLabel": "Affichage",
+    "display_button": "Bouton",
+    "display_buttonHint": "Ouvre votre page de réservation dans un nouvel onglet.",
+    "display_embed": "Agenda intégré",
+    "display_embedHint": "Les créneaux s'affichent directement sur votre page.",
+    "embedPremium": "L'agenda intégré est inclus dans Premium.",
+    "seePremium": "Voir Premium",
+    "embedUnsupported": "L'agenda intégré fonctionne avec Calendly et Cal.com. Pour les autres outils, le bouton ouvre votre page de réservation.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement."
   }
 }

@@ -1,10 +1,11 @@
 import path from "path";
 import { readFile } from "fs/promises";
-import sharp from "sharp";
 import { ImageResponse } from "next/og";
 import { db } from "@/lib/db";
 import { ogColorsFor } from "@/lib/og-colors";
 import { getPublicProfileUrl } from "@/lib/custom-domain";
+import { cropFromUser, type AvatarCrop } from "@/lib/avatar-crop";
+import { croppedAvatar } from "@/lib/avatar-image";
 
 export const alt = "liens.app";
 export const size = { width: 1200, height: 630 };
@@ -13,7 +14,7 @@ export const contentType = "image/png";
 const UPLOAD_DIR = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 
 /** Uploaded avatar as a PNG data URI (the image renderer can't read WebP). */
-async function avatarDataUri(avatarUrl: string | null): Promise<string | null> {
+async function avatarDataUri(avatarUrl: string | null, crop: AvatarCrop): Promise<string | null> {
   if (!avatarUrl) return null;
   try {
     let input: Buffer;
@@ -26,7 +27,7 @@ async function avatarDataUri(avatarUrl: string | null): Promise<string | null> {
       // External avatar URLs are not fetched (no request to third parties).
       return null;
     }
-    const png = await sharp(input).resize(320, 320, { fit: "cover" }).png().toBuffer();
+    const png = await (await croppedAvatar(input, crop)).resize(320, 320, { fit: "cover" }).png().toBuffer();
     return `data:image/png;base64,${png.toString("base64")}`;
   } catch {
     return null;
@@ -44,6 +45,9 @@ export default async function Image({ params }: { params: Promise<{ username: st
       displayName: true,
       tagline: true,
       avatarUrl: true,
+      avatarZoom: true,
+      avatarPosX: true,
+      avatarPosY: true,
       theme: true,
       isPremium: true,
       customBgColor: true,
@@ -70,7 +74,7 @@ export default async function Image({ params }: { params: Promise<{ username: st
     user ? { bgColor: user.customBgColor, textColor: user.customTextColor, buttonColor: user.customButtonColor } : null,
   );
   const name = user?.displayName || user?.username || "liens.app";
-  const avatar = user ? await avatarDataUri(user.avatarUrl) : null;
+  const avatar = user ? await avatarDataUri(user.avatarUrl, cropFromUser(user)) : null;
   const pageUrl = user ? (await getPublicProfileUrl(user)).replace(/^https?:\/\//, "") : "liens.app";
 
   return new ImageResponse(

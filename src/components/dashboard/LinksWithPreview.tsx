@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { cropFromUser } from "@/lib/avatar-crop";
 import { LinkList } from "./LinkList";
 import { ProfilePreview } from "./ProfilePreview";
 import { getTheme, type CustomThemeData } from "@/lib/themes";
@@ -17,6 +18,9 @@ interface User {
   bio: string | null;
   avatarUrl: string | null;
   avatarSize: number;
+  avatarZoom?: number;
+  avatarPosX?: number;
+  avatarPosY?: number;
   theme: string;
   customBgColor?: string | null;
   customBgImage?: string | null;
@@ -87,6 +91,7 @@ export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExample
           bio={user.bio ?? ""}
           avatarUrl={user.avatarUrl ?? ""}
           avatarSize={user.avatarSize}
+          avatarCrop={cropFromUser(user)}
           theme={getTheme(user.theme)}
           links={previewLinks}
           appUrl={appUrl}

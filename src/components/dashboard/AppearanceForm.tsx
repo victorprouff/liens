@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { THEMES, getTheme, buildCustomThemeCSS, type ThemeId, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { ProfilePreview } from "./ProfilePreview";
+import { AvatarCropper } from "./AvatarCropper";
+import { cropFromUser, DEFAULT_AVATAR_CROP, type AvatarCrop } from "@/lib/avatar-crop";
 import { useTranslations } from "next-intl";
 
 interface Link {
@@ -22,6 +24,9 @@ interface Props {
     bio: string | null;
     avatarUrl: string | null;
     avatarSize: number;
+    avatarZoom?: number;
+    avatarPosX?: number;
+    avatarPosY?: number;
     theme: string;
     customBgColor?: string | null;
     customBgImage?: string | null;
@@ -54,6 +59,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
   const [bio, setBio] = useState(user.bio ?? "");
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl ?? "");
   const [avatarSize, setAvatarSize] = useState(user.avatarSize);
+  const [avatarCrop, setAvatarCrop] = useState<AvatarCrop>(() => cropFromUser(user));
   const [theme, setTheme] = useState(user.theme);
   const [customBgColor, setCustomBgColor] = useState(user.customBgColor ?? "");
   const [customBgImage, setCustomBgImage] = useState(user.customBgImage ?? "");
@@ -85,7 +91,9 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        username, displayName, tagline, bio, avatarUrl: avatarUrl || null, avatarSize, theme,
+        username, displayName, tagline, bio, avatarUrl: avatarUrl || null, avatarSize,
+        avatarZoom: avatarCrop.zoom, avatarPosX: avatarCrop.x, avatarPosY: avatarCrop.y,
+        theme,
         ...(theme === "custom" ? {
           customBgColor: customBgColor || null,
           customBgImage: customBgImage || null,
@@ -152,6 +160,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
     } else {
       setAvatarUrl(data.url);
       setAvatarUrlInput("");
+      setAvatarCrop(DEFAULT_AVATAR_CROP);
     }
     setUploading(false);
     e.target.value = "";
@@ -284,6 +293,8 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
                 )
               )}
             </div>
+
+            {avatarUrl && <AvatarCropper src={avatarUrl} crop={avatarCrop} onChange={setAvatarCrop} />}
 
             {uploadError && <p className="mt-1 text-xs text-red-500">{uploadError}</p>}
             <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("profile.imageFormats")}</p>
@@ -500,6 +511,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           bio={bio}
           avatarUrl={avatarUrl}
           avatarSize={avatarSize}
+          avatarCrop={avatarCrop}
           theme={getTheme(theme as ThemeId)}
           links={links}
           appUrl={appUrl}

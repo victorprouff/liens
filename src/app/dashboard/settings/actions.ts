@@ -12,7 +12,7 @@ import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
 
 const LinkImportSchema = z.object({
-  type: z.enum(["link", "separator", "hours", "address", "socials", "contact", "announcement"]),
+  type: z.enum(["link", "separator", "hours", "address", "socials", "contact", "announcement", "booking"]),
   title: z.string().max(100),
   url: z.string().max(2048).nullable().optional(),
   position: z.number().int(),
@@ -30,6 +30,9 @@ const ImportSchema = z.object({
     bio: z.string().nullable().optional(),
     theme: z.string().optional(),
     avatarSize: z.number().int().optional(),
+    avatarZoom: z.number().min(1).max(3).optional(),
+    avatarPosX: z.number().min(0).max(100).optional(),
+    avatarPosY: z.number().min(0).max(100).optional(),
     avatarUrl: z.string().nullable().optional(),
   }).optional(),
   links: z.array(LinkImportSchema).optional(),
@@ -131,6 +134,9 @@ export async function importDataAction(
           ...(profile.theme !== undefined && { theme: profile.theme }),
           ...(profile.avatarSize !== undefined && { avatarSize: profile.avatarSize }),
           ...(profile.avatarUrl !== undefined && { avatarUrl: profile.avatarUrl }),
+          ...(profile.avatarZoom !== undefined && { avatarZoom: profile.avatarZoom }),
+          ...(profile.avatarPosX !== undefined && { avatarPosX: profile.avatarPosX }),
+          ...(profile.avatarPosY !== undefined && { avatarPosY: profile.avatarPosY }),
         },
       });
     }
