@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { getPremiumStatus } from "@/lib/premium";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -41,8 +42,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (startsAt !== undefined) schedule.startsAt = startsAt ? new Date(startsAt) : null;
   if (endsAt !== undefined) schedule.endsAt = endsAt ? new Date(endsAt) : null;
   if (schedule.startsAt || schedule.endsAt) {
-    const user = await db.user.findUnique({ where: { id: session.user.id }, select: { isPremium: true } });
-    if (!user?.isPremium) return NextResponse.json({ error: "Premium required" }, { status: 403 });
+    if (!(await getPremiumStatus(session.user.id))) return NextResponse.json({ error: "Premium required" }, { status: 403 });
   }
   const start = schedule.startsAt !== undefined ? schedule.startsAt : existing.startsAt;
   const end = schedule.endsAt !== undefined ? schedule.endsAt : existing.endsAt;

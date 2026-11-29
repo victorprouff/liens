@@ -332,7 +332,7 @@
     "clicksColumn": "Clics",
     "last30Days": "30 derniers jours",
     "last7Days": "7 derniers jours",
-    "chartTitle": "Évolution · 30 jours",
+    "chartTitle": "Évolution",
     "noData": "Aucun clic sur cette période",
     "trendVsLastWeek": "{sign}{pct} % vs semaine préc.",
     "period24h": "24 h",
@@ -341,7 +341,22 @@
     "period30d": "30 j",
     "selectedChartTitle": "Évolution — liens sélectionnés",
     "clearSelection": "Effacer la sélection",
-    "clickToFilter": "cliquez pour filtrer"
+    "clickToFilter": "cliquez pour filtrer",
+    "period90d": "90 j",
+    "period365d": "12 mois",
+    "premiumPeriodLocked": "Historique de 12 mois avec Premium",
+    "devices": "Appareils",
+    "device_mobile": "Mobile",
+    "device_desktop": "Ordinateur",
+    "device_tablet": "Tablette",
+    "exportCsv": "Exporter en CSV",
+    "heatmapTitle": "Quand vos visiteurs cliquent",
+    "heatmapTimezone": "Heure : {tz}",
+    "heatmapPeak": "Pic d'activité : le {day} vers {hour} h",
+    "weekdays": "Lun,Mar,Mer,Jeu,Ven,Sam,Dim",
+    "lockedTitle": "Statistiques détaillées avec Premium",
+    "lockedText": "12 mois d'historique, répartition par appareil, jours et heures d'affluence, et export CSV.",
+    "weekdaysLong": "lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche"
   },
   "profile": {
     "hours": {
@@ -544,6 +559,7 @@
         "{count} thèmes exclusifs et thème 100 % personnalisé (couleurs, image de fond, CSS)",
         "Bloc Fichier/Menu : PDF et images (menus, tarifs, flyers)",
         "Liens programmés : une offre, un événement ou un menu du jour qui s'affiche et disparaît tout seul",
+        "Statistiques détaillées : 12 mois d'historique, appareils, jours et heures d'affluence, export CSV",
         "Sans la mention « Made with liens.app »"
       ]
     },

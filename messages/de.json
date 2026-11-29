@@ -332,7 +332,7 @@
     "clicksColumn": "Klicks",
     "last30Days": "Letzte 30 Tage",
     "last7Days": "Letzte 7 Tage",
-    "chartTitle": "Verlauf · 30 Tage",
+    "chartTitle": "Verlauf",
     "noData": "Keine Klicks in diesem Zeitraum",
     "trendVsLastWeek": "{sign}{pct} % vs. letzte Woche",
     "period24h": "24 h",
@@ -341,7 +341,22 @@
     "period30d": "30 T",
     "selectedChartTitle": "Verlauf — ausgewählte Links",
     "clearSelection": "Auswahl aufheben",
-    "clickToFilter": "klicken zum Filtern"
+    "clickToFilter": "klicken zum Filtern",
+    "period90d": "90 T",
+    "period365d": "12 Mon.",
+    "premiumPeriodLocked": "12-Monats-Verlauf mit Premium",
+    "devices": "Geräte",
+    "device_mobile": "Mobil",
+    "device_desktop": "Computer",
+    "device_tablet": "Tablet",
+    "exportCsv": "CSV exportieren",
+    "heatmapTitle": "Wann deine Besucher klicken",
+    "heatmapTimezone": "Zeitzone: {tz}",
+    "heatmapPeak": "Höchste Aktivität: {day} gegen {hour} Uhr",
+    "weekdays": "Mo,Di,Mi,Do,Fr,Sa,So",
+    "lockedTitle": "Detaillierte Statistiken mit Premium",
+    "lockedText": "12-Monats-Verlauf, Aufteilung nach Gerät, stärkste Tage und Uhrzeiten und CSV-Export.",
+    "weekdaysLong": "Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag"
   },
   "profile": {
     "hours": {
@@ -544,6 +559,7 @@
         "{count} exklusive Themes und ein komplett eigenes Theme (Farben, Hintergrundbild, CSS)",
         "Datei/Menü-Block: PDFs und Bilder (Speisekarten, Preislisten, Flyer)",
         "Geplante Links: ein Angebot, ein Event oder ein Tagesmenü, das von selbst erscheint und verschwindet",
+        "Detaillierte Statistiken: 12 Monate Verlauf, Geräte, Stoßzeiten, CSV-Export",
         "Ohne den Hinweis „Made with liens.app“"
       ]
     },
