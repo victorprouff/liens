@@ -342,7 +342,12 @@
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "saved": "Enregistré ✓",
-    "genericError": "Une erreur est survenue."
+    "genericError": "Une erreur est survenue.",
+    "branding": {
+      "title": "Mention liens.app",
+      "label": "Afficher « Créer ma page · liens.app » en bas de ma page",
+      "hint": "Masqué par défaut avec Premium. Activez-le si vous voulez faire connaître liens.app."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",
@@ -545,7 +550,7 @@
     "s4AccountLabel": "Données de compte :",
     "s4AccountText": "conservées jusqu'à la suppression du compte.",
     "s4ClicksLabel": "Statistiques de visites et de clics :",
-    "s4ClicksText": "conservées pendant la durée d'activité du compte.",
+    "s4ClicksText": "IP tronquée et navigateur effacés au bout de 13 mois ; le nombre de clics (anonyme) est conservé pendant la durée d'activité du compte.",
     "s4SessionLabel": "Jetons de session :",
     "s4SessionText": "expiration automatique selon la configuration du service.",
     "s4DeletedLabel": "Données de désinscription :",

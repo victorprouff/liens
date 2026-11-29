@@ -1,5 +1,6 @@
 "use client";
 
+import { trackClick } from "@/lib/track-click";
 import { useState } from "react";
 import Image from "next/image";
 import { getVideoInfo } from "@/lib/video";
@@ -39,7 +40,7 @@ export function VideoBlock({ linkId, title, url, theme }: Props) {
         ) : (
           <button
             onClick={() => {
-              fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
+              trackClick(linkId);
               setPlaying(true);
             }}
             aria-label={`Lire : ${title}`}

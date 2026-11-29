@@ -1,0 +1,125 @@
+import { cache } from "react";
+import { unstable_cache, revalidateTag } from "next/cache";
+import { db } from "@/lib/db";
+import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
+
+/**
+ * Data of a public page, cached between visits.
+ *
+ * Every visit used to run ~6 SQL queries (metadata + page, each with its own
+ * user and domain lookups) and, for Deezer/Spotify short links, an outbound
+ * HTTP request. The page data is now cached per username and dropped as soon
+ * as the owner changes anything (see revalidateProfile). Scheduled links are
+ * all cached and filtered at render time, so they still appear and disappear
+ * on time.
+ */
+
+const isMultiTenant = process.env.MULTI_TENANT === "true";
+
+/** Safety net: even without an explicit invalidation, data is at most 1 h old. */
+const MAX_AGE_SECONDS = 3600;
+
+const SHORT_LINK_PATTERN = /link\.deezer\.com|spotify\.link/;
+
+export function profileTag(username: string): string {
+  return `profile:${username}`;
+}
+
+async function resolveShortLink(url: string): Promise<string> {
+  try {
+    const res = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(3000) });
+    return res.url !== url ? res.url : url;
+  } catch {
+    return url;
+  }
+}
+
+async function loadProfile(username: string) {
+  const user = await db.user.findUnique({
+    where: { username, isActive: true },
+    select: {
+      id: true,
+      username: true,
+      displayName: true,
+      tagline: true,
+      bio: true,
+      avatarUrl: true,
+      avatarSize: true,
+      avatarZoom: true,
+      avatarPosX: true,
+      avatarPosY: true,
+      theme: true,
+      isPremium: true,
+      showBranding: true,
+      customBgColor: true,
+      customBgImage: true,
+      customTextColor: true,
+      customButtonColor: true,
+      customButtonTextColor: true,
+      customCss: true,
+      links: {
+        where: { enabled: true },
+        orderBy: { position: "asc" },
+        select: { id: true, type: true, title: true, url: true, showPreview: true, metadata: true, iconUrl: true, isExample: true, startsAt: true, endsAt: true },
+      },
+    },
+  });
+  if (!user) return null;
+
+  const links = await Promise.all(
+    user.links.map(async ({ startsAt, endsAt, ...link }) => {
+      // Dates are kept as timestamps: the cache stores JSON.
+      const base = { ...link, startsAt: startsAt?.getTime() ?? null, endsAt: endsAt?.getTime() ?? null, audioThumb: null as string | null, audioEmbedUrl: null as string | null };
+      if (!link.showPreview || !link.url) return base;
+
+      const resolvedUrl = SHORT_LINK_PATTERN.test(link.url) ? await resolveShortLink(link.url) : link.url;
+      const audioInfo = getAudioInfo(resolvedUrl);
+      if (!audioInfo) return base;
+
+      return {
+        ...base,
+        audioThumb: await fetchAudioThumb(resolvedUrl, audioInfo),
+        audioEmbedUrl: audioInfo.provider !== "qobuz" && audioInfo.embedUrl ? audioInfo.embedUrl : null,
+      };
+    })
+  );
+
+  // Self-hosted instances have every feature (same rule as getPremiumStatus).
+  return { ...user, isPremium: !isMultiTenant || user.isPremium, links };
+}
+
+export type PublicProfileData = NonNullable<Awaited<ReturnType<typeof loadProfile>>>;
+
+/**
+ * Public page data of an active account, or null. Deduplicated within a
+ * request (metadata + page) and cached across requests.
+ */
+export const getPublicProfile = cache((username: string): Promise<PublicProfileData | null> =>
+  unstable_cache(() => loadProfile(username), ["public-profile", username], {
+    tags: [profileTag(username)],
+    revalidate: MAX_AGE_SECONDS,
+  })()
+);
+
+/** Links that are visible right now (scheduled links outside their window are hidden). */
+export function visibleLinks<L extends { startsAt: number | null; endsAt: number | null }>(links: L[], now = Date.now()): L[] {
+  return links.filter((l) => (l.startsAt === null || l.startsAt <= now) && (l.endsAt === null || l.endsAt > now));
+}
+
+/** Drops the cached page of these usernames immediately (next visit reads the database). */
+export function revalidateProfile(...usernames: (string | null | undefined)[]): void {
+  for (const username of new Set(usernames)) {
+    if (!username) continue;
+    try {
+      revalidateTag(profileTag(username), { expire: 0 });
+    } catch {
+      // Outside a request (scripts): nothing is cached there anyway.
+    }
+  }
+}
+
+/** Same as revalidateProfile, from a user id. */
+export async function revalidateProfileOf(userId: string): Promise<void> {
+  const user = await db.user.findUnique({ where: { id: userId }, select: { username: true } });
+  revalidateProfile(user?.username);
+}

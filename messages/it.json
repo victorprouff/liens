@@ -342,7 +342,12 @@
     "save": "Salva",
     "saving": "Salvataggio…",
     "saved": "Salvato ✓",
-    "genericError": "Si è verificato un errore."
+    "genericError": "Si è verificato un errore.",
+    "branding": {
+      "title": "Menzione liens.app",
+      "label": "Mostra «Crea la mia pagina · liens.app» in fondo alla mia pagina",
+      "hint": "Nascosto per impostazione predefinita con Premium. Attivalo se vuoi far conoscere liens.app."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",
@@ -545,7 +550,7 @@
     "s4AccountLabel": "Dati dell'account:",
     "s4AccountText": "conservati fino all'eliminazione dell'account.",
     "s4ClicksLabel": "Statistiche di visite e clic:",
-    "s4ClicksText": "conservate per la durata dell'attività dell'account.",
+    "s4ClicksText": "IP troncato e browser cancellati dopo 13 mesi; il numero di clic (anonimo) è conservato per la durata dell'attività dell'account.",
     "s4SessionLabel": "Token di sessione:",
     "s4SessionText": "scadenza automatica secondo la configurazione del servizio.",
     "s4DeletedLabel": "Dati di cancellazione:",

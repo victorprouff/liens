@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidateProfile } from "@/lib/public-profile";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { db } from "@/lib/db";
@@ -51,6 +52,8 @@ export async function registerAction(
   ]);
 
   const user = await db.user.create({ data: { email, username, passwordHash, language } });
+  // The address may have been visited before (cached "not found" page).
+  revalidateProfile(username);
 
   await db.link.createMany({
     data: [

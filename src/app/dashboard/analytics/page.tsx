@@ -7,7 +7,8 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AnalyticsLinkTable } from "@/components/dashboard/AnalyticsLinkTable";
 import { getPremiumStatus } from "@/lib/premium";
-import { deviceBreakdown, isBot, weekHourGrid, type Device } from "@/lib/click-stats";
+import type { Device } from "@/lib/click-stats";
+import { clickBuckets, clickDevices, clickWeekHourGrid, viewBuckets, viewSources, windowCounts } from "@/lib/analytics-queries";
 import type { VisitSource } from "@/lib/visit-source";
 
 /** Time zone of the "when do visitors click" grid. */
@@ -45,27 +46,30 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const thirtyDaysAgo = new Date(now - 30 * 86_400_000);
   const windowStart = new Date(now - Math.max(30, days) * 86_400_000);
 
-  const [links, windowClicks, allTimeTotal, windowViews, firstView, t] = await Promise.all([
+  const periodStart = new Date(now - days * 86_400_000);
+  const userId = session.user.id;
+
+  // Everything is aggregated by PostgreSQL (see lib/analytics-queries.ts).
+  const [links, dailyClicks, hourlyClicks, allTimeTotal, dailyViews, hourlyViews, firstView, t, sourceRows, devices, grid] = await Promise.all([
     db.link.findMany({
-      where: { userId: session.user.id, type: { in: ["link", "booking", "contact"] } },
+      where: { userId, type: { in: ["link", "booking", "contact"] } },
       orderBy: { position: "asc" },
       include: { _count: { select: { clicks: true } } },
     }),
-    db.click.findMany({
-      where: { userId: session.user.id, clickedAt: { gte: windowStart } },
-      select: { clickedAt: true, linkId: true, userAgent: true },
-    }),
-    db.click.count({ where: { userId: session.user.id } }),
-    db.pageView.findMany({
-      where: { userId: session.user.id, viewedAt: { gte: windowStart } },
-      select: { viewedAt: true, source: true, refererHost: true },
-    }),
+    clickBuckets(userId, windowStart, "day"),
+    hourly ? clickBuckets(userId, periodStart, "hour") : Promise.resolve([]),
+    db.click.count({ where: { userId } }),
+    viewBuckets(userId, windowStart, "day"),
+    hourly ? viewBuckets(userId, periodStart, "hour") : Promise.resolve([]),
     db.pageView.findFirst({
-      where: { userId: session.user.id },
+      where: { userId },
       orderBy: { viewedAt: "asc" },
       select: { viewedAt: true },
     }),
     getTranslations("analytics"),
+    isPremium ? viewSources(userId, periodStart) : Promise.resolve([]),
+    isPremium ? clickDevices(userId, periodStart) : Promise.resolve({ mobile: 0, tablet: 0, desktop: 0 } as Record<Device, number>),
+    isPremium ? clickWeekHourGrid(userId, periodStart, ANALYTICS_TZ) : Promise.resolve(Array.from({ length: 7 }, () => new Array<number>(24).fill(0))),
   ]);
 
   // Validate selectedIds against real link IDs
@@ -74,51 +78,44 @@ export default async function AnalyticsPage({ searchParams }: Props) {
     .split(",")
     .filter((id) => id && validLinkIds.has(id));
 
-  const thirtyDayClicks = windowClicks.filter((c) => c.clickedAt >= thirtyDaysAgo);
+  const dayKey = (d: Date) => d.toISOString().slice(0, 10);
 
-  // ── Stats (fixed windows) ────────────────────────────────────────
-  const last30 = thirtyDayClicks.length;
-  const sevenDaysAgo = new Date(now - 7 * 86_400_000);
-  const fourteenDaysAgo = new Date(now - 14 * 86_400_000);
-  const last7 = thirtyDayClicks.filter((c) => c.clickedAt >= sevenDaysAgo).length;
-  const prev7 = thirtyDayClicks.filter(
-    (c) => c.clickedAt >= fourteenDaysAgo && c.clickedAt < sevenDaysAgo
-  ).length;
-  const trendPct = prev7 === 0 ? null : Math.round(((last7 - prev7) / prev7) * 100);
-
-  // ── Visits ───────────────────────────────────────────────────────
-  const views30 = windowViews.filter((v) => v.viewedAt >= thirtyDaysAgo);
-  const viewsLast7 = views30.filter((v) => v.viewedAt >= sevenDaysAgo).length;
-  const viewsPrev7 = views30.filter((v) => v.viewedAt >= fourteenDaysAgo && v.viewedAt < sevenDaysAgo).length;
-  const viewsTrendPct = viewsPrev7 === 0 ? null : Math.round(((viewsLast7 - viewsPrev7) / viewsPrev7) * 100);
   // Visits are counted since this feature shipped: compare them with the
   // clicks of the same period only, or the click rate would be inflated.
   const trackingStart = firstView && firstView.viewedAt > thirtyDaysAgo ? firstView.viewedAt : thirtyDaysAgo;
-  const clicksSinceTracking = thirtyDayClicks.filter((c) => c.clickedAt >= trackingStart).length;
-  const clickRate = views30.length > 0 ? Math.min(100, Math.round((clicksSinceTracking / views30.length) * 100)) : null;
   const trackingSince = firstView && firstView.viewedAt > thirtyDaysAgo ? firstView.viewedAt : null;
+  const [clickWin, viewWin] = await Promise.all([
+    windowCounts("Click", userId, now, trackingStart),
+    windowCounts("PageView", userId, now, trackingStart),
+  ]);
 
-  // ── Build chart data helper ──────────────────────────────────────
-  const periodStart = new Date(now - days * 86_400_000);
-  const periodClicks = windowClicks.filter((c) => c.clickedAt >= periodStart);
-  const periodViews = windowViews.filter((v) => v.viewedAt >= periodStart);
+  // ── Stats (fixed windows) ────────────────────────────────────────
+  const last30 = clickWin.last30;
+  const trendPct = clickWin.prev7 === 0 ? null : Math.round(((clickWin.last7 - clickWin.prev7) / clickWin.prev7) * 100);
+
+  // ── Visits ───────────────────────────────────────────────────────
+  const views30 = viewWin.last30;
+  const viewsTrendPct = viewWin.prev7 === 0 ? null : Math.round(((viewWin.last7 - viewWin.prev7) / viewWin.prev7) * 100);
+  const clickRate = views30 > 0 ? Math.min(100, Math.round((clickWin.sinceTracking / views30) * 100)) : null;
+
+  // ── Period buckets ───────────────────────────────────────────────
+  const periodClickBuckets = hourly ? hourlyClicks : dailyClicks.filter((r) => r.key >= dayKey(periodStart));
+  const periodViewBuckets = hourly ? hourlyViews : dailyViews.filter((r) => r.key >= dayKey(periodStart));
+  const periodClickCount = periodClickBuckets.reduce((n, r) => n + r.count, 0);
+  const periodViewCount = periodViewBuckets.reduce((n, r) => n + r.count, 0);
 
   // ── Premium: where visits come from ──────────────────────────────
   const sourceCounts = new Map<VisitSource, number>();
   const otherHosts = new Map<string, number>();
-  if (isPremium) {
-    for (const v of periodViews) {
-      sourceCounts.set(v.source as VisitSource, (sourceCounts.get(v.source as VisitSource) ?? 0) + 1);
-      if (v.source === "other" && v.refererHost) otherHosts.set(v.refererHost, (otherHosts.get(v.refererHost) ?? 0) + 1);
-    }
+  for (const v of sourceRows) {
+    sourceCounts.set(v.source as VisitSource, (sourceCounts.get(v.source as VisitSource) ?? 0) + v.count);
+    if (v.source === "other" && v.refererHost) otherHosts.set(v.refererHost, (otherHosts.get(v.refererHost) ?? 0) + v.count);
   }
   const sources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1]);
   const topOtherHosts = [...otherHosts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
 
   // ── Premium breakdowns (bots excluded) ───────────────────────────
-  const humanClicks = isPremium ? periodClicks.filter((c) => !isBot(c.userAgent)) : [];
-  const devices = deviceBreakdown(humanClicks);
-  const grid = weekHourGrid(humanClicks, ANALYTICS_TZ);
+  const humanClickCount = devices.mobile + devices.tablet + devices.desktop;
   const gridMax = Math.max(...grid.flat(), 1);
   let peak: { day: number; hour: number; count: number } | null = null;
   for (let day = 0; day < 7; day++) {
@@ -130,16 +127,9 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const weekdays = t("weekdays").split(",");
   const weekdaysLong = t("weekdaysLong").split(",");
 
-  function buildChartData(dates: Date[]) {
+  function buildChartData(rows: { key: string; count: number }[]) {
     const byBucket: Record<string, number> = {};
-    for (const clickedAt of dates) {
-      const key = hourly
-        ? new Date(Math.floor(clickedAt.getTime() / 3_600_000) * 3_600_000)
-            .toISOString()
-            .slice(0, 13)
-        : clickedAt.toISOString().split("T")[0];
-      byBucket[key] = (byBucket[key] ?? 0) + 1;
-    }
+    for (const r of rows) byBucket[r.key] = (byBucket[r.key] ?? 0) + r.count;
     const totalBuckets = hourly ? days * 24 : days;
     const data: { tooltip: string; clicks: number }[] = [];
     for (let i = totalBuckets - 1; i >= 0; i--) {
@@ -158,16 +148,14 @@ export default async function AnalyticsPage({ searchParams }: Props) {
     return data;
   }
 
-  const chartData = buildChartData(periodClicks.map((c) => c.clickedAt));
-  const viewsChartData = buildChartData(periodViews.map((v) => v.viewedAt));
+  const chartData = buildChartData(periodClickBuckets);
+  const viewsChartData = buildChartData(periodViewBuckets);
   const chartMax = Math.max(...chartData.map((d) => d.clicks), ...viewsChartData.map((d) => d.clicks), 1);
 
   // ── Per-link filtered chart ──────────────────────────────────────
-  const selectedPeriodClicks =
-    selectedIds.length > 0
-      ? periodClicks.filter((c) => selectedIds.includes(c.linkId))
-      : [];
-  const selectedChartData = selectedIds.length > 0 ? buildChartData(selectedPeriodClicks.map((c) => c.clickedAt)) : [];
+  const selectedBuckets = selectedIds.length > 0 ? periodClickBuckets.filter((r) => selectedIds.includes(r.linkId)) : [];
+  const selectedClickCount = selectedBuckets.reduce((n, r) => n + r.count, 0);
+  const selectedChartData = selectedIds.length > 0 ? buildChartData(selectedBuckets) : [];
   const selectedChartMax = Math.max(...selectedChartData.map((d) => d.clicks), 1);
   const selectedLinksInfo = links.filter((l) => selectedIds.includes(l.id));
 
@@ -180,7 +168,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
       {/* ── Stats ─────────────────────────────────────────────────── */}
       <div className="space-y-2">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <StatCard label={t("visits30")} value={views30.length} trend={viewsTrendPct} trendLabel={t} />
+          <StatCard label={t("visits30")} value={views30} trend={viewsTrendPct} trendLabel={t} />
           <StatCard label={t("clicks30")} value={last30} trend={trendPct} trendLabel={t} />
           <StatCard label={t("clickRate")} value={clickRate === null ? "—" : `${clickRate} %`} hint={t("clickRateHint")} />
           <StatCard label={t("totalClicks")} value={allTimeTotal} />
@@ -219,7 +207,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {periodClicks.length === 0 && periodViews.length === 0 ? (
+        {periodClickCount === 0 && periodViewCount === 0 ? (
           <p className="text-sm text-gray-400 dark:text-gray-600 py-8 text-center">{t("noData")}</p>
         ) : (
           <>
@@ -270,7 +258,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
             </div>
           </div>
 
-          {selectedPeriodClicks.length === 0 ? (
+          {selectedClickCount === 0 ? (
             <p className="text-sm text-gray-400 dark:text-gray-600 py-8 text-center">{t("noData")}</p>
           ) : (
             <>
@@ -308,7 +296,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
             <div className="grid gap-6 md:grid-cols-2">
               <ul className="space-y-3">
                 {sources.map(([source, count]) => {
-                  const pct = Math.round((count / periodViews.length) * 100);
+                  const pct = Math.round((count / periodViewCount) * 100);
                   return (
                     <li key={source}>
                       <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
@@ -346,12 +334,12 @@ export default async function AnalyticsPage({ searchParams }: Props) {
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-4">
             <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("devices")}</h2>
-            {humanClicks.length === 0 ? (
+            {humanClickCount === 0 ? (
               <p className="text-sm text-gray-400 dark:text-gray-600">{t("noData")}</p>
             ) : (
               <ul className="space-y-3">
                 {(["mobile", "desktop", "tablet"] as Device[]).map((d) => {
-                  const pct = Math.round((devices[d] / humanClicks.length) * 100);
+                  const pct = Math.round((devices[d] / humanClickCount) * 100);
                   return (
                     <li key={d}>
                       <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
@@ -379,7 +367,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
               <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("heatmapTitle")}</h2>
               <span className="text-[11px] text-gray-400 dark:text-gray-500">{t("heatmapTimezone", { tz: ANALYTICS_TZ })}</span>
             </div>
-            {humanClicks.length === 0 ? (
+            {humanClickCount === 0 ? (
               <p className="text-sm text-gray-400 dark:text-gray-600">{t("noData")}</p>
             ) : (
               <>

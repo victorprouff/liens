@@ -1,7 +1,4 @@
-"use client";
-
 import type React from "react";
-import { useEffect } from "react";
 import type { Theme, CustomThemeData } from "@/lib/themes";
 import { buildCustomThemeVars } from "@/lib/themes";
 import { MarkdownBio } from "./MarkdownBio";
@@ -18,7 +15,9 @@ import { BookingBlock } from "./BookingBlock";
 import { cropFromUser } from "@/lib/avatar-crop";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
-import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
+import { getFaviconUrl } from "@/lib/favicon";
+import { ProfileTracker } from "./ProfileTracker";
+import { LinkFavicon } from "./LinkFavicon";
 import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { Logo } from "@/components/Logo";
 import Image from "next/image";
@@ -46,6 +45,8 @@ interface User {
   avatarPosX?: number;
   avatarPosY?: number;
   theme: string;
+  /** Premium only: keep the "liens.app" footer (always shown on free pages). */
+  showBranding?: boolean;
   links: Link[];
 }
 
@@ -60,33 +61,21 @@ interface Props {
 }
 
 export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme }: Props) {
-  // Count the visit (the page is static, so this is done from the browser).
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    const src = url.searchParams.get("src");
-    fetch(`/api/view/${encodeURIComponent(user.username)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ src, referrer: document.referrer || null }),
-      keepalive: true,
-    }).catch(() => {});
-    // Drop the QR marker so a visitor who shares the page doesn't pass it on.
-    if (src) {
-      url.searchParams.delete("src");
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    }
-  }, [user.username]);
-
-  function handleClick(linkId: string, url: string) {
-    fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
+  // Server component: only the tracker and interactive blocks ship JS to visitors.
+  // Links are real <a> elements; clicks are counted by ProfileTracker (data-track).
+  const linkProps = (link: { id: string; url: string | null }) => ({
+    href: link.url ?? undefined,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "data-track": link.id,
+  });
 
   return (
     <main
       className={`relative min-h-screen ${theme.bg} py-16 px-4`}
       style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
     >
+      <ProfileTracker username={user.username} />
       <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
       <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
@@ -131,7 +120,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                   title={link.title}
                   metadata={link.metadata}
                   theme={theme}
-                  onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
+                  linkId={link.id}
                 />
               ) : null
             ) : link.type === "announcement" ? (
@@ -143,7 +132,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                 key={link.id}
                 href={`/api/vcard/${link.id}`}
                 download
-                onClick={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
+                data-track={link.id}
                 className={`relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
               >
                 <svg className="absolute left-4 w-5 h-5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
@@ -164,9 +153,9 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             ) : link.showPreview && link.url && getVideoInfo(link.url) ? (
               (link.metadata as { previewMode?: string } | null)?.previewMode === "thumbnail" ? (
                 /* ── Bouton miniature 48×48 ─── */
-                <button
+                <a
                   key={link.id}
-                  onClick={() => link.url && handleClick(link.id, link.url)}
+                  {...linkProps(link)}
                   className={`w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                 >
                   {(() => {
@@ -185,7 +174,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                   })()}
                   <span className="flex-1 text-center px-3 text-sm font-medium">{link.title}</span>
                   <div className="w-12 shrink-0" aria-hidden />
-                </button>
+                </a>
               ) : (
                 <VideoBlock
                   key={link.id}
@@ -198,9 +187,9 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             ) : link.showPreview && link.url && getAudioInfo(link.url) ? (
               (link.metadata as { previewMode?: string } | null)?.previewMode === "thumbnail" ? (
                 /* ── Bouton miniature audio 48×48 ─── */
-                <button
+                <a
                   key={link.id}
-                  onClick={() => link.url && handleClick(link.id, link.url)}
+                  {...linkProps(link)}
                   className={`w-full rounded-xl overflow-hidden flex items-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                 >
                   <div className="w-12 h-12 shrink-0 overflow-hidden flex items-center justify-center">
@@ -223,7 +212,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                   </div>
                   <span className="flex-1 text-center px-3 text-sm font-medium">{link.title}</span>
                   <div className="w-12 shrink-0" aria-hidden />
-                </button>
+                </a>
               ) : (
                 <AudioBlock
                   key={link.id}
@@ -244,22 +233,15 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                     {desc && (
                       <p className={`text-xs text-center px-2 ${theme.subtext} opacity-75`}>{desc}</p>
                     )}
-                    <button
-                      onClick={() => link.url && handleClick(link.id, link.url)}
+                    <a
+                      {...linkProps(link)}
                       className={`relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                     >
                       {favicon ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={favicon}
-                          alt=""
-                          aria-hidden
-                          className="absolute left-4 w-5 h-5 rounded object-contain"
-                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = DEFAULT_FAVICON; }}
-                        />
+                        <LinkFavicon src={favicon} className="absolute left-4 w-5 h-5 rounded object-contain" />
                       ) : null}
                       {link.title}
-                    </button>
+                    </a>
                   </div>
                 );
               })()
@@ -268,7 +250,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
         </div>
 
         {/* Footer */}
-        {!isPremium && (
+        {(!isPremium || user.showBranding) && (
           <a
             href={appUrl}
             target="_blank"

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { randomBytes } from "node:crypto";
 import { Resolver } from "node:dns/promises";
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
@@ -246,14 +247,14 @@ export async function removeUserDomainRoute(userId: string): Promise<void> {
 // ── Lookups ─────────────────────────────────────────────────────────────────
 
 /** The active custom domain of a user, if they can use it (Premium). */
-export async function getActiveDomain(userId: string): Promise<string | null> {
+export const getActiveDomain = cache(async (userId: string): Promise<string | null> => {
   if (!isCustomDomainsEnabled()) return null;
   const domain = await db.customDomain.findUnique({
     where: { userId },
     select: { hostname: true, status: true, user: { select: { isPremium: true } } },
   });
   return domain?.status === "active" && domain.user.isPremium ? domain.hostname : null;
-}
+});
 
 /** Public address of a page: its custom domain when active, else username.liens.app. */
 export async function getPublicProfileUrl(user: { id: string; username: string }): Promise<string> {
@@ -262,11 +263,11 @@ export async function getPublicProfileUrl(user: { id: string; username: string }
 }
 
 /** User served by a custom domain (verified domain, active account, Premium). */
-export async function findUserByDomain(hostname: string) {
+export const findUserByDomain = cache(async (hostname: string) => {
   const domain = await db.customDomain.findFirst({
     where: { hostname, status: { in: ["provisioning", "active"] } },
     select: { status: true, user: { select: { id: true, username: true, isActive: true, isPremium: true } } },
   });
   if (!domain || !domain.user.isActive) return null;
   return { ...domain.user, domainStatus: domain.status as DomainStatus };
-}
+});
