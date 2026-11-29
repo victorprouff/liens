@@ -12,6 +12,7 @@ import { AddressBlock } from "./AddressBlock";
 import { SocialsBlock } from "./SocialsBlock";
 import { MediaBlock } from "./MediaBlock";
 import { AnnouncementBlock } from "./AnnouncementBlock";
+import { ShareButton } from "./ShareButton";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
@@ -47,10 +48,12 @@ interface Props {
   theme: Theme;
   isPremium: boolean;
   appUrl: string;
+  /** Public address of the page (subdomain in SaaS mode), for the Share button. */
+  profileUrl: string;
   customTheme?: CustomThemeData;
 }
 
-export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Props) {
+export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme }: Props) {
   // Count the visit (the page is static, so this is done from the browser).
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -75,9 +78,10 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
 
   return (
     <main
-      className={`min-h-screen ${theme.bg} py-16 px-4`}
+      className={`relative min-h-screen ${theme.bg} py-16 px-4`}
       style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
     >
+      <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
       <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
         <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
