@@ -128,7 +128,7 @@ export default async function PremiumPage() {
               {freeHighlights.map((f) => <Feature key={f}>{f}</Feature>)}
             </ul>
             {!session && (
-              <Link href="/register" className="mt-8 block text-center rounded-lg border border-gray-200 dark:border-gray-700 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
+              <Link href="/register" data-umami-event="cta-register" data-umami-event-location="premium-free" className="mt-8 block text-center rounded-lg border border-gray-200 dark:border-gray-700 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
                 {t("cta.register")}
               </Link>
             )}
@@ -159,12 +159,12 @@ export default async function PremiumPage() {
                 {t("cta.alreadyPremium")}
               </p>
             ) : paymentsEnabled ? (
-              <Link href={session ? "/dashboard/settings#subscription" : "/register"} className="mt-8 block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+              <Link href={session ? "/dashboard/settings#subscription" : "/register"} data-umami-event="cta-premium" data-umami-event-location="premium-card" className="mt-8 block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
                 {session ? t("cta.upgrade") : t("cta.registerThenUpgrade")}
               </Link>
             ) : (
               <div className="mt-8 space-y-3">
-                <Link href={primaryCta.href} className="block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+                <Link href={primaryCta.href} data-umami-event={session ? "cta-premium" : "cta-register"} data-umami-event-location="premium-bottom" className="block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
                   {primaryCta.label}
                 </Link>
                 <p className="text-xs text-center text-gray-500 dark:text-gray-400 leading-relaxed">

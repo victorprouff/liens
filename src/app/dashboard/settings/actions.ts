@@ -8,6 +8,7 @@ import { z } from "zod";
 import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
+import { trackServerEvent } from "@/lib/umami";
 
 const LinkImportSchema = z.object({
   type: z.enum(["link", "separator", "hours", "address", "socials"]),
@@ -213,9 +214,18 @@ export async function syncCheckoutAction(transactionId: string): Promise<{ premi
   const session = await auth();
   if (!session) return { premium: false };
   try {
-    return { premium: await syncCheckoutTransaction(String(transactionId), session.user.id) };
+    const premium = await syncCheckoutTransaction(String(transactionId), session.user.id);
+    if (premium) await trackServerEvent("checkout-completed", "/dashboard/settings");
+    return { premium };
   } catch (err) {
     console.error("[paddle] checkout sync failed:", err);
     return { premium: false };
   }
+}
+
+/** Funnel step recorded server-side, so the dashboard loads no tracker. */
+export async function trackCheckoutOpenAction(plan: "monthly" | "yearly"): Promise<void> {
+  const session = await auth();
+  if (!session) return;
+  await trackServerEvent("checkout-open", "/dashboard/settings", { plan: plan === "yearly" ? "yearly" : "monthly" });
 }

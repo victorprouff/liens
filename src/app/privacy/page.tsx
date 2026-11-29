@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getUmamiConfig } from "@/lib/umami";
 import { getLocale, getTranslations } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +19,7 @@ function saasCopy(locale: "fr" | "en") {
   const publisher = process.env.LEGAL_PUBLISHER_NAME;
   const address = process.env.LEGAL_PUBLISHER_ADDRESS;
   const host = process.env.LEGAL_HOST_NAME;
-  const umami = Boolean(process.env.NEXT_PUBLIC_UMAMI_URL && process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID);
+  const umami = getUmamiConfig() !== null;
   const paddlePrivacy = "https://www.paddle.com/legal/privacy";
 
   if (locale === "fr") {
@@ -31,7 +32,7 @@ function saasCopy(locale: "fr" | "en") {
         { label: "Paiement :", text: "l'abonnement Premium est vendu par Paddle.com, notre revendeur officiel (Merchant of Record). Paddle collecte directement les données nécessaires au paiement et à la facturation (nom, email, pays, moyen de paiement) et les traite en tant que responsable de traitement indépendant, selon sa propre politique de confidentialité. liens.app ne reçoit jamais vos données bancaires : nous conservons uniquement les identifiants client et d'abonnement Paddle et le statut de votre abonnement, pendant la durée de vie du compte (base légale : exécution du contrat)." },
         { label: "Hébergement :", text: `l'application et sa base de données sont hébergées en France${host ? ` par ${host}` : ""}.` },
         { label: "Emails :", text: "les emails transactionnels (lien de connexion, bienvenue, changement d'adresse) sont envoyés via notre prestataire d'envoi d'emails, uniquement pour faire fonctionner le service." },
-        ...(umami ? [{ label: "Mesure d'audience :", text: "nous utilisons Umami, auto-hébergé, sans cookie et sans donnée personnelle, pour compter les visites du site de façon agrégée." }] : []),
+        ...(umami ? [{ label: "Mesure d'audience :", text: "sur les pages de présentation et d'inscription uniquement (jamais dans votre espace ni sur les pages publiques des utilisateurs), nous mesurons l'audience avec Umami, auto-hébergé et sans cookie. Les adresses IP sont tronquées avant envoi et aucune donnée ne permet de vous identifier. Le signal « Do Not Track » de votre navigateur est respecté." }] : []),
         { label: "Transferts :", text: "vos données restent dans l'Union européenne, à l'exception des données de paiement traitées par Paddle (Royaume-Uni, pays reconnu comme offrant un niveau de protection adéquat par la Commission européenne)." },
       ],
       paddleLink: "Politique de confidentialité de Paddle",
@@ -47,7 +48,7 @@ function saasCopy(locale: "fr" | "en") {
       { label: "Payment:", text: "the Premium subscription is sold by Paddle.com, our Merchant of Record. Paddle directly collects the data needed for payment and invoicing (name, email, country, payment method) and processes it as an independent controller, under its own privacy policy. liens.app never receives your card details: we only keep your Paddle customer and subscription identifiers and your subscription status, for the lifetime of your account (legal basis: performance of the contract)." },
       { label: "Hosting:", text: `the application and its database are hosted in France${host ? ` by ${host}` : ""}.` },
       { label: "Emails:", text: "transactional emails (sign-in link, welcome, email change) are sent through our email delivery provider, only to operate the service." },
-      ...(umami ? [{ label: "Audience measurement:", text: "we use self-hosted Umami, without cookies or personal data, to count site visits in aggregate." }] : []),
+      ...(umami ? [{ label: "Audience measurement:", text: "on the marketing and signup pages only (never in your dashboard or on users' public pages), we measure audience with self-hosted Umami, without cookies. IP addresses are truncated before being sent and nothing identifies you. Your browser's Do Not Track setting is respected." }] : []),
       { label: "Transfers:", text: "your data stays in the European Union, except payment data processed by Paddle (United Kingdom, recognised by the European Commission as providing an adequate level of protection)." },
     ],
     paddleLink: "Paddle privacy policy",

@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import { isRegistrationOpen } from "@/lib/registration";
 import { Logo } from "@/components/Logo";
 import { RegisterForm } from "./_components/RegisterForm";
+import { MarketingAnalytics } from "@/components/site/MarketingAnalytics";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -34,6 +35,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           <RegisterForm defaultUsername={defaultUsername} />
         </div>
       </div>
+      <MarketingAnalytics />
     </main>
   );
 }

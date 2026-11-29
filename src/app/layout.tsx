@@ -4,12 +4,8 @@ import { GeistMono } from "geist/font/mono";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { cookies } from "next/headers";
-import Script from "next/script";
 import "./globals.css";
 import { getAppUrl } from "@/lib/app-url";
-
-const umamiSrc = process.env.NEXT_PUBLIC_UMAMI_URL;
-const umamiId  = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 const appUrl = getAppUrl();
 
@@ -50,9 +46,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
-        {umamiSrc && umamiId && (
-          <Script src={umamiSrc} data-website-id={umamiId} strategy="afterInteractive" />
-        )}
       </body>
     </html>
   );
