@@ -722,5 +722,34 @@
       "email": "contact@exemple.fr",
       "website": "https://exemple.fr"
     }
+  },
+  "onboarding": {
+    "title": "Bien démarrer",
+    "subtitle": "{done} étapes sur {total} pour une page prête à partager",
+    "dismiss": "Masquer",
+    "done": "fait",
+    "todo": "à faire",
+    "steps": {
+      "avatar": {
+        "title": "Ajoutez une photo ou un logo",
+        "desc": "Vos visiteurs vous reconnaissent tout de suite."
+      },
+      "profile": {
+        "title": "Présentez-vous",
+        "desc": "Un nom affiché et une phrase qui dit ce que vous faites."
+      },
+      "links": {
+        "title": "Ajoutez vos liens",
+        "desc": "Au moins deux liens à vous, à la place des exemples."
+      },
+      "infos": {
+        "title": "Ajoutez vos infos pratiques",
+        "desc": "Horaires, adresse, réseaux sociaux ou fiche contact."
+      },
+      "share": {
+        "title": "Partagez votre page",
+        "desc": "Mettez le lien dans votre bio Instagram ou imprimez le QR code."
+      }
+    }
   }
 }

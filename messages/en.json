@@ -722,5 +722,34 @@
       "email": "hello@example.com",
       "website": "https://example.com"
     }
+  },
+  "onboarding": {
+    "title": "Get started",
+    "subtitle": "{done} of {total} steps to a page ready to share",
+    "dismiss": "Hide",
+    "done": "done",
+    "todo": "to do",
+    "steps": {
+      "avatar": {
+        "title": "Add a photo or logo",
+        "desc": "Visitors recognise you straight away."
+      },
+      "profile": {
+        "title": "Introduce yourself",
+        "desc": "A display name and one line about what you do."
+      },
+      "links": {
+        "title": "Add your links",
+        "desc": "At least two links of your own, instead of the examples."
+      },
+      "infos": {
+        "title": "Add practical info",
+        "desc": "Opening hours, address, social networks or a contact card."
+      },
+      "share": {
+        "title": "Share your page",
+        "desc": "Put the link in your Instagram bio or print the QR code."
+      }
+    }
   }
 }

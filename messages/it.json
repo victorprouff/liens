@@ -722,5 +722,34 @@
       "email": "ciao@esempio.it",
       "website": "https://esempio.it"
     }
+  },
+  "onboarding": {
+    "title": "Per iniziare",
+    "subtitle": "{done} passi su {total} per una pagina pronta da condividere",
+    "dismiss": "Nascondi",
+    "done": "fatto",
+    "todo": "da fare",
+    "steps": {
+      "avatar": {
+        "title": "Aggiungi una foto o un logo",
+        "desc": "I visitatori ti riconoscono subito."
+      },
+      "profile": {
+        "title": "Presentati",
+        "desc": "Un nome visualizzato e una frase su cosa fai."
+      },
+      "links": {
+        "title": "Aggiungi i tuoi link",
+        "desc": "Almeno due link tuoi, al posto degli esempi."
+      },
+      "infos": {
+        "title": "Aggiungi le info pratiche",
+        "desc": "Orari, indirizzo, social network o scheda contatto."
+      },
+      "share": {
+        "title": "Condividi la tua pagina",
+        "desc": "Metti il link nella bio di Instagram o stampa il codice QR."
+      }
+    }
   }
 }

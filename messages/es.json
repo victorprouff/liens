@@ -722,5 +722,34 @@
       "email": "hola@ejemplo.es",
       "website": "https://ejemplo.es"
     }
+  },
+  "onboarding": {
+    "title": "Primeros pasos",
+    "subtitle": "{done} de {total} pasos para una página lista para compartir",
+    "dismiss": "Ocultar",
+    "done": "hecho",
+    "todo": "pendiente",
+    "steps": {
+      "avatar": {
+        "title": "Añade una foto o un logo",
+        "desc": "Tus visitantes te reconocen al instante."
+      },
+      "profile": {
+        "title": "Preséntate",
+        "desc": "Un nombre visible y una frase que diga a qué te dedicas."
+      },
+      "links": {
+        "title": "Añade tus enlaces",
+        "desc": "Al menos dos enlaces tuyos, en lugar de los ejemplos."
+      },
+      "infos": {
+        "title": "Añade tu información práctica",
+        "desc": "Horario, dirección, redes sociales o ficha de contacto."
+      },
+      "share": {
+        "title": "Comparte tu página",
+        "desc": "Pon el enlace en tu bio de Instagram o imprime el código QR."
+      }
+    }
   }
 }
