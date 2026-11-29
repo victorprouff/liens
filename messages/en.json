@@ -219,7 +219,18 @@
         "Sat",
         "Sun"
       ]
-    }
+    },
+    "nextDay": "(next day)",
+    "timezone": "Time zone",
+    "timezoneHint": "The Open / Closed badge uses this time, even for visitors abroad.",
+    "closuresTitle": "Exceptional closures",
+    "closureFrom": "From",
+    "closureTo": "To",
+    "closureLabelPlaceholder": "Reason (e.g. summer holidays)",
+    "closureRemove": "Remove this closure",
+    "closureAdd": "+ Add a closure",
+    "closuresHint": "Shown on your page up to 60 days ahead, and the badge says \"Closed today\" on those days.",
+    "closuresLocked": "Announce holidays and closing days on your page with Premium →"
   },
   "address": {
     "titlePlaceholder": "Title (e.g. Our address)",
@@ -400,7 +411,11 @@
           "Saturday",
           "Sunday"
         ]
-      }
+      },
+      "closedExceptionally": "Closed today",
+      "closureOn": "Closed on {date}",
+      "closureRange": "Closed from {from} to {to}",
+      "localTime": "Hours in {zone} time"
     },
     "address": {
       "defaultTitle": "Our address",

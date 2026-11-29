@@ -4,19 +4,31 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
-import { parseHoursData, formatSlots, type DayHours, type TimeSlot } from "@/lib/hours";
+import { parseHoursData, parseHoursTimezone, parseClosures, formatSlots, isOvernight, type Closure, type DayHours, type TimeSlot } from "@/lib/hours";
 import { useTranslations } from "next-intl";
+import NextLink from "next/link";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
+/** Time zones offered in the picker (all of them where the browser can list them). */
+function timeZones(current: string): string[] {
+  let all: string[] = [];
+  try {
+    all = (Intl as unknown as { supportedValuesOf?: (k: string) => string[] }).supportedValuesOf?.("timeZone") ?? [];
+  } catch {}
+  if (all.length === 0) all = ["Europe/Paris", "Europe/Brussels", "Europe/Zurich", "Europe/Luxembourg", "America/Montreal", "Indian/Reunion", "America/Martinique", "America/Guadeloupe", "Pacific/Tahiti", "Africa/Casablanca", "Africa/Dakar"];
+  return all.includes(current) ? all : [current, ...all];
+}
+
 interface Props {
   link: LinkWithClicks;
+  isPremium?: boolean;
   onDelete: (id: string) => void;
   onToggle: (id: string, enabled: boolean) => void;
   onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
 }
 
-export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
+export function SortableHours({ link, isPremium = false, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("hours");
   const tLink = useTranslations("link");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
@@ -25,6 +37,8 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(link.title);
   const [hours, setHours] = useState<DayHours[]>(parseHoursData(link.metadata));
+  const [timezone, setTimezone] = useState(parseHoursTimezone(link.metadata));
+  const [closures, setClosures] = useState<Closure[]>(parseClosures(link.metadata));
   const [saving, setSaving] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
 
@@ -71,15 +85,31 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
   function handleCancel() {
     setTitle(link.title);
     setHours(parseHoursData(link.metadata));
+    setTimezone(parseHoursTimezone(link.metadata));
+    setClosures(parseClosures(link.metadata));
     setEditing(false);
   }
 
+  // A closing time before the opening time means the slot ends the next day (19:00–01:00).
   function isSlotValid(slot: TimeSlot): boolean {
-    return slot.open < slot.close;
+    return !!slot.open && !!slot.close && slot.open !== slot.close;
+  }
+
+  function isClosureValid(c: Closure): boolean {
+    return !!c.from && !!c.to && c.from <= c.to;
   }
 
   function hasErrors(): boolean {
-    return hours.some((d) => !d.closed && d.slots.some((s) => !isSlotValid(s)));
+    return hours.some((d) => !d.closed && d.slots.some((s) => !isSlotValid(s))) || closures.some((c) => !isClosureValid(c));
+  }
+
+  function setClosure(index: number, patch: Partial<Closure>) {
+    setClosures((prev) => prev.map((c, i) => (i === index ? { ...c, ...patch } : c)));
+  }
+
+  function addClosure() {
+    const today = new Date().toISOString().slice(0, 10);
+    setClosures((prev) => [...prev, { from: today, to: today, label: "" }]);
   }
 
   async function handleSave() {
@@ -87,10 +117,10 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, metadata: { hours } }),
+      body: JSON.stringify({ title, metadata: { hours, timezone, closures } }),
     });
     if (res.ok) {
-      onUpdate(link.id, { title, metadata: { hours } });
+      onUpdate(link.id, { title, metadata: { hours, timezone, closures } });
       setEditing(false);
     }
     setSaving(false);
@@ -163,6 +193,9 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
                             onChange={(e) => setSlot(i, si, { close: e.target.value })}
                             className={inputCls}
                           />
+                          {!invalid && isOvernight(slot) && (
+                            <span className="text-[11px] text-gray-400 dark:text-gray-500">{t("nextDay")}</span>
+                          )}
                           {day.slots.length > 1 && (
                             <button
                               onClick={() => removeSlot(i, si)}
@@ -186,6 +219,73 @@ export function SortableHours({ link, onDelete, onToggle, onUpdate }: Props) {
                 )}
               </div>
             ))}
+          </div>
+
+          <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">
+            {t("timezone")}
+            <select
+              value={timezone}
+              onChange={(e) => setTimezone(e.target.value)}
+              className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent dark:bg-gray-800 px-2 py-1.5 text-sm font-normal text-gray-900 dark:text-gray-100"
+            >
+              {timeZones(timezone).map((tz) => (
+                <option key={tz} value={tz}>{tz.replace(/_/g, " ")}</option>
+              ))}
+            </select>
+            <span className="mt-1 block font-normal text-[11px] text-gray-400 dark:text-gray-500">{t("timezoneHint")}</span>
+          </label>
+
+          <div className="space-y-2 border-t border-gray-100 dark:border-gray-800 pt-3">
+            <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
+              {t("closuresTitle")}{" "}
+              <span className="ml-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">Premium</span>
+            </p>
+            {isPremium ? (
+              <>
+                {closures.map((c, ci) => (
+                  <div key={ci} className="flex flex-wrap items-center gap-1.5">
+                    <input
+                      type="date"
+                      value={c.from}
+                      aria-label={t("closureFrom")}
+                      onChange={(e) => setClosure(ci, { from: e.target.value, to: c.to < e.target.value ? e.target.value : c.to })}
+                      className="rounded border border-gray-300 dark:border-gray-700 px-1.5 py-0.5 text-xs bg-transparent dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+                    />
+                    <span className="text-xs text-gray-400">→</span>
+                    <input
+                      type="date"
+                      value={c.to}
+                      min={c.from}
+                      aria-label={t("closureTo")}
+                      onChange={(e) => setClosure(ci, { to: e.target.value })}
+                      className={`rounded border px-1.5 py-0.5 text-xs bg-transparent dark:bg-gray-800 text-gray-900 dark:text-gray-100 ${isClosureValid(c) ? "border-gray-300 dark:border-gray-700" : "border-red-400"}`}
+                    />
+                    <input
+                      value={c.label}
+                      maxLength={80}
+                      placeholder={t("closureLabelPlaceholder")}
+                      onChange={(e) => setClosure(ci, { label: e.target.value })}
+                      className="flex-1 min-w-[8rem] rounded border border-gray-300 dark:border-gray-700 px-1.5 py-0.5 text-xs bg-transparent dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400"
+                    />
+                    <button
+                      onClick={() => setClosures((prev) => prev.filter((_, i) => i !== ci))}
+                      className="text-gray-300 dark:text-gray-700 hover:text-red-500 text-xs transition-colors"
+                      aria-label={t("closureRemove")}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))}
+                {closures.length < 10 && (
+                  <button onClick={addClosure} className="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors">
+                    {t("closureAdd")}
+                  </button>
+                )}
+                <p className="text-[11px] text-gray-400 dark:text-gray-500">{t("closuresHint")}</p>
+              </>
+            ) : (
+              <NextLink href="/premium" className="block text-xs text-gray-500 dark:text-gray-400 hover:text-amber-600">{t("closuresLocked")}</NextLink>
+            )}
           </div>
 
           <div className="flex gap-2 pt-1">

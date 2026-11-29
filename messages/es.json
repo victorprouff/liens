@@ -219,7 +219,18 @@
         "Sáb",
         "Dom"
       ]
-    }
+    },
+    "nextDay": "(día siguiente)",
+    "timezone": "Zona horaria",
+    "timezoneHint": "La etiqueta Abierto / Cerrado se calcula a esta hora, incluso para un visitante en el extranjero.",
+    "closuresTitle": "Cierres excepcionales",
+    "closureFrom": "Del",
+    "closureTo": "Al",
+    "closureLabelPlaceholder": "Motivo (p. ej.: vacaciones de verano)",
+    "closureRemove": "Eliminar este cierre",
+    "closureAdd": "+ Añadir un cierre",
+    "closuresHint": "Se anuncia en tu página hasta 60 días antes, y la etiqueta muestra «Cerrado excepcionalmente» esos días.",
+    "closuresLocked": "Anuncia tus vacaciones y festivos en tu página con Premium →"
   },
   "address": {
     "titlePlaceholder": "Título (ej: Nuestra dirección)",
@@ -400,7 +411,11 @@
           "Sábado",
           "Domingo"
         ]
-      }
+      },
+      "closedExceptionally": "Cerrado excepcionalmente",
+      "closureOn": "Cerrado el {date}",
+      "closureRange": "Cerrado del {from} al {to}",
+      "localTime": "Horario en hora de {zone}"
     },
     "address": {
       "defaultTitle": "Nuestra dirección",

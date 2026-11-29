@@ -219,7 +219,18 @@
         "Sab",
         "Dom"
       ]
-    }
+    },
+    "nextDay": "(giorno dopo)",
+    "timezone": "Fuso orario",
+    "timezoneHint": "Il badge Aperto / Chiuso usa quest'ora, anche per i visitatori all'estero.",
+    "closuresTitle": "Chiusure straordinarie",
+    "closureFrom": "Dal",
+    "closureTo": "Al",
+    "closureLabelPlaceholder": "Motivo (es.: ferie estive)",
+    "closureRemove": "Elimina questa chiusura",
+    "closureAdd": "+ Aggiungi una chiusura",
+    "closuresHint": "Annunciata sulla tua pagina fino a 60 giorni prima, e il badge mostra «Chiuso eccezionalmente» in quei giorni.",
+    "closuresLocked": "Annuncia ferie e festività sulla tua pagina con Premium →"
   },
   "address": {
     "titlePlaceholder": "Titolo (es: Il nostro indirizzo)",
@@ -400,7 +411,11 @@
           "Sabato",
           "Domenica"
         ]
-      }
+      },
+      "closedExceptionally": "Chiuso eccezionalmente",
+      "closureOn": "Chiuso il {date}",
+      "closureRange": "Chiuso dal {from} al {to}",
+      "localTime": "Orari nel fuso di {zone}"
     },
     "address": {
       "defaultTitle": "Il nostro indirizzo",

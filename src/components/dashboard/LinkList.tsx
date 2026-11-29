@@ -125,7 +125,7 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
               link.type === "separator" ? (
                 <SortableSeparator key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "hours" ? (
-                <SortableHours key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+                <SortableHours key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "address" ? (
                 <SortableAddress key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "socials" ? (
