@@ -162,7 +162,9 @@
     "defaultAnnouncementTitle": "Novedad",
     "addBooking": "+ Cita",
     "addMenu": "★ Carta / Tarifas",
-    "defaultMenuTitle": "La carta"
+    "defaultMenuTitle": "La carta",
+    "addEvents": "★ Eventos",
+    "defaultEventsTitle": "Próximas fechas"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -932,5 +934,34 @@
     "page": "Tu página: {url}",
     "signature": "¡Buen mes!\nEl equipo de liens.app",
     "unsubscribe": "Recibes este balance porque eres suscriptor Premium. Dejar de recibirlo: {url}"
+  },
+  "events": {
+    "defaultTitle": "Próximas fechas",
+    "titleLabel": "Título del bloque",
+    "titlePlaceholder": "Ej.: Conciertos, Agenda, Nuestras noches",
+    "date": "Fecha",
+    "time": "Hora (opcional)",
+    "eventTitle": "Nombre del evento",
+    "place": "Lugar (opcional)",
+    "url": "Enlace de entradas (opcional)",
+    "soldOut": "Agotado",
+    "tickets": "Entradas",
+    "past": "Pasado",
+    "remove": "Eliminar la fecha",
+    "add": "Añadir una fecha",
+    "removePast": "Eliminar las fechas pasadas",
+    "hint": "Las fechas pasadas desaparecen solas de tu página. Los clics en «Entradas» se cuentan en tus estadísticas.",
+    "incomplete": "Cada fecha necesita un día y un nombre.",
+    "badUrl": "El enlace de entradas debe empezar por https://",
+    "titleRequired": "Añade un título.",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "noUpcoming": "No hay fechas próximas: haz clic en el lápiz para añadir.",
+    "summary": "{count, plural, one {# fecha próxima} other {# fechas próximas}} · la siguiente el {date}",
+    "moreDates": "{count, plural, one {Ver # fecha más} other {Ver # fechas más}}",
+    "lessDates": "Ocultar",
+    "premiumOnly": "Oculto en tu página sin Premium."
   }
 }

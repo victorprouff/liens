@@ -162,7 +162,9 @@
     "defaultAnnouncementTitle": "Novità",
     "addBooking": "+ Appuntamento",
     "addMenu": "★ Menù / Prezzi",
-    "defaultMenuTitle": "Il menù"
+    "defaultMenuTitle": "Il menù",
+    "addEvents": "★ Eventi",
+    "defaultEventsTitle": "Prossime date"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -932,5 +934,34 @@
     "page": "La tua pagina: {url}",
     "signature": "Buon mese!\nIl team di liens.app",
     "unsubscribe": "Ricevi questo riepilogo perché sei abbonato Premium. Non riceverlo più: {url}"
+  },
+  "events": {
+    "defaultTitle": "Prossime date",
+    "titleLabel": "Titolo del blocco",
+    "titlePlaceholder": "Es.: Concerti, Agenda, Le nostre serate",
+    "date": "Data",
+    "time": "Ora (facoltativa)",
+    "eventTitle": "Nome dell'evento",
+    "place": "Luogo (facoltativo)",
+    "url": "Link biglietti (facoltativo)",
+    "soldOut": "Esaurito",
+    "tickets": "Biglietti",
+    "past": "Passato",
+    "remove": "Elimina la data",
+    "add": "Aggiungi una data",
+    "removePast": "Elimina le date passate",
+    "hint": "Le date passate scompaiono da sole dalla tua pagina. I clic su «Biglietti» sono conteggiati nelle tue statistiche.",
+    "incomplete": "Ogni data ha bisogno di un giorno e di un nome.",
+    "badUrl": "Il link dei biglietti deve iniziare con https://",
+    "titleRequired": "Aggiungi un titolo.",
+    "saveError": "Salvataggio non riuscito. Riprova.",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "noUpcoming": "Nessuna data in arrivo: clicca sulla matita per aggiungerne.",
+    "summary": "{count, plural, one {# data in arrivo} other {# date in arrivo}} · la prossima il {date}",
+    "moreDates": "{count, plural, one {Vedi # altra data} other {Vedi altre # date}}",
+    "lessDates": "Nascondi",
+    "premiumOnly": "Nascosto sulla tua pagina senza Premium."
   }
 }

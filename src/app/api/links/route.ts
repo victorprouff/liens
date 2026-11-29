@@ -40,6 +40,10 @@ const createSchema = z.discriminatedUnion("type", [
     title: z.string().min(1).max(100),
   }),
   z.object({
+    type: z.literal("events"),
+    title: z.string().min(1).max(100),
+  }),
+  z.object({
     type: z.literal("menu"),
     title: z.string().min(1).max(100),
   }),
@@ -82,7 +86,7 @@ export async function POST(req: Request) {
   });
 
   const data = parsed.data;
-  if ((data.type === "announcement" || data.type === "menu") && !(await getPremiumStatus(session.user.id))) {
+  if ((data.type === "announcement" || data.type === "menu" || data.type === "events") && !(await getPremiumStatus(session.user.id))) {
     return NextResponse.json({ error: "Premium required" }, { status: 403 });
   }
   const link = await db.link.create({
@@ -98,6 +102,7 @@ export async function POST(req: Request) {
         : data.type === "contact" ? ({ contact: DEFAULT_CONTACT } as object)
         : data.type === "announcement" ? ({ message: "", tone: "theme" } as object)
         : data.type === "menu" ? ({ ...DEFAULT_MENU } as object)
+        : data.type === "events" ? ({ events: [] } as object)
         : data.type === "booking" ? ({ display: "button" } as object)
         : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,

@@ -162,7 +162,9 @@
     "defaultAnnouncementTitle": "Neu",
     "addBooking": "+ Termin",
     "addMenu": "★ Speisekarte / Preise",
-    "defaultMenuTitle": "Speisekarte"
+    "defaultMenuTitle": "Speisekarte",
+    "addEvents": "★ Termine",
+    "defaultEventsTitle": "Nächste Termine"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -932,5 +934,34 @@
     "page": "Deine Seite: {url}",
     "signature": "Einen schönen Monat!\nDas liens.app-Team",
     "unsubscribe": "Du erhältst diese Übersicht als Premium-Abonnent. Abbestellen: {url}"
+  },
+  "events": {
+    "defaultTitle": "Nächste Termine",
+    "titleLabel": "Titel des Blocks",
+    "titlePlaceholder": "z. B. Konzerte, Termine, Unsere Abende",
+    "date": "Datum",
+    "time": "Uhrzeit (optional)",
+    "eventTitle": "Name der Veranstaltung",
+    "place": "Ort (optional)",
+    "url": "Ticket-Link (optional)",
+    "soldOut": "Ausverkauft",
+    "tickets": "Tickets",
+    "past": "Vorbei",
+    "remove": "Termin löschen",
+    "add": "Termin hinzufügen",
+    "removePast": "Vergangene Termine löschen",
+    "hint": "Vergangene Termine verschwinden automatisch von deiner Seite. Klicks auf „Tickets“ werden in deiner Statistik gezählt.",
+    "incomplete": "Jeder Termin braucht ein Datum und einen Namen.",
+    "badUrl": "Ein Ticket-Link muss mit https:// beginnen",
+    "titleRequired": "Füge einen Titel hinzu.",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "saving": "Wird gespeichert…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "noUpcoming": "Keine kommenden Termine: Klicke auf den Stift, um welche hinzuzufügen.",
+    "summary": "{count, plural, one {# kommender Termin} other {# kommende Termine}} · nächster am {date}",
+    "moreDates": "{count, plural, one {# weiteren Termin anzeigen} other {# weitere Termine anzeigen}}",
+    "lessDates": "Ausblenden",
+    "premiumOnly": "Ohne Premium auf deiner Seite ausgeblendet."
   }
 }

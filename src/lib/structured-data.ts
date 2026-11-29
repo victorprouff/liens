@@ -2,6 +2,7 @@ import { parseSocialsData } from "@/lib/socials";
 import { parseAddressData } from "@/lib/address";
 import { parseHoursData, parseClosures, upcomingClosures } from "@/lib/hours";
 import { parseMenuData, menuPriceValue } from "@/lib/menu";
+import { parseEventsData, upcomingEvents } from "@/lib/events";
 
 const SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIME_RE = /^\d{2}:\d{2}$/;
@@ -122,12 +123,33 @@ export function buildProfileStructuredData(user: ProfileInput, profileUrl: strin
     ...(hasMenu ? { hasMenu } : {}),
   };
 
-  return {
+  // Events block (Premium): upcoming dates as schema.org Event, organised by the page owner.
+  const eventsLink = user.isPremium ? links.find((l) => l.type === "events") : undefined;
+  const events = eventsLink ? upcomingEvents(parseEventsData(eventsLink.metadata).events).slice(0, 20) : [];
+  const organizer = { "@type": entity["@type"], name: entity.name, url: profileUrl };
+  const eventData = events.map((e) => ({
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: e.title,
+    startDate: e.time ? `${e.date}T${e.time}` : e.date,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: e.place || entity.name,
+      ...(address && !e.place ? { address: entity.address } : {}),
+    },
+    organizer,
+    ...(e.url ? { url: e.url, offers: { "@type": "Offer", url: e.url, availability: e.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock" } } : {}),
+  }));
+
+  const page = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: profileUrl,
     mainEntity: entity,
   };
+  return eventData.length ? [page, ...eventData] : page;
 }
 
 /** Serialises JSON-LD for a <script> tag. "<" is escaped because profile fields are user input. */

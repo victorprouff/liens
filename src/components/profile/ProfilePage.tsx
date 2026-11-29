@@ -10,6 +10,7 @@ import { SocialsBlock } from "./SocialsBlock";
 import { MediaBlock } from "./MediaBlock";
 import { AnnouncementBlock } from "./AnnouncementBlock";
 import { MenuBlock } from "./MenuBlock";
+import { EventsBlock } from "./EventsBlock";
 import { ShareButton } from "./ShareButton";
 import { Avatar } from "./Avatar";
 import { BookingBlock } from "./BookingBlock";
@@ -128,6 +129,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
               isPremium ? <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "menu" ? (
               isPremium ? <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
+            ) : link.type === "events" ? (
+              isPremium ? <EventsBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "booking" ? (
               <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url} metadata={link.metadata} theme={theme} isPremium={isPremium} />
             ) : link.type === "contact" ? (

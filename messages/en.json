@@ -162,7 +162,9 @@
     "defaultAnnouncementTitle": "New",
     "addBooking": "+ Booking",
     "addMenu": "★ Menu / Prices",
-    "defaultMenuTitle": "Menu"
+    "defaultMenuTitle": "Menu",
+    "addEvents": "★ Events",
+    "defaultEventsTitle": "Upcoming dates"
   },
   "link": {
     "reorder": "Reorder",
@@ -932,5 +934,34 @@
     "page": "Your page: {url}",
     "signature": "Have a great month!\nThe liens.app team",
     "unsubscribe": "You get this recap because you are a Premium subscriber. Stop receiving it: {url}"
+  },
+  "events": {
+    "defaultTitle": "Upcoming dates",
+    "titleLabel": "Block title",
+    "titlePlaceholder": "E.g. Gigs, Agenda, Our nights",
+    "date": "Date",
+    "time": "Time (optional)",
+    "eventTitle": "Event name",
+    "place": "Venue (optional)",
+    "url": "Ticket link (optional)",
+    "soldOut": "Sold out",
+    "tickets": "Tickets",
+    "past": "Past",
+    "remove": "Remove date",
+    "add": "Add a date",
+    "removePast": "Remove past dates",
+    "hint": "Past dates disappear from your page on their own. Clicks on “Tickets” are counted in your statistics.",
+    "incomplete": "Each date needs a day and a name.",
+    "badUrl": "A ticket link must start with https://",
+    "titleRequired": "Add a title.",
+    "saveError": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "noUpcoming": "No upcoming dates: click the pencil to add some.",
+    "summary": "{count, plural, one {# upcoming date} other {# upcoming dates}} · next on {date}",
+    "moreDates": "{count, plural, one {See # more date} other {See # more dates}}",
+    "lessDates": "Hide",
+    "premiumOnly": "Hidden on your page without Premium."
   }
 }

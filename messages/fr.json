@@ -162,7 +162,9 @@
     "defaultAnnouncementTitle": "Nouveau",
     "addBooking": "+ Rendez-vous",
     "addMenu": "★ Carte / Tarifs",
-    "defaultMenuTitle": "La carte"
+    "defaultMenuTitle": "La carte",
+    "addEvents": "★ Événements",
+    "defaultEventsTitle": "Prochaines dates"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -932,5 +934,34 @@
     "page": "Votre page : {url}",
     "signature": "Bon mois !\nL'équipe liens.app",
     "unsubscribe": "Vous recevez ce bilan car vous êtes abonné Premium. Ne plus le recevoir : {url}"
+  },
+  "events": {
+    "defaultTitle": "Prochaines dates",
+    "titleLabel": "Titre du bloc",
+    "titlePlaceholder": "Ex : Concerts, Agenda, Nos soirées",
+    "date": "Date",
+    "time": "Heure (facultatif)",
+    "eventTitle": "Nom de l'événement",
+    "place": "Lieu (facultatif)",
+    "url": "Lien billetterie (facultatif)",
+    "soldOut": "Complet",
+    "tickets": "Billets",
+    "past": "Passé",
+    "remove": "Supprimer la date",
+    "add": "Ajouter une date",
+    "removePast": "Supprimer les dates passées",
+    "hint": "Les dates passées disparaissent toutes seules de votre page. Les clics sur « Billets » sont comptés dans vos statistiques.",
+    "incomplete": "Chaque date a besoin d'un jour et d'un nom.",
+    "badUrl": "Un lien billetterie doit commencer par https://",
+    "titleRequired": "Ajoutez un titre.",
+    "saveError": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "noUpcoming": "Aucune date à venir : cliquez sur le crayon pour en ajouter.",
+    "summary": "{count, plural, one {# date à venir} other {# dates à venir}} · prochaine le {date}",
+    "moreDates": "{count, plural, one {Voir # autre date} other {Voir les # autres dates}}",
+    "lessDates": "Masquer",
+    "premiumOnly": "Masqué sur votre page sans Premium."
   }
 }
