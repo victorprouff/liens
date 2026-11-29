@@ -1,5 +1,6 @@
 "use client";
 
+import { trackClick } from "@/lib/track-click";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Theme } from "@/lib/themes";
@@ -32,7 +33,7 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
   if (!page && !preview) return null;
 
   const inline = isPremium && parseBookingData(metadata).display === "embed" && canEmbedBooking(url);
-  const track = () => fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
+  const track = () => trackClick(linkId);
 
   const icon = (
     <svg className={`absolute ${compact ? "left-3 w-4 h-4" : "left-4 w-5 h-5"} opacity-70`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>

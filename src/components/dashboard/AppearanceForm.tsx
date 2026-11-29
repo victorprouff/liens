@@ -34,6 +34,7 @@ interface Props {
     customButtonColor?: string | null;
     customButtonTextColor?: string | null;
     customCss?: string | null;
+    showBranding?: boolean;
   };
   links: Link[];
   appUrl: string;
@@ -70,6 +71,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
   const [customButtonColor, setCustomButtonColor] = useState(user.customButtonColor ?? "");
   const [customButtonTextColor, setCustomButtonTextColor] = useState(user.customButtonTextColor ?? "");
   const [customCss, setCustomCss] = useState(user.customCss ?? "");
+  const [showBranding, setShowBranding] = useState(user.showBranding ?? false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -94,6 +96,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
         username, displayName, tagline, bio, avatarUrl: avatarUrl || null, avatarSize,
         avatarZoom: avatarCrop.zoom, avatarPosX: avatarCrop.x, avatarPosY: avatarCrop.y,
         theme,
+        ...(isPremium ? { showBranding } : {}),
         ...(theme === "custom" ? {
           customBgColor: customBgColor || null,
           customBgImage: customBgImage || null,
@@ -486,6 +489,25 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
               />
               <p className="mt-1 text-xs text-gray-400 dark:text-gray-600">{t("theme.custom.cssHint")}</p>
             </div>
+          </div>
+        )}
+
+        {/* "liens.app" footer: always on free pages, optional on Premium */}
+        {isPremium && (
+          <div className={cardCls}>
+            <h2 className="font-semibold text-gray-900 dark:text-gray-100">{t("branding.title")}</h2>
+            <label className="flex items-start gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={showBranding}
+                onChange={(e) => setShowBranding(e.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-gray-900 dark:accent-gray-100"
+              />
+              <span>
+                <span className="block text-sm text-gray-800 dark:text-gray-200">{t("branding.label")}</span>
+                <span className="block text-xs text-gray-400 dark:text-gray-600 mt-0.5">{t("branding.hint")}</span>
+              </span>
+            </label>
           </div>
         )}
 

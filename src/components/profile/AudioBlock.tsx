@@ -1,5 +1,6 @@
 "use client";
 
+import { trackClick } from "@/lib/track-click";
 import { useState } from "react";
 import Image from "next/image";
 import type { Theme } from "@/lib/themes";
@@ -18,7 +19,7 @@ export function AudioBlock({ linkId, title, url, audioThumb, audioEmbedUrl, them
   const canEmbed = !!audioEmbedUrl;
 
   function handleClick() {
-    fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
+    trackClick(linkId);
     if (canEmbed) {
       setPlaying(true);
     } else {

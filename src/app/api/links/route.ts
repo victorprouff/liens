@@ -1,3 +1,4 @@
+import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
@@ -98,5 +99,6 @@ export async function POST(req: Request) {
     },
   });
 
+  await revalidateProfileOf(session.user.id);
   return NextResponse.json(link, { status: 201 });
 }

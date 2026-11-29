@@ -1,3 +1,4 @@
+import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getPremiumStatus } from "@/lib/premium";
@@ -54,6 +55,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     where: { id },
     data: { ...rest, ...schedule, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
   });
+  await revalidateProfileOf(session.user.id);
   return NextResponse.json(link);
 }
 
@@ -67,5 +69,6 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   }
 
   await db.link.delete({ where: { id } });
+  await revalidateProfileOf(session.user.id);
   return new NextResponse(null, { status: 204 });
 }

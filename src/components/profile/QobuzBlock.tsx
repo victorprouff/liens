@@ -1,5 +1,6 @@
 "use client";
 
+import { trackClick } from "@/lib/track-click";
 import { useEffect, useState } from "react";
 import type { Theme } from "@/lib/themes";
 
@@ -23,7 +24,7 @@ export function QobuzBlock({ linkId, title, url, theme }: Props) {
   }, [url]);
 
   function handleClick() {
-    fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
+    trackClick(linkId);
     window.open(url, "_blank", "noopener,noreferrer");
   }
 

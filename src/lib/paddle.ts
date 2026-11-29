@@ -1,3 +1,4 @@
+import { revalidateProfileOf } from "@/lib/public-profile";
 import crypto from "node:crypto";
 import { db } from "@/lib/db";
 import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
@@ -156,6 +157,7 @@ export async function applySubscriptionEvent(sub: PaddleSubscription, occurredAt
       ...(losesPremiumTheme && { theme: "default" }),
     },
   });
+  await revalidateProfileOf(user.id);
   return user.id;
 }
 

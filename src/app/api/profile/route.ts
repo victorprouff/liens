@@ -5,6 +5,7 @@ import { z } from "zod";
 import { THEMES, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { getPremiumStatus } from "@/lib/premium";
+import { revalidateProfile } from "@/lib/public-profile";
 
 const schema = z.object({
   username: z
@@ -32,6 +33,7 @@ const schema = z.object({
   customButtonColor: z.string().max(50).optional().nullable(),
   customButtonTextColor: z.string().max(50).optional().nullable(),
   customCss: z.string().max(10000).optional().nullable(),
+  showBranding: z.boolean().optional(),
 });
 
 export async function PATCH(req: Request) {
@@ -67,11 +69,14 @@ export async function PATCH(req: Request) {
     }
   }
 
+  const previous = await db.user.findUnique({ where: { id: session.user.id }, select: { username: true } });
   const user = await db.user.update({
     where: { id: session.user.id },
     data: { ...(username ? { username } : {}), ...rest },
-    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true, customBgColor: true, customBgImage: true, customTextColor: true, customButtonColor: true, customButtonTextColor: true, customCss: true },
+    select: { username: true, displayName: true, bio: true, avatarUrl: true, theme: true, customBgColor: true, customBgImage: true, customTextColor: true, customButtonColor: true, customButtonTextColor: true, customCss: true, showBranding: true },
   });
+  // A new username may have a cached "not found" page.
+  revalidateProfile(previous?.username, user.username);
 
   return NextResponse.json(user);
 }

@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidateProfile, revalidateProfileOf } from "@/lib/public-profile";
 import { revalidatePath } from "next/cache";
 import { removeUserDomainRoute } from "@/lib/custom-domain";
 import { db } from "@/lib/db";
@@ -23,6 +24,7 @@ export async function togglePremium(userId: string) {
       ...(shouldResetTheme && { theme: "default" }),
     },
   });
+  await revalidateProfileOf(userId);
   revalidatePath("/dashboard/admin");
 }
 
@@ -41,6 +43,7 @@ export async function toggleActive(userId: string) {
   const user = await db.user.findUnique({ where: { id: userId }, select: { isActive: true } });
   if (!user) return;
   await db.user.update({ where: { id: userId }, data: { isActive: !user.isActive } });
+  await revalidateProfileOf(userId);
   revalidatePath("/dashboard/admin");
 }
 
@@ -64,6 +67,7 @@ export async function deleteUser(userId: string) {
     }),
     db.user.delete({ where: { id: userId } }),
   ]);
+  revalidateProfile(user.username);
 
   if (adminEmail) {
     sendMail({
