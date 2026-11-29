@@ -219,7 +219,18 @@
         "Sa",
         "So"
       ]
-    }
+    },
+    "nextDay": "(Folgetag)",
+    "timezone": "Zeitzone",
+    "timezoneHint": "Das Abzeichen Geöffnet / Geschlossen richtet sich nach dieser Zeit, auch für Besucher im Ausland.",
+    "closuresTitle": "Ausnahmsweise geschlossen",
+    "closureFrom": "Von",
+    "closureTo": "Bis",
+    "closureLabelPlaceholder": "Grund (z. B. Betriebsferien)",
+    "closureRemove": "Diese Schließung entfernen",
+    "closureAdd": "+ Schließung hinzufügen",
+    "closuresHint": "Wird bis zu 60 Tage vorher auf Ihrer Seite angekündigt, und das Abzeichen zeigt an diesen Tagen „Heute geschlossen“.",
+    "closuresLocked": "Kündigen Sie Ferien und Feiertage mit Premium auf Ihrer Seite an →"
   },
   "address": {
     "titlePlaceholder": "Titel (z.B. Unsere Adresse)",
@@ -400,7 +411,11 @@
           "Samstag",
           "Sonntag"
         ]
-      }
+      },
+      "closedExceptionally": "Heute geschlossen",
+      "closureOn": "Geschlossen am {date}",
+      "closureRange": "Geschlossen vom {from} bis {to}",
+      "localTime": "Zeiten in Ortszeit {zone}"
     },
     "address": {
       "defaultTitle": "Unsere Adresse",

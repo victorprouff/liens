@@ -119,7 +119,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
         <div className="space-y-3">
           {user.links.map((link) =>
             link.type === "hours" ? (
-              <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+              <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} isPremium={isPremium} />
             ) : link.type === "address" ? (
               <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "socials" ? (

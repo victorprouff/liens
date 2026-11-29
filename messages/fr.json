@@ -219,7 +219,18 @@
         "Sam",
         "Dim"
       ]
-    }
+    },
+    "nextDay": "(lendemain)",
+    "timezone": "Fuseau horaire",
+    "timezoneHint": "Le badge Ouvert / Fermé est calculé à cette heure-là, même pour un visiteur à l'étranger.",
+    "closuresTitle": "Fermetures exceptionnelles",
+    "closureFrom": "Du",
+    "closureTo": "Au",
+    "closureLabelPlaceholder": "Motif (ex : congés d'été)",
+    "closureRemove": "Supprimer cette fermeture",
+    "closureAdd": "+ Ajouter une fermeture",
+    "closuresHint": "Annoncée sur votre page jusqu'à 60 jours avant, et le badge affiche « Fermé exceptionnellement » ces jours-là.",
+    "closuresLocked": "Annoncez vos congés et jours fériés sur votre page avec Premium →"
   },
   "address": {
     "titlePlaceholder": "Titre (ex : Notre adresse)",
@@ -400,7 +411,11 @@
           "Samedi",
           "Dimanche"
         ]
-      }
+      },
+      "closedExceptionally": "Fermé exceptionnellement",
+      "closureOn": "Fermé le {date}",
+      "closureRange": "Fermé du {from} au {to}",
+      "localTime": "Horaires à l'heure de {zone}"
     },
     "address": {
       "defaultTitle": "Notre adresse",
