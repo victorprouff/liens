@@ -1,6 +1,7 @@
 import { parseSocialsData } from "@/lib/socials";
 import { parseAddressData } from "@/lib/address";
 import { parseHoursData, parseClosures, upcomingClosures } from "@/lib/hours";
+import { parseMenuData, menuPriceValue } from "@/lib/menu";
 
 const SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIME_RE = /^\d{2}:\d{2}$/;
@@ -64,14 +65,40 @@ export function buildProfileStructuredData(user: ProfileInput, profileUrl: strin
       }))
     : [];
 
-  const isBusiness = !!address || openingHours.length > 0;
+  // Menu block (Premium, only shown on Premium pages): schema.org Menu.
+  const menuLink = user.isPremium ? links.find((l) => l.type === "menu") : undefined;
+  const menuSections = menuLink ? parseMenuData(menuLink.metadata).sections.filter((s) => s.items.length > 0) : [];
+  const hasMenu = menuSections.length > 0
+    ? {
+        "@type": "Menu",
+        hasMenuSection: menuSections.map((s) => ({
+          "@type": "MenuSection",
+          ...(s.title ? { name: s.title } : {}),
+          hasMenuItem: s.items.map((i) => {
+            const price = menuPriceValue(i.price);
+            return {
+              "@type": "MenuItem",
+              name: i.name,
+              ...(i.description ? { description: i.description } : {}),
+              ...(price ? { offers: { "@type": "Offer", price, priceCurrency: "EUR" } } : {}),
+              ...(i.tags.includes("vegan") ? { suitableForDiet: "https://schema.org/VeganDiet" }
+                : i.tags.includes("vegetarian") ? { suitableForDiet: "https://schema.org/VegetarianDiet" }
+                : i.tags.includes("glutenFree") ? { suitableForDiet: "https://schema.org/GlutenFreeDiet" } : {}),
+            };
+          }),
+        })),
+      }
+    : null;
+
+  const isBusiness = !!address || openingHours.length > 0 || !!hasMenu;
   const description = user.tagline ?? (user.bio ? user.bio.slice(0, 300) : undefined);
   const image = user.avatarUrl
     ? user.avatarUrl.startsWith("http") ? user.avatarUrl : `${appUrl}${user.avatarUrl}`
     : undefined;
 
   const entity = {
-    "@type": isBusiness ? "LocalBusiness" : "Person",
+    // hasMenu belongs to FoodEstablishment (a LocalBusiness).
+    "@type": hasMenu ? "FoodEstablishment" : isBusiness ? "LocalBusiness" : "Person",
     name: user.displayName ?? user.username,
     ...(isBusiness ? {} : { alternateName: user.username }),
     url: profileUrl,
@@ -92,6 +119,7 @@ export function buildProfileStructuredData(user: ProfileInput, profileUrl: strin
       : {}),
     ...(openingHours.length ? { openingHoursSpecification: openingHours } : {}),
     ...(specialHours.length ? { specialOpeningHoursSpecification: specialHours } : {}),
+    ...(hasMenu ? { hasMenu } : {}),
   };
 
   return {

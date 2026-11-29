@@ -160,7 +160,9 @@
     "addContact": "+ Contact",
     "addAnnouncement": "★ Announcement",
     "defaultAnnouncementTitle": "New",
-    "addBooking": "+ Booking"
+    "addBooking": "+ Booking",
+    "addMenu": "★ Menu / Prices",
+    "defaultMenuTitle": "Menu"
   },
   "link": {
     "reorder": "Reorder",
@@ -665,7 +667,8 @@
       "customDomain": "Custom domain name",
       "closures": "Exceptional closures (holidays, bank holidays)",
       "announcement": "Scheduled Announcement block (news, offer, event)",
-      "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)"
+      "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)",
+      "menu": "Menu / price list block (sections, prices, vegetarian, gluten-free…)"
     },
     "why": {
       "title": "Why a subscription?",
@@ -877,5 +880,38 @@
     "saving": "Saving…",
     "cancel": "Cancel",
     "saveError": "Could not save."
+  },
+  "menu": {
+    "defaultTitle": "Menu",
+    "section": "Section {n}",
+    "titleLabel": "Block title",
+    "titlePlaceholder": "E.g. Our menu, Prices",
+    "sectionLabel": "Section name",
+    "sectionPlaceholder": "E.g. Starters, Mains, Desserts",
+    "itemName": "Name",
+    "itemPrice": "Price",
+    "itemDescription": "Description (optional)",
+    "addItem": "Add a line",
+    "addSection": "Add a section",
+    "removeSection": "Remove section",
+    "removeItem": "Remove line",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "noteLabel": "Note at the bottom (optional)",
+    "notePlaceholder": "E.g. Prices include VAT. Allergen list available on request.",
+    "priceHint": "A bare price (12 or 12.50) gets the € sign. You can also write “6 / 11” or “on request”.",
+    "titleRequired": "Add a title.",
+    "saveError": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "empty": "Empty menu: click the pencil to fill it in.",
+    "summary": "{sections, plural, one {# section} other {# sections}} · {items, plural, one {# line} other {# lines}}",
+    "premiumOnly": "Hidden on your page without Premium.",
+    "tag_vegetarian": "Vegetarian",
+    "tag_vegan": "Vegan",
+    "tag_glutenFree": "Gluten-free",
+    "tag_spicy": "Spicy",
+    "tag_homemade": "Homemade"
   }
 }

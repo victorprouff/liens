@@ -13,7 +13,7 @@ import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
 
 const LinkImportSchema = z.object({
-  type: z.enum(["link", "separator", "hours", "address", "socials", "contact", "announcement", "booking"]),
+  type: z.enum(["link", "separator", "hours", "address", "socials", "contact", "announcement", "booking", "menu"]),
   title: z.string().max(100),
   url: z.string().max(2048).nullable().optional(),
   position: z.number().int(),

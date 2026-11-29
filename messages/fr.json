@@ -160,7 +160,9 @@
     "addContact": "+ Contact",
     "addAnnouncement": "★ Annonce",
     "defaultAnnouncementTitle": "Nouveau",
-    "addBooking": "+ Rendez-vous"
+    "addBooking": "+ Rendez-vous",
+    "addMenu": "★ Carte / Tarifs",
+    "defaultMenuTitle": "La carte"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -665,7 +667,8 @@
       "customDomain": "Nom de domaine personnalisé",
       "closures": "Fermetures exceptionnelles (congés, jours fériés)",
       "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)",
-      "bookingEmbed": "Agenda de réservation intégré (Calendly, Cal.com)"
+      "bookingEmbed": "Agenda de réservation intégré (Calendly, Cal.com)",
+      "menu": "Bloc Carte / Tarifs (sections, prix, végétarien, sans gluten…)"
     },
     "why": {
       "title": "Pourquoi un abonnement ?",
@@ -877,5 +880,38 @@
     "saving": "Enregistrement…",
     "cancel": "Annuler",
     "saveError": "Erreur lors de l'enregistrement."
+  },
+  "menu": {
+    "defaultTitle": "La carte",
+    "section": "Section {n}",
+    "titleLabel": "Titre du bloc",
+    "titlePlaceholder": "Ex : Notre carte, Tarifs",
+    "sectionLabel": "Nom de la section",
+    "sectionPlaceholder": "Ex : Entrées, Plats, Desserts",
+    "itemName": "Nom",
+    "itemPrice": "Prix",
+    "itemDescription": "Description (facultatif)",
+    "addItem": "Ajouter une ligne",
+    "addSection": "Ajouter une section",
+    "removeSection": "Supprimer la section",
+    "removeItem": "Supprimer la ligne",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "noteLabel": "Note en bas de carte (facultatif)",
+    "notePlaceholder": "Ex : Prix nets TTC. Liste des allergènes disponible sur demande.",
+    "priceHint": "Un prix tapé seul (12 ou 12,50) reçoit le signe €. Vous pouvez aussi écrire « 6 / 11 » ou « sur demande ».",
+    "titleRequired": "Ajoutez un titre.",
+    "saveError": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "empty": "Carte vide : cliquez sur le crayon pour la remplir.",
+    "summary": "{sections, plural, one {# section} other {# sections}} · {items, plural, one {# ligne} other {# lignes}}",
+    "premiumOnly": "Masquée sur votre page sans Premium.",
+    "tag_vegetarian": "Végétarien",
+    "tag_vegan": "Vegan",
+    "tag_glutenFree": "Sans gluten",
+    "tag_spicy": "Épicé",
+    "tag_homemade": "Fait maison"
   }
 }

@@ -160,7 +160,9 @@
     "addContact": "+ Contacto",
     "addAnnouncement": "★ Anuncio",
     "defaultAnnouncementTitle": "Novedad",
-    "addBooking": "+ Cita"
+    "addBooking": "+ Cita",
+    "addMenu": "★ Carta / Tarifas",
+    "defaultMenuTitle": "La carta"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -665,7 +667,8 @@
       "customDomain": "Dominio personalizado",
       "closures": "Cierres excepcionales (vacaciones, festivos)",
       "announcement": "Bloque Anuncio programable (novedad, promoción, evento)",
-      "bookingEmbed": "Agenda de reservas integrada (Calendly, Cal.com)"
+      "bookingEmbed": "Agenda de reservas integrada (Calendly, Cal.com)",
+      "menu": "Bloque Carta / Tarifas (secciones, precios, vegetariano, sin gluten…)"
     },
     "why": {
       "title": "¿Por qué una suscripción?",
@@ -877,5 +880,38 @@
     "saving": "Guardando…",
     "cancel": "Cancelar",
     "saveError": "Error al guardar."
+  },
+  "menu": {
+    "defaultTitle": "La carta",
+    "section": "Sección {n}",
+    "titleLabel": "Título del bloque",
+    "titlePlaceholder": "Ej.: Nuestra carta, Tarifas",
+    "sectionLabel": "Nombre de la sección",
+    "sectionPlaceholder": "Ej.: Entrantes, Principales, Postres",
+    "itemName": "Nombre",
+    "itemPrice": "Precio",
+    "itemDescription": "Descripción (opcional)",
+    "addItem": "Añadir una línea",
+    "addSection": "Añadir una sección",
+    "removeSection": "Eliminar la sección",
+    "removeItem": "Eliminar la línea",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "noteLabel": "Nota al pie (opcional)",
+    "notePlaceholder": "Ej.: IVA incluido. Lista de alérgenos disponible bajo petición.",
+    "priceHint": "Un precio solo (12 o 12,50) recibe el signo €. También puedes escribir «6 / 11» o «consultar».",
+    "titleRequired": "Añade un título.",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "empty": "Carta vacía: haz clic en el lápiz para rellenarla.",
+    "summary": "{sections, plural, one {# sección} other {# secciones}} · {items, plural, one {# línea} other {# líneas}}",
+    "premiumOnly": "Oculta en tu página sin Premium.",
+    "tag_vegetarian": "Vegetariano",
+    "tag_vegan": "Vegano",
+    "tag_glutenFree": "Sin gluten",
+    "tag_spicy": "Picante",
+    "tag_homemade": "Casero"
   }
 }

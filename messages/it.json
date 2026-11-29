@@ -160,7 +160,9 @@
     "addContact": "+ Contatto",
     "addAnnouncement": "★ Annuncio",
     "defaultAnnouncementTitle": "Novità",
-    "addBooking": "+ Appuntamento"
+    "addBooking": "+ Appuntamento",
+    "addMenu": "★ Menù / Prezzi",
+    "defaultMenuTitle": "Il menù"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -665,7 +667,8 @@
       "customDomain": "Dominio personalizzato",
       "closures": "Chiusure straordinarie (ferie, festività)",
       "announcement": "Blocco Annuncio programmabile (novità, promozione, evento)",
-      "bookingEmbed": "Calendario di prenotazione integrato (Calendly, Cal.com)"
+      "bookingEmbed": "Calendario di prenotazione integrato (Calendly, Cal.com)",
+      "menu": "Blocco Menù / Prezzi (sezioni, prezzi, vegetariano, senza glutine…)"
     },
     "why": {
       "title": "Perché un abbonamento?",
@@ -877,5 +880,38 @@
     "saving": "Salvataggio…",
     "cancel": "Annulla",
     "saveError": "Errore durante il salvataggio."
+  },
+  "menu": {
+    "defaultTitle": "Il menù",
+    "section": "Sezione {n}",
+    "titleLabel": "Titolo del blocco",
+    "titlePlaceholder": "Es.: Il nostro menù, Prezzi",
+    "sectionLabel": "Nome della sezione",
+    "sectionPlaceholder": "Es.: Antipasti, Primi, Dolci",
+    "itemName": "Nome",
+    "itemPrice": "Prezzo",
+    "itemDescription": "Descrizione (facoltativa)",
+    "addItem": "Aggiungi una riga",
+    "addSection": "Aggiungi una sezione",
+    "removeSection": "Elimina la sezione",
+    "removeItem": "Elimina la riga",
+    "moveUp": "Su",
+    "moveDown": "Giù",
+    "noteLabel": "Nota in fondo (facoltativa)",
+    "notePlaceholder": "Es.: Prezzi IVA inclusa. Elenco allergeni disponibile su richiesta.",
+    "priceHint": "Un prezzo da solo (12 o 12,50) riceve il simbolo €. Puoi anche scrivere «6 / 11» o «su richiesta».",
+    "titleRequired": "Aggiungi un titolo.",
+    "saveError": "Salvataggio non riuscito. Riprova.",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "empty": "Menù vuoto: clicca sulla matita per compilarlo.",
+    "summary": "{sections, plural, one {# sezione} other {# sezioni}} · {items, plural, one {# riga} other {# righe}}",
+    "premiumOnly": "Nascosto sulla tua pagina senza Premium.",
+    "tag_vegetarian": "Vegetariano",
+    "tag_vegan": "Vegano",
+    "tag_glutenFree": "Senza glutine",
+    "tag_spicy": "Piccante",
+    "tag_homemade": "Fatto in casa"
   }
 }

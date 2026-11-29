@@ -160,7 +160,9 @@
     "addContact": "+ Kontakt",
     "addAnnouncement": "★ Ankündigung",
     "defaultAnnouncementTitle": "Neu",
-    "addBooking": "+ Termin"
+    "addBooking": "+ Termin",
+    "addMenu": "★ Speisekarte / Preise",
+    "defaultMenuTitle": "Speisekarte"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -665,7 +667,8 @@
       "customDomain": "Eigene Domain",
       "closures": "Ausnahmsweise Schließungen (Ferien, Feiertage)",
       "announcement": "Planbarer Ankündigungs-Block (Neuheit, Angebot, Event)",
-      "bookingEmbed": "Eingebetteter Buchungskalender (Calendly, Cal.com)"
+      "bookingEmbed": "Eingebetteter Buchungskalender (Calendly, Cal.com)",
+      "menu": "Block Speisekarte / Preise (Abschnitte, Preise, vegetarisch, glutenfrei…)"
     },
     "why": {
       "title": "Warum ein Abo?",
@@ -877,5 +880,38 @@
     "saving": "Wird gespeichert…",
     "cancel": "Abbrechen",
     "saveError": "Fehler beim Speichern."
+  },
+  "menu": {
+    "defaultTitle": "Speisekarte",
+    "section": "Abschnitt {n}",
+    "titleLabel": "Titel des Blocks",
+    "titlePlaceholder": "z. B. Unsere Karte, Preise",
+    "sectionLabel": "Name des Abschnitts",
+    "sectionPlaceholder": "z. B. Vorspeisen, Hauptgerichte, Desserts",
+    "itemName": "Name",
+    "itemPrice": "Preis",
+    "itemDescription": "Beschreibung (optional)",
+    "addItem": "Zeile hinzufügen",
+    "addSection": "Abschnitt hinzufügen",
+    "removeSection": "Abschnitt löschen",
+    "removeItem": "Zeile löschen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "noteLabel": "Hinweis unten (optional)",
+    "notePlaceholder": "z. B. Preise inkl. MwSt. Allergenliste auf Anfrage.",
+    "priceHint": "Ein reiner Preis (12 oder 12,50) erhält das €-Zeichen. Du kannst auch „6 / 11“ oder „auf Anfrage“ schreiben.",
+    "titleRequired": "Füge einen Titel hinzu.",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "saving": "Wird gespeichert…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "empty": "Leere Karte: Klicke auf den Stift, um sie zu füllen.",
+    "summary": "{sections, plural, one {# Abschnitt} other {# Abschnitte}} · {items, plural, one {# Zeile} other {# Zeilen}}",
+    "premiumOnly": "Ohne Premium auf deiner Seite ausgeblendet.",
+    "tag_vegetarian": "Vegetarisch",
+    "tag_vegan": "Vegan",
+    "tag_glutenFree": "Glutenfrei",
+    "tag_spicy": "Scharf",
+    "tag_homemade": "Hausgemacht"
   }
 }
