@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import { useEffect } from "react";
 import type { Theme, CustomThemeData } from "@/lib/themes";
 import { buildCustomThemeVars } from "@/lib/themes";
 import { MarkdownBio } from "./MarkdownBio";
@@ -48,6 +49,23 @@ interface Props {
 }
 
 export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Props) {
+  // Count the visit (the page is static, so this is done from the browser).
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const src = url.searchParams.get("src");
+    fetch(`/api/view/${encodeURIComponent(user.username)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ src, referrer: document.referrer || null }),
+      keepalive: true,
+    }).catch(() => {});
+    // Drop the QR marker so a visitor who shares the page doesn't pass it on.
+    if (src) {
+      url.searchParams.delete("src");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  }, [user.username]);
+
   function handleClick(linkId: string, url: string) {
     fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
     window.open(url, "_blank", "noopener,noreferrer");
