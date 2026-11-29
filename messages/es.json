@@ -159,7 +159,8 @@
     },
     "addContact": "+ Contacto",
     "addAnnouncement": "★ Anuncio",
-    "defaultAnnouncementTitle": "Novedad"
+    "defaultAnnouncementTitle": "Novedad",
+    "addBooking": "+ Cita"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -304,7 +305,13 @@
       "imageFormats": "JPG, PNG, WebP, GIF, SVG · convertido a WebP · máx 10 MB",
       "orEnterUrl": "O introducir una URL",
       "uploadError": "Error al subir.",
-      "fileTooLarge": "Archivo demasiado grande (máx 10 MB). Elige una imagen más pequeña."
+      "fileTooLarge": "Archivo demasiado grande (máx 10 MB). Elige una imagen más pequeña.",
+      "crop": {
+        "frameLabel": "Encuadre de la foto: arrastra o usa las flechas para moverla",
+        "hint": "Arrastra la foto para reencuadrarla. El archivo original no se modifica.",
+        "zoom": "Zoom",
+        "reset": "Restablecer"
+      }
     },
     "theme": {
       "title": "Tema",
@@ -436,6 +443,9 @@
       "copied": "¡Enlace copiado!",
       "qrTitle": "Código QR de {name}",
       "qrHint": "Escanéalo con la cámara de tu teléfono"
+    },
+    "booking": {
+      "openNewTab": "Abrir en una pestaña nueva"
     }
   },
   "settings": {
@@ -649,7 +659,8 @@
       "events": "Bloque Eventos",
       "customDomain": "Dominio personalizado",
       "closures": "Cierres excepcionales (vacaciones, festivos)",
-      "announcement": "Bloque Anuncio programable (novedad, promoción, evento)"
+      "announcement": "Bloque Anuncio programable (novedad, promoción, evento)",
+      "bookingEmbed": "Agenda de reservas integrada (Calendly, Cal.com)"
     },
     "why": {
       "title": "¿Por qué una suscripción?",
@@ -841,5 +852,25 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "premiumOnly": "Oculto en tu página sin Premium."
+  },
+  "booking": {
+    "defaultTitle": "Reservar una cita",
+    "urlLabel": "Dirección de tu página de reservas",
+    "urlHint": "Calendly, Cal.com, Calrs o cualquier otra herramienta de citas.",
+    "detected": "{provider} detectado",
+    "urlInvalid": "Introduce una dirección web válida con https://",
+    "titleLabel": "Texto del botón",
+    "displayLabel": "Visualización",
+    "display_button": "Botón",
+    "display_buttonHint": "Abre tu página de reservas en una pestaña nueva.",
+    "display_embed": "Agenda integrada",
+    "display_embedHint": "Los horarios disponibles aparecen directamente en tu página.",
+    "embedPremium": "La agenda integrada está incluida en Premium.",
+    "seePremium": "Ver Premium",
+    "embedUnsupported": "La agenda integrada funciona con Calendly y Cal.com. Para otras herramientas, el botón abre tu página de reservas.",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "saveError": "Error al guardar."
   }
 }

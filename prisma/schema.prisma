@@ -63,6 +63,10 @@ model User {
   bio          String?  @db.Text
   avatarUrl    String?
   avatarSize   Int      @default(128)
+  // Non-destructive framing of the photo (the file is untouched): zoom 1–3, focal point in %.
+  avatarZoom   Float    @default(1)
+  avatarPosX   Float    @default(50)
+  avatarPosY   Float    @default(50)
   theme                 String   @default("sunset")
   customBgColor         String?
   customBgImage         String?
