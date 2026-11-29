@@ -18,7 +18,7 @@ export async function anonymizeOldClicks(): Promise<number> {
 const DAY_MS = 86_400_000;
 let started = false;
 
-/** Runs the retention jobs shortly after start-up, then once a day. */
+/** Background jobs: retention (daily) and the monthly recap (hourly check). */
 export function startRetentionJobs(): void {
   if (started) return;
   started = true;
@@ -29,4 +29,13 @@ export function startRetentionJobs(): void {
   };
   setTimeout(run, 60_000).unref();
   setInterval(run, DAY_MS).unref();
+
+  // Monthly recap: checked every hour, sends only what is due (idempotent).
+  const recap = () => {
+    import("@/lib/monthly-recap")
+      .then(({ sendMonthlyRecaps }) => sendMonthlyRecaps())
+      .catch((err) => console.error("[recap] failed:", err));
+  };
+  setTimeout(recap, 90_000).unref();
+  setInterval(recap, 3_600_000).unref();
 }

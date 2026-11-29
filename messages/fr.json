@@ -493,7 +493,11 @@
     "deleteTitle": "Zone de danger",
     "deleteDescription": "La suppression de votre compte est définitive. Vos liens, données et statistiques seront effacés immédiatement.",
     "deleteButton": "Supprimer mon compte",
-    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible."
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.",
+    "recapTitle": "Bilan mensuel par e-mail",
+    "recapLabel": "Recevoir chaque mois le bilan de ma page (visites, clics, liens les plus cliqués)",
+    "recapHint": "Envoyé le 1er du mois, seulement s'il y a eu des visites.",
+    "recapUnsubscribed": "C'est noté, vous ne recevrez plus le bilan mensuel."
   },
   "feedback": {
     "title": "Retours & suggestions",
@@ -913,5 +917,20 @@
     "tag_glutenFree": "Sans gluten",
     "tag_spicy": "Épicé",
     "tag_homemade": "Fait maison"
+  },
+  "recapEmail": {
+    "subject": "Votre page liens.app en {month}",
+    "hello": "Bonjour {name},",
+    "intro": "Voici le bilan de votre page pour {month} :",
+    "views": "Visites",
+    "clicks": "Clics",
+    "clickRate": "Taux de clic",
+    "topSource": "Première source de visites",
+    "topLinks": "Vos liens les plus cliqués :",
+    "clickCount": "{count, plural, one {# clic} other {# clics}}",
+    "details": "Toutes vos statistiques : {url}",
+    "page": "Votre page : {url}",
+    "signature": "Bon mois !\nL'équipe liens.app",
+    "unsubscribe": "Vous recevez ce bilan car vous êtes abonné Premium. Ne plus le recevoir : {url}"
   }
 }

@@ -493,7 +493,11 @@
     "deleteTitle": "Zona de peligro",
     "deleteDescription": "La eliminación de la cuenta es permanente. Tus enlaces, datos y estadísticas serán borrados inmediatamente.",
     "deleteButton": "Eliminar mi cuenta",
-    "deleteConfirm": "¿Estás seguro de que quieres eliminar tu cuenta? Esta acción es irreversible."
+    "deleteConfirm": "¿Estás seguro de que quieres eliminar tu cuenta? Esta acción es irreversible.",
+    "recapTitle": "Balance mensual por e-mail",
+    "recapLabel": "Recibir cada mes el balance de mi página (visitas, clics, enlaces más pulsados)",
+    "recapHint": "Se envía el día 1 de cada mes, solo si hubo visitas.",
+    "recapUnsubscribed": "Hecho, ya no recibirás el balance mensual."
   },
   "feedback": {
     "title": "Comentarios y sugerencias",
@@ -913,5 +917,20 @@
     "tag_glutenFree": "Sin gluten",
     "tag_spicy": "Picante",
     "tag_homemade": "Casero"
+  },
+  "recapEmail": {
+    "subject": "Tu página liens.app en {month}",
+    "hello": "Hola, {name}:",
+    "intro": "Este es el balance de tu página en {month}:",
+    "views": "Visitas",
+    "clicks": "Clics",
+    "clickRate": "Tasa de clics",
+    "topSource": "Principal fuente de visitas",
+    "topLinks": "Tus enlaces más pulsados:",
+    "clickCount": "{count, plural, one {# clic} other {# clics}}",
+    "details": "Todas tus estadísticas: {url}",
+    "page": "Tu página: {url}",
+    "signature": "¡Buen mes!\nEl equipo de liens.app",
+    "unsubscribe": "Recibes este balance porque eres suscriptor Premium. Dejar de recibirlo: {url}"
   }
 }

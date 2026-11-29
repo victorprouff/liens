@@ -241,3 +241,9 @@ export async function trackCheckoutOpenAction(plan: "monthly" | "yearly"): Promi
   if (!session) return;
   await trackServerEvent("checkout-open", "/dashboard/settings", { plan: plan === "yearly" ? "yearly" : "monthly" });
 }
+
+export async function setMonthlyRecapAction(enabled: boolean): Promise<void> {
+  const session = await auth();
+  if (!session) redirect("/login");
+  await db.user.update({ where: { id: session.user.id }, data: { monthlyRecap: enabled } });
+}

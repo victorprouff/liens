@@ -493,7 +493,11 @@
     "deleteTitle": "Zona pericolosa",
     "deleteDescription": "L'eliminazione dell'account è permanente. I tuoi link, dati e statistiche verranno cancellati immediatamente.",
     "deleteButton": "Elimina il mio account",
-    "deleteConfirm": "Sei sicuro di voler eliminare il tuo account? Questa azione è irreversibile."
+    "deleteConfirm": "Sei sicuro di voler eliminare il tuo account? Questa azione è irreversibile.",
+    "recapTitle": "Riepilogo mensile via e-mail",
+    "recapLabel": "Ricevere ogni mese il riepilogo della mia pagina (visite, clic, link più cliccati)",
+    "recapHint": "Inviato il 1° del mese, solo se ci sono state visite.",
+    "recapUnsubscribed": "Fatto, non riceverai più il riepilogo mensile."
   },
   "feedback": {
     "title": "Feedback e suggerimenti",
@@ -913,5 +917,20 @@
     "tag_glutenFree": "Senza glutine",
     "tag_spicy": "Piccante",
     "tag_homemade": "Fatto in casa"
+  },
+  "recapEmail": {
+    "subject": "La tua pagina liens.app a {month}",
+    "hello": "Ciao {name},",
+    "intro": "Ecco il riepilogo della tua pagina per {month}:",
+    "views": "Visite",
+    "clicks": "Clic",
+    "clickRate": "Percentuale di clic",
+    "topSource": "Prima fonte di visite",
+    "topLinks": "I tuoi link più cliccati:",
+    "clickCount": "{count, plural, one {# clic} other {# clic}}",
+    "details": "Tutte le tue statistiche: {url}",
+    "page": "La tua pagina: {url}",
+    "signature": "Buon mese!\nIl team di liens.app",
+    "unsubscribe": "Ricevi questo riepilogo perché sei abbonato Premium. Non riceverlo più: {url}"
   }
 }

@@ -493,7 +493,11 @@
     "deleteTitle": "Gefahrenzone",
     "deleteDescription": "Das Löschen des Kontos ist endgültig. Deine Links, Daten und Statistiken werden sofort gelöscht.",
     "deleteButton": "Konto löschen",
-    "deleteConfirm": "Bist du sicher, dass du dein Konto löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden."
+    "deleteConfirm": "Bist du sicher, dass du dein Konto löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "recapTitle": "Monatliche Übersicht per E-Mail",
+    "recapLabel": "Jeden Monat eine Übersicht meiner Seite erhalten (Besuche, Klicks, meistgeklickte Links)",
+    "recapHint": "Wird am 1. des Monats verschickt, nur wenn es Besuche gab.",
+    "recapUnsubscribed": "Erledigt, du erhältst die monatliche Übersicht nicht mehr."
   },
   "feedback": {
     "title": "Feedback & Vorschläge",
@@ -913,5 +917,20 @@
     "tag_glutenFree": "Glutenfrei",
     "tag_spicy": "Scharf",
     "tag_homemade": "Hausgemacht"
+  },
+  "recapEmail": {
+    "subject": "Deine liens.app-Seite im {month}",
+    "hello": "Hallo {name},",
+    "intro": "So lief deine Seite im {month}:",
+    "views": "Besuche",
+    "clicks": "Klicks",
+    "clickRate": "Klickrate",
+    "topSource": "Wichtigste Besuchsquelle",
+    "topLinks": "Deine meistgeklickten Links:",
+    "clickCount": "{count, plural, one {# Klick} other {# Klicks}}",
+    "details": "Alle deine Statistiken: {url}",
+    "page": "Deine Seite: {url}",
+    "signature": "Einen schönen Monat!\nDas liens.app-Team",
+    "unsubscribe": "Du erhältst diese Übersicht als Premium-Abonnent. Abbestellen: {url}"
   }
 }

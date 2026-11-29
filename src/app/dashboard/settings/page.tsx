@@ -8,6 +8,7 @@ import { ChangePasswordForm } from "./_components/ChangePasswordForm";
 import { ExportImportSection } from "./_components/ExportImportSection";
 import { DeleteAccountSection } from "./_components/DeleteAccountSection";
 import { SubscriptionSection } from "./_components/SubscriptionSection";
+import { RecapSection } from "./_components/RecapSection";
 import { canUseCheckout } from "@/lib/paddle";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("settings") };
 }
 
-export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ checkout?: string; recap?: string }> }) {
   const session = await auth();
   if (!session) redirect("/login");
 
@@ -31,13 +32,15 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       subscriptionInterval: true,
       premiumUntil: true,
       cancelAtPeriodEnd: true,
+      monthlyRecap: true,
     },
   });
   if (!user) redirect("/login");
 
   const t = await getTranslations("settings");
   const hasPassword = !!user.passwordHash;
-  const { checkout } = await searchParams;
+  const { checkout, recap } = await searchParams;
+  const isMultiTenant = process.env.MULTI_TENANT === "true";
 
   return (
     <div className="max-w-xl space-y-6">
@@ -50,6 +53,9 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           subscription={user}
           checkoutSuccess={checkout === "success"}
         />
+      )}
+      {isMultiTenant && (user.isPremium || recap === "off") && (
+        <RecapSection enabled={user.monthlyRecap} justUnsubscribed={recap === "off"} />
       )}
       <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} />
       <ChangePasswordForm hasPassword={hasPassword} />

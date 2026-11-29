@@ -493,7 +493,11 @@
     "deleteTitle": "Danger zone",
     "deleteDescription": "Account deletion is permanent. Your links, data and statistics will be immediately erased.",
     "deleteButton": "Delete my account",
-    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone."
+    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
+    "recapTitle": "Monthly email recap",
+    "recapLabel": "Get a monthly recap of my page (visits, clicks, most clicked links)",
+    "recapHint": "Sent on the 1st of the month, only if there were visits.",
+    "recapUnsubscribed": "Done, you will no longer receive the monthly recap."
   },
   "feedback": {
     "title": "Feedback & suggestions",
@@ -913,5 +917,20 @@
     "tag_glutenFree": "Gluten-free",
     "tag_spicy": "Spicy",
     "tag_homemade": "Homemade"
+  },
+  "recapEmail": {
+    "subject": "Your liens.app page in {month}",
+    "hello": "Hello {name},",
+    "intro": "Here is how your page did in {month}:",
+    "views": "Visits",
+    "clicks": "Clicks",
+    "clickRate": "Click rate",
+    "topSource": "Top visit source",
+    "topLinks": "Your most clicked links:",
+    "clickCount": "{count, plural, one {# click} other {# clicks}}",
+    "details": "All your statistics: {url}",
+    "page": "Your page: {url}",
+    "signature": "Have a great month!\nThe liens.app team",
+    "unsubscribe": "You get this recap because you are a Premium subscriber. Stop receiving it: {url}"
   }
 }
