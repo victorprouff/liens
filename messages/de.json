@@ -769,7 +769,10 @@
         "title": "Seite teilen",
         "desc": "Setzen Sie den Link in Ihre Instagram-Bio oder drucken Sie den QR-Code."
       }
-    }
+    },
+    "nextStep": "Nächster Schritt:",
+    "expand": "Schritte anzeigen",
+    "collapse": "Einklappen"
   },
   "announcement": {
     "titleLabel": "Titel",

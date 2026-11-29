@@ -769,7 +769,10 @@
         "title": "Comparte tu página",
         "desc": "Pon el enlace en tu bio de Instagram o imprime el código QR."
       }
-    }
+    },
+    "nextStep": "Siguiente paso:",
+    "expand": "Ver los pasos",
+    "collapse": "Reducir"
   },
   "announcement": {
     "titleLabel": "Título",
