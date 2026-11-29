@@ -168,7 +168,8 @@
     "defaultEventsTitle": "Prochaines dates",
     "addForm": "★ Formulaire de contact",
     "defaultFormTitle": "Me contacter",
-    "addReview": "+ Avis Google"
+    "addReview": "+ Avis Google",
+    "addPayment": "+ Pourboire / Paiement"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -481,6 +482,9 @@
     },
     "review": {
       "on": "sur {platform}"
+    },
+    "payment": {
+      "via": "via {provider}"
     }
   },
   "settings": {
@@ -688,7 +692,7 @@
       "soon": "Bientôt",
       "unlimited": "Illimités",
       "links": "Liens",
-      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio",
+      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio, rendez-vous, avis et pourboire",
       "analytics": "Statistiques de clics",
       "freeThemes": "{count} thèmes gratuits",
       "premiumThemes": "{count} thèmes exclusifs",
@@ -1077,5 +1081,20 @@
     "saveError": "Erreur lors de l'enregistrement.",
     "otherSite": "Site d'avis",
     "qrLabel": "QR code à imprimer (addition, comptoir) :"
+  },
+  "payment": {
+    "defaultTitle": "Laisser un pourboire",
+    "urlLabel": "Lien de votre page de paiement",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} détecté",
+    "urlInvalid": "Indiquez une adresse https valide.",
+    "notice": "Le paiement se fait directement sur le site de votre prestataire : liens.app ne touche pas à l'argent et ne prend aucune commission.",
+    "titleLabel": "Texte du bouton",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement.",
+    "otherSite": "Page de paiement",
+    "qrLabel": "QR code à imprimer (comptoir, addition) :"
   }
 }

@@ -168,7 +168,8 @@
     "defaultEventsTitle": "Upcoming dates",
     "addForm": "★ Contact form",
     "defaultFormTitle": "Contact me",
-    "addReview": "+ Google review"
+    "addReview": "+ Google review",
+    "addPayment": "+ Tip / Payment"
   },
   "link": {
     "reorder": "Reorder",
@@ -481,6 +482,9 @@
     },
     "review": {
       "on": "on {platform}"
+    },
+    "payment": {
+      "via": "via {provider}"
     }
   },
   "settings": {
@@ -688,7 +692,7 @@
       "soon": "Soon",
       "unlimited": "Unlimited",
       "links": "Links",
-      "blocks": "Hours, address, social, video and audio blocks",
+      "blocks": "Hours, address, social, video, audio, booking, review and tip blocks",
       "analytics": "Click statistics",
       "freeThemes": "{count} free themes",
       "premiumThemes": "{count} exclusive themes",
@@ -1077,5 +1081,20 @@
     "saveError": "Error while saving.",
     "otherSite": "Review site",
     "qrLabel": "QR code to print (receipt, counter):"
+  },
+  "payment": {
+    "defaultTitle": "Leave a tip",
+    "urlLabel": "Link to your payment page",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} detected",
+    "urlInvalid": "Enter a valid https address.",
+    "notice": "Payment happens on your provider's site: liens.app never handles the money and takes no fee.",
+    "titleLabel": "Button text",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Error while saving.",
+    "otherSite": "Payment page",
+    "qrLabel": "QR code to print (counter, receipt):"
   }
 }

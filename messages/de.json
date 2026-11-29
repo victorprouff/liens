@@ -168,7 +168,8 @@
     "defaultEventsTitle": "Nächste Termine",
     "addForm": "★ Kontaktformular",
     "defaultFormTitle": "Kontakt",
-    "addReview": "+ Google-Bewertung"
+    "addReview": "+ Google-Bewertung",
+    "addPayment": "+ Trinkgeld / Zahlung"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -481,6 +482,9 @@
     },
     "review": {
       "on": "auf {platform}"
+    },
+    "payment": {
+      "via": "über {provider}"
     }
   },
   "settings": {
@@ -688,7 +692,7 @@
       "soon": "Bald",
       "unlimited": "Unbegrenzt",
       "links": "Links",
-      "blocks": "Blöcke für Öffnungszeiten, Adresse, soziale Netzwerke, Video und Audio",
+      "blocks": "Blöcke für Öffnungszeiten, Adresse, soziale Netzwerke, Video, Audio, Termine, Bewertungen und Trinkgeld",
       "analytics": "Klickstatistiken",
       "freeThemes": "{count} kostenlose Themes",
       "premiumThemes": "{count} exklusive Themes",
@@ -1077,5 +1081,20 @@
     "saveError": "Fehler beim Speichern.",
     "otherSite": "Bewertungsseite",
     "qrLabel": "QR-Code zum Ausdrucken (Rechnung, Theke):"
+  },
+  "payment": {
+    "defaultTitle": "Trinkgeld geben",
+    "urlLabel": "Link zu deiner Zahlungsseite",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} erkannt",
+    "urlInvalid": "Gib eine gültige https-Adresse ein.",
+    "notice": "Die Zahlung erfolgt direkt bei deinem Anbieter: liens.app berührt kein Geld und nimmt keine Provision.",
+    "titleLabel": "Button-Text",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "cancel": "Abbrechen",
+    "saveError": "Fehler beim Speichern.",
+    "otherSite": "Zahlungsseite",
+    "qrLabel": "QR-Code zum Ausdrucken (Theke, Rechnung):"
   }
 }

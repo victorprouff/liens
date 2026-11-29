@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { useTranslations } from "next-intl";
+import { downloadQr } from "@/lib/qr-download";
 import { REVIEW_PLATFORM_NAMES, REVIEW_STAR_PATH, getReviewPlatform, parseReviewInput } from "@/lib/review";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
@@ -14,20 +15,6 @@ interface Props {
   onDelete: (id: string) => void;
   onToggle: (id: string, enabled: boolean) => void;
   onUpdate: (id: string, data: { title?: string; url?: string; metadata?: unknown }) => void;
-}
-
-/** Downloads a QR code of the review page, to print on a receipt, a table card or a flyer. */
-async function downloadQr(url: string, format: "svg" | "png") {
-  const QRCode = (await import("qrcode")).default;
-  const opts = { errorCorrectionLevel: "M" as const, margin: 2, color: { dark: "#111827", light: "#ffffff" } };
-  const href = format === "svg"
-    ? URL.createObjectURL(new Blob([await QRCode.toString(url, { ...opts, type: "svg" })], { type: "image/svg+xml" }))
-    : await QRCode.toDataURL(url, { ...opts, width: 1024 });
-  const a = document.createElement("a");
-  a.href = href;
-  a.download = `qr-avis.${format}`;
-  a.click();
-  if (format === "svg") setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
 export function SortableReview({ link, onDelete, onToggle, onUpdate }: Props) {
@@ -165,8 +152,8 @@ export function SortableReview({ link, onDelete, onToggle, onUpdate }: Props) {
           {link.url && (
             <div className="pl-6 flex flex-wrap items-center gap-2">
               <span className="text-[11px] text-gray-400 dark:text-gray-500">{t("qrLabel")}</span>
-              <button type="button" onClick={() => downloadQr(link.url!, "png")} className={smallBtn}>PNG</button>
-              <button type="button" onClick={() => downloadQr(link.url!, "svg")} className={smallBtn}>SVG</button>
+              <button type="button" onClick={() => downloadQr(link.url!, "png", "qr-avis")} className={smallBtn}>PNG</button>
+              <button type="button" onClick={() => downloadQr(link.url!, "svg", "qr-avis")} className={smallBtn}>SVG</button>
             </div>
           )}
         </div>

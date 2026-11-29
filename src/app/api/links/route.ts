@@ -53,6 +53,10 @@ const createSchema = z.discriminatedUnion("type", [
     title: z.string().min(1).max(100),
   }),
   z.object({
+    type: z.literal("payment"),
+    title: z.string().min(1).max(100),
+  }),
+  z.object({
     type: z.literal("review"),
     title: z.string().min(1).max(100),
   }),

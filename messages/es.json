@@ -168,7 +168,8 @@
     "defaultEventsTitle": "Próximas fechas",
     "addForm": "★ Formulario de contacto",
     "defaultFormTitle": "Contáctame",
-    "addReview": "+ Reseña Google"
+    "addReview": "+ Reseña Google",
+    "addPayment": "+ Propina / Pago"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -481,6 +482,9 @@
     },
     "review": {
       "on": "en {platform}"
+    },
+    "payment": {
+      "via": "con {provider}"
     }
   },
   "settings": {
@@ -688,7 +692,7 @@
       "soon": "Pronto",
       "unlimited": "Ilimitados",
       "links": "Enlaces",
-      "blocks": "Bloques de horario, dirección, redes sociales, vídeo y audio",
+      "blocks": "Bloques de horario, dirección, redes sociales, vídeo, audio, citas, reseñas y propinas",
       "analytics": "Estadísticas de clics",
       "freeThemes": "{count} temas gratuitos",
       "premiumThemes": "{count} temas exclusivos",
@@ -1077,5 +1081,20 @@
     "saveError": "Error al guardar.",
     "otherSite": "Sitio de reseñas",
     "qrLabel": "Código QR para imprimir (cuenta, mostrador):"
+  },
+  "payment": {
+    "defaultTitle": "Dejar una propina",
+    "urlLabel": "Enlace a tu página de pago",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} detectado",
+    "urlInvalid": "Indica una dirección https válida.",
+    "notice": "El pago se realiza en el sitio de tu proveedor: liens.app no toca el dinero ni cobra comisión.",
+    "titleLabel": "Texto del botón",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "saveError": "Error al guardar.",
+    "otherSite": "Página de pago",
+    "qrLabel": "Código QR para imprimir (mostrador, cuenta):"
   }
 }
