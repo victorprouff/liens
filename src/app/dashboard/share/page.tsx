@@ -3,9 +3,18 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { getProfileUrl } from "@/lib/utils";
+import { getPremiumStatus } from "@/lib/premium";
+import {
+  TXT_PREFIX,
+  cnameTarget,
+  getPublicProfileUrl,
+  isApexDomain,
+  isCustomDomainsEnabled,
+  serverAddresses,
+} from "@/lib/custom-domain";
 import { qrSvg, qrPngDataUrl } from "@/lib/qr";
 import { CopyButton } from "./_components/CopyButton";
+import { CustomDomainSection } from "./_components/CustomDomainSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("share");
@@ -18,13 +27,25 @@ export default async function SharePage() {
   const session = await auth();
   if (!session) redirect("/login");
 
-  const [user, t] = await Promise.all([
-    db.user.findUnique({ where: { id: session.user.id }, select: { username: true } }),
+  const [user, t, isPremium] = await Promise.all([
+    db.user.findUnique({
+      where: { id: session.user.id },
+      select: {
+        id: true,
+        username: true,
+        customDomain: { select: { hostname: true, status: true, verifyToken: true, lastError: true } },
+      },
+    }),
     getTranslations("share"),
+    getPremiumStatus(session.user.id),
   ]);
   if (!user) redirect("/login");
 
-  const profileUrl = getProfileUrl(user.username);
+  // With an active custom domain, the address and the QR code use it.
+  const profileUrl = await getPublicProfileUrl(user);
+  const domainsEnabled = isCustomDomainsEnabled();
+  const domain = user.customDomain;
+  const serverIps = domainsEnabled && domain?.status === "pending" ? (await serverAddresses()).v4 : [];
   // The marker lets the statistics count QR scans; the page removes it from the address bar.
   const qrUrl = `${profileUrl}${profileUrl.includes("?") ? "&" : "?"}src=qr`;
   const [svg, png] = await Promise.all([qrSvg(qrUrl), qrPngDataUrl(qrUrl)]);
@@ -52,6 +73,26 @@ export default async function SharePage() {
           <CopyButton text={profileUrl} label={t("copy")} copiedLabel={t("copied")} />
         </div>
       </section>
+
+      {domainsEnabled && (
+        <CustomDomainSection
+          isPremium={isPremium}
+          domain={
+            domain
+              ? {
+                  hostname: domain.hostname,
+                  status: domain.status as "pending" | "provisioning" | "active",
+                  verifyToken: domain.verifyToken,
+                  lastError: domain.lastError,
+                  isApex: isApexDomain(domain.hostname),
+                }
+              : null
+          }
+          cnameTarget={cnameTarget()}
+          serverIps={serverIps}
+          txtPrefix={TXT_PREFIX}
+        />
+      )}
 
       {/* QR code */}
       <section className={`${cardCls} flex flex-col sm:flex-row gap-6 items-center sm:items-start`}>

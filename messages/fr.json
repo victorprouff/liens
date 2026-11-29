@@ -706,7 +706,47 @@
       "Collez le QR code sur votre menu, votre comptoir ou votre vitrine.",
       "Mettez le lien dans votre signature email et sur votre fiche Google."
     ],
-    "qrTracking": "Les scans de ce QR code sont comptés dans vos statistiques."
+    "qrTracking": "Les scans de ce QR code sont comptés dans vos statistiques.",
+    "domain": {
+      "title": "Domaine personnalisé",
+      "description": "Affichez votre page sur votre propre adresse, par exemple menu.monrestaurant.fr. Votre adresse liens.app et vos QR codes déjà imprimés redirigent vers elle.",
+      "upgrade": "Passer en Premium",
+      "placeholder": "menu.monrestaurant.fr",
+      "connect": "Relier ce domaine",
+      "status": {
+        "pending": "En attente du DNS",
+        "provisioning": "Certificat HTTPS en cours",
+        "active": "Actif"
+      },
+      "dnsIntro": "Chez votre fournisseur de domaine (OVH, Gandi, Infomaniak, IONOS…), créez ces enregistrements DNS, puis cliquez sur « Vérifier » :",
+      "type": "Type",
+      "name": "Nom",
+      "value": "Valeur",
+      "hintName": "Certains fournisseurs ajoutent le domaine tout seul : saisissez alors seulement la première partie du nom (par exemple « menu » et « _liens.menu »).",
+      "hintDelay": "Les modifications DNS mettent de quelques minutes à quelques heures à se propager.",
+      "hintCloudflare": "Sur Cloudflare, désactivez le proxy (nuage gris) pour ces enregistrements.",
+      "hintApex": "Supprimez les autres enregistrements A ou AAAA de ce domaine, sinon le certificat HTTPS ne pourra pas être créé.",
+      "provisioningHelp": "Le DNS est bon. Le certificat HTTPS est en cours de création, cela prend en général moins d'une minute. Cette page vérifie toute seule.",
+      "activeHelp": "Votre page est en ligne sur <link>ce domaine</link>. Votre adresse liens.app y redirige, et le QR code ci-dessous l'utilise désormais.",
+      "verify": "Vérifier",
+      "checking": "Vérification…",
+      "remove": "Retirer le domaine",
+      "removeConfirm": "Retirer ce domaine ? Votre page redeviendra accessible uniquement sur son adresse liens.app.",
+      "errors": {
+        "invalid": "Ce nom de domaine n'est pas valide. Exemple : menu.monrestaurant.fr",
+        "reserved": "Ce domaine appartient à liens.app : choisissez un domaine qui est à vous.",
+        "taken": "Ce domaine est déjà relié à une autre page.",
+        "txt": "L'enregistrement TXT de vérification est introuvable pour l'instant.",
+        "missing": "Le domaine ne pointe encore vers aucun serveur : ajoutez l'enregistrement CNAME ou A.",
+        "elsewhere": "Le domaine pointe vers un autre serveur. Vérifiez l'enregistrement CNAME ou A, et supprimez les anciens.",
+        "ipv6": "Un enregistrement AAAA (IPv6) pointe vers un autre serveur : supprimez-le.",
+        "certificate": "Le certificat HTTPS n'est pas encore prêt. Nouvel essai automatique dans quelques secondes.",
+        "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "premium": "Le domaine personnalisé est réservé aux comptes Premium.",
+        "noDomain": "Aucun domaine à vérifier.",
+        "server": "Une erreur est survenue de notre côté. Réessayez plus tard ou contactez-nous."
+      }
+    }
   },
   "subscription": {
     "title": "Abonnement",

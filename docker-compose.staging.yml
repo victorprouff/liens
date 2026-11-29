@@ -17,6 +17,10 @@ services:
       EMAIL_SERVER_PASSWORD: dev
     volumes:
       - uploads_data:/app/uploads
+      # Custom domains (SaaS): Traefik routes written by the app. Set
+      # TRAEFIK_DYNAMIC_DIR to the folder Traefik watches (Dokploy:
+      # /etc/dokploy/traefik/dynamic); by default an unused volume.
+      - ${TRAEFIK_DYNAMIC_DIR:-traefik_routes}:/traefik-dynamic
     depends_on:
       db:
         condition: service_healthy
@@ -53,4 +57,5 @@ services:
 volumes:
   postgres_data:
   uploads_data:
+  traefik_routes:
   mailpit_data:

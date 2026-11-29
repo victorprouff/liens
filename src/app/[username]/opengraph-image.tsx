@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { ImageResponse } from "next/og";
 import { db } from "@/lib/db";
 import { ogColorsFor } from "@/lib/og-colors";
-import { getProfileUrl } from "@/lib/utils";
+import { getPublicProfileUrl } from "@/lib/custom-domain";
 
 export const alt = "liens.app";
 export const size = { width: 1200, height: 630 };
@@ -39,6 +39,7 @@ export default async function Image({ params }: { params: Promise<{ username: st
   const user = await db.user.findUnique({
     where: { username, isActive: true },
     select: {
+      id: true,
       username: true,
       displayName: true,
       tagline: true,
@@ -70,7 +71,7 @@ export default async function Image({ params }: { params: Promise<{ username: st
   );
   const name = user?.displayName || user?.username || "liens.app";
   const avatar = user ? await avatarDataUri(user.avatarUrl) : null;
-  const pageUrl = user ? getProfileUrl(user.username).replace(/^https?:\/\//, "") : "liens.app";
+  const pageUrl = user ? (await getPublicProfileUrl(user)).replace(/^https?:\/\//, "") : "liens.app";
 
   return new ImageResponse(
     (

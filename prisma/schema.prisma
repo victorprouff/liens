@@ -94,6 +94,7 @@ model User {
   pageViews PageView[]
   feedbacks        Feedback[]
   feedbackMessages FeedbackMessage[]
+  customDomain     CustomDomain?
 
   @@index([username])
   // Plain indexes, not @unique: adding a unique constraint makes the
@@ -195,4 +196,26 @@ model PageView {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, viewedAt])
+}
+
+// Custom domain (Premium, SaaS only): the public page answers on the
+// user's own domain once its DNS is verified and its certificate issued.
+model CustomDomain {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  // Not @unique: several users may claim a domain, only the one who proves
+  // ownership (TXT record) can verify it. Lookups filter on status.
+  hostname      String
+  verifyToken   String
+  status        String    @default("pending") // pending | provisioning | active
+  verifiedAt    DateTime?
+  activatedAt   DateTime?
+  lastCheckedAt DateTime?
+  lastError     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([hostname])
 }

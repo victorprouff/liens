@@ -179,6 +179,25 @@ With `MULTI_TENANT=false` (self-hosted):
 - The landing page redirects to `/login` (visitor) or `/dashboard` (logged in)
 - The "Create an account" link and `/register` page are hidden/inaccessible once the first account exists
 
+### Custom domains (Premium)
+
+Premium users can serve their page on their own domain (Share tab). They create a `CNAME` to `liens.app` (or an `A` record to the server for an apex domain) plus a `TXT _liens.<domain>` record proving ownership. Once the DNS checks out, the app writes a Traefik route for the domain into Traefik's dynamic configuration folder; Traefik picks it up and issues a Let's Encrypt certificate (HTTP-01). When the page answers over HTTPS, the domain becomes active and `username.liens.app` redirects to it (permanent redirect, `?src=qr` kept).
+
+Server setup: `docker-compose.yml` already holds defaults for a Dokploy Compose deployment, so nothing needs to be set there. It mounts `/etc/dokploy/traefik/dynamic` on `/traefik-dynamic` and tells Traefik to reach the app at `http://<compose project>-app-1:3000` on `dokploy-network`. Overrides:
+
+| Variable | Default |
+|----------|---------|
+| `TRAEFIK_DYNAMIC_DIR` | `/etc/dokploy/traefik/dynamic` (host folder; set `traefik_routes` to use an unused volume when self-hosting without Traefik) |
+| `CUSTOM_DOMAINS_TRAEFIK_DIR` | `/traefik-dynamic` (inside the container) |
+| `CUSTOM_DOMAINS_UPSTREAM` | `http://${COMPOSE_PROJECT_NAME}-app-1:3000` |
+| `CUSTOM_DOMAINS_CERT_RESOLVER` | `letsencrypt` |
+| `CUSTOM_DOMAINS_ENTRYPOINTS` | `web,websecure` |
+| `CUSTOM_DOMAINS_TARGET` | `APP_URL` hostname (CNAME target shown to users) |
+
+Custom domains are only active with `MULTI_TENANT=true`.
+
+Route files are named `liens-domain-<domain>.yml` and removed when the domain or the account is deleted. Without `CUSTOM_DOMAINS_TRAEFIK_DIR`, no route is written and the domain activates as soon as it answers over HTTPS (TLS handled elsewhere, e.g. a CDN).
+
 ## Themes
 
 ### Free themes
