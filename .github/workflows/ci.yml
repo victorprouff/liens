@@ -1,0 +1,37 @@
+# Checks every pull request (and pushes to develop/main) before it can reach
+# a deployment: types, lint and a production build.
+name: Vérifications
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Types, lint et build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # The build never connects to the database; these only satisfy config readers.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      AUTH_SECRET: ci-secret-not-used-for-anything-real
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Types (TypeScript)
+        run: npx tsc --noEmit
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Build de production
+        run: npx next build
