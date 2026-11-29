@@ -68,7 +68,9 @@ export function proxy(req: NextRequest) {
   const isPublic =
     pathname === "/" ||
     PUBLIC_PATHS.some((p) => pathname.startsWith(p)) ||
-    /^\/[a-z0-9_-]+$/.test(pathname);
+    /^\/[a-z0-9_-]+$/.test(pathname) ||
+    // Link preview image of a public page
+    /^\/[a-z0-9_-]+\/opengraph-image$/.test(pathname);
 
   if (isPublic) return NextResponse.next();
 
