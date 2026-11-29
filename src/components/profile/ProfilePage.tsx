@@ -14,6 +14,7 @@ import { MediaBlock } from "./MediaBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
+import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { Logo } from "@/components/Logo";
 import Image from "next/image";
 
@@ -133,6 +134,19 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
                   onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
                 />
               ) : null
+            ) : link.type === "contact" ? (
+              <a
+                key={link.id}
+                href={`/api/vcard/${link.id}`}
+                download
+                onClick={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
+                className={`relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+              >
+                <svg className="absolute left-4 w-5 h-5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                  <path d={CONTACT_ICON_PATH} />
+                </svg>
+                {link.title}
+              </a>
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />

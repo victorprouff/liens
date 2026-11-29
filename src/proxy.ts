@@ -14,7 +14,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/stats", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 export function proxy(req: NextRequest) {

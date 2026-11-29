@@ -156,7 +156,8 @@
       "adding": "Aggiunta…",
       "add": "Aggiungi",
       "cancel": "Annulla"
-    }
+    },
+    "addContact": "+ Contatto"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -695,5 +696,31 @@
     "yearlyBadge": "4 mesi in regalo",
     "loading": "Caricamento…",
     "legal": "Pagamento sicuro con Paddle, rivenditore ufficiale, che emette la fattura e applica l'IVA. Disdici quando vuoi, rimborso entro 14 giorni su richiesta."
+  },
+  "contact": {
+    "defaultTitle": "Salva contatto",
+    "buttonLabel": "Testo del pulsante",
+    "empty": "Il pulsante userà il tuo nome e il telefono del tuo blocco Indirizzo.",
+    "hint": "I visitatori scaricano una scheda contatto (vCard) da aggiungere al telefono, con la tua foto e l'indirizzo del tuo blocco Indirizzo. Lascia vuoto «Nome» per una scheda aziendale.",
+    "error": "Salvataggio non riuscito. Riprova.",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "fields": {
+      "name": "Nome e cognome",
+      "organization": "Azienda",
+      "jobTitle": "Ruolo",
+      "phone": "Telefono",
+      "email": "Email",
+      "website": "Sito web"
+    },
+    "placeholders": {
+      "name": "Giulia Rossi",
+      "organization": "Trattoria da Mario",
+      "jobTitle": "Titolare",
+      "phone": "+39 312 345 6789",
+      "email": "ciao@esempio.it",
+      "website": "https://esempio.it"
+    }
   }
 }

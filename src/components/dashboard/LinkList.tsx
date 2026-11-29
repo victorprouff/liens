@@ -22,6 +22,7 @@ import { SortableHours } from "./SortableHours";
 import { SortableAddress } from "./SortableAddress";
 import { SortableSocials } from "./SortableSocials";
 import { SortableMedia } from "./SortableMedia";
+import { SortableContact } from "./SortableContact";
 import { LinkForm } from "./LinkForm";
 import type { Link } from "@prisma/client";
 import { useTranslations } from "next-intl";
@@ -37,6 +38,7 @@ interface Props {
 
 export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
   const t = useTranslations("links");
+  const tContact = useTranslations("contact");
   const [links, setLinks] = useState(initialLinks);
 
   useEffect(() => {
@@ -128,6 +130,8 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
                 <SortableAddress key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "socials" ? (
                 <SortableSocials key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+              ) : link.type === "contact" ? (
+                <SortableContact key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "media" ? (
                 <SortableMedia key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : (
@@ -197,6 +201,22 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
             className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
           >
             {t("addSocials")}
+          </button>
+          <button
+            onClick={async () => {
+              const res = await fetch("/api/links", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ type: "contact", title: tContact("defaultTitle") }),
+              });
+              if (res.ok) {
+                const link = await res.json();
+                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
+              }
+            }}
+            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+          >
+            {t("addContact")}
           </button>
           {isPremium && (
             <button

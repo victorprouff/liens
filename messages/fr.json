@@ -156,7 +156,8 @@
       "adding": "Ajout…",
       "add": "Ajouter",
       "cancel": "Annuler"
-    }
+    },
+    "addContact": "+ Contact"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -695,5 +696,31 @@
     "yearlyBadge": "4 mois offerts",
     "loading": "Chargement…",
     "legal": "Paiement sécurisé par Paddle, revendeur officiel, qui émet la facture et applique la TVA. Résiliable à tout moment, remboursé sous 14 jours sur simple demande."
+  },
+  "contact": {
+    "defaultTitle": "Enregistrer le contact",
+    "buttonLabel": "Texte du bouton",
+    "empty": "Le bouton utilisera votre nom et le téléphone de votre bloc Adresse.",
+    "hint": "Les visiteurs téléchargent une fiche contact (vCard) à ajouter à leur téléphone, avec votre photo et l'adresse de votre bloc Adresse. Laissez « Nom » vide pour une fiche d'entreprise.",
+    "error": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "fields": {
+      "name": "Nom et prénom",
+      "organization": "Entreprise",
+      "jobTitle": "Fonction",
+      "phone": "Téléphone",
+      "email": "Email",
+      "website": "Site web"
+    },
+    "placeholders": {
+      "name": "Marie Dupont",
+      "organization": "Chez Marcel",
+      "jobTitle": "Gérante",
+      "phone": "+33 6 12 34 56 78",
+      "email": "contact@exemple.fr",
+      "website": "https://exemple.fr"
+    }
   }
 }

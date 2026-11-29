@@ -156,7 +156,8 @@
       "adding": "Hinzufügen…",
       "add": "Hinzufügen",
       "cancel": "Abbrechen"
-    }
+    },
+    "addContact": "+ Kontakt"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -695,5 +696,31 @@
     "yearlyBadge": "4 Monate gratis",
     "loading": "Wird geladen…",
     "legal": "Sichere Zahlung über Paddle, unseren offiziellen Wiederverkäufer, der die Rechnung ausstellt und die MwSt. berechnet. Jederzeit kündbar, Erstattung innerhalb von 14 Tagen auf Anfrage."
+  },
+  "contact": {
+    "defaultTitle": "Kontakt speichern",
+    "buttonLabel": "Button-Text",
+    "empty": "Der Button verwendet Ihren Namen und die Telefonnummer Ihres Adress-Blocks.",
+    "hint": "Besucher laden eine Kontaktkarte (vCard) herunter, um sie ihrem Telefon hinzuzufügen, mit Ihrem Foto und der Adresse Ihres Adress-Blocks. Lassen Sie „Name“ leer für eine Firmenkarte.",
+    "error": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "saving": "Speichern…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "fields": {
+      "name": "Vor- und Nachname",
+      "organization": "Firma",
+      "jobTitle": "Position",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "website": "Website"
+    },
+    "placeholders": {
+      "name": "Anna Schmidt",
+      "organization": "Café Sonne",
+      "jobTitle": "Inhaberin",
+      "phone": "+49 151 23456789",
+      "email": "hallo@beispiel.de",
+      "website": "https://beispiel.de"
+    }
   }
 }
