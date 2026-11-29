@@ -1,6 +1,6 @@
 export const RESERVED_USERNAMES = new Set([
   // App routes
-  "privacy", "login", "register", "verify", "dashboard", "api", "premium", "legal", "terms",
+  "privacy", "login", "register", "verify", "dashboard", "api", "premium", "legal", "terms", "refund",
   "pricing", "tarifs", "cgv", "billing", "checkout", "subscription",
   // Environment subdomains (dev.liens.app, …)
   "dev", "develop", "staging", "preview", "test", "sandbox",

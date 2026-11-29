@@ -22,6 +22,7 @@ export async function SiteFooter() {
         <Link href="/privacy" className={linkCls}>{t("privacy")}</Link>
         <Link href="/legal" className={linkCls}>{t("legal")}</Link>
         {isMultiTenant && <Link href="/terms" className={linkCls}>{t("terms")}</Link>}
+        {isMultiTenant && <Link href="/refund" className={linkCls}>{t("refund")}</Link>}
         <a href={SOURCE_CODE_URL} className={linkCls} rel="noopener">{t("sourceCode")}</a>
       </div>
     </footer>

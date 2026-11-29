@@ -6,7 +6,7 @@ import { PRICING, formatPrice } from "@/lib/pricing";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
-const LAST_UPDATED = { fr: "28 novembre 2026", en: "28 November 2026" };
+const LAST_UPDATED = { fr: "29 novembre 2026", en: "29 November 2026" };
 const REFUND_DAYS = 14;
 
 type Section = { title: string; paragraphs: string[] };
@@ -29,15 +29,15 @@ function copy(locale: "fr" | "en", monthly: string, yearly: string) {
         `L'offre Premium est un abonnement payant qui débloque des fonctionnalités supplémentaires, décrites sur la page Premium. Elle est proposée au prix de ${monthly} par mois ou ${yearly} par an, toutes taxes comprises. Le prix applicable est celui affiché au moment de la souscription.`,
       ]},
       { title: "4. Paiement et facturation", paragraphs: [
-        "Les paiements sont traités par un prestataire de paiement spécialisé qui agit en tant que revendeur officiel (« Merchant of Record ») : il encaisse le paiement, applique la TVA du pays de résidence de l'acheteur et émet la facture. Ses propres conditions d'achat s'appliquent en complément des présentes. liens.app n'a jamais accès à vos données bancaires.",
+        "Notre processus de commande est assuré par notre revendeur en ligne Paddle.com, qui agit en tant que revendeur officiel (« Merchant of Record ») pour toutes nos commandes : il encaisse le paiement, applique la TVA du pays de résidence de l'acheteur et émet la facture. Ses propres conditions d'achat s'appliquent en complément des présentes. liens.app n'a jamais accès à vos données bancaires.",
       ]},
       { title: "5. Durée, renouvellement et résiliation", paragraphs: [
         "L'abonnement est conclu pour la période choisie (un mois ou un an) et se renouvelle automatiquement pour une période identique, sauf résiliation.",
         "Vous pouvez résilier à tout moment depuis votre espace, sans frais. La résiliation prend effet à la fin de la période en cours, déjà payée : vous gardez l'accès Premium jusqu'à cette date.",
       ]},
       { title: "6. Droit de rétractation et remboursement", paragraphs: [
-        `Si vous êtes un consommateur, vous disposez d'un délai de ${REFUND_DAYS} jours à compter de votre premier paiement pour demander le remboursement intégral de votre abonnement, sans avoir à vous justifier. Il suffit d'en faire la demande ${contact ? `à ${contact}` : "via l'adresse de contact indiquée dans les mentions légales"}.`,
-        "Au-delà de ce délai, les périodes entamées ne sont pas remboursées, mais vous pouvez résilier pour éviter le renouvellement suivant.",
+        `Vous pouvez demander le remboursement intégral de votre abonnement dans les ${REFUND_DAYS} jours qui suivent votre premier paiement, que vous soyez un particulier ou un professionnel, sans avoir à vous justifier. Il suffit d'en faire la demande ${contact ? `à ${contact}` : "via l'adresse de contact indiquée dans les mentions légales"}. Le renouvellement d'un abonnement annuel est remboursable dans les mêmes conditions dans les ${REFUND_DAYS} jours qui suivent la date de renouvellement.`,
+        "Au-delà, les périodes entamées ne sont pas remboursées, mais vous pouvez résilier pour éviter le renouvellement suivant. Le détail figure dans la politique de remboursement.",
       ]},
       { title: "7. Fin de l'abonnement", paragraphs: [
         "À la fin de l'abonnement, votre compte repasse automatiquement en offre gratuite. Rien n'est supprimé : votre page reste en ligne, les fonctionnalités Premium sont simplement désactivées (le thème Premium est remplacé par un thème gratuit, les blocs Premium sont masqués) et retrouvent leur état si vous vous réabonnez.",
@@ -59,7 +59,7 @@ function copy(locale: "fr" | "en", monthly: string, yearly: string) {
         "Les présentes conditions sont soumises au droit français. En cas de difficulté, contactez-nous d'abord : nous cherchons toujours une solution amiable. Si vous êtes consommateur, vous pouvez également recourir gratuitement à un médiateur de la consommation ou à la plateforme européenne de règlement en ligne des litiges.",
       ]},
     ];
-    return { title: "Conditions générales d'utilisation et de vente", description: "Conditions générales de liens.app : compte, offre Premium, paiement, résiliation et remboursement.", updated: "Dernière mise à jour", sections, privacy: "Politique de confidentialité", legal: "Mentions légales" };
+    return { title: "Conditions générales d'utilisation et de vente", description: "Conditions générales de liens.app : compte, offre Premium, paiement, résiliation et remboursement.", updated: "Dernière mise à jour", sections, privacy: "Politique de confidentialité", refund: "Politique de remboursement", legal: "Mentions légales" };
   }
 
   const sections: Section[] = [
@@ -75,15 +75,15 @@ function copy(locale: "fr" | "en", monthly: string, yearly: string) {
       `The Premium plan is a paid subscription that unlocks additional features, described on the Premium page. It costs ${monthly} per month or ${yearly} per year, taxes included. The applicable price is the one displayed at the time of purchase.`,
     ]},
     { title: "4. Payment and invoicing", paragraphs: [
-      "Payments are processed by a specialised payment provider acting as Merchant of Record: it collects the payment, applies the VAT of the buyer's country of residence and issues the invoice. Its own purchase terms apply in addition to these Terms. liens.app never has access to your card details.",
+      "Our order process is conducted by our online reseller Paddle.com, which is the Merchant of Record for all our orders: it collects the payment, applies the VAT of the buyer's country of residence and issues the invoice. Its own purchase terms apply in addition to these Terms. liens.app never has access to your card details.",
     ]},
     { title: "5. Duration, renewal and cancellation", paragraphs: [
       "The subscription runs for the chosen period (one month or one year) and renews automatically for the same period unless cancelled.",
       "You can cancel at any time from your account, free of charge. Cancellation takes effect at the end of the current, already-paid period: you keep Premium access until then.",
     ]},
     { title: "6. Right of withdrawal and refunds", paragraphs: [
-      `If you are a consumer, you can request a full refund within ${REFUND_DAYS} days of your first payment, with no questions asked. Just ask ${contact ? `at ${contact}` : "via the contact address given in the legal notice"}.`,
-      "After that period, started periods are not refunded, but you can cancel to avoid the next renewal.",
+      `You can request a full refund within ${REFUND_DAYS} days of your first payment, whether you are an individual or a business, with no questions asked. Just ask ${contact ? `at ${contact}` : "via the contact address given in the legal notice"}. A yearly renewal can be refunded on the same terms within ${REFUND_DAYS} days of the renewal date.`,
+      "Beyond that, started periods are not refunded, but you can cancel to avoid the next renewal. Details are in the refund policy.",
     ]},
     { title: "7. End of subscription", paragraphs: [
       "When the subscription ends, your account automatically returns to the free plan. Nothing is deleted: your page stays online, Premium features are simply disabled (the Premium theme is replaced by a free one, Premium blocks are hidden) and come back if you subscribe again.",
@@ -105,7 +105,7 @@ function copy(locale: "fr" | "en", monthly: string, yearly: string) {
       "These Terms are governed by French law. If there is a problem, please contact us first: we always look for an amicable solution. Consumers may also use a consumer mediator or the European Online Dispute Resolution platform free of charge.",
     ]},
   ];
-  return { title: "Terms of use and sale", description: "liens.app terms: account, Premium plan, payment, cancellation and refunds.", updated: "Last updated", sections, privacy: "Privacy policy", legal: "Legal notice" };
+  return { title: "Terms of use and sale", description: "liens.app terms: account, Premium plan, payment, cancellation and refunds.", updated: "Last updated", sections, privacy: "Privacy policy", refund: "Refund policy", legal: "Legal notice" };
 }
 
 async function getCopy() {
@@ -139,7 +139,8 @@ export default async function TermsPage() {
             {s.paragraphs.map((p) => <p key={p} className="text-sm leading-relaxed">{p}</p>)}
           </section>
         ))}
-        <p className="text-sm flex gap-4 pt-4">
+        <p className="text-sm flex flex-wrap gap-4 pt-4">
+          <Link href="/refund" className="underline">{c.refund}</Link>
           <Link href="/privacy" className="underline">{c.privacy}</Link>
           <Link href="/legal" className="underline">{c.legal}</Link>
         </p>
