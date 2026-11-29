@@ -550,7 +550,7 @@
     "s4AccountLabel": "Kontodaten:",
     "s4AccountText": "bis zur Kontolöschung gespeichert.",
     "s4ClicksLabel": "Besuchs- und Klickstatistiken:",
-    "s4ClicksText": "für die Dauer der Kontoaktivität gespeichert.",
+    "s4ClicksText": "gekürzte IP und Browser werden nach 13 Monaten gelöscht; die (anonyme) Klickzahl bleibt für die Dauer der Kontoaktivität gespeichert.",
     "s4SessionLabel": "Sitzungstoken:",
     "s4SessionText": "automatischer Ablauf gemäß Dienstkonfiguration.",
     "s4DeletedLabel": "Abmeldedaten:",

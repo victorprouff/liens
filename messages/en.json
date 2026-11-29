@@ -550,7 +550,7 @@
     "s4AccountLabel": "Account data:",
     "s4AccountText": "retained until account deletion.",
     "s4ClicksLabel": "Visit and click statistics:",
-    "s4ClicksText": "retained for the duration of account activity.",
+    "s4ClicksText": "truncated IP and browser erased after 13 months; the (anonymous) click count is kept for the duration of account activity.",
     "s4SessionLabel": "Session tokens:",
     "s4SessionText": "automatically expire according to the service configuration.",
     "s4DeletedLabel": "Deletion data:",

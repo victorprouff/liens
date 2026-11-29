@@ -550,7 +550,7 @@
     "s4AccountLabel": "Datos de cuenta:",
     "s4AccountText": "conservados hasta la eliminación de la cuenta.",
     "s4ClicksLabel": "Estadísticas de visitas y clics:",
-    "s4ClicksText": "conservadas durante la actividad de la cuenta.",
+    "s4ClicksText": "IP truncada y navegador borrados a los 13 meses; el número de clics (anónimo) se conserva durante la actividad de la cuenta.",
     "s4SessionLabel": "Tokens de sesión:",
     "s4SessionText": "expiración automática según la configuración del servicio.",
     "s4DeletedLabel": "Datos de baja:",

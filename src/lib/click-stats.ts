@@ -5,7 +5,15 @@
 
 export type Device = "mobile" | "tablet" | "desktop";
 
-const BOT_RE = /bot|crawler|spider|crawling|preview|facebookexternalhit|slurp/i;
+// Pattern sources are shared with the SQL aggregates (lib/analytics-queries.ts,
+// PostgreSQL ~* operator): keep them compatible with both engines.
+export const BOT_PATTERN = "bot|crawler|spider|crawling|preview|facebookexternalhit|slurp";
+export const TABLET_PATTERN = "iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))";
+export const MOBILE_PATTERN = "Mobi|iPhone|iPod|Android|Windows Phone";
+
+const BOT_RE = new RegExp(BOT_PATTERN, "i");
+const TABLET_RE = new RegExp(TABLET_PATTERN, "i");
+const MOBILE_RE = new RegExp(MOBILE_PATTERN, "i");
 
 export function isBot(userAgent: string | null | undefined): boolean {
   return !!userAgent && BOT_RE.test(userAgent);
@@ -13,8 +21,8 @@ export function isBot(userAgent: string | null | undefined): boolean {
 
 export function deviceOf(userAgent: string | null | undefined): Device {
   const ua = userAgent ?? "";
-  if (/iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua)) return "tablet";
-  if (/Mobi|iPhone|iPod|Android|Windows Phone/i.test(ua)) return "mobile";
+  if (TABLET_RE.test(ua)) return "tablet";
+  if (MOBILE_RE.test(ua)) return "mobile";
   return "desktop";
 }
 
