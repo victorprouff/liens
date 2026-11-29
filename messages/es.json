@@ -862,7 +862,7 @@
       },
       "links": {
         "title": "Añade tus enlaces",
-        "desc": "Al menos dos enlaces tuyos, en lugar de los ejemplos."
+        "desc": "Al menos dos enlaces tuyos en lugar de los ejemplos. ¿Vienes de Linktree? Importa tus enlaces desde Ajustes."
       },
       "infos": {
         "title": "Añade tu información práctica",
@@ -1035,5 +1035,25 @@
     "email": "E-mail",
     "phone": "Teléfono",
     "all": "Todos tus mensajes: {url}"
+  },
+  "linktreeImport": {
+    "title": "Importar desde Linktree",
+    "description": "Recupera con un clic los enlaces, títulos de sección y redes sociales de tu página pública de Linktree. No se elimina nada de tu página actual.",
+    "inputLabel": "Dirección o nombre de tu página de Linktree",
+    "analyse": "Analizar",
+    "analysing": "Analizando…",
+    "import": "Importar {count, plural, =0 {} one {# elemento} other {# elementos}}",
+    "importing": "Importando…",
+    "socials": "Iconos de redes sociales: {list}",
+    "profile": "Usar también el nombre visible y la bio",
+    "appendNote": "Los elementos se añaden al final de tus enlaces.",
+    "done": "{count, plural, one {# elemento importado.} other {# elementos importados.}}",
+    "seeLinks": "Ver mis enlaces",
+    "error_invalidUsername": "Indica una dirección linktr.ee o un nombre de página válido.",
+    "error_rate": "Demasiados intentos, vuelve a intentarlo en unos minutos.",
+    "error_notFound": "No hay ninguna página pública de Linktree con ese nombre.",
+    "error_unreachable": "Linktree no responde en este momento, inténtalo más tarde.",
+    "error_unreadable": "No se pudo leer esta página de Linktree.",
+    "error_invalid": "La importación ha fallado, inténtalo de nuevo."
   }
 }

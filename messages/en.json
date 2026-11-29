@@ -862,7 +862,7 @@
       },
       "links": {
         "title": "Add your links",
-        "desc": "At least two links of your own, instead of the examples."
+        "desc": "At least two links of your own instead of the examples. Coming from Linktree? Import your links from Settings."
       },
       "infos": {
         "title": "Add practical info",
@@ -1035,5 +1035,25 @@
     "email": "Email",
     "phone": "Phone",
     "all": "All your messages: {url}"
+  },
+  "linktreeImport": {
+    "title": "Import from Linktree",
+    "description": "Bring over the links, section headers and social icons of your public Linktree page in one click. Nothing is removed from your current page.",
+    "inputLabel": "Your Linktree address or page name",
+    "analyse": "Analyse",
+    "analysing": "Analysing…",
+    "import": "Import {count, plural, =0 {} one {# item} other {# items}}",
+    "importing": "Importing…",
+    "socials": "Social icons: {list}",
+    "profile": "Also use the display name and bio",
+    "appendNote": "Items are added after your existing links.",
+    "done": "{count, plural, one {# item imported.} other {# items imported.}}",
+    "seeLinks": "See my links",
+    "error_invalidUsername": "Enter a valid linktr.ee address or page name.",
+    "error_rate": "Too many attempts, try again in a few minutes.",
+    "error_notFound": "No public Linktree page with that name.",
+    "error_unreachable": "Linktree isn't responding right now, try again later.",
+    "error_unreadable": "This Linktree page couldn't be read.",
+    "error_invalid": "The import failed, please try again."
   }
 }

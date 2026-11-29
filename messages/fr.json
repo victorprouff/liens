@@ -862,7 +862,7 @@
       },
       "links": {
         "title": "Ajoutez vos liens",
-        "desc": "Au moins deux liens à vous, à la place des exemples."
+        "desc": "Au moins deux liens à vous, à la place des exemples. Vous venez de Linktree ? Importez vos liens depuis Paramètres."
       },
       "infos": {
         "title": "Ajoutez vos infos pratiques",
@@ -1035,5 +1035,25 @@
     "email": "E-mail",
     "phone": "Téléphone",
     "all": "Tous vos messages : {url}"
+  },
+  "linktreeImport": {
+    "title": "Importer depuis Linktree",
+    "description": "Récupérez en un clic les liens, titres de section et réseaux sociaux de votre page Linktree publique. Rien n'est supprimé de votre page actuelle.",
+    "inputLabel": "Adresse ou nom de votre page Linktree",
+    "analyse": "Analyser",
+    "analysing": "Analyse…",
+    "import": "Importer {count, plural, =0 {} one {# élément} other {# éléments}}",
+    "importing": "Import…",
+    "socials": "Icônes réseaux sociaux : {list}",
+    "profile": "Reprendre aussi le nom affiché et la bio",
+    "appendNote": "Les éléments sont ajoutés à la fin de vos liens.",
+    "done": "{count, plural, one {# élément importé.} other {# éléments importés.}}",
+    "seeLinks": "Voir mes liens",
+    "error_invalidUsername": "Indiquez une adresse linktr.ee ou un nom de page valide.",
+    "error_rate": "Trop d'essais, réessayez dans quelques minutes.",
+    "error_notFound": "Aucune page Linktree publique à ce nom.",
+    "error_unreachable": "Linktree ne répond pas pour le moment, réessayez plus tard.",
+    "error_unreadable": "Impossible de lire cette page Linktree.",
+    "error_invalid": "L'import a échoué, réessayez."
   }
 }
