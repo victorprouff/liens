@@ -156,7 +156,8 @@
       "adding": "Adding…",
       "add": "Add",
       "cancel": "Cancel"
-    }
+    },
+    "addContact": "+ Contact"
   },
   "link": {
     "reorder": "Reorder",
@@ -695,5 +696,31 @@
     "yearlyBadge": "4 months free",
     "loading": "Loading…",
     "legal": "Secure payment by Paddle, our Merchant of Record, which issues the invoice and applies VAT. Cancel anytime, refunded within 14 days on request."
+  },
+  "contact": {
+    "defaultTitle": "Save contact",
+    "buttonLabel": "Button text",
+    "empty": "The button will use your name and the phone number of your Address block.",
+    "hint": "Visitors download a contact card (vCard) to add to their phone, with your photo and the address of your Address block. Leave \"Name\" empty for a business card.",
+    "error": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "fields": {
+      "name": "Full name",
+      "organization": "Company",
+      "jobTitle": "Job title",
+      "phone": "Phone",
+      "email": "Email",
+      "website": "Website"
+    },
+    "placeholders": {
+      "name": "Jane Smith",
+      "organization": "The Corner Bistro",
+      "jobTitle": "Manager",
+      "phone": "+44 7700 900123",
+      "email": "hello@example.com",
+      "website": "https://example.com"
+    }
   }
 }

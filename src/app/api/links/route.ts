@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { DEFAULT_HOURS } from "@/lib/hours";
 import { DEFAULT_ADDRESS } from "@/lib/address";
+import { DEFAULT_CONTACT } from "@/lib/contact";
 
 const createSchema = z.discriminatedUnion("type", [
   z.object({
@@ -25,6 +26,10 @@ const createSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("socials"),
+    title: z.string().max(100).default(""),
+  }),
+  z.object({
+    type: z.literal("contact"),
     title: z.string().max(100).default(""),
   }),
   z.object({
@@ -72,6 +77,7 @@ export async function POST(req: Request) {
         data.type === "hours" ? ({ hours: DEFAULT_HOURS } as object)
         : data.type === "address" ? ({ address: DEFAULT_ADDRESS } as object)
         : data.type === "socials" ? ({ socials: {} } as object)
+        : data.type === "contact" ? ({ contact: DEFAULT_CONTACT } as object)
         : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,
       position: (maxPosition._max.position ?? -1) + 1,

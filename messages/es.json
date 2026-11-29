@@ -156,7 +156,8 @@
       "adding": "Añadiendo…",
       "add": "Añadir",
       "cancel": "Cancelar"
-    }
+    },
+    "addContact": "+ Contacto"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -695,5 +696,31 @@
     "yearlyBadge": "4 meses gratis",
     "loading": "Cargando…",
     "legal": "Pago seguro con Paddle, revendedor oficial, que emite la factura y aplica el IVA. Cancela cuando quieras, reembolso en 14 días si lo pides."
+  },
+  "contact": {
+    "defaultTitle": "Guardar contacto",
+    "buttonLabel": "Texto del botón",
+    "empty": "El botón usará tu nombre y el teléfono de tu bloque Dirección.",
+    "hint": "Los visitantes descargan una ficha de contacto (vCard) para añadirla a su teléfono, con tu foto y la dirección de tu bloque Dirección. Deja «Nombre» vacío para una ficha de empresa.",
+    "error": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "fields": {
+      "name": "Nombre y apellidos",
+      "organization": "Empresa",
+      "jobTitle": "Cargo",
+      "phone": "Teléfono",
+      "email": "Email",
+      "website": "Sitio web"
+    },
+    "placeholders": {
+      "name": "María García",
+      "organization": "Bar Central",
+      "jobTitle": "Gerente",
+      "phone": "+34 612 34 56 78",
+      "email": "hola@ejemplo.es",
+      "website": "https://ejemplo.es"
+    }
   }
 }
