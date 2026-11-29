@@ -157,7 +157,9 @@
       "add": "Añadir",
       "cancel": "Cancelar"
     },
-    "addContact": "+ Contacto"
+    "addContact": "+ Contacto",
+    "addAnnouncement": "★ Anuncio",
+    "defaultAnnouncementTitle": "Novedad"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -633,7 +635,9 @@
       "advancedAnalytics": "Estadísticas detalladas (12 meses, dispositivos, horas punta, exportación CSV)",
       "scheduledLinks": "Enlaces programados (fecha de inicio y fin)",
       "events": "Bloque Eventos",
-      "customDomain": "Dominio personalizado"
+      "customDomain": "Dominio personalizado",
+      "closures": "Cierres excepcionales (vacaciones, festivos)",
+      "announcement": "Bloque Anuncio programable (novedad, promoción, evento)"
     },
     "why": {
       "title": "¿Por qué una suscripción?",
@@ -766,5 +770,21 @@
         "desc": "Pon el enlace en tu bio de Instagram o imprime el código QR."
       }
     }
+  },
+  "announcement": {
+    "titleLabel": "Título",
+    "titlePlaceholder": "P. ej.: Nueva carta de otoño",
+    "messageLabel": "Mensaje (opcional)",
+    "messagePlaceholder": "P. ej.: Disponible desde el viernes al mediodía.",
+    "toneLabel": "Estilo",
+    "tone_theme": "Colores del tema",
+    "tone_alert": "Banner de aviso",
+    "scheduleHint": "Deja las fechas vacías para mostrarlo siempre. Fuera de esas fechas, el anuncio desaparece solo de tu página.",
+    "titleRequired": "Añade un título.",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "premiumOnly": "Oculto en tu página sin Premium."
   }
 }

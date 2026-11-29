@@ -157,7 +157,9 @@
       "add": "Hinzufügen",
       "cancel": "Abbrechen"
     },
-    "addContact": "+ Kontakt"
+    "addContact": "+ Kontakt",
+    "addAnnouncement": "★ Ankündigung",
+    "defaultAnnouncementTitle": "Neu"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -633,7 +635,9 @@
       "advancedAnalytics": "Detaillierte Statistiken (12 Monate, Geräte, Stoßzeiten, CSV-Export)",
       "scheduledLinks": "Geplante Links (Start- und Enddatum)",
       "events": "Veranstaltungs-Block",
-      "customDomain": "Eigene Domain"
+      "customDomain": "Eigene Domain",
+      "closures": "Ausnahmsweise Schließungen (Ferien, Feiertage)",
+      "announcement": "Planbarer Ankündigungs-Block (Neuheit, Angebot, Event)"
     },
     "why": {
       "title": "Warum ein Abo?",
@@ -766,5 +770,21 @@
         "desc": "Setzen Sie den Link in Ihre Instagram-Bio oder drucken Sie den QR-Code."
       }
     }
+  },
+  "announcement": {
+    "titleLabel": "Titel",
+    "titlePlaceholder": "z. B. Neue Herbstkarte",
+    "messageLabel": "Nachricht (optional)",
+    "messagePlaceholder": "z. B. Ab Freitagmittag erhältlich.",
+    "toneLabel": "Stil",
+    "tone_theme": "Themenfarben",
+    "tone_alert": "Hinweisbanner",
+    "scheduleHint": "Lassen Sie die Daten leer, um sie immer anzuzeigen. Außerhalb dieser Daten verschwindet die Ankündigung von selbst von Ihrer Seite.",
+    "titleRequired": "Fügen Sie einen Titel hinzu.",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "saving": "Speichern…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "premiumOnly": "Ohne Premium auf Ihrer Seite ausgeblendet."
   }
 }

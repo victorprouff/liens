@@ -157,7 +157,9 @@
       "add": "Aggiungi",
       "cancel": "Annulla"
     },
-    "addContact": "+ Contatto"
+    "addContact": "+ Contatto",
+    "addAnnouncement": "★ Annuncio",
+    "defaultAnnouncementTitle": "Novità"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -633,7 +635,9 @@
       "advancedAnalytics": "Statistiche dettagliate (12 mesi, dispositivi, orari di punta, esportazione CSV)",
       "scheduledLinks": "Link programmati (data di inizio e fine)",
       "events": "Blocco Eventi",
-      "customDomain": "Dominio personalizzato"
+      "customDomain": "Dominio personalizzato",
+      "closures": "Chiusure straordinarie (ferie, festività)",
+      "announcement": "Blocco Annuncio programmabile (novità, promozione, evento)"
     },
     "why": {
       "title": "Perché un abbonamento?",
@@ -766,5 +770,21 @@
         "desc": "Metti il link nella bio di Instagram o stampa il codice QR."
       }
     }
+  },
+  "announcement": {
+    "titleLabel": "Titolo",
+    "titlePlaceholder": "Es.: Nuovo menù d'autunno",
+    "messageLabel": "Messaggio (facoltativo)",
+    "messagePlaceholder": "Es.: Disponibile da venerdì a pranzo.",
+    "toneLabel": "Stile",
+    "tone_theme": "Colori del tema",
+    "tone_alert": "Banner di avviso",
+    "scheduleHint": "Lascia vuote le date per mostrarlo sempre. Fuori da queste date, l'annuncio sparisce da solo dalla tua pagina.",
+    "titleRequired": "Aggiungi un titolo.",
+    "saveError": "Salvataggio non riuscito. Riprova.",
+    "saving": "Salvataggio…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "premiumOnly": "Nascosto sulla tua pagina senza Premium."
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { CONTACT_ICON_PATH } from "@/lib/contact";
+import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
 import { useState } from "react";
 import type React from "react";
 import type { Theme, CustomThemeData } from "@/lib/themes";
@@ -160,6 +161,8 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                     ))}
                   </div>
                 </div>
+              ) : link.type === "announcement" ? (
+                <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "contact" ? (
                 <div
                   key={link.id}
