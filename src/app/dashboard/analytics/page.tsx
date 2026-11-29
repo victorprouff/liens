@@ -2,18 +2,26 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import Link from "next/link";
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AnalyticsLinkTable } from "@/components/dashboard/AnalyticsLinkTable";
+import { getPremiumStatus } from "@/lib/premium";
+import { deviceBreakdown, isBot, weekHourGrid, type Device } from "@/lib/click-stats";
+
+/** Time zone of the "when do visitors click" grid. */
+const ANALYTICS_TZ = process.env.ANALYTICS_TIMEZONE || "Europe/Paris";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
   return { title: t("analytics") };
 }
 
-type Period = "24h" | "3d" | "7d" | "30d";
-const VALID_PERIODS: Period[] = ["24h", "3d", "7d", "30d"];
-const PERIOD_DAYS: Record<Period, number> = { "24h": 1, "3d": 3, "7d": 7, "30d": 30 };
+type Period = "24h" | "3d" | "7d" | "30d" | "90d" | "365d";
+const VALID_PERIODS: Period[] = ["24h", "3d", "7d", "30d", "90d", "365d"];
+/** Longer history is a Premium feature. */
+const PREMIUM_PERIODS = new Set<Period>(["90d", "365d"]);
+const PERIOD_DAYS: Record<Period, number> = { "24h": 1, "3d": 3, "7d": 7, "30d": 30, "90d": 90, "365d": 365 };
 
 interface Props {
   searchParams: Promise<{ period?: string; links?: string }>;
@@ -24,23 +32,26 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   if (!session) redirect("/login");
 
   const sp = await searchParams;
-  const period = (VALID_PERIODS.includes(sp.period as Period) ? sp.period : "30d") as Period;
+  const isPremium = await getPremiumStatus(session.user.id);
+  const requested = (VALID_PERIODS.includes(sp.period as Period) ? sp.period : "30d") as Period;
+  const period: Period = PREMIUM_PERIODS.has(requested) && !isPremium ? "30d" : requested;
   const days = PERIOD_DAYS[period];
   const hourly = period === "24h" || period === "3d";
   // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
 
   const thirtyDaysAgo = new Date(now - 30 * 86_400_000);
+  const windowStart = new Date(now - Math.max(30, days) * 86_400_000);
 
-  const [links, thirtyDayClicks, allTimeTotal, t] = await Promise.all([
+  const [links, windowClicks, allTimeTotal, t] = await Promise.all([
     db.link.findMany({
       where: { userId: session.user.id, type: "link" },
       orderBy: { position: "asc" },
       include: { _count: { select: { clicks: true } } },
     }),
     db.click.findMany({
-      where: { userId: session.user.id, clickedAt: { gte: thirtyDaysAgo } },
-      select: { clickedAt: true, linkId: true },
+      where: { userId: session.user.id, clickedAt: { gte: windowStart } },
+      select: { clickedAt: true, linkId: true, userAgent: true },
     }),
     db.click.count({ where: { userId: session.user.id } }),
     getTranslations("analytics"),
@@ -51,6 +62,8 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const selectedIds = (sp.links ?? "")
     .split(",")
     .filter((id) => id && validLinkIds.has(id));
+
+  const thirtyDayClicks = windowClicks.filter((c) => c.clickedAt >= thirtyDaysAgo);
 
   // ── Stats (fixed windows) ────────────────────────────────────────
   const last30 = thirtyDayClicks.length;
@@ -64,7 +77,22 @@ export default async function AnalyticsPage({ searchParams }: Props) {
 
   // ── Build chart data helper ──────────────────────────────────────
   const periodStart = new Date(now - days * 86_400_000);
-  const periodClicks = thirtyDayClicks.filter((c) => c.clickedAt >= periodStart);
+  const periodClicks = windowClicks.filter((c) => c.clickedAt >= periodStart);
+
+  // ── Premium breakdowns (bots excluded) ───────────────────────────
+  const humanClicks = isPremium ? periodClicks.filter((c) => !isBot(c.userAgent)) : [];
+  const devices = deviceBreakdown(humanClicks);
+  const grid = weekHourGrid(humanClicks, ANALYTICS_TZ);
+  const gridMax = Math.max(...grid.flat(), 1);
+  let peak: { day: number; hour: number; count: number } | null = null;
+  for (let day = 0; day < 7; day++) {
+    for (let hour = 0; hour < 24; hour++) {
+      const count = grid[day][hour];
+      if (count > 0 && (!peak || count > peak.count)) peak = { day, hour, count };
+    }
+  }
+  const weekdays = t("weekdays").split(",");
+  const weekdaysLong = t("weekdaysLong").split(",");
 
   function buildChartData(clicks: typeof periodClicks) {
     const byBucket: Record<string, number> = {};
@@ -135,19 +163,25 @@ export default async function AnalyticsPage({ searchParams }: Props) {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("chartTitle")}</h2>
           <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
-            {VALID_PERIODS.map((p) => (
-              <Link
-                key={p}
-                href={`?period=${p}${selectedIds.length > 0 ? `&links=${selectedIds.join(",")}` : ""}`}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
-                  period === p
-                    ? "bg-white dark:bg-gray-700 shadow text-gray-900 dark:text-gray-100"
-                    : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-                }`}
-              >
-                {t(`period${p}` as "period24h")}
-              </Link>
-            ))}
+            {VALID_PERIODS.map((p) => {
+              const locked = PREMIUM_PERIODS.has(p) && !isPremium;
+              return (
+                <Link
+                  key={p}
+                  href={locked ? "/premium" : `?period=${p}${selectedIds.length > 0 ? `&links=${selectedIds.join(",")}` : ""}`}
+                  title={locked ? t("premiumPeriodLocked") : undefined}
+                  className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
+                    period === p
+                      ? "bg-white dark:bg-gray-700 shadow text-gray-900 dark:text-gray-100"
+                      : locked
+                        ? "text-gray-300 dark:text-gray-600 hover:text-amber-600"
+                        : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+                  }`}
+                >
+                  {t(`period${p}` as "period24h")}{locked && " 🔒"}
+                </Link>
+              );
+            })}
           </div>
         </div>
 
@@ -216,6 +250,88 @@ export default async function AnalyticsPage({ searchParams }: Props) {
             </>
           )}
         </div>
+      )}
+
+      {/* ── Premium: devices, when visitors click, CSV export ─────── */}
+      {isPremium ? (
+        <div className="grid gap-4 lg:grid-cols-3">
+          <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-4">
+            <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("devices")}</h2>
+            {humanClicks.length === 0 ? (
+              <p className="text-sm text-gray-400 dark:text-gray-600">{t("noData")}</p>
+            ) : (
+              <ul className="space-y-3">
+                {(["mobile", "desktop", "tablet"] as Device[]).map((d) => {
+                  const pct = Math.round((devices[d] / humanClicks.length) * 100);
+                  return (
+                    <li key={d}>
+                      <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
+                        <span>{t(`device_${d}` as "device_mobile")}</span>
+                        <span className="tabular-nums">{pct} % · {devices[d]}</span>
+                      </div>
+                      <div className="mt-1 h-2 rounded-full bg-gray-100 dark:bg-gray-800">
+                        <div className="h-2 rounded-full bg-gray-800 dark:bg-gray-200" style={{ width: `${pct}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <a
+              href={`/api/analytics/export?period=${period}`}
+              className="inline-block rounded-lg border border-gray-200 dark:border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+            >
+              {t("exportCsv")}
+            </a>
+          </div>
+
+          <div className="lg:col-span-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("heatmapTitle")}</h2>
+              <span className="text-[11px] text-gray-400 dark:text-gray-500">{t("heatmapTimezone", { tz: ANALYTICS_TZ })}</span>
+            </div>
+            {humanClicks.length === 0 ? (
+              <p className="text-sm text-gray-400 dark:text-gray-600">{t("noData")}</p>
+            ) : (
+              <>
+                <div className="overflow-x-auto">
+                  <div className="grid min-w-[480px] gap-[2px]" style={{ gridTemplateColumns: "1.75rem repeat(24, minmax(0, 1fr))" }}>
+                    <span />
+                    {Array.from({ length: 24 }, (_, h) => (
+                      <span key={h} className="text-center text-[9px] text-gray-400 dark:text-gray-600 tabular-nums">{h % 3 === 0 ? h : ""}</span>
+                    ))}
+                    {grid.map((row, day) => (
+                      <Fragment key={day}>
+                        <span className="text-[10px] leading-4 text-gray-500 dark:text-gray-400">{weekdays[day]}</span>
+                        {row.map((count, hour) => (
+                          <span
+                            key={`${day}-${hour}`}
+                            title={`${weekdays[day]} ${hour}h — ${count}`}
+                            className="h-4 rounded-[3px] bg-indigo-500"
+                            style={{ opacity: count === 0 ? 0.06 : 0.2 + 0.8 * (count / gridMax) }}
+                          />
+                        ))}
+                      </Fragment>
+                    ))}
+                  </div>
+                </div>
+                {peak && (
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    {t("heatmapPeak", { day: weekdaysLong[peak.day], hour: peak.hour })}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      ) : (
+        <Link
+          href="/premium"
+          className="block rounded-xl border border-dashed border-amber-300 dark:border-amber-700 bg-amber-50/50 dark:bg-amber-900/10 p-6 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors"
+        >
+          <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">🔒 {t("lockedTitle")}</p>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{t("lockedText")}</p>
+        </Link>
       )}
 
       {/* ── Table ─────────────────────────────────────────────────── */}
