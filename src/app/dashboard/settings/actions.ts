@@ -2,7 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { isStrongPassword } from "@/lib/password";
-import { cancelSubscriptionNow, createPortalUrl } from "@/lib/paddle";
+import { cancelSubscriptionNow, createPortalUrl, syncCheckoutTransaction } from "@/lib/paddle";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { auth, signOut } from "@/lib/auth";
@@ -206,4 +206,16 @@ export async function openBillingPortalAction() {
     redirect("/dashboard/settings?portal=error#subscription");
   }
   redirect(url);
+}
+
+/** Called by the checkout right after payment, so Premium is active without waiting for the webhook. */
+export async function syncCheckoutAction(transactionId: string): Promise<{ premium: boolean }> {
+  const session = await auth();
+  if (!session) return { premium: false };
+  try {
+    return { premium: await syncCheckoutTransaction(String(transactionId), session.user.id) };
+  } catch (err) {
+    console.error("[paddle] checkout sync failed:", err);
+    return { premium: false };
+  }
 }

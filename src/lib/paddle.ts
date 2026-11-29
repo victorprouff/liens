@@ -116,6 +116,7 @@ export interface PaddleSubscription {
   current_billing_period?: { starts_at: string; ends_at: string } | null;
   billing_cycle?: { interval: string; frequency: number } | null;
   scheduled_change?: { action: "cancel" | "pause" | "resume"; effective_at: string } | null;
+  updated_at?: string;
 }
 
 const PREMIUM_STATUSES = new Set(["active", "trialing", "past_due"]);
@@ -156,4 +157,43 @@ export async function applySubscriptionEvent(sub: PaddleSubscription, occurredAt
     },
   });
   return user.id;
+}
+
+// ─── Checkout return ─────────────────────────────────────────────────────────
+
+interface PaddleTransaction {
+  id: string;
+  status: "draft" | "ready" | "billed" | "paid" | "completed" | "canceled" | "past_due";
+  subscription_id: string | null;
+  custom_data?: { userId?: string } | null;
+}
+
+/**
+ * Activates Premium right after checkout, without waiting for the webhook:
+ * reads the transaction and its subscription from the Paddle API and applies
+ * it like a webhook would. The webhook stays the source of truth for renewals
+ * and cancellations; this only makes activation instant, and lets a dev
+ * environment that Paddle can't reach (VPN-only) work.
+ *
+ * Only applies a transaction whose custom_data.userId is the caller.
+ * Returns true when the user is now premium.
+ */
+export async function syncCheckoutTransaction(transactionId: string, userId: string): Promise<boolean> {
+  if (!/^txn_[a-z0-9]+$/.test(transactionId) || !process.env.PADDLE_API_KEY) return false;
+
+  // The subscription is created a moment after payment: retry for ~10 s.
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 2000));
+    const txn = await paddleApi<PaddleTransaction>(`/transactions/${transactionId}`);
+    if (txn.custom_data?.userId !== userId) return false;
+    if (txn.status === "canceled") return false;
+    if (!txn.subscription_id) continue;
+
+    const sub = await paddleApi<PaddleSubscription>(`/subscriptions/${encodeURIComponent(txn.subscription_id)}`);
+    if (sub.custom_data?.userId && sub.custom_data.userId !== userId) return false;
+    // Force the target user: the subscription's custom_data can be missing.
+    await applySubscriptionEvent({ ...sub, custom_data: { userId } }, new Date(sub.updated_at ?? Date.now()));
+    return PREMIUM_STATUSES.has(sub.status);
+  }
+  return false;
 }
