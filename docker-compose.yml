@@ -8,6 +8,10 @@ services:
       DATABASE_URL: postgresql://liens:${POSTGRES_PASSWORD}@db:5432/liens
     volumes:
       - uploads_data:/app/uploads
+      # Custom domains (SaaS): Traefik routes written by the app. Set
+      # TRAEFIK_DYNAMIC_DIR to the folder Traefik watches (Dokploy:
+      # /etc/dokploy/traefik/dynamic); by default an unused volume.
+      - ${TRAEFIK_DYNAMIC_DIR:-traefik_routes}:/traefik-dynamic
     depends_on:
       db:
         condition: service_healthy
@@ -31,3 +35,4 @@ services:
 volumes:
   postgres_data:
   uploads_data:
+  traefik_routes:

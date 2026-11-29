@@ -1,6 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { removeUserDomainRoute } from "@/lib/custom-domain";
 import { isStrongPassword } from "@/lib/password";
 import { cancelSubscriptionNow, createPortalUrl, syncCheckoutTransaction } from "@/lib/paddle";
 import { redirect } from "next/navigation";
@@ -170,6 +171,8 @@ export async function deleteAccountAction() {
 
   // Stop billing before the account disappears.
   if (user.subscriptionStatus !== "canceled") await cancelSubscriptionNow(user.paddleSubscriptionId);
+
+  await removeUserDomainRoute(session.user.id);
 
   await db.$transaction([
     db.deletedUser.create({

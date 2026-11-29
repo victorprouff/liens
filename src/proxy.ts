@@ -14,8 +14,26 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
+
+/** A host that is neither liens.app, one of its subdomains, nor a local/IP address. */
+function isForeignHost(hostname: string): boolean {
+  if (!hostname || hostname === appHostname || hostname.endsWith(`.${appHostname}`)) return false;
+  if (hostname === "localhost" || !hostname.includes(".")) return false;
+  if (/^[\d.]+$/.test(hostname) || hostname.includes(":") || hostname.startsWith("[")) return false;
+  return true;
+}
+
+/**
+ * The app-wide HSTS header has includeSubDomains + preload, which on a
+ * customer's apex domain would force HTTPS on all their other subdomains.
+ * Custom domains get a plain HSTS header instead.
+ */
+function withDomainHsts(res: NextResponse): NextResponse {
+  res.headers.set("Strict-Transport-Security", "max-age=63072000");
+  return res;
+}
 
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -49,6 +67,26 @@ export function proxy(req: NextRequest) {
     const url = req.nextUrl.clone();
     url.pathname = `/${username}${pathname === "/" ? "" : pathname}`;
     return NextResponse.rewrite(url);
+  }
+
+  // ── Custom domains (SaaS only) ─────────────────────────────────────────────
+  // menu.monresto.fr/ → rewrite internally to /custom-domain/menu.monresto.fr
+  if (isMultiTenant && isForeignHost(hostname)) {
+    if (pathname.startsWith("/api/") || pathname.startsWith("/images/")) {
+      // API calls of the public page (visits, clicks, files) and static images
+      if (pathname.startsWith("/api/") && !PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
+        return withDomainHsts(new NextResponse(null, { status: 404 }));
+      }
+      return withDomainHsts(NextResponse.next());
+    }
+    const url = req.nextUrl.clone();
+    if (pathname !== "/") {
+      // Only the page itself lives on the custom domain (no login, dashboard…).
+      url.pathname = "/";
+      return withDomainHsts(NextResponse.redirect(url));
+    }
+    url.pathname = `/custom-domain/${hostname}`;
+    return withDomainHsts(NextResponse.rewrite(url));
   }
 
   // ── Redirect path-based profile URLs to subdomains (SaaS only) ───────────

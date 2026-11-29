@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { removeUserDomainRoute } from "@/lib/custom-domain";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { sendMail, adminEmail } from "@/lib/mailer";
@@ -54,6 +55,8 @@ export async function deleteUser(userId: string) {
   if (!user) return;
 
   if (user.subscriptionStatus !== "canceled") await cancelSubscriptionNow(user.paddleSubscriptionId);
+
+  await removeUserDomainRoute(userId);
 
   await db.$transaction([
     db.deletedUser.create({

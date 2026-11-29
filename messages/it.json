@@ -694,7 +694,47 @@
       "Attacca il QR code sul menu, sul bancone o in vetrina.",
       "Metti il link nella firma email e nella tua scheda Google."
     ],
-    "qrTracking": "Le scansioni di questo codice QR vengono contate nelle tue statistiche."
+    "qrTracking": "Le scansioni di questo codice QR vengono contate nelle tue statistiche.",
+    "domain": {
+      "title": "Dominio personalizzato",
+      "description": "Mostra la tua pagina al tuo indirizzo, ad esempio menu.ilmioristorante.it. Il tuo indirizzo liens.app e i QR code già stampati reindirizzano lì.",
+      "upgrade": "Passa a Premium",
+      "placeholder": "menu.ilmioristorante.it",
+      "connect": "Collega questo dominio",
+      "status": {
+        "pending": "In attesa del DNS",
+        "provisioning": "Certificato HTTPS in corso",
+        "active": "Attivo"
+      },
+      "dnsIntro": "Presso il tuo fornitore di dominio (Aruba, Register.it, OVH…), crea questi record DNS, poi clicca su «Verifica»:",
+      "type": "Tipo",
+      "name": "Nome",
+      "value": "Valore",
+      "hintName": "Alcuni fornitori aggiungono il dominio da soli: inserisci allora solo la prima parte del nome (ad esempio «menu» e «_liens.menu»).",
+      "hintDelay": "Le modifiche DNS richiedono da qualche minuto a qualche ora per propagarsi.",
+      "hintCloudflare": "Su Cloudflare, disattiva il proxy (nuvola grigia) per questi record.",
+      "hintApex": "Elimina gli altri record A o AAAA di questo dominio, altrimenti il certificato HTTPS non potrà essere creato.",
+      "provisioningHelp": "Il DNS è corretto. Il certificato HTTPS è in fase di creazione, di solito ci vuole meno di un minuto. Questa pagina controlla da sola.",
+      "activeHelp": "La tua pagina è online su <link>questo dominio</link>. Il tuo indirizzo liens.app vi reindirizza e il QR code qui sotto ora lo usa.",
+      "verify": "Verifica",
+      "checking": "Verifica in corso…",
+      "remove": "Rimuovi il dominio",
+      "removeConfirm": "Rimuovere questo dominio? La tua pagina sarà di nuovo disponibile solo al suo indirizzo liens.app.",
+      "errors": {
+        "invalid": "Questo nome di dominio non è valido. Esempio: menu.ilmioristorante.it",
+        "reserved": "Questo dominio appartiene a liens.app: scegli un dominio tuo.",
+        "taken": "Questo dominio è già collegato a un'altra pagina.",
+        "txt": "Il record TXT di verifica non è ancora stato trovato.",
+        "missing": "Il dominio non punta ancora a nessun server: aggiungi il record CNAME o A.",
+        "elsewhere": "Il dominio punta a un altro server. Controlla il record CNAME o A ed elimina quelli vecchi.",
+        "ipv6": "Un record AAAA (IPv6) punta a un altro server: eliminalo.",
+        "certificate": "Il certificato HTTPS non è ancora pronto. Nuovo tentativo automatico tra pochi secondi.",
+        "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+        "premium": "Il dominio personalizzato è riservato agli account Premium.",
+        "noDomain": "Nessun dominio da verificare.",
+        "server": "Si è verificato un errore da parte nostra. Riprova più tardi o contattaci."
+      }
+    }
   },
   "subscription": {
     "title": "Abbonamento",
