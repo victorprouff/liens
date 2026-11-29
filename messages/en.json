@@ -588,7 +588,7 @@
       "customTheme": "Custom theme (colours, background image, CSS)",
       "fileBlock": "File/Menu block (PDF, images)",
       "noBranding": "No \"Made with liens.app\" footer",
-      "advancedAnalytics": "Advanced statistics (referrers, devices, countries)",
+      "advancedAnalytics": "Detailed analytics (12 months, devices, busiest hours, CSV export)",
       "scheduledLinks": "Scheduled links (start and end date)",
       "events": "Events block",
       "customDomain": "Custom domain name"

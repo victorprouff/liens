@@ -6,6 +6,7 @@ import { SignOutButton } from "@/components/auth/SignOutButton";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
 import { PremiumBanner } from "@/components/dashboard/PremiumBanner";
+import { DashboardNav } from "@/components/dashboard/DashboardNav";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import { getProfileUrl } from "@/lib/utils";
@@ -31,36 +32,35 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const showPremiumBanner = isMultiTenant && !user.isPremium;
 
+  const navItems = [
+    { href: "/dashboard/links", label: t("links") },
+    { href: "/dashboard/appearance", label: t("appearance") },
+    { href: "/dashboard/analytics", label: t("analytics") },
+    { href: "/dashboard/share", label: t("share") },
+    { href: getProfileUrl(user.username), label: t("viewPage"), external: true },
+    { href: "/dashboard/settings", label: t("settings") },
+    { href: "/dashboard/feedback", label: t("feedback") },
+    ...(user.isAdmin ? [{ href: "/dashboard/admin", label: "Admin" }] : []),
+  ];
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-4">
           <Link href="/dashboard" className="shrink-0 font-semibold text-gray-900 dark:text-gray-100">
             liens.app
           </Link>
-          <nav className="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400 min-w-0 ml-4 overflow-x-auto whitespace-nowrap scrollbar-hide">
-            <Link href="/dashboard/links" className="hover:text-gray-900 dark:hover:text-gray-100">{t("links")}</Link>
-            <Link href="/dashboard/appearance" className="hover:text-gray-900 dark:hover:text-gray-100">{t("appearance")}</Link>
-            <Link href="/dashboard/analytics" className="hover:text-gray-900 dark:hover:text-gray-100">{t("analytics")}</Link>
-            <Link href="/dashboard/share" className="hover:text-gray-900 dark:hover:text-gray-100">{t("share")}</Link>
-            <Link
-              href={getProfileUrl(user.username)}
-              target="_blank"
-              className="hover:text-gray-900 dark:hover:text-gray-100"
-            >
-              {t("viewPage")}
-            </Link>
-            <Link href="/dashboard/settings" className="hover:text-gray-900 dark:hover:text-gray-100">{t("settings")}</Link>
-            <Link href="/dashboard/feedback" className="hover:text-gray-900 dark:hover:text-gray-100">{t("feedback")}</Link>
-            {user.isAdmin && (
-              <Link href="/dashboard/admin" className="hover:text-gray-900 dark:hover:text-gray-100">
-                Admin
-              </Link>
-            )}
+          {/* Desktop: tabs inline with the header */}
+          <DashboardNav items={navItems} className="hidden lg:flex flex-1 min-w-0" />
+          <div className="ml-auto flex shrink-0 items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
             <LanguageSwitcher />
             <DarkModeToggle isDark={isDark} />
             <SignOutButton />
-          </nav>
+          </div>
+        </div>
+        {/* Mobile: tabs on their own scrollable row so none is hidden off-screen */}
+        <div className="lg:hidden border-t border-gray-100 dark:border-gray-800">
+          <DashboardNav items={navItems} className="max-w-6xl mx-auto px-2 py-1.5" />
         </div>
       </header>
       {showPremiumBanner && <PremiumBanner />}

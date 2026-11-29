@@ -588,7 +588,7 @@
       "customTheme": "Tema personalizzato (colori, immagine di sfondo, CSS)",
       "fileBlock": "Blocco File/Menu (PDF, immagini)",
       "noBranding": "Senza la dicitura «Made with liens.app»",
-      "advancedAnalytics": "Statistiche avanzate (provenienza, dispositivi, paesi)",
+      "advancedAnalytics": "Statistiche dettagliate (12 mesi, dispositivi, orari di punta, esportazione CSV)",
       "scheduledLinks": "Link programmati (data di inizio e fine)",
       "events": "Blocco Eventi",
       "customDomain": "Dominio personalizzato"

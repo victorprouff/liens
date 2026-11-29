@@ -95,6 +95,7 @@ export default async function HomePage() {
   }
 
   const t = await getTranslations("home");
+  const tFooter = await getTranslations("footer");
 
   const features = [
     { key: "links",      title: t("features.links.title"),      desc: t("features.links.desc") },
@@ -303,7 +304,7 @@ export default async function HomePage() {
           <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">{t("cta.subtitle")}</p>
           <div className="flex items-center gap-4 justify-center">
             <Link
-              href="/login"
+              href="/register"
               data-umami-event="cta-register"
               data-umami-event-location="home-bottom"
               className="rounded-lg bg-gray-900 dark:bg-white px-8 py-3 text-white dark:text-gray-900 font-medium hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors text-sm"
@@ -313,8 +314,9 @@ export default async function HomePage() {
             <a
               href={SOURCE_CODE_URL}
               className="rounded-lg border border-gray-200 dark:border-gray-700 px-8 py-3 text-gray-600 dark:text-gray-300 font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm"
+              rel="noopener"
             >
-              Git
+              {tFooter("sourceCode")}
             </a>
           </div>
         </div>
