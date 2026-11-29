@@ -90,6 +90,7 @@ model User {
   sessions  Session[]
   links     Link[]
   clicks    Click[]
+  pageViews PageView[]
   feedbacks        Feedback[]
   feedbackMessages FeedbackMessage[]
 
@@ -178,4 +179,19 @@ model Click {
 
   @@index([linkId, clickedAt])
   @@index([userId, clickedAt])
+}
+
+// One visit of a public page. No IP and no user-agent are stored: only where
+// the visitor came from and the device type, for the dashboard statistics.
+model PageView {
+  id          String   @id @default(cuid())
+  userId      String
+  source      String   // qr | instagram | facebook | tiktok | x | linkedin | youtube | google | search | email | direct | other
+  refererHost String?  // only for source "other"
+  device      String?  // mobile | tablet | desktop
+  viewedAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, viewedAt])
 }
