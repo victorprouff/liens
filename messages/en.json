@@ -173,7 +173,16 @@
     "saving": "Saving…",
     "save": "Save",
     "cancel": "Cancel",
-    "descriptionPlaceholder": "Short description (optional)"
+    "descriptionPlaceholder": "Short description (optional)",
+    "schedule": "Scheduling",
+    "scheduleStart": "Visible from",
+    "scheduleEnd": "Until",
+    "scheduleHint": "Leave empty for no limit.",
+    "scheduleLocked": "Schedule when your links appear and disappear with Premium.",
+    "scheduleError": "The end date must be after the start date.",
+    "scheduleUpcoming": "Scheduled",
+    "scheduleLive": "Until {date}",
+    "scheduleExpired": "Expired"
   },
   "separator": {
     "titlePlaceholder": "Section title (optional)",
@@ -534,6 +543,7 @@
         "Everything in Free",
         "{count} exclusive themes and a fully custom theme (colours, background image, CSS)",
         "File/Menu block: PDFs and images (menus, price lists, flyers)",
+        "Scheduled links: an offer, an event or a daily menu that shows up and disappears on its own",
         "No \"Made with liens.app\" footer"
       ]
     },

@@ -173,7 +173,16 @@
     "saving": "Salvataggio…",
     "save": "Salva",
     "cancel": "Annulla",
-    "descriptionPlaceholder": "Breve descrizione (opzionale)"
+    "descriptionPlaceholder": "Breve descrizione (opzionale)",
+    "schedule": "Programmazione",
+    "scheduleStart": "Visibile dal",
+    "scheduleEnd": "Fino al",
+    "scheduleHint": "Lascia vuoto per non limitare.",
+    "scheduleLocked": "Programma la comparsa e la scomparsa dei tuoi link con Premium.",
+    "scheduleError": "La data di fine deve essere successiva a quella di inizio.",
+    "scheduleUpcoming": "Programmato",
+    "scheduleLive": "Fino al {date}",
+    "scheduleExpired": "Scaduto"
   },
   "separator": {
     "titlePlaceholder": "Titolo sezione (opzionale)",
@@ -534,6 +543,7 @@
         "Tutto il piano gratuito",
         "{count} temi esclusivi e un tema 100% personalizzato (colori, immagine di sfondo, CSS)",
         "Blocco File/Menu: PDF e immagini (menu, listini, volantini)",
+        "Link programmati: un'offerta, un evento o un menu del giorno che appare e scompare da solo",
         "Senza la dicitura «Made with liens.app»"
       ]
     },

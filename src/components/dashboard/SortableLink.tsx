@@ -2,24 +2,49 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useSyncExternalStore } from "react";
 import type { Link } from "@prisma/client";
+import NextLink from "next/link";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
-import { useTranslations } from "next-intl";
+import { useTranslations, useFormatter } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
-interface Props {
-  link: LinkWithClicks;
-  onDelete: (id: string) => void;
-  onToggle: (id: string, enabled: boolean) => void;
-  onUpdate: (id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown }) => void;
+/** Browser time zone; undefined during SSR so the badge date only renders client-side (no hydration mismatch). */
+const noop = () => () => {};
+function useBrowserTimeZone(): string | undefined {
+  return useSyncExternalStore(noop, () => Intl.DateTimeFormat().resolvedOptions().timeZone, () => undefined);
 }
 
-export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
+/** ISO/Date → value for <input type="datetime-local"> in the browser's time zone. */
+function toLocalInput(d: Date | string | null | undefined): string {
+  if (!d) return "";
+  const date = new Date(d);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/** <input type="datetime-local"> value (local time) → ISO string, or null when empty. */
+function fromLocalInput(v: string): string | null {
+  return v ? new Date(v).toISOString() : null;
+}
+
+interface Props {
+  link: LinkWithClicks;
+  isPremium?: boolean;
+  onDelete: (id: string) => void;
+  onToggle: (id: string, enabled: boolean) => void;
+  onUpdate: (id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown; startsAt?: Date | null; endsAt?: Date | null }) => void;
+}
+
+export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("link");
+  const format = useFormatter();
+  const timeZone = useBrowserTimeZone();
+  const fmt = (ms: number) =>
+    timeZone ? format.dateTime(new Date(ms), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone }) : "";
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -29,6 +54,11 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
   const [description, setDescription] = useState(
     () => (link.metadata as { description?: string } | null)?.description ?? ""
   );
+  const [startsAt, setStartsAt] = useState(() => toLocalInput(link.startsAt));
+  const [endsAt, setEndsAt] = useState(() => toLocalInput(link.endsAt));
+  const [error, setError] = useState<string | null>(null);
+  // Render-time clock for the schedule badge (fixed at mount, refreshed on reload).
+  const [now] = useState(() => Date.now());
   const [saving, setSaving] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const videoInfo = link.url ? getVideoInfo(link.url) : null;
@@ -53,6 +83,9 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
     setTitle(link.title);
     setUrl(link.url ?? "");
     setDescription((link.metadata as { description?: string } | null)?.description ?? "");
+    setStartsAt(toLocalInput(link.startsAt));
+    setEndsAt(toLocalInput(link.endsAt));
+    setError(null);
     setEditing(true);
   }
 
@@ -60,25 +93,59 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
     setTitle(link.title);
     setUrl(link.url ?? "");
     setDescription((link.metadata as { description?: string } | null)?.description ?? "");
+    setStartsAt(toLocalInput(link.startsAt));
+    setEndsAt(toLocalInput(link.endsAt));
+    setError(null);
     setEditing(false);
   }
 
   async function handleSave() {
     if (!title.trim()) return;
+    const start = fromLocalInput(startsAt);
+    const end = fromLocalInput(endsAt);
+    if (start && end && end <= start) {
+      setError(t("scheduleError"));
+      return;
+    }
+    setError(null);
     setSaving(true);
     const desc = description.trim() || undefined;
     const meta = { ...currentMeta(), description: desc };
+    // Only premium users can set a schedule; anyone can clear one.
+    const schedule = isPremium || (!start && !end) ? { startsAt: start, endsAt: end } : {};
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: title.trim(), url, metadata: meta }),
+      body: JSON.stringify({ title: title.trim(), url, metadata: meta, ...schedule }),
     });
     if (res.ok) {
-      onUpdate(link.id, { title: title.trim(), url, metadata: meta });
+      onUpdate(link.id, {
+        title: title.trim(),
+        url,
+        metadata: meta,
+        ...("startsAt" in schedule && {
+          startsAt: start ? new Date(start) : null,
+          endsAt: end ? new Date(end) : null,
+        }),
+      });
       setEditing(false);
+    } else if (res.status === 422) {
+      setError(t("scheduleError"));
     }
     setSaving(false);
   }
+
+  // Badge shown on the collapsed row.
+  const startMs = link.startsAt ? new Date(link.startsAt).getTime() : null;
+  const endMs = link.endsAt ? new Date(link.endsAt).getTime() : null;
+  const scheduleBadge =
+    endMs !== null && endMs <= now
+      ? { label: t("scheduleExpired"), cls: "bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400" }
+      : startMs !== null && startMs > now
+        ? { label: timeZone ? `${t("scheduleUpcoming")} · ${fmt(startMs)}` : t("scheduleUpcoming"), cls: "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300" }
+        : endMs !== null
+          ? { label: t("scheduleLive", { date: fmt(endMs) }), cls: "bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300" }
+          : null;
 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === "Enter") { e.preventDefault(); handleSave(); }
@@ -155,6 +222,32 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
             maxLength={200}
             className={inputCls + " text-xs"}
           />
+          <fieldset className="rounded-lg border border-dashed border-gray-200 dark:border-gray-700 px-3 py-2">
+            <legend className="px-1 text-xs font-medium text-gray-500 dark:text-gray-400">
+              {t("schedule")} <span className="ml-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">Premium</span>
+            </legend>
+            {isPremium ? (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label className="text-xs text-gray-500 dark:text-gray-400">
+                    {t("scheduleStart")}
+                    <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls + " mt-1 text-xs"} />
+                  </label>
+                  <label className="text-xs text-gray-500 dark:text-gray-400">
+                    {t("scheduleEnd")}
+                    <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className={inputCls + " mt-1 text-xs"} />
+                  </label>
+                </div>
+                <p className="mt-1 text-[11px] text-gray-400 dark:text-gray-500">{t("scheduleHint")}</p>
+              </>
+            ) : (
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                {t("scheduleLocked")}{" "}
+                <NextLink href="/premium" className="font-medium text-amber-600 hover:underline">Premium →</NextLink>
+              </p>
+            )}
+          </fieldset>
+          {error && <p className="text-xs text-red-600">{error}</p>}
           <div className="flex gap-2 pt-0.5">
             <button
               onClick={handleSave}
@@ -202,6 +295,11 @@ export function SortableLink({ link, onDelete, onToggle, onUpdate }: Props) {
                 {link.title}
               </p>
               <p className="text-xs text-gray-400 dark:text-gray-600 truncate">{link.url}</p>
+              {scheduleBadge && (
+                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${scheduleBadge.cls}`}>
+                  {scheduleBadge.label}
+                </span>
+              )}
             </div>
           </div>
 
