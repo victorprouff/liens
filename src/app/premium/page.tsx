@@ -54,8 +54,8 @@ export default async function PremiumPage() {
     { label: t("table.customTheme"),   free: false, premium: true },
     { label: t("table.fileBlock"),     free: false, premium: true },
     { label: t("table.noBranding"),    free: false, premium: true },
-    { label: t("table.advancedAnalytics"), free: false, premium: "soon" },
-    { label: t("table.scheduledLinks"),    free: false, premium: "soon" },
+    { label: t("table.advancedAnalytics"), free: false, premium: true },
+    { label: t("table.scheduledLinks"),    free: false, premium: true },
     { label: t("table.events"),            free: false, premium: "soon" },
     { label: t("table.customDomain"),      free: false, premium: "soon" },
   ];
