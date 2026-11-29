@@ -141,7 +141,7 @@ export default async function UserPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
       {userCss && <style dangerouslySetInnerHTML={{ __html: userCss }} />}
-      <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} customTheme={customTheme} />
+      <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} profileUrl={getProfileUrl(user.username)} customTheme={customTheme} />
     </>
   );
 }

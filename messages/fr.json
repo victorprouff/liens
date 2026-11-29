@@ -424,7 +424,19 @@
       "noAddress": "Adresse non renseignée",
       "viewOnMaps": "Voir sur OpenStreetMap"
     },
-    "footer": "liens.app"
+    "footer": "liens.app",
+    "share": {
+      "button": "Partager cette page",
+      "title": "Partager cette page",
+      "close": "Fermer",
+      "showQr": "Afficher le QR code",
+      "showQrHint": "En plein écran, à faire scanner autour de vous",
+      "shareLink": "Partager le lien",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié !",
+      "qrTitle": "QR code de {name}",
+      "qrHint": "Scannez avec l'appareil photo de votre téléphone"
+    }
   },
   "settings": {
     "title": "Paramètres du compte",
