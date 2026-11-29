@@ -58,9 +58,10 @@ export default async function PremiumPage() {
     { label: t("table.scheduledLinks"),    free: false, premium: true },
     { label: t("table.closures"),          free: false, premium: true },
     { label: t("table.announcement"),      free: false, premium: true },
+    { label: t("table.menu"),              free: false, premium: true },
     { label: t("table.bookingEmbed"),      free: false, premium: true },
     { label: t("table.events"),            free: false, premium: "soon" },
-    { label: t("table.customDomain"),      free: false, premium: "soon" },
+    { label: t("table.customDomain"),      free: false, premium: true },
   ];
 
   const premiumHighlights = [0, 1, 2, 3].map((i) => t(`premiumPlan.features.${i}`, { count: PREMIUM_THEME_COUNT }));

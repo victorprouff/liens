@@ -89,6 +89,9 @@ model User {
   cancelAtPeriodEnd    Boolean   @default(false)
   paddleEventAt        DateTime? // occurred_at of the last applied webhook (ignores out-of-order events)
   language     String?
+  // Monthly statistics email (Premium); lastRecapAt prevents double sends.
+  monthlyRecap Boolean   @default(true)
+  lastRecapAt  DateTime?
   onboardingDismissed Boolean @default(false) // "Get started" checklist hidden on the Links page
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

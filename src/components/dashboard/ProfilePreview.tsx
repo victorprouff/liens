@@ -2,6 +2,7 @@
 
 import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
+import { MenuBlock } from "@/components/profile/MenuBlock";
 import { Avatar } from "@/components/profile/Avatar";
 import { BookingBlock } from "@/components/profile/BookingBlock";
 import type { AvatarCrop } from "@/lib/avatar-crop";
@@ -160,6 +161,8 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                 </div>
               ) : link.type === "announcement" ? (
                 <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+              ) : link.type === "menu" ? (
+                <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "booking" ? (
                 <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} metadata={link.metadata} theme={theme} isPremium preview compact={mode === "mobile"} />
               ) : link.type === "contact" ? (
