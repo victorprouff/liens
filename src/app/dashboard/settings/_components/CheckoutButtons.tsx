@@ -2,13 +2,19 @@
 
 import Script from "next/script";
 import { useState } from "react";
+import { syncCheckoutAction } from "../actions";
+
+interface PaddleEvent {
+  name?: string;
+  data?: { transaction_id?: string };
+}
 
 declare global {
   interface Window {
     Paddle?: {
       Environment: { set: (env: string) => void };
-      Initialize: (opts: { token: string }) => void;
-      Checkout: { open: (opts: unknown) => void };
+      Initialize: (opts: { token: string; eventCallback?: (e: PaddleEvent) => void }) => void;
+      Checkout: { open: (opts: unknown) => void; close: () => void };
     };
   }
 }
@@ -25,6 +31,28 @@ interface Props {
 }
 
 let initialised = false;
+let syncing = false;
+
+const SUCCESS_PATH = "/dashboard/settings?checkout=success#subscription";
+
+/**
+ * On payment, ask the server to read the transaction from Paddle and activate
+ * Premium straight away (instead of waiting for the webhook), then reload the
+ * settings page. If that fails, the webhook still activates it.
+ */
+async function onPaddleEvent(e: PaddleEvent) {
+  if (e.name !== "checkout.completed" || syncing) return;
+  syncing = true;
+  const txn = e.data?.transaction_id;
+  try {
+    if (txn) await syncCheckoutAction(txn);
+  } finally {
+    window.Paddle?.Checkout.close();
+    const [target] = SUCCESS_PATH.split("#");
+    if (window.location.pathname + window.location.search === target) window.location.reload();
+    else window.location.assign(SUCCESS_PATH);
+  }
+}
 
 export function CheckoutButtons({ environment, clientToken, priceMonthly, priceYearly, userId, email, locale, labels }: Props) {
   const [ready, setReady] = useState(typeof window !== "undefined" && !!window.Paddle);
@@ -32,7 +60,7 @@ export function CheckoutButtons({ environment, clientToken, priceMonthly, priceY
   function init() {
     if (!window.Paddle || initialised) return setReady(!!window.Paddle);
     if (environment === "sandbox") window.Paddle.Environment.set("sandbox");
-    window.Paddle.Initialize({ token: clientToken });
+    window.Paddle.Initialize({ token: clientToken, eventCallback: onPaddleEvent });
     initialised = true;
     setReady(true);
   }
@@ -47,7 +75,6 @@ export function CheckoutButtons({ environment, clientToken, priceMonthly, priceY
       settings: {
         displayMode: "overlay",
         locale,
-        successUrl: `${window.location.origin}/dashboard/settings?checkout=success#subscription`,
       },
     });
   }
