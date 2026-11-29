@@ -722,5 +722,34 @@
       "email": "hallo@beispiel.de",
       "website": "https://beispiel.de"
     }
+  },
+  "onboarding": {
+    "title": "Erste Schritte",
+    "subtitle": "{done} von {total} Schritten zu einer teilbaren Seite",
+    "dismiss": "Ausblenden",
+    "done": "erledigt",
+    "todo": "offen",
+    "steps": {
+      "avatar": {
+        "title": "Foto oder Logo hinzufügen",
+        "desc": "So erkennen Besucher Sie sofort."
+      },
+      "profile": {
+        "title": "Stellen Sie sich vor",
+        "desc": "Ein Anzeigename und ein Satz dazu, was Sie tun."
+      },
+      "links": {
+        "title": "Eigene Links hinzufügen",
+        "desc": "Mindestens zwei eigene Links statt der Beispiele."
+      },
+      "infos": {
+        "title": "Praktische Infos hinzufügen",
+        "desc": "Öffnungszeiten, Adresse, soziale Netzwerke oder Kontaktkarte."
+      },
+      "share": {
+        "title": "Seite teilen",
+        "desc": "Setzen Sie den Link in Ihre Instagram-Bio oder drucken Sie den QR-Code."
+      }
+    }
   }
 }

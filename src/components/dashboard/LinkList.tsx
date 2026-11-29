@@ -151,7 +151,7 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
       {showForm ? (
         <LinkForm onAdd={handleAdd} onCancel={() => setShowForm(false)} />
       ) : (
-        <div className="grid grid-cols-3 gap-2">
+        <div id="add-block" className="grid grid-cols-3 gap-2 scroll-mt-24">
           <button
             onClick={() => setShowForm(true)}
             className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
