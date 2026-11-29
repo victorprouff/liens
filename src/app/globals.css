@@ -36,3 +36,10 @@
     display: none;
   }
 }
+
+/* ── Page style (Premium): button shape and shadow, see lib/page-style.ts ── */
+[data-btn-shape="pill"] .lb-btn { border-radius: 9999px; }
+[data-btn-shape="square"] .lb-btn { border-radius: 0.25rem; }
+[data-btn-shadow="soft"] .lb-btn { box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.45); }
+[data-btn-shadow="hard"] .lb-btn { box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.85); }
+[data-btn-shadow="hard"] .lb-btn:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 0 rgb(0 0 0 / 0.85); }

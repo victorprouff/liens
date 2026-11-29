@@ -14,11 +14,13 @@ export async function sendMail({
   subject,
   text,
   headers,
+  replyTo,
 }: {
   to: string;
   subject: string;
   text: string;
   headers?: Record<string, string>;
+  replyTo?: string;
 }) {
   await transporter.sendMail({
     from: process.env.EMAIL_FROM,
@@ -26,6 +28,7 @@ export async function sendMail({
     subject,
     text,
     ...(headers ? { headers } : {}),
+    ...(replyTo ? { replyTo } : {}),
   });
 }
 

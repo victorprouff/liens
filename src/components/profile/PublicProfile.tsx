@@ -5,6 +5,7 @@ import { getTheme, buildCustomThemeCSS, type CustomThemeData } from "@/lib/theme
 
 import { ProfilePage } from "@/components/profile/ProfilePage";
 import { getPublicProfile, visibleLinks } from "@/lib/public-profile";
+import { parsePageStyle, DEFAULT_PAGE_STYLE } from "@/lib/page-style";
 import { getTranslations } from "next-intl/server";
 import { buildProfileStructuredData, toJsonLd } from "@/lib/structured-data";
 
@@ -76,7 +77,7 @@ export async function PublicProfile({ username, profileUrl }: { username: string
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
       {userCss && <style dangerouslySetInnerHTML={{ __html: userCss }} />}
-      <ProfilePage user={user} theme={theme} isPremium={user.isPremium} appUrl={appUrl} profileUrl={profileUrl} customTheme={customTheme} />
+      <ProfilePage user={user} theme={theme} isPremium={user.isPremium} appUrl={appUrl} profileUrl={profileUrl} customTheme={customTheme} pageStyle={user.isPremium ? parsePageStyle(user) : DEFAULT_PAGE_STYLE} />
     </>
   );
 }
