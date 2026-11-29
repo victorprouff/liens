@@ -13,7 +13,7 @@ import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
 
 const LinkImportSchema = z.object({
-  type: z.enum(["link", "separator", "hours", "address", "socials", "contact", "announcement", "booking"]),
+  type: z.enum(["link", "separator", "hours", "address", "socials", "contact", "announcement", "booking", "menu"]),
   title: z.string().max(100),
   url: z.string().max(2048).nullable().optional(),
   position: z.number().int(),
@@ -240,4 +240,10 @@ export async function trackCheckoutOpenAction(plan: "monthly" | "yearly"): Promi
   const session = await auth();
   if (!session) return;
   await trackServerEvent("checkout-open", "/dashboard/settings", { plan: plan === "yearly" ? "yearly" : "monthly" });
+}
+
+export async function setMonthlyRecapAction(enabled: boolean): Promise<void> {
+  const session = await auth();
+  if (!session) redirect("/login");
+  await db.user.update({ where: { id: session.user.id }, data: { monthlyRecap: enabled } });
 }
