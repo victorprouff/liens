@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/Logo";
+import { MarketingAnalytics } from "@/components/site/MarketingAnalytics";
 
 export const SOURCE_CODE_URL = "https://github.com/victorprouff/liens";
 
 const linkCls = "text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors";
 
-/** Footer shared by the public marketing pages (home, premium, legal). */
+/** Footer shared by the public marketing pages (home, premium, legal). Also loads their analytics. */
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   const isMultiTenant = process.env.MULTI_TENANT === "true";
@@ -25,6 +26,7 @@ export async function SiteFooter() {
         {isMultiTenant && <Link href="/refund" className={linkCls}>{t("refund")}</Link>}
         <a href={SOURCE_CODE_URL} className={linkCls} rel="noopener">{t("sourceCode")}</a>
       </div>
+      <MarketingAnalytics />
     </footer>
   );
 }

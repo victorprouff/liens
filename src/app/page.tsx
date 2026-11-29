@@ -304,6 +304,8 @@ export default async function HomePage() {
           <div className="flex items-center gap-4 justify-center">
             <Link
               href="/login"
+              data-umami-event="cta-register"
+              data-umami-event-location="home-bottom"
               className="rounded-lg bg-gray-900 dark:bg-white px-8 py-3 text-white dark:text-gray-900 font-medium hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors text-sm"
             >
               {t("cta.button")}

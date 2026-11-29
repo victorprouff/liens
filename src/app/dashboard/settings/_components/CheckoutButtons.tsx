@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useState } from "react";
-import { syncCheckoutAction } from "../actions";
+import { syncCheckoutAction, trackCheckoutOpenAction } from "../actions";
 
 interface PaddleEvent {
   name?: string;
@@ -68,6 +68,7 @@ export function CheckoutButtons({ environment, clientToken, priceMonthly, priceY
   function open(priceId: string) {
     if (!window.Paddle) return;
     if (!initialised) init();
+    trackCheckoutOpenAction(priceId === priceYearly ? "yearly" : "monthly").catch(() => {});
     window.Paddle.Checkout.open({
       items: [{ priceId, quantity: 1 }],
       customer: { email },

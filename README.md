@@ -140,8 +140,8 @@ Demo account: `demo@liens.app` / `demo1234`
 | `UPLOAD_DIR` | Avatar upload directory (set explicitly in production) | `./uploads` |
 | `AVATAR_MAX_SIZE_MB` | ~~Maximum avatar size~~ — unused, input limit is hardcoded (10 MB avatar / 15 MB background). Uploads are auto-compressed to WebP. | — |
 | `CONTACT_EMAIL` | Contact email shown on the `/privacy` page (required for GDPR compliance) | — |
-| `NEXT_PUBLIC_UMAMI_URL` | Umami script URL — if set, analytics are enabled | — |
-| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami website ID — required alongside `NEXT_PUBLIC_UMAMI_URL` | — |
+| `UMAMI_URL` | Umami instance URL (or its script URL). If set, the marketing pages (home, Premium, legal, signup) are measured; the dashboard and public pages never are. The tracker and events are proxied through `/api/stats` (IP truncated). Read at runtime. `NEXT_PUBLIC_UMAMI_URL` still works as a fallback | — |
+| `UMAMI_WEBSITE_ID` | Umami website ID — required alongside `UMAMI_URL` | — |
 | `LEGAL_PUBLISHER_NAME` / `LEGAL_PUBLISHER_DETAILS` / `LEGAL_PUBLISHER_ADDRESS` | Publisher shown on the `/legal` page (company name, legal form / registration, address) | — |
 | `LEGAL_PUBLICATION_DIRECTOR` | Publication director shown on `/legal` | — |
 | `LEGAL_HOST_NAME` / `LEGAL_HOST_ADDRESS` | Hosting provider shown on `/legal` | — |
