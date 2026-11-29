@@ -159,7 +159,8 @@
     },
     "addContact": "+ Kontakt",
     "addAnnouncement": "★ Ankündigung",
-    "defaultAnnouncementTitle": "Neu"
+    "defaultAnnouncementTitle": "Neu",
+    "addBooking": "+ Termin"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -304,7 +305,13 @@
       "imageFormats": "JPG, PNG, WebP, GIF, SVG · als WebP gespeichert · max 10 MB",
       "orEnterUrl": "Oder URL eingeben",
       "uploadError": "Upload-Fehler.",
-      "fileTooLarge": "Datei zu groß (max 10 MB). Bitte wähle ein kleineres Bild."
+      "fileTooLarge": "Datei zu groß (max 10 MB). Bitte wähle ein kleineres Bild.",
+      "crop": {
+        "frameLabel": "Bildausschnitt: ziehen oder mit den Pfeiltasten verschieben",
+        "hint": "Ziehe das Foto, um den Ausschnitt zu ändern. Die Originaldatei bleibt unverändert.",
+        "zoom": "Zoom",
+        "reset": "Zurücksetzen"
+      }
     },
     "theme": {
       "title": "Theme",
@@ -436,6 +443,9 @@
       "copied": "Link kopiert!",
       "qrTitle": "QR-Code von {name}",
       "qrHint": "Mit der Kamera Ihres Telefons scannen"
+    },
+    "booking": {
+      "openNewTab": "In neuem Tab öffnen"
     }
   },
   "settings": {
@@ -649,7 +659,8 @@
       "events": "Veranstaltungs-Block",
       "customDomain": "Eigene Domain",
       "closures": "Ausnahmsweise Schließungen (Ferien, Feiertage)",
-      "announcement": "Planbarer Ankündigungs-Block (Neuheit, Angebot, Event)"
+      "announcement": "Planbarer Ankündigungs-Block (Neuheit, Angebot, Event)",
+      "bookingEmbed": "Eingebetteter Buchungskalender (Calendly, Cal.com)"
     },
     "why": {
       "title": "Warum ein Abo?",
@@ -841,5 +852,25 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "premiumOnly": "Ohne Premium auf Ihrer Seite ausgeblendet."
+  },
+  "booking": {
+    "defaultTitle": "Termin buchen",
+    "urlLabel": "Adresse deiner Buchungsseite",
+    "urlHint": "Calendly, Cal.com, Calrs oder ein anderes Terminbuchungstool.",
+    "detected": "{provider} erkannt",
+    "urlInvalid": "Gib eine gültige https://-Adresse ein",
+    "titleLabel": "Text der Schaltfläche",
+    "displayLabel": "Anzeige",
+    "display_button": "Schaltfläche",
+    "display_buttonHint": "Öffnet deine Buchungsseite in einem neuen Tab.",
+    "display_embed": "Eingebetteter Kalender",
+    "display_embedHint": "Freie Termine erscheinen direkt auf deiner Seite.",
+    "embedPremium": "Der eingebettete Kalender ist in Premium enthalten.",
+    "seePremium": "Premium ansehen",
+    "embedUnsupported": "Der eingebettete Kalender funktioniert mit Calendly und Cal.com. Bei anderen Tools öffnet die Schaltfläche deine Buchungsseite.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "saveError": "Fehler beim Speichern."
   }
 }

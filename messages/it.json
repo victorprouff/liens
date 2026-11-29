@@ -159,7 +159,8 @@
     },
     "addContact": "+ Contatto",
     "addAnnouncement": "★ Annuncio",
-    "defaultAnnouncementTitle": "Novità"
+    "defaultAnnouncementTitle": "Novità",
+    "addBooking": "+ Appuntamento"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -304,7 +305,13 @@
       "imageFormats": "JPG, PNG, WebP, GIF, SVG · convertito in WebP · max 10 MB",
       "orEnterUrl": "O inserisci un URL",
       "uploadError": "Errore durante il caricamento.",
-      "fileTooLarge": "File troppo grande (max 10 MB). Scegli un'immagine più piccola."
+      "fileTooLarge": "File troppo grande (max 10 MB). Scegli un'immagine più piccola.",
+      "crop": {
+        "frameLabel": "Inquadratura della foto: trascina o usa le frecce per spostarla",
+        "hint": "Trascina la foto per reinquadrarla. Il file originale non viene modificato.",
+        "zoom": "Zoom",
+        "reset": "Ripristina"
+      }
     },
     "theme": {
       "title": "Tema",
@@ -436,6 +443,9 @@
       "copied": "Link copiato!",
       "qrTitle": "Codice QR di {name}",
       "qrHint": "Scansiona con la fotocamera del telefono"
+    },
+    "booking": {
+      "openNewTab": "Apri in una nuova scheda"
     }
   },
   "settings": {
@@ -649,7 +659,8 @@
       "events": "Blocco Eventi",
       "customDomain": "Dominio personalizzato",
       "closures": "Chiusure straordinarie (ferie, festività)",
-      "announcement": "Blocco Annuncio programmabile (novità, promozione, evento)"
+      "announcement": "Blocco Annuncio programmabile (novità, promozione, evento)",
+      "bookingEmbed": "Calendario di prenotazione integrato (Calendly, Cal.com)"
     },
     "why": {
       "title": "Perché un abbonamento?",
@@ -841,5 +852,25 @@
     "save": "Salva",
     "cancel": "Annulla",
     "premiumOnly": "Nascosto sulla tua pagina senza Premium."
+  },
+  "booking": {
+    "defaultTitle": "Prenota un appuntamento",
+    "urlLabel": "Indirizzo della tua pagina di prenotazione",
+    "urlHint": "Calendly, Cal.com, Calrs o qualsiasi altro strumento di prenotazione.",
+    "detected": "{provider} rilevato",
+    "urlInvalid": "Inserisci un indirizzo web valido con https://",
+    "titleLabel": "Testo del pulsante",
+    "displayLabel": "Visualizzazione",
+    "display_button": "Pulsante",
+    "display_buttonHint": "Apre la tua pagina di prenotazione in una nuova scheda.",
+    "display_embed": "Calendario integrato",
+    "display_embedHint": "Gli orari disponibili appaiono direttamente sulla tua pagina.",
+    "embedPremium": "Il calendario integrato è incluso in Premium.",
+    "seePremium": "Vedi Premium",
+    "embedUnsupported": "Il calendario integrato funziona con Calendly e Cal.com. Per gli altri strumenti, il pulsante apre la tua pagina di prenotazione.",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "saveError": "Errore durante il salvataggio."
   }
 }

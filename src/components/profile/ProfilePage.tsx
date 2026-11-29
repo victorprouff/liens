@@ -13,6 +13,9 @@ import { SocialsBlock } from "./SocialsBlock";
 import { MediaBlock } from "./MediaBlock";
 import { AnnouncementBlock } from "./AnnouncementBlock";
 import { ShareButton } from "./ShareButton";
+import { Avatar } from "./Avatar";
+import { BookingBlock } from "./BookingBlock";
+import { cropFromUser } from "@/lib/avatar-crop";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
@@ -39,6 +42,9 @@ interface User {
   bio: string | null;
   avatarUrl: string | null;
   avatarSize: number;
+  avatarZoom?: number;
+  avatarPosX?: number;
+  avatarPosY?: number;
   theme: string;
   links: Link[];
 }
@@ -86,24 +92,13 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
         {/* Header */}
         <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
           {user.avatarUrl && (
-            (user.avatarUrl.startsWith("/api/") || user.avatarUrl.endsWith(".svg")) ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={user.avatarUrl}
-                alt={user.displayName ?? user.username}
-                style={{ width: user.avatarSize, height: user.avatarSize }}
-                className="rounded-full mx-auto object-cover"
-              />
-            ) : (
-              <Image
-                src={user.avatarUrl}
-                alt={user.displayName ?? user.username}
-                width={user.avatarSize}
-                height={user.avatarSize}
-                style={{ width: user.avatarSize, height: user.avatarSize }}
-                className="rounded-full mx-auto object-cover"
-              />
-            )
+            <Avatar
+              src={user.avatarUrl}
+              alt={user.displayName ?? user.username}
+              size={user.avatarSize}
+              crop={cropFromUser(user)}
+              className="mx-auto"
+            />
           )}
           <h1 className={`text-2xl font-bold ${theme.text}`}>
             {user.displayName ?? user.username}
@@ -141,6 +136,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
               ) : null
             ) : link.type === "announcement" ? (
               isPremium ? <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
+            ) : link.type === "booking" ? (
+              <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url} metadata={link.metadata} theme={theme} isPremium={isPremium} />
             ) : link.type === "contact" ? (
               <a
                 key={link.id}

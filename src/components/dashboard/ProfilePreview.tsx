@@ -2,6 +2,9 @@
 
 import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
+import { Avatar } from "@/components/profile/Avatar";
+import { BookingBlock } from "@/components/profile/BookingBlock";
+import type { AvatarCrop } from "@/lib/avatar-crop";
 import { useState } from "react";
 import type React from "react";
 import type { Theme, CustomThemeData } from "@/lib/themes";
@@ -33,6 +36,7 @@ interface Props {
   bio: string;
   avatarUrl: string;
   avatarSize: number;
+  avatarCrop?: AvatarCrop;
   theme: Theme;
   links: Link[];
   appUrl: string;
@@ -48,7 +52,7 @@ function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolea
   return `${appUrl}/${username}`;
 }
 
-export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, theme, links, appUrl, isMultiTenant = false, customTheme }: Props) {
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, avatarCrop, theme, links, appUrl, isMultiTenant = false, customTheme }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
@@ -63,14 +67,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
       <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
         <div className={`text-center space-y-2 ${customTheme?.bgImage ? "cc-card rounded-2xl px-4 py-6" : ""}`}>
           {avatarUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={avatarUrl}
-              alt={name}
-              style={{ width: avatarSize * 0.5, height: avatarSize * 0.5 }}
-              className="rounded-full mx-auto object-cover"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-            />
+            <Avatar src={avatarUrl} alt={name} size={avatarSize * 0.5} crop={avatarCrop} className="mx-auto" />
           ) : (
             <div
               style={{ width: avatarSize * 0.5, height: avatarSize * 0.5 }}
@@ -163,6 +160,8 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                 </div>
               ) : link.type === "announcement" ? (
                 <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+              ) : link.type === "booking" ? (
+                <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} metadata={link.metadata} theme={theme} isPremium preview compact={mode === "mobile"} />
               ) : link.type === "contact" ? (
                 <div
                   key={link.id}

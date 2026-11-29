@@ -47,7 +47,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
 
   const [links, windowClicks, allTimeTotal, windowViews, firstView, t] = await Promise.all([
     db.link.findMany({
-      where: { userId: session.user.id, type: "link" },
+      where: { userId: session.user.id, type: { in: ["link", "booking", "contact"] } },
       orderBy: { position: "asc" },
       include: { _count: { select: { clicks: true } } },
     }),

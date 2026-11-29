@@ -31,7 +31,7 @@ export async function getOnboardingSteps(userId: string): Promise<OnboardingStep
       done: !links.some((l) => l.isExample) && links.filter((l) => l.enabled && l.type === "link").length >= 2,
       href: "/dashboard/links#add-block",
     },
-    { key: "infos", done: links.some((l) => ["hours", "address", "socials", "contact"].includes(l.type)), href: "/dashboard/links#add-block" },
+    { key: "infos", done: links.some((l) => ["hours", "address", "socials", "contact", "booking"].includes(l.type)), href: "/dashboard/links#add-block" },
     { key: "share", done: hasVisit, href: "/dashboard/share" },
   ];
   return steps.some((s) => !s.done) ? steps : null;
