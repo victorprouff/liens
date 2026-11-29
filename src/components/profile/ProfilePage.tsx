@@ -11,6 +11,7 @@ import { HoursBlock } from "./HoursBlock";
 import { AddressBlock } from "./AddressBlock";
 import { SocialsBlock } from "./SocialsBlock";
 import { MediaBlock } from "./MediaBlock";
+import { AnnouncementBlock } from "./AnnouncementBlock";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
@@ -134,6 +135,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
                   onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
                 />
               ) : null
+            ) : link.type === "announcement" ? (
+              isPremium ? <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "contact" ? (
               <a
                 key={link.id}

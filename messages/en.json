@@ -157,7 +157,9 @@
       "add": "Add",
       "cancel": "Cancel"
     },
-    "addContact": "+ Contact"
+    "addContact": "+ Contact",
+    "addAnnouncement": "★ Announcement",
+    "defaultAnnouncementTitle": "New"
   },
   "link": {
     "reorder": "Reorder",
@@ -633,7 +635,9 @@
       "advancedAnalytics": "Detailed analytics (12 months, devices, busiest hours, CSV export)",
       "scheduledLinks": "Scheduled links (start and end date)",
       "events": "Events block",
-      "customDomain": "Custom domain name"
+      "customDomain": "Custom domain name",
+      "closures": "Exceptional closures (holidays, bank holidays)",
+      "announcement": "Scheduled Announcement block (news, offer, event)"
     },
     "why": {
       "title": "Why a subscription?",
@@ -766,5 +770,21 @@
         "desc": "Put the link in your Instagram bio or print the QR code."
       }
     }
+  },
+  "announcement": {
+    "titleLabel": "Title",
+    "titlePlaceholder": "E.g. New autumn menu",
+    "messageLabel": "Message (optional)",
+    "messagePlaceholder": "E.g. Available from Friday lunchtime.",
+    "toneLabel": "Style",
+    "tone_theme": "Theme colours",
+    "tone_alert": "Alert banner",
+    "scheduleHint": "Leave the dates empty to show it all the time. Outside these dates, the announcement disappears from your page on its own.",
+    "titleRequired": "Add a title.",
+    "saveError": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "premiumOnly": "Hidden on your page without Premium."
   }
 }

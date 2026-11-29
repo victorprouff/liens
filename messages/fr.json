@@ -157,7 +157,9 @@
       "add": "Ajouter",
       "cancel": "Annuler"
     },
-    "addContact": "+ Contact"
+    "addContact": "+ Contact",
+    "addAnnouncement": "★ Annonce",
+    "defaultAnnouncementTitle": "Nouveau"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -633,7 +635,9 @@
       "advancedAnalytics": "Statistiques détaillées (12 mois, appareils, heures d'affluence, export CSV)",
       "scheduledLinks": "Liens programmés (date de début et de fin)",
       "events": "Bloc Événements",
-      "customDomain": "Nom de domaine personnalisé"
+      "customDomain": "Nom de domaine personnalisé",
+      "closures": "Fermetures exceptionnelles (congés, jours fériés)",
+      "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)"
     },
     "why": {
       "title": "Pourquoi un abonnement ?",
@@ -766,5 +770,21 @@
         "desc": "Mettez le lien dans votre bio Instagram ou imprimez le QR code."
       }
     }
+  },
+  "announcement": {
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Ex : Nouveau menu d'automne",
+    "messageLabel": "Message (facultatif)",
+    "messagePlaceholder": "Ex : À découvrir dès vendredi midi.",
+    "toneLabel": "Style",
+    "tone_theme": "Aux couleurs du thème",
+    "tone_alert": "Bandeau d'alerte",
+    "scheduleHint": "Laissez les dates vides pour l'afficher tout le temps. Hors de ces dates, l'annonce disparaît toute seule de votre page.",
+    "titleRequired": "Ajoutez un titre.",
+    "saveError": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "premiumOnly": "Masquée sur votre page sans Premium."
   }
 }

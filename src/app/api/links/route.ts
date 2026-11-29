@@ -5,6 +5,7 @@ import { z } from "zod";
 import { DEFAULT_HOURS } from "@/lib/hours";
 import { DEFAULT_ADDRESS } from "@/lib/address";
 import { DEFAULT_CONTACT } from "@/lib/contact";
+import { getPremiumStatus } from "@/lib/premium";
 
 const createSchema = z.discriminatedUnion("type", [
   z.object({
@@ -31,6 +32,10 @@ const createSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("contact"),
     title: z.string().max(100).default(""),
+  }),
+  z.object({
+    type: z.literal("announcement"),
+    title: z.string().min(1).max(100),
   }),
   z.object({
     type: z.literal("media"),
@@ -67,6 +72,9 @@ export async function POST(req: Request) {
   });
 
   const data = parsed.data;
+  if (data.type === "announcement" && !(await getPremiumStatus(session.user.id))) {
+    return NextResponse.json({ error: "Premium required" }, { status: 403 });
+  }
   const link = await db.link.create({
     data: {
       userId: session.user.id,
@@ -78,6 +86,7 @@ export async function POST(req: Request) {
         : data.type === "address" ? ({ address: DEFAULT_ADDRESS } as object)
         : data.type === "socials" ? ({ socials: {} } as object)
         : data.type === "contact" ? ({ contact: DEFAULT_CONTACT } as object)
+        : data.type === "announcement" ? ({ message: "", tone: "theme" } as object)
         : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,
       position: (maxPosition._max.position ?? -1) + 1,

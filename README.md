@@ -15,7 +15,9 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews
 - **Automatic favicon**: inline SVG icons for 25+ known services, HTML proxy for others — zero third-party calls
 - **Multilingual**: UI in French, English, Spanish, German and Italian — auto-detected from the browser
-- **Analytics**: click count per link
+- **Analytics**: page visits (QR code scans, Instagram, Google… for Premium), clicks per link, click rate
+- **Onboarding**: "Get started" checklist on the Links page until the page is complete
+- **Link previews**: generated preview image per page (photo, name, links, theme colours) for WhatsApp, iMessage, social networks
 - **Share page**: copy your page URL and download a QR code (SVG for print, PNG for screens) — for tables, shop windows, flyers
 - **Local SEO**: public pages with an address or opening hours block publish schema.org `LocalBusiness` data (address, phone, opening hours)
 - **Custom 404 page**: branded error page with a joke and a redirect button (dashboard or home depending on auth state)
@@ -40,11 +42,13 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 |------|-------------|
 | **Link** | Clickable button with automatic favicon and click tracking |
 | **Separator** | Section divider with optional label |
-| **Opening hours** | Day-by-day schedule, real-time Open/Closed badge, multiple slots (up to 3/day) |
+| **Opening hours** | Day-by-day schedule, real-time Open/Closed badge in the business's time zone, multiple slots (up to 3/day, past midnight allowed), exceptional closures *(★ premium)* |
 | **Address** | Formatted address + auto-generated OpenStreetMap link + clickable phone number |
 | **Social networks** | Icon row — 16 platforms, colour or black & white mode |
 | **Video preview** | YouTube / Vimeo — 3 modes: disabled · 48×48 thumbnail · full embedded player |
 | **Audio preview** | Spotify / Deezer / Qobuz — 3 modes: disabled · 48×48 thumbnail · cover + player |
+| **Save contact** | Button that downloads a contact card (vCard) with photo, phone, email and address |
+| **Announcement** *(★ premium)* | Highlighted message (theme colours or alert banner), optionally shown only between two dates |
 | **File / Menu** *(★ premium)* | Upload an image or PDF (restaurant menu, price list…) — images open in a full-screen lightbox modal, PDFs open in a new tab. Max 10 MB (image) / 15 MB (PDF). |
 
 ### Supported social networks
