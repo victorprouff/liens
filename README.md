@@ -179,6 +179,23 @@ With `MULTI_TENANT=false` (self-hosted):
 - The landing page redirects to `/login` (visitor) or `/dashboard` (logged in)
 - The "Create an account" link and `/register` page are hidden/inaccessible once the first account exists
 
+### Custom domains (Premium)
+
+Premium users can serve their page on their own domain (Share tab). They create a `CNAME` to `liens.app` (or an `A` record to the server for an apex domain) plus a `TXT _liens.<domain>` record proving ownership. Once the DNS checks out, the app writes a Traefik route for the domain into Traefik's dynamic configuration folder; Traefik picks it up and issues a Let's Encrypt certificate (HTTP-01). When the page answers over HTTPS, the domain becomes active and `username.liens.app` redirects to it (permanent redirect, `?src=qr` kept).
+
+Server setup (Dokploy, Compose deployment):
+
+| Variable | Value |
+|----------|-------|
+| `TRAEFIK_DYNAMIC_DIR` | `/etc/dokploy/traefik/dynamic` (host folder, mounted by `docker-compose.yml` on `/traefik-dynamic`) |
+| `CUSTOM_DOMAINS_TRAEFIK_DIR` | `/traefik-dynamic` |
+| `CUSTOM_DOMAINS_UPSTREAM` | URL Traefik uses to reach the app on `dokploy-network`, e.g. `http://<app-container-name>:3000` |
+| `CUSTOM_DOMAINS_CERT_RESOLVER` | optional, default `letsencrypt` |
+| `CUSTOM_DOMAINS_ENTRYPOINTS` | optional, default `web,websecure` |
+| `CUSTOM_DOMAINS_TARGET` | optional, CNAME target shown to users (default: `APP_URL` hostname) |
+
+Route files are named `liens-domain-<domain>.yml` and removed when the domain or the account is deleted. Without `CUSTOM_DOMAINS_TRAEFIK_DIR`, no route is written and the domain activates as soon as it answers over HTTPS (TLS handled elsewhere, e.g. a CDN).
+
 ## Themes
 
 ### Free themes

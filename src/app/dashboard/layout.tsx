@@ -11,7 +11,7 @@ import { OnboardingChecklist } from "@/components/dashboard/OnboardingChecklist"
 import { getOnboardingSteps } from "@/lib/onboarding";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
-import { getProfileUrl } from "@/lib/utils";
+import { getPublicProfileUrl } from "@/lib/custom-domain";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
@@ -40,7 +40,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     { href: "/dashboard/appearance", label: t("appearance") },
     { href: "/dashboard/analytics", label: t("analytics") },
     { href: "/dashboard/share", label: t("share") },
-    { href: getProfileUrl(user.username), label: t("viewPage"), external: true },
+    { href: await getPublicProfileUrl({ id: session.user.id, username: user.username }), label: t("viewPage"), external: true },
     { href: "/dashboard/settings", label: t("settings") },
     { href: "/dashboard/feedback", label: t("feedback") },
     ...(user.isAdmin ? [{ href: "/dashboard/admin", label: "Admin" }] : []),

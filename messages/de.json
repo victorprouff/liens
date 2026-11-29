@@ -706,7 +706,47 @@
       "Klebe den QR-Code auf deine Speisekarte, deine Theke oder dein Schaufenster.",
       "Setze den Link in deine E-Mail-Signatur und in dein Google-Unternehmensprofil."
     ],
-    "qrTracking": "Scans dieses QR-Codes werden in Ihren Statistiken gezählt."
+    "qrTracking": "Scans dieses QR-Codes werden in Ihren Statistiken gezählt.",
+    "domain": {
+      "title": "Eigene Domain",
+      "description": "Zeige deine Seite unter deiner eigenen Adresse, z. B. menu.meinrestaurant.de. Deine liens.app-Adresse und bereits gedruckte QR-Codes leiten dorthin weiter.",
+      "upgrade": "Zu Premium wechseln",
+      "placeholder": "menu.meinrestaurant.de",
+      "connect": "Diese Domain verbinden",
+      "status": {
+        "pending": "Warte auf DNS",
+        "provisioning": "HTTPS-Zertifikat wird erstellt",
+        "active": "Aktiv"
+      },
+      "dnsIntro": "Lege bei deinem Domain-Anbieter (IONOS, Strato, OVH…) diese DNS-Einträge an und klicke dann auf „Prüfen“:",
+      "type": "Typ",
+      "name": "Name",
+      "value": "Wert",
+      "hintName": "Manche Anbieter ergänzen die Domain automatisch: Gib dann nur den ersten Teil des Namens ein (z. B. „menu“ und „_liens.menu“).",
+      "hintDelay": "DNS-Änderungen brauchen einige Minuten bis einige Stunden, bis sie überall sichtbar sind.",
+      "hintCloudflare": "Bei Cloudflare den Proxy für diese Einträge deaktivieren (graue Wolke).",
+      "hintApex": "Entferne alle anderen A- oder AAAA-Einträge dieser Domain, sonst kann das HTTPS-Zertifikat nicht erstellt werden.",
+      "provisioningHelp": "Das DNS stimmt. Das HTTPS-Zertifikat wird erstellt, das dauert meist weniger als eine Minute. Diese Seite prüft es selbst.",
+      "activeHelp": "Deine Seite ist unter <link>dieser Domain</link> online. Deine liens.app-Adresse leitet dorthin weiter, und der QR-Code unten verwendet sie jetzt.",
+      "verify": "Prüfen",
+      "checking": "Wird geprüft…",
+      "remove": "Domain entfernen",
+      "removeConfirm": "Diese Domain entfernen? Deine Seite ist dann wieder nur unter ihrer liens.app-Adresse erreichbar.",
+      "errors": {
+        "invalid": "Dieser Domainname ist ungültig. Beispiel: menu.meinrestaurant.de",
+        "reserved": "Diese Domain gehört zu liens.app: Wähle eine eigene Domain.",
+        "taken": "Diese Domain ist bereits mit einer anderen Seite verbunden.",
+        "txt": "Der TXT-Eintrag zur Verifizierung wurde noch nicht gefunden.",
+        "missing": "Die Domain zeigt noch auf keinen Server: Füge den CNAME- oder A-Eintrag hinzu.",
+        "elsewhere": "Die Domain zeigt auf einen anderen Server. Prüfe den CNAME- oder A-Eintrag und entferne alte Einträge.",
+        "ipv6": "Ein AAAA-Eintrag (IPv6) zeigt auf einen anderen Server: Entferne ihn.",
+        "certificate": "Das HTTPS-Zertifikat ist noch nicht bereit. Automatischer neuer Versuch in wenigen Sekunden.",
+        "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
+        "premium": "Eigene Domains sind Premium-Konten vorbehalten.",
+        "noDomain": "Keine Domain zu prüfen.",
+        "server": "Bei uns ist ein Fehler aufgetreten. Versuche es später erneut oder kontaktiere uns."
+      }
+    }
   },
   "subscription": {
     "title": "Abonnement",

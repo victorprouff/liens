@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { parseAddressData } from "@/lib/address";
 import { buildVCard, parseContactData } from "@/lib/contact";
-import { getProfileUrl } from "@/lib/utils";
+import { getPublicProfileUrl } from "@/lib/custom-domain";
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 
@@ -31,6 +31,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ linkId:
     where: { id: linkId },
     select: {
       type: true,
+      userId: true,
       enabled: true,
       metadata: true,
       user: {
@@ -54,7 +55,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ linkId:
   const vcard = buildVCard({
     contact: parseContactData(link.metadata),
     fallbackName: user.displayName || user.username,
-    profileUrl: getProfileUrl(user.username),
+    profileUrl: await getPublicProfileUrl({ id: link.userId, username: user.username }),
     address: addressLink ? parseAddressData(addressLink.metadata) : null,
     note: user.tagline,
     photoJpegBase64: await avatarJpeg(user.avatarUrl),

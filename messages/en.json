@@ -706,7 +706,47 @@
       "Stick the QR code on your menu, counter or shop window.",
       "Put the link in your email signature and on your Google Business profile."
     ],
-    "qrTracking": "Scans of this QR code are counted in your statistics."
+    "qrTracking": "Scans of this QR code are counted in your statistics.",
+    "domain": {
+      "title": "Custom domain",
+      "description": "Show your page on your own address, such as menu.myrestaurant.com. Your liens.app address and the QR codes you already printed redirect to it.",
+      "upgrade": "Go Premium",
+      "placeholder": "menu.myrestaurant.com",
+      "connect": "Connect this domain",
+      "status": {
+        "pending": "Waiting for DNS",
+        "provisioning": "HTTPS certificate in progress",
+        "active": "Active"
+      },
+      "dnsIntro": "At your domain provider (OVH, Gandi, GoDaddy, Namecheap…), create these DNS records, then click “Verify”:",
+      "type": "Type",
+      "name": "Name",
+      "value": "Value",
+      "hintName": "Some providers add the domain for you: then only type the first part of the name (for example “menu” and “_liens.menu”).",
+      "hintDelay": "DNS changes take from a few minutes to a few hours to propagate.",
+      "hintCloudflare": "On Cloudflare, turn off the proxy (grey cloud) for these records.",
+      "hintApex": "Remove any other A or AAAA records of this domain, otherwise the HTTPS certificate can't be issued.",
+      "provisioningHelp": "DNS is correct. The HTTPS certificate is being issued, which usually takes less than a minute. This page checks on its own.",
+      "activeHelp": "Your page is live on <link>this domain</link>. Your liens.app address redirects to it, and the QR code below now uses it.",
+      "verify": "Verify",
+      "checking": "Checking…",
+      "remove": "Remove domain",
+      "removeConfirm": "Remove this domain? Your page will only be available on its liens.app address again.",
+      "errors": {
+        "invalid": "This domain name is not valid. Example: menu.myrestaurant.com",
+        "reserved": "This domain belongs to liens.app: choose a domain you own.",
+        "taken": "This domain is already connected to another page.",
+        "txt": "The TXT verification record can't be found yet.",
+        "missing": "The domain doesn't point to any server yet: add the CNAME or A record.",
+        "elsewhere": "The domain points to another server. Check the CNAME or A record and remove old ones.",
+        "ipv6": "An AAAA (IPv6) record points to another server: remove it.",
+        "certificate": "The HTTPS certificate isn't ready yet. Retrying automatically in a few seconds.",
+        "rateLimited": "Too many attempts. Try again in a few minutes.",
+        "premium": "Custom domains are a Premium feature.",
+        "noDomain": "No domain to verify.",
+        "server": "Something went wrong on our side. Try again later or contact us."
+      }
+    }
   },
   "subscription": {
     "title": "Subscription",
