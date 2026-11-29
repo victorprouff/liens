@@ -424,7 +424,19 @@
       "noAddress": "Address not provided",
       "viewOnMaps": "View on OpenStreetMap"
     },
-    "footer": "liens.app"
+    "footer": "liens.app",
+    "share": {
+      "button": "Share this page",
+      "title": "Share this page",
+      "close": "Close",
+      "showQr": "Show QR code",
+      "showQrHint": "Full screen, for people around you to scan",
+      "shareLink": "Share link",
+      "copyLink": "Copy link",
+      "copied": "Link copied!",
+      "qrTitle": "QR code of {name}",
+      "qrHint": "Scan with your phone's camera"
+    }
   },
   "settings": {
     "title": "Account settings",
