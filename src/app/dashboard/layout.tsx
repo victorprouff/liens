@@ -22,13 +22,15 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const cookieStore = await cookies();
   const isDark = cookieStore.get("ADMIN_DARK")?.value === "1";
 
-  const [user, t, onboardingSteps] = await Promise.all([
+  const [user, t, onboardingSteps, unreadMessages, hasForm] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
       select: { username: true, isAdmin: true, isPremium: true },
     }),
     getTranslations("nav"),
     getOnboardingSteps(session.user.id),
+    db.contactMessage.count({ where: { userId: session.user.id, readAt: null } }),
+    db.link.count({ where: { userId: session.user.id, type: "form" } }),
   ]);
 
   if (!user) redirect("/login");
@@ -40,6 +42,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
     { href: "/dashboard/appearance", label: t("appearance") },
     { href: "/dashboard/analytics", label: t("analytics") },
     { href: "/dashboard/share", label: t("share") },
+    ...(hasForm > 0 || unreadMessages > 0
+      ? [{ href: "/dashboard/messages", label: unreadMessages > 0 ? `${t("messages")} (${unreadMessages})` : t("messages") }]
+      : []),
     { href: await getPublicProfileUrl({ id: session.user.id, username: user.username }), label: t("viewPage"), external: true },
     { href: "/dashboard/settings", label: t("settings") },
     { href: "/dashboard/feedback", label: t("feedback") },

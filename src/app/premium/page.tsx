@@ -62,6 +62,7 @@ export default async function PremiumPage() {
     { label: t("table.menu"),              free: false, premium: true },
     { label: t("table.bookingEmbed"),      free: false, premium: true },
     { label: t("table.events"),            free: false, premium: true },
+    { label: t("table.contactForm"),       free: false, premium: true },
     { label: t("table.customDomain"),      free: false, premium: true },
   ];
 

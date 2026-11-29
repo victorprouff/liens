@@ -135,7 +135,8 @@
     "feedback": "Feedback",
     "darkMode": "Dunkelmodus",
     "lightMode": "Hellmodus",
-    "share": "Teilen"
+    "share": "Teilen",
+    "messages": "Nachrichten"
   },
   "links": {
     "pageTitle": "Meine Links",
@@ -164,7 +165,9 @@
     "addMenu": "★ Speisekarte / Preise",
     "defaultMenuTitle": "Speisekarte",
     "addEvents": "★ Termine",
-    "defaultEventsTitle": "Nächste Termine"
+    "defaultEventsTitle": "Nächste Termine",
+    "addForm": "★ Kontaktformular",
+    "defaultFormTitle": "Kontakt"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -602,7 +605,9 @@
     "s6DarkText": "speichert das Interface-Theme.",
     "s6Footer": "Es werden keine Tracking- oder Werbe-Cookies verwendet. Eine Cookie-Einwilligung ist nicht erforderlich.",
     "s7Title": "7. Kontakt",
-    "s7Text": "Zur Ausübung Ihrer Rechte oder bei Fragen zu dieser Richtlinie:"
+    "s7Text": "Zur Ausübung Ihrer Rechte oder bei Fragen zu dieser Richtlinie:",
+    "s4MessagesLabel": "Nachrichten aus Kontaktformularen:",
+    "s4MessagesText": "an den Seiteninhaber übermittelt, 12 Monate gespeichert und dann automatisch gelöscht."
   },
   "notFound": {
     "title": "Seite nicht gefunden",
@@ -694,7 +699,8 @@
       "announcement": "Planbarer Ankündigungs-Block (Neuheit, Angebot, Event)",
       "bookingEmbed": "Eingebetteter Buchungskalender (Calendly, Cal.com)",
       "menu": "Block Speisekarte / Preise (Abschnitte, Preise, vegetarisch, glutenfrei…)",
-      "buttonStyles": "Button-Formen, Schatten und 6 Schriften"
+      "buttonStyles": "Button-Formen, Schatten und 6 Schriften",
+      "contactForm": "Kontaktformular (Nachrichten per E-Mail, CSV-Export)"
     },
     "why": {
       "title": "Warum ein Abo?",
@@ -983,5 +989,51 @@
     "moreDates": "{count, plural, one {# weiteren Termin anzeigen} other {# weitere Termine anzeigen}}",
     "lessDates": "Ausblenden",
     "premiumOnly": "Ohne Premium auf deiner Seite ausgeblendet."
+  },
+  "contactForm": {
+    "defaultTitle": "Kontakt",
+    "name": "Dein Name",
+    "email": "Deine E-Mail",
+    "phone": "Telefon",
+    "message": "Deine Nachricht",
+    "consent": "Ich bin einverstanden, dass diese Angaben an {name} übermittelt werden, damit ich eine Antwort erhalte.",
+    "send": "Senden",
+    "sending": "Wird gesendet…",
+    "sent": "Nachricht gesendet, danke! Du erhältst bald eine Antwort.",
+    "error_error": "Senden fehlgeschlagen. Bitte gleich noch einmal versuchen.",
+    "error_rate": "Zu viele Nachrichten. Bitte in ein paar Minuten erneut versuchen.",
+    "error_contact": "Gib eine E-Mail oder Telefonnummer an, damit du eine Antwort erhältst."
+  },
+  "contactFormEditor": {
+    "titleLabel": "Titel des Blocks",
+    "titlePlaceholder": "z. B. Tisch reservieren, Angebot anfragen",
+    "introLabel": "Einleitungstext (optional)",
+    "introPlaceholder": "z. B. Eine Frage, ein Angebot? Schreib uns, Antwort innerhalb von 24 h.",
+    "askPhone": "Auch nach einer Telefonnummer fragen",
+    "notify": "Mich bei jeder neuen Nachricht per E-Mail benachrichtigen",
+    "hint": "Nachrichten landen im Tab Nachrichten. Sie werden nach 12 Monaten automatisch gelöscht.",
+    "seeMessages": "Nachrichten ansehen",
+    "titleRequired": "Füge einen Titel hinzu.",
+    "saveError": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "saving": "Wird gespeichert…",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "premiumOnly": "Ohne Premium auf deiner Seite ausgeblendet."
+  },
+  "messages": {
+    "pageTitle": "Nachrichten",
+    "export": "Als CSV exportieren",
+    "empty": "Noch keine Nachrichten. Sie erscheinen hier, sobald ein Besucher dein Kontaktformular nutzt.",
+    "new": "Neu",
+    "delete": "Löschen",
+    "deleteConfirm": "Diese Nachricht löschen?",
+    "retention": "Nachrichten werden nach 12 Monaten automatisch gelöscht."
+  },
+  "contactEmail": {
+    "subject": "Neue Nachricht von {name}",
+    "intro": "{name} hat dir über deine liens.app-Seite geschrieben:",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "all": "Alle deine Nachrichten: {url}"
   }
 }

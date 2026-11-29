@@ -6,6 +6,7 @@ import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
 import { MenuBlock } from "@/components/profile/MenuBlock";
 import { EventsBlock } from "@/components/profile/EventsBlock";
+import { ContactFormBlock } from "@/components/profile/ContactFormBlock";
 import { Avatar } from "@/components/profile/Avatar";
 import { BookingBlock } from "@/components/profile/BookingBlock";
 import type { AvatarCrop } from "@/lib/avatar-crop";
@@ -169,6 +170,8 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                 <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "menu" ? (
                 <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+              ) : link.type === "form" ? (
+                <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={name} preview />
               ) : link.type === "events" ? (
                 <EventsBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "booking" ? (

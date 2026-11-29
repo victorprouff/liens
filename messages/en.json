@@ -135,7 +135,8 @@
     "feedback": "Feedback",
     "darkMode": "Dark mode",
     "lightMode": "Light mode",
-    "share": "Share"
+    "share": "Share",
+    "messages": "Messages"
   },
   "links": {
     "pageTitle": "My links",
@@ -164,7 +165,9 @@
     "addMenu": "★ Menu / Prices",
     "defaultMenuTitle": "Menu",
     "addEvents": "★ Events",
-    "defaultEventsTitle": "Upcoming dates"
+    "defaultEventsTitle": "Upcoming dates",
+    "addForm": "★ Contact form",
+    "defaultFormTitle": "Contact me"
   },
   "link": {
     "reorder": "Reorder",
@@ -602,7 +605,9 @@
     "s6DarkText": "remembers the interface theme.",
     "s6Footer": "No tracking or advertising cookies are used. No cookie consent is required.",
     "s7Title": "7. Contact",
-    "s7Text": "To exercise your rights or for any question regarding this policy:"
+    "s7Text": "To exercise your rights or for any question regarding this policy:",
+    "s4MessagesLabel": "Contact form messages:",
+    "s4MessagesText": "sent to the page owner, kept for 12 months then deleted automatically."
   },
   "notFound": {
     "title": "Page not found",
@@ -694,7 +699,8 @@
       "announcement": "Scheduled Announcement block (news, offer, event)",
       "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)",
       "menu": "Menu / price list block (sections, prices, vegetarian, gluten-free…)",
-      "buttonStyles": "Button shapes, shadows and 6 fonts"
+      "buttonStyles": "Button shapes, shadows and 6 fonts",
+      "contactForm": "Contact form (messages by email, CSV export)"
     },
     "why": {
       "title": "Why a subscription?",
@@ -983,5 +989,51 @@
     "moreDates": "{count, plural, one {See # more date} other {See # more dates}}",
     "lessDates": "Hide",
     "premiumOnly": "Hidden on your page without Premium."
+  },
+  "contactForm": {
+    "defaultTitle": "Contact me",
+    "name": "Your name",
+    "email": "Your email",
+    "phone": "Phone",
+    "message": "Your message",
+    "consent": "I agree that this information is sent to {name} so they can get back to me.",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Message sent, thank you! You will hear back soon.",
+    "error_error": "Sending failed. Please try again in a moment.",
+    "error_rate": "Too many messages sent. Please try again in a few minutes.",
+    "error_contact": "Enter an email or a phone number so they can get back to you."
+  },
+  "contactFormEditor": {
+    "titleLabel": "Block title",
+    "titlePlaceholder": "E.g. Book a table, Request a quote",
+    "introLabel": "Intro text (optional)",
+    "introPlaceholder": "E.g. A question, a quote? Write to us, we reply within 24 h.",
+    "askPhone": "Also ask for a phone number",
+    "notify": "Email me for each new message",
+    "hint": "Messages arrive in the Messages tab. They are deleted automatically after 12 months.",
+    "seeMessages": "See messages",
+    "titleRequired": "Add a title.",
+    "saveError": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "premiumOnly": "Hidden on your page without Premium."
+  },
+  "messages": {
+    "pageTitle": "Messages",
+    "export": "Export as CSV",
+    "empty": "No messages yet. They will show up here when a visitor uses your contact form.",
+    "new": "New",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this message?",
+    "retention": "Messages are deleted automatically after 12 months."
+  },
+  "contactEmail": {
+    "subject": "New message from {name}",
+    "intro": "{name} wrote to you from your liens.app page:",
+    "email": "Email",
+    "phone": "Phone",
+    "all": "All your messages: {url}"
   }
 }

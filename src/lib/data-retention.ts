@@ -15,6 +15,14 @@ export async function anonymizeOldClicks(): Promise<number> {
        AND ("ip" IS NOT NULL OR "userAgent" IS NOT NULL OR "referer" IS NOT NULL)`;
 }
 
+/** Contact form messages are deleted after 12 months. */
+export async function deleteOldContactMessages(): Promise<number> {
+  const { count } = await db.contactMessage.deleteMany({
+    where: { createdAt: { lt: new Date(Date.now() - 365 * 86_400_000) } },
+  });
+  return count;
+}
+
 const DAY_MS = 86_400_000;
 let started = false;
 
@@ -25,6 +33,9 @@ export function startRetentionJobs(): void {
   const run = () => {
     anonymizeOldClicks()
       .then((n) => { if (n > 0) console.log(`[retention] ${n} old click(s) anonymised`); })
+      .catch((err) => console.error("[retention] failed:", err));
+    deleteOldContactMessages()
+      .then((n) => { if (n > 0) console.log(`[retention] ${n} old contact message(s) deleted`); })
       .catch((err) => console.error("[retention] failed:", err));
   };
   setTimeout(run, 60_000).unref();

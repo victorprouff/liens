@@ -135,7 +135,8 @@
     "feedback": "Comentarios",
     "darkMode": "Modo oscuro",
     "lightMode": "Modo claro",
-    "share": "Compartir"
+    "share": "Compartir",
+    "messages": "Mensajes"
   },
   "links": {
     "pageTitle": "Mis enlaces",
@@ -164,7 +165,9 @@
     "addMenu": "★ Carta / Tarifas",
     "defaultMenuTitle": "La carta",
     "addEvents": "★ Eventos",
-    "defaultEventsTitle": "Próximas fechas"
+    "defaultEventsTitle": "Próximas fechas",
+    "addForm": "★ Formulario de contacto",
+    "defaultFormTitle": "Contáctame"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -602,7 +605,9 @@
     "s6DarkText": "recuerda el tema de la interfaz.",
     "s6Footer": "No se utilizan cookies de seguimiento ni publicitarias. No se requiere consentimiento para el uso de cookies.",
     "s7Title": "7. Contacto",
-    "s7Text": "Para ejercer sus derechos o para cualquier pregunta relacionada con esta política:"
+    "s7Text": "Para ejercer sus derechos o para cualquier pregunta relacionada con esta política:",
+    "s4MessagesLabel": "Mensajes de los formularios de contacto:",
+    "s4MessagesText": "enviados al propietario de la página, conservados 12 meses y luego eliminados automáticamente."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -694,7 +699,8 @@
       "announcement": "Bloque Anuncio programable (novedad, promoción, evento)",
       "bookingEmbed": "Agenda de reservas integrada (Calendly, Cal.com)",
       "menu": "Bloque Carta / Tarifas (secciones, precios, vegetariano, sin gluten…)",
-      "buttonStyles": "Formas de botones, sombras y 6 tipografías"
+      "buttonStyles": "Formas de botones, sombras y 6 tipografías",
+      "contactForm": "Formulario de contacto (mensajes por e-mail, exportación CSV)"
     },
     "why": {
       "title": "¿Por qué una suscripción?",
@@ -983,5 +989,51 @@
     "moreDates": "{count, plural, one {Ver # fecha más} other {Ver # fechas más}}",
     "lessDates": "Ocultar",
     "premiumOnly": "Oculto en tu página sin Premium."
+  },
+  "contactForm": {
+    "defaultTitle": "Contáctame",
+    "name": "Tu nombre",
+    "email": "Tu e-mail",
+    "phone": "Teléfono",
+    "message": "Tu mensaje",
+    "consent": "Acepto que esta información se envíe a {name} para que me responda.",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sent": "¡Mensaje enviado, gracias! Te responderán pronto.",
+    "error_error": "No se pudo enviar. Inténtalo de nuevo en un momento.",
+    "error_rate": "Demasiados mensajes enviados. Inténtalo dentro de unos minutos.",
+    "error_contact": "Indica un e-mail o un teléfono para que puedan responderte."
+  },
+  "contactFormEditor": {
+    "titleLabel": "Título del bloque",
+    "titlePlaceholder": "Ej.: Reservar mesa, Pedir presupuesto",
+    "introLabel": "Texto de introducción (opcional)",
+    "introPlaceholder": "Ej.: ¿Una pregunta, un presupuesto? Escríbenos, respondemos en 24 h.",
+    "askPhone": "Pedir también un teléfono",
+    "notify": "Avisarme por e-mail de cada mensaje nuevo",
+    "hint": "Los mensajes llegan a la pestaña Mensajes. Se eliminan automáticamente a los 12 meses.",
+    "seeMessages": "Ver los mensajes",
+    "titleRequired": "Añade un título.",
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "premiumOnly": "Oculto en tu página sin Premium."
+  },
+  "messages": {
+    "pageTitle": "Mensajes",
+    "export": "Exportar en CSV",
+    "empty": "Todavía no hay mensajes. Aparecerán aquí cuando un visitante use tu formulario de contacto.",
+    "new": "Nuevo",
+    "delete": "Eliminar",
+    "deleteConfirm": "¿Eliminar este mensaje?",
+    "retention": "Los mensajes se eliminan automáticamente a los 12 meses."
+  },
+  "contactEmail": {
+    "subject": "Nuevo mensaje de {name}",
+    "intro": "{name} te ha escrito desde tu página liens.app:",
+    "email": "E-mail",
+    "phone": "Teléfono",
+    "all": "Todos tus mensajes: {url}"
   }
 }

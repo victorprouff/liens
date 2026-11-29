@@ -78,6 +78,7 @@ export default async function PrivacyPage() {
   const s4Items = [
     { label: t("s4AccountLabel"), text: t("s4AccountText") },
     { label: t("s4ClicksLabel"),  text: t("s4ClicksText") },
+    { label: t("s4MessagesLabel"), text: t("s4MessagesText") },
     { label: t("s4SessionLabel"), text: t("s4SessionText") },
     { label: t("s4DeletedLabel"), text: t("s4DeletedText") },
   ];

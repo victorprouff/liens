@@ -26,6 +26,7 @@ import { SortableContact } from "./SortableContact";
 import { SortableAnnouncement } from "./SortableAnnouncement";
 import { SortableMenu } from "./SortableMenu";
 import { SortableEvents } from "./SortableEvents";
+import { SortableContactForm } from "./SortableContactForm";
 import { SortableBooking } from "./SortableBooking";
 import { LinkForm } from "./LinkForm";
 import type { Link } from "@prisma/client";
@@ -137,6 +138,8 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
                 <SortableSocials key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "announcement" ? (
                 <SortableAnnouncement key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+              ) : link.type === "form" ? (
+                <SortableContactForm key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "events" ? (
                 <SortableEvents key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : link.type === "menu" ? (
@@ -317,6 +320,24 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
               className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
             >
               {t("addEvents")}
+            </button>
+          )}
+          {isPremium && (
+            <button
+              onClick={async () => {
+                const res = await fetch("/api/links", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ type: "form", title: t("defaultFormTitle") }),
+                });
+                if (res.ok) {
+                  const link = await res.json();
+                  update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
+                }
+              }}
+              className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+            >
+              {t("addForm")}
             </button>
           )}
         </div>

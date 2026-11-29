@@ -108,6 +108,7 @@ model User {
   feedbacks        Feedback[]
   feedbackMessages FeedbackMessage[]
   customDomain     CustomDomain?
+  contactMessages  ContactMessage[]
 
   @@index([username])
   // Plain indexes, not @unique: adding a unique constraint makes the
@@ -231,4 +232,23 @@ model CustomDomain {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([hostname])
+}
+
+// Message left by a visitor through a "Contact form" block (Premium).
+// Personal data of the visitor, processed for the page owner: deleted
+// after 12 months (lib/data-retention.ts) or with the account.
+model ContactMessage {
+  id        String    @id @default(cuid())
+  userId    String
+  linkId    String?
+  name      String
+  email     String?
+  phone     String?
+  message   String    @db.Text
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }

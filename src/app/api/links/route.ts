@@ -8,6 +8,7 @@ import { DEFAULT_ADDRESS } from "@/lib/address";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import { getPremiumStatus } from "@/lib/premium";
 import { DEFAULT_MENU } from "@/lib/menu";
+import { DEFAULT_CONTACT_FORM } from "@/lib/contact-form";
 
 const createSchema = z.discriminatedUnion("type", [
   z.object({
@@ -37,6 +38,10 @@ const createSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("announcement"),
+    title: z.string().min(1).max(100),
+  }),
+  z.object({
+    type: z.literal("form"),
     title: z.string().min(1).max(100),
   }),
   z.object({
@@ -86,7 +91,7 @@ export async function POST(req: Request) {
   });
 
   const data = parsed.data;
-  if ((data.type === "announcement" || data.type === "menu" || data.type === "events") && !(await getPremiumStatus(session.user.id))) {
+  if ((data.type === "announcement" || data.type === "menu" || data.type === "events" || data.type === "form") && !(await getPremiumStatus(session.user.id))) {
     return NextResponse.json({ error: "Premium required" }, { status: 403 });
   }
   const link = await db.link.create({
@@ -103,6 +108,7 @@ export async function POST(req: Request) {
         : data.type === "announcement" ? ({ message: "", tone: "theme" } as object)
         : data.type === "menu" ? ({ ...DEFAULT_MENU } as object)
         : data.type === "events" ? ({ events: [] } as object)
+        : data.type === "form" ? ({ ...DEFAULT_CONTACT_FORM } as object)
         : data.type === "booking" ? ({ display: "button" } as object)
         : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,

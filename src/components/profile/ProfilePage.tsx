@@ -11,6 +11,7 @@ import { MediaBlock } from "./MediaBlock";
 import { AnnouncementBlock } from "./AnnouncementBlock";
 import { MenuBlock } from "./MenuBlock";
 import { EventsBlock } from "./EventsBlock";
+import { ContactFormBlock } from "./ContactFormBlock";
 import { ShareButton } from "./ShareButton";
 import { Avatar } from "./Avatar";
 import { BookingBlock } from "./BookingBlock";
@@ -135,6 +136,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
               isPremium ? <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "menu" ? (
               isPremium ? <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
+            ) : link.type === "form" ? (
+              isPremium ? <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={user.displayName ?? user.username} /> : null
             ) : link.type === "events" ? (
               isPremium ? <EventsBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "booking" ? (
