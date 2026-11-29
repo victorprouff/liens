@@ -7,6 +7,8 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
 import { PremiumBanner } from "@/components/dashboard/PremiumBanner";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
+import { OnboardingChecklist } from "@/components/dashboard/OnboardingChecklist";
+import { getOnboardingSteps } from "@/lib/onboarding";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
 import { getProfileUrl } from "@/lib/utils";
@@ -20,12 +22,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const cookieStore = await cookies();
   const isDark = cookieStore.get("ADMIN_DARK")?.value === "1";
 
-  const [user, t] = await Promise.all([
+  const [user, t, onboardingSteps] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
       select: { username: true, isAdmin: true, isPremium: true },
     }),
     getTranslations("nav"),
+    getOnboardingSteps(session.user.id),
   ]);
 
   if (!user) redirect("/login");
@@ -64,7 +67,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </div>
       </header>
       {showPremiumBanner && <PremiumBanner />}
-      <main className="max-w-6xl mx-auto px-4 py-8">{children}</main>
+      <main className="max-w-6xl mx-auto px-4 py-8">
+        {/* Follows the user on every tab until done or hidden */}
+        {onboardingSteps && <OnboardingChecklist initialSteps={onboardingSteps} />}
+        {children}
+      </main>
     </div>
   );
 }

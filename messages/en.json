@@ -769,7 +769,10 @@
         "title": "Share your page",
         "desc": "Put the link in your Instagram bio or print the QR code."
       }
-    }
+    },
+    "nextStep": "Next step:",
+    "expand": "Show steps",
+    "collapse": "Collapse"
   },
   "announcement": {
     "titleLabel": "Title",
