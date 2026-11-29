@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("privacy");
@@ -10,11 +10,56 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const LAST_UPDATED = "2 mai 2026";
+const LAST_UPDATED = "29 novembre 2026";
 const contactEmail = process.env.CONTACT_EMAIL;
+
+/** Extra sections for the hosted liens.app service (not self-hosted instances). */
+function saasCopy(locale: "fr" | "en") {
+  const publisher = process.env.LEGAL_PUBLISHER_NAME;
+  const address = process.env.LEGAL_PUBLISHER_ADDRESS;
+  const host = process.env.LEGAL_HOST_NAME;
+  const umami = Boolean(process.env.NEXT_PUBLIC_UMAMI_URL && process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID);
+  const paddlePrivacy = "https://www.paddle.com/legal/privacy";
+
+  if (locale === "fr") {
+    return {
+      controller: publisher
+        ? `Pour le service liens.app, le responsable du traitement est ${publisher}${address ? `, ${address}` : ""}.`
+        : null,
+      title: "8. Paiement et prestataires (liens.app)",
+      items: [
+        { label: "Paiement :", text: "l'abonnement Premium est vendu par Paddle.com, notre revendeur officiel (Merchant of Record). Paddle collecte directement les données nécessaires au paiement et à la facturation (nom, email, pays, moyen de paiement) et les traite en tant que responsable de traitement indépendant, selon sa propre politique de confidentialité. liens.app ne reçoit jamais vos données bancaires : nous conservons uniquement les identifiants client et d'abonnement Paddle et le statut de votre abonnement, pendant la durée de vie du compte (base légale : exécution du contrat)." },
+        { label: "Hébergement :", text: `l'application et sa base de données sont hébergées en France${host ? ` par ${host}` : ""}.` },
+        { label: "Emails :", text: "les emails transactionnels (lien de connexion, bienvenue, changement d'adresse) sont envoyés via notre prestataire d'envoi d'emails, uniquement pour faire fonctionner le service." },
+        ...(umami ? [{ label: "Mesure d'audience :", text: "nous utilisons Umami, auto-hébergé, sans cookie et sans donnée personnelle, pour compter les visites du site de façon agrégée." }] : []),
+        { label: "Transferts :", text: "vos données restent dans l'Union européenne, à l'exception des données de paiement traitées par Paddle (Royaume-Uni, pays reconnu comme offrant un niveau de protection adéquat par la Commission européenne)." },
+      ],
+      paddleLink: "Politique de confidentialité de Paddle",
+      paddlePrivacy,
+    };
+  }
+  return {
+    controller: publisher
+      ? `For the liens.app service, the data controller is ${publisher}${address ? `, ${address}` : ""}.`
+      : null,
+    title: "8. Payment and service providers (liens.app)",
+    items: [
+      { label: "Payment:", text: "the Premium subscription is sold by Paddle.com, our Merchant of Record. Paddle directly collects the data needed for payment and invoicing (name, email, country, payment method) and processes it as an independent controller, under its own privacy policy. liens.app never receives your card details: we only keep your Paddle customer and subscription identifiers and your subscription status, for the lifetime of your account (legal basis: performance of the contract)." },
+      { label: "Hosting:", text: `the application and its database are hosted in France${host ? ` by ${host}` : ""}.` },
+      { label: "Emails:", text: "transactional emails (sign-in link, welcome, email change) are sent through our email delivery provider, only to operate the service." },
+      ...(umami ? [{ label: "Audience measurement:", text: "we use self-hosted Umami, without cookies or personal data, to count site visits in aggregate." }] : []),
+      { label: "Transfers:", text: "your data stays in the European Union, except payment data processed by Paddle (United Kingdom, recognised by the European Commission as providing an adequate level of protection)." },
+    ],
+    paddleLink: "Paddle privacy policy",
+    paddlePrivacy,
+  };
+}
 
 export default async function PrivacyPage() {
   const t = await getTranslations("privacy");
+  const saas = process.env.MULTI_TENANT === "true"
+    ? saasCopy((await getLocale()) === "fr" ? "fr" : "en")
+    : null;
 
   const s2Items = [
     { label: t("s2AccountLabel"), text: t("s2AccountText") },
@@ -63,6 +108,7 @@ export default async function PrivacyPage() {
 
         <Section title={t("s1Title")}>
           <p>{t("s1Text")}</p>
+          {saas?.controller && <p>{saas.controller}</p>}
         </Section>
 
         <Section title={t("s2Title")}>
@@ -138,6 +184,21 @@ export default async function PrivacyPage() {
             </>
           )}
         </Section>
+
+        {saas && (
+          <Section title={saas.title}>
+            <ul className="space-y-2 list-disc list-inside">
+              {saas.items.map(({ label, text }) => (
+                <li key={label}><strong>{label}</strong> {text}</li>
+              ))}
+            </ul>
+            <p>
+              <a href={saas.paddlePrivacy} className="underline hover:text-gray-900 dark:hover:text-gray-100 transition-colors" rel="noopener">
+                {saas.paddleLink}
+              </a>
+            </p>
+          </Section>
+        )}
 
       </div>
     </main>
