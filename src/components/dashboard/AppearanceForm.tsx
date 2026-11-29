@@ -327,26 +327,40 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
         {/* Thème */}
         <div className={cardCls}>
           <h2 className="font-semibold text-gray-900 dark:text-gray-100">{t("theme.title")}</h2>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {Object.values(THEMES).map((th) => {
               const isLocked = th.premium && !isPremium;
+              const isSelected = theme === th.id;
               return (
                 <button
                   key={th.id}
                   type="button"
                   onClick={() => !isLocked && setTheme(th.id)}
                   title={isLocked ? t("theme.lockedTooltip") : undefined}
-                  className={`relative rounded-lg border-2 px-3 py-2 text-sm font-medium transition-colors ${
-                    theme === th.id
-                      ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100"
+                  aria-pressed={isSelected}
+                  aria-disabled={isLocked || undefined}
+                  className={`relative rounded-xl text-left transition-all ${
+                    isSelected
+                      ? "ring-2 ring-offset-2 ring-gray-900 dark:ring-gray-100 dark:ring-offset-gray-900"
                       : isLocked
-                        ? "border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-600 cursor-not-allowed opacity-60"
-                        : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500"
+                        ? "ring-1 ring-black/5 dark:ring-white/10 cursor-not-allowed"
+                        : "ring-1 ring-black/5 dark:ring-white/10 hover:ring-gray-400 dark:hover:ring-gray-500"
                   }`}
                 >
-                  {th.name}
+                  <div className={`h-20 rounded-xl overflow-hidden p-3 flex flex-col justify-between ${th.bg} ${isLocked ? "opacity-50" : ""}`}>
+                    <span className={`text-xs font-medium ${th.text}`}>{th.name}</span>
+                    <div className="space-y-1.5">
+                      <div className={`h-2 rounded-full ${th.card}`} />
+                      <div className={`h-2 rounded-full w-2/3 ${th.card} opacity-60`} />
+                    </div>
+                  </div>
+                  {isSelected && (
+                    <span className="absolute top-2 right-2 flex items-center justify-center w-5 h-5 rounded-full bg-gray-900 text-white dark:bg-white dark:text-gray-900 text-[11px] leading-none" aria-hidden>
+                      ✓
+                    </span>
+                  )}
                   {isLocked && (
-                    <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center w-4 h-4 rounded-full bg-amber-400 text-amber-900 text-[9px] leading-none">
+                    <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-amber-400 text-amber-900 text-[10px] leading-none">
                       ★
                     </span>
                   )}

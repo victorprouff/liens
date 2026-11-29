@@ -156,7 +156,10 @@
       "adding": "Ajout…",
       "add": "Ajouter",
       "cancel": "Annuler"
-    }
+    },
+    "addContact": "+ Contact",
+    "addAnnouncement": "★ Annonce",
+    "defaultAnnouncementTitle": "Nouveau"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -218,7 +221,18 @@
         "Sam",
         "Dim"
       ]
-    }
+    },
+    "nextDay": "(lendemain)",
+    "timezone": "Fuseau horaire",
+    "timezoneHint": "Le badge Ouvert / Fermé est calculé à cette heure-là, même pour un visiteur à l'étranger.",
+    "closuresTitle": "Fermetures exceptionnelles",
+    "closureFrom": "Du",
+    "closureTo": "Au",
+    "closureLabelPlaceholder": "Motif (ex : congés d'été)",
+    "closureRemove": "Supprimer cette fermeture",
+    "closureAdd": "+ Ajouter une fermeture",
+    "closuresHint": "Annoncée sur votre page jusqu'à 60 jours avant, et le badge affiche « Fermé exceptionnellement » ces jours-là.",
+    "closuresLocked": "Annoncez vos congés et jours fériés sur votre page avec Premium →"
   },
   "address": {
     "titlePlaceholder": "Titre (ex : Notre adresse)",
@@ -355,8 +369,34 @@
     "heatmapPeak": "Pic d'activité : le {day} vers {hour} h",
     "weekdays": "Lun,Mar,Mer,Jeu,Ven,Sam,Dim",
     "lockedTitle": "Statistiques détaillées avec Premium",
-    "lockedText": "12 mois d'historique, répartition par appareil, jours et heures d'affluence, et export CSV.",
-    "weekdaysLong": "lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche"
+    "lockedText": "D'où viennent vos visiteurs (scans du QR code, Instagram, Google…), 12 mois d'historique, appareils, heures d'affluence et export CSV.",
+    "weekdaysLong": "lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche",
+    "visits30": "Visites (30 j)",
+    "clicks30": "Clics (30 j)",
+    "clickRate": "Taux de clic",
+    "clickRateHint": "Part des visites suivies d'un clic",
+    "visitsSince": "Visites comptées depuis le {date}.",
+    "legendVisits": "Visites",
+    "legendClicks": "Clics",
+    "tooltipVisits": "{count, plural, =0 {0 visite} one {# visite} other {# visites}}",
+    "tooltipClicks": "{count, plural, =0 {0 clic} one {# clic} other {# clics}}",
+    "sourcesTitle": "D'où viennent vos visiteurs",
+    "noVisits": "Aucune visite sur cette période",
+    "sourcesHint": "Les scans de votre QR code sont reconnus si vous utilisez celui de la page Partager (téléchargez-le à nouveau si vous l'avez imprimé avant décembre 2026). « Accès direct » regroupe les liens tapés, les favoris et les applis qui ne disent pas d'où vient le visiteur.",
+    "otherSites": "Autres sites",
+    "source_qr": "Scan du QR code",
+    "source_instagram": "Instagram",
+    "source_facebook": "Facebook",
+    "source_tiktok": "TikTok",
+    "source_x": "X (Twitter)",
+    "source_linkedin": "LinkedIn",
+    "source_youtube": "YouTube",
+    "source_snapchat": "Snapchat",
+    "source_google": "Google",
+    "source_search": "Autres moteurs de recherche",
+    "source_email": "Email",
+    "source_direct": "Accès direct",
+    "source_other": "Autres sites"
   },
   "profile": {
     "hours": {
@@ -373,14 +413,30 @@
           "Samedi",
           "Dimanche"
         ]
-      }
+      },
+      "closedExceptionally": "Fermé exceptionnellement",
+      "closureOn": "Fermé le {date}",
+      "closureRange": "Fermé du {from} au {to}",
+      "localTime": "Horaires à l'heure de {zone}"
     },
     "address": {
       "defaultTitle": "Notre adresse",
       "noAddress": "Adresse non renseignée",
       "viewOnMaps": "Voir sur OpenStreetMap"
     },
-    "footer": "liens.app"
+    "footer": "liens.app",
+    "share": {
+      "button": "Partager cette page",
+      "title": "Partager cette page",
+      "close": "Fermer",
+      "showQr": "Afficher le QR code",
+      "showQrHint": "En plein écran, à faire scanner autour de vous",
+      "shareLink": "Partager le lien",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié !",
+      "qrTitle": "QR code de {name}",
+      "qrHint": "Scannez avec l'appareil photo de votre téléphone"
+    }
   },
   "settings": {
     "title": "Paramètres du compte",
@@ -462,7 +518,7 @@
     "s2AuthLabel": "Authentification :",
     "s2AuthText": "hachage du mot de passe (bcrypt, non réversible), jetons de session (cookie httpOnly).",
     "s2AnalyticsLabel": "Analytics :",
-    "s2AnalyticsText": "adresse IP anonymisée (dernier octet masqué), user-agent du navigateur, URL de provenance (referer), horodatage des clics sur les liens.",
+    "s2AnalyticsText": "adresse IP anonymisée (dernier octet masqué), user-agent du navigateur, URL de provenance (referer), horodatage des clics sur les liens. Pour les visites des pages publiques, seuls la provenance (site ou application d'origine, scan du QR code), le type d'appareil et la date sont enregistrés, sans adresse IP ni user-agent.",
     "s2Footer": "Aucune donnée de navigation n'est transmise à des tiers. Aucune police externe ni tracker publicitaire n'est chargé.",
     "s3Title": "3. Finalités et bases légales",
     "s3Col1": "Finalité",
@@ -471,14 +527,14 @@
     "s3R1Basis": "Exécution du contrat",
     "s3R2Purpose": "Authentification et sécurité",
     "s3R2Basis": "Exécution du contrat",
-    "s3R3Purpose": "Statistiques de clics sur vos liens",
+    "s3R3Purpose": "Statistiques de visites et de clics sur vos pages",
     "s3R3Basis": "Intérêt légitime",
     "s3R4Purpose": "Suivi agrégé des inscriptions/désinscriptions",
     "s3R4Basis": "Intérêt légitime",
     "s4Title": "4. Durée de conservation",
     "s4AccountLabel": "Données de compte :",
     "s4AccountText": "conservées jusqu'à la suppression du compte.",
-    "s4ClicksLabel": "Statistiques de clics :",
+    "s4ClicksLabel": "Statistiques de visites et de clics :",
     "s4ClicksText": "conservées pendant la durée d'activité du compte.",
     "s4SessionLabel": "Jetons de session :",
     "s4SessionText": "expiration automatique selon la configuration du service.",
@@ -588,10 +644,12 @@
       "customTheme": "Thème personnalisé (couleurs, image de fond, CSS)",
       "fileBlock": "Bloc Fichier/Menu (PDF, images)",
       "noBranding": "Sans mention « Made with liens.app »",
-      "advancedAnalytics": "Statistiques avancées (provenance, appareils, pays)",
+      "advancedAnalytics": "Statistiques détaillées (12 mois, appareils, heures d'affluence, export CSV)",
       "scheduledLinks": "Liens programmés (date de début et de fin)",
       "events": "Bloc Événements",
-      "customDomain": "Nom de domaine personnalisé"
+      "customDomain": "Nom de domaine personnalisé",
+      "closures": "Fermetures exceptionnelles (congés, jours fériés)",
+      "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)"
     },
     "why": {
       "title": "Pourquoi un abonnement ?",
@@ -647,7 +705,8 @@
       "Ajoutez l'adresse dans la bio de vos réseaux sociaux (Instagram, TikTok, LinkedIn…).",
       "Collez le QR code sur votre menu, votre comptoir ou votre vitrine.",
       "Mettez le lien dans votre signature email et sur votre fiche Google."
-    ]
+    ],
+    "qrTracking": "Les scans de ce QR code sont comptés dans vos statistiques."
   },
   "subscription": {
     "title": "Abonnement",
@@ -668,5 +727,79 @@
     "yearlyBadge": "4 mois offerts",
     "loading": "Chargement…",
     "legal": "Paiement sécurisé par Paddle, revendeur officiel, qui émet la facture et applique la TVA. Résiliable à tout moment, remboursé sous 14 jours sur simple demande."
+  },
+  "contact": {
+    "defaultTitle": "Enregistrer le contact",
+    "buttonLabel": "Texte du bouton",
+    "empty": "Le bouton utilisera votre nom et le téléphone de votre bloc Adresse.",
+    "hint": "Les visiteurs téléchargent une fiche contact (vCard) à ajouter à leur téléphone, avec votre photo et l'adresse de votre bloc Adresse. Laissez « Nom » vide pour une fiche d'entreprise.",
+    "error": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "fields": {
+      "name": "Nom et prénom",
+      "organization": "Entreprise",
+      "jobTitle": "Fonction",
+      "phone": "Téléphone",
+      "email": "Email",
+      "website": "Site web"
+    },
+    "placeholders": {
+      "name": "Marie Dupont",
+      "organization": "Chez Marcel",
+      "jobTitle": "Gérante",
+      "phone": "+33 6 12 34 56 78",
+      "email": "contact@exemple.fr",
+      "website": "https://exemple.fr"
+    }
+  },
+  "onboarding": {
+    "title": "Bien démarrer",
+    "subtitle": "{done} étapes sur {total} pour une page prête à partager",
+    "dismiss": "Masquer",
+    "done": "fait",
+    "todo": "à faire",
+    "steps": {
+      "avatar": {
+        "title": "Ajoutez une photo ou un logo",
+        "desc": "Vos visiteurs vous reconnaissent tout de suite."
+      },
+      "profile": {
+        "title": "Présentez-vous",
+        "desc": "Un nom affiché et une phrase qui dit ce que vous faites."
+      },
+      "links": {
+        "title": "Ajoutez vos liens",
+        "desc": "Au moins deux liens à vous, à la place des exemples."
+      },
+      "infos": {
+        "title": "Ajoutez vos infos pratiques",
+        "desc": "Horaires, adresse, réseaux sociaux ou fiche contact."
+      },
+      "share": {
+        "title": "Partagez votre page",
+        "desc": "Mettez le lien dans votre bio Instagram ou imprimez le QR code."
+      }
+    },
+    "nextStep": "Prochaine étape :",
+    "expand": "Voir les étapes",
+    "collapse": "Réduire"
+  },
+  "announcement": {
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Ex : Nouveau menu d'automne",
+    "messageLabel": "Message (facultatif)",
+    "messagePlaceholder": "Ex : À découvrir dès vendredi midi.",
+    "toneLabel": "Style",
+    "tone_theme": "Aux couleurs du thème",
+    "tone_alert": "Bandeau d'alerte",
+    "scheduleHint": "Laissez les dates vides pour l'afficher tout le temps. Hors de ces dates, l'annonce disparaît toute seule de votre page.",
+    "titleRequired": "Ajoutez un titre.",
+    "saveError": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "premiumOnly": "Masquée sur votre page sans Premium."
   }
 }

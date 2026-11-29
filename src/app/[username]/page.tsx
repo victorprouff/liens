@@ -17,6 +17,19 @@ async function resolveShortLink(url: string): Promise<string> {
   }
 }
 
+/** Tagline + bio as plain text (the bio is Markdown), for link previews. */
+function previewDescription(tagline: string | null, bio: string | null): string | undefined {
+  const plainBio = (bio ?? "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^-{3,}$/gm, " ")
+    .replace(/[*_`#>~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const text = [tagline?.trim(), plainBio].filter(Boolean).join(" · ");
+  if (!text) return undefined;
+  return text.length > 200 ? `${text.slice(0, 199)}…` : text;
+}
+
 const SHORT_LINK_PATTERN = /link\.deezer\.com|spotify\.link/;
 import type { Metadata } from "next";
 import { getAppUrl } from "@/lib/app-url";
@@ -30,32 +43,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [user, t] = await Promise.all([
     db.user.findUnique({
       where: { username, isActive: true },
-      select: { displayName: true, bio: true, avatarUrl: true },
+      select: { displayName: true, tagline: true, bio: true },
     }),
     getTranslations("meta"),
   ]);
   if (!user) return { title: t("notFound") };
 
   const title = user.displayName ?? username;
-  const description = user.bio ?? undefined;
+  const description = previewDescription(user.tagline, user.bio);
   const profileUrl = getProfileUrl(username);
 
+  // The preview image comes from ./opengraph-image.tsx (name, photo, theme colours).
   return {
     title,
     description,
-    openGraph: {
-      title,
-      description,
-      url: profileUrl,
-      type: "profile",
-      ...(user.avatarUrl ? { images: [{ url: user.avatarUrl }] } : {}),
-    },
-    twitter: {
-      card: user.avatarUrl ? "summary_large_image" : "summary",
-      title,
-      description,
-      ...(user.avatarUrl ? { images: [user.avatarUrl] } : {}),
-    },
+    openGraph: { title, description, url: profileUrl, type: "profile" },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -138,7 +141,7 @@ export default async function UserPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson }} />
       {userCss && <style dangerouslySetInnerHTML={{ __html: userCss }} />}
-      <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} customTheme={customTheme} />
+      <ProfilePage user={{ ...user, links }} theme={theme} isPremium={user.isPremium} appUrl={appUrl} profileUrl={getProfileUrl(user.username)} customTheme={customTheme} />
     </>
   );
 }

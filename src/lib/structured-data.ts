@@ -1,6 +1,6 @@
 import { parseSocialsData } from "@/lib/socials";
 import { parseAddressData } from "@/lib/address";
-import { parseHoursData } from "@/lib/hours";
+import { parseHoursData, parseClosures, upcomingClosures } from "@/lib/hours";
 
 const SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const TIME_RE = /^\d{2}:\d{2}$/;
@@ -11,6 +11,8 @@ interface ProfileInput {
   tagline: string | null;
   bio: string | null;
   avatarUrl: string | null;
+  /** Exceptional closures are published only for Premium pages (they're only shown there). */
+  isPremium?: boolean;
   links: { type: string; metadata: unknown; isExample?: boolean }[];
 }
 
@@ -51,6 +53,17 @@ export function buildProfileStructuredData(user: ProfileInput, profileUrl: strin
       )
     : [];
 
+  // Exceptional closures: "closed all day" is opens = closes = 00:00 for Google.
+  const specialHours = hoursLink && user.isPremium
+    ? upcomingClosures(parseClosures(hoursLink.metadata), new Date().toISOString().slice(0, 10), 365).map((c) => ({
+        "@type": "OpeningHoursSpecification",
+        opens: "00:00",
+        closes: "00:00",
+        validFrom: c.from,
+        validThrough: c.to,
+      }))
+    : [];
+
   const isBusiness = !!address || openingHours.length > 0;
   const description = user.tagline ?? (user.bio ? user.bio.slice(0, 300) : undefined);
   const image = user.avatarUrl
@@ -78,6 +91,7 @@ export function buildProfileStructuredData(user: ProfileInput, profileUrl: strin
         }
       : {}),
     ...(openingHours.length ? { openingHoursSpecification: openingHours } : {}),
+    ...(specialHours.length ? { specialOpeningHoursSpecification: specialHours } : {}),
   };
 
   return {

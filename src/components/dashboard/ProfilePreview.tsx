@@ -1,5 +1,7 @@
 "use client";
 
+import { CONTACT_ICON_PATH } from "@/lib/contact";
+import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
 import { useState } from "react";
 import type React from "react";
 import type { Theme, CustomThemeData } from "@/lib/themes";
@@ -158,6 +160,18 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                       </div>
                     ))}
                   </div>
+                </div>
+              ) : link.type === "announcement" ? (
+                <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+              ) : link.type === "contact" ? (
+                <div
+                  key={link.id}
+                  className={`relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
+                >
+                  <svg className="absolute left-3 w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                    <path d={CONTACT_ICON_PATH} />
+                  </svg>
+                  {link.title}
                 </div>
               ) : link.type === "separator" ? (
                 <div key={link.id} className={`flex items-center gap-2 py-0.5 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>

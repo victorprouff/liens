@@ -2,6 +2,22 @@ import { NextResponse } from "next/server";
 import { headers as nextHeaders } from "next/headers";
 import { safeFetch, isUrlSafe } from "@/lib/safe-fetch";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
+import { DEFAULT_FAVICON } from "@/lib/favicon";
+
+// Served when no favicon can be found. Answering with an image (instead of a
+// 404) matters: an <img> that fails before React hydrates never runs its
+// onError fallback, so visitors would see a broken-image icon.
+const FALLBACK_SVG = decodeURIComponent(DEFAULT_FAVICON.slice(DEFAULT_FAVICON.indexOf(",") + 1));
+
+function fallbackIcon() {
+  return new NextResponse(FALLBACK_SVG, {
+    headers: {
+      "Content-Type": "image/svg+xml",
+      // Short cache: the site may add a favicon later.
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}
 
 // In-memory LRU cache: origin → { url, expiresAt }
 // Bounded to MAX_ENTRIES to prevent unbounded memory growth.
@@ -129,17 +145,17 @@ export async function GET(req: Request) {
 
   // Validate the origin resolves to a public IP (SSRF protection)
   if (!(await isUrlSafe(origin))) {
-    return new NextResponse(null, { status: 400 });
+    return fallbackIcon();
   }
 
   const faviconUrl = await resolveFaviconUrl(origin);
-  if (!faviconUrl) return new NextResponse(null, { status: 404 });
+  if (!faviconUrl) return fallbackIcon();
 
   const res = await fetchImage(faviconUrl);
-  if (!res) return new NextResponse(null, { status: 404 });
+  if (!res) return fallbackIcon();
 
   const buffer = await res.arrayBuffer();
-  if (buffer.byteLength === 0) return new NextResponse(null, { status: 404 });
+  if (buffer.byteLength === 0) return fallbackIcon();
 
   return new NextResponse(buffer, {
     headers: {

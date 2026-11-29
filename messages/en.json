@@ -156,7 +156,10 @@
       "adding": "Adding…",
       "add": "Add",
       "cancel": "Cancel"
-    }
+    },
+    "addContact": "+ Contact",
+    "addAnnouncement": "★ Announcement",
+    "defaultAnnouncementTitle": "New"
   },
   "link": {
     "reorder": "Reorder",
@@ -218,7 +221,18 @@
         "Sat",
         "Sun"
       ]
-    }
+    },
+    "nextDay": "(next day)",
+    "timezone": "Time zone",
+    "timezoneHint": "The Open / Closed badge uses this time, even for visitors abroad.",
+    "closuresTitle": "Exceptional closures",
+    "closureFrom": "From",
+    "closureTo": "To",
+    "closureLabelPlaceholder": "Reason (e.g. summer holidays)",
+    "closureRemove": "Remove this closure",
+    "closureAdd": "+ Add a closure",
+    "closuresHint": "Shown on your page up to 60 days ahead, and the badge says \"Closed today\" on those days.",
+    "closuresLocked": "Announce holidays and closing days on your page with Premium →"
   },
   "address": {
     "titlePlaceholder": "Title (e.g. Our address)",
@@ -355,8 +369,34 @@
     "heatmapPeak": "Busiest: {day} around {hour}:00",
     "weekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
     "lockedTitle": "Detailed analytics with Premium",
-    "lockedText": "12-month history, device breakdown, busiest days and hours, and CSV export.",
-    "weekdaysLong": "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday"
+    "lockedText": "Where your visitors come from (QR code scans, Instagram, Google…), 12-month history, devices, busiest hours and CSV export.",
+    "weekdaysLong": "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday",
+    "visits30": "Visits (30 d)",
+    "clicks30": "Clicks (30 d)",
+    "clickRate": "Click rate",
+    "clickRateHint": "Share of visits followed by a click",
+    "visitsSince": "Visits counted since {date}.",
+    "legendVisits": "Visits",
+    "legendClicks": "Clicks",
+    "tooltipVisits": "{count, plural, one {# visit} other {# visits}}",
+    "tooltipClicks": "{count, plural, one {# click} other {# clicks}}",
+    "sourcesTitle": "Where your visitors come from",
+    "noVisits": "No visits in this period",
+    "sourcesHint": "QR code scans are recognised if you use the code from the Share page (download it again if you printed it before December 2026). \"Direct\" covers typed links, bookmarks and apps that don't say where the visitor came from.",
+    "otherSites": "Other sites",
+    "source_qr": "QR code scan",
+    "source_instagram": "Instagram",
+    "source_facebook": "Facebook",
+    "source_tiktok": "TikTok",
+    "source_x": "X (Twitter)",
+    "source_linkedin": "LinkedIn",
+    "source_youtube": "YouTube",
+    "source_snapchat": "Snapchat",
+    "source_google": "Google",
+    "source_search": "Other search engines",
+    "source_email": "Email",
+    "source_direct": "Direct",
+    "source_other": "Other sites"
   },
   "profile": {
     "hours": {
@@ -373,14 +413,30 @@
           "Saturday",
           "Sunday"
         ]
-      }
+      },
+      "closedExceptionally": "Closed today",
+      "closureOn": "Closed on {date}",
+      "closureRange": "Closed from {from} to {to}",
+      "localTime": "Hours in {zone} time"
     },
     "address": {
       "defaultTitle": "Our address",
       "noAddress": "Address not provided",
       "viewOnMaps": "View on OpenStreetMap"
     },
-    "footer": "liens.app"
+    "footer": "liens.app",
+    "share": {
+      "button": "Share this page",
+      "title": "Share this page",
+      "close": "Close",
+      "showQr": "Show QR code",
+      "showQrHint": "Full screen, for people around you to scan",
+      "shareLink": "Share link",
+      "copyLink": "Copy link",
+      "copied": "Link copied!",
+      "qrTitle": "QR code of {name}",
+      "qrHint": "Scan with your phone's camera"
+    }
   },
   "settings": {
     "title": "Account settings",
@@ -462,7 +518,7 @@
     "s2AuthLabel": "Authentication:",
     "s2AuthText": "password hash (bcrypt, non-reversible), session tokens (httpOnly cookie).",
     "s2AnalyticsLabel": "Analytics:",
-    "s2AnalyticsText": "anonymised IP address (last octet masked), browser user-agent, referrer URL, click timestamps on links.",
+    "s2AnalyticsText": "anonymised IP address (last octet masked), browser user-agent, referrer URL, click timestamps on links. For visits of public pages, only the origin (referring site or app, QR code scan), the device type and the date are recorded, without IP address or user-agent.",
     "s2Footer": "No browsing data is shared with third parties. No external fonts or advertising trackers are loaded.",
     "s3Title": "3. Purposes and Legal Bases",
     "s3Col1": "Purpose",
@@ -471,14 +527,14 @@
     "s3R1Basis": "Contract performance",
     "s3R2Purpose": "Authentication and security",
     "s3R2Basis": "Contract performance",
-    "s3R3Purpose": "Click statistics on your links",
+    "s3R3Purpose": "Visit and click statistics on your pages",
     "s3R3Basis": "Legitimate interest",
     "s3R4Purpose": "Aggregate tracking of sign-ups/deletions",
     "s3R4Basis": "Legitimate interest",
     "s4Title": "4. Retention Period",
     "s4AccountLabel": "Account data:",
     "s4AccountText": "retained until account deletion.",
-    "s4ClicksLabel": "Click statistics:",
+    "s4ClicksLabel": "Visit and click statistics:",
     "s4ClicksText": "retained for the duration of account activity.",
     "s4SessionLabel": "Session tokens:",
     "s4SessionText": "automatically expire according to the service configuration.",
@@ -588,10 +644,12 @@
       "customTheme": "Custom theme (colours, background image, CSS)",
       "fileBlock": "File/Menu block (PDF, images)",
       "noBranding": "No \"Made with liens.app\" footer",
-      "advancedAnalytics": "Advanced statistics (referrers, devices, countries)",
+      "advancedAnalytics": "Detailed analytics (12 months, devices, busiest hours, CSV export)",
       "scheduledLinks": "Scheduled links (start and end date)",
       "events": "Events block",
-      "customDomain": "Custom domain name"
+      "customDomain": "Custom domain name",
+      "closures": "Exceptional closures (holidays, bank holidays)",
+      "announcement": "Scheduled Announcement block (news, offer, event)"
     },
     "why": {
       "title": "Why a subscription?",
@@ -647,7 +705,8 @@
       "Add the address to your social media bio (Instagram, TikTok, LinkedIn…).",
       "Stick the QR code on your menu, counter or shop window.",
       "Put the link in your email signature and on your Google Business profile."
-    ]
+    ],
+    "qrTracking": "Scans of this QR code are counted in your statistics."
   },
   "subscription": {
     "title": "Subscription",
@@ -668,5 +727,79 @@
     "yearlyBadge": "4 months free",
     "loading": "Loading…",
     "legal": "Secure payment by Paddle, our Merchant of Record, which issues the invoice and applies VAT. Cancel anytime, refunded within 14 days on request."
+  },
+  "contact": {
+    "defaultTitle": "Save contact",
+    "buttonLabel": "Button text",
+    "empty": "The button will use your name and the phone number of your Address block.",
+    "hint": "Visitors download a contact card (vCard) to add to their phone, with your photo and the address of your Address block. Leave \"Name\" empty for a business card.",
+    "error": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "fields": {
+      "name": "Full name",
+      "organization": "Company",
+      "jobTitle": "Job title",
+      "phone": "Phone",
+      "email": "Email",
+      "website": "Website"
+    },
+    "placeholders": {
+      "name": "Jane Smith",
+      "organization": "The Corner Bistro",
+      "jobTitle": "Manager",
+      "phone": "+44 7700 900123",
+      "email": "hello@example.com",
+      "website": "https://example.com"
+    }
+  },
+  "onboarding": {
+    "title": "Get started",
+    "subtitle": "{done} of {total} steps to a page ready to share",
+    "dismiss": "Hide",
+    "done": "done",
+    "todo": "to do",
+    "steps": {
+      "avatar": {
+        "title": "Add a photo or logo",
+        "desc": "Visitors recognise you straight away."
+      },
+      "profile": {
+        "title": "Introduce yourself",
+        "desc": "A display name and one line about what you do."
+      },
+      "links": {
+        "title": "Add your links",
+        "desc": "At least two links of your own, instead of the examples."
+      },
+      "infos": {
+        "title": "Add practical info",
+        "desc": "Opening hours, address, social networks or a contact card."
+      },
+      "share": {
+        "title": "Share your page",
+        "desc": "Put the link in your Instagram bio or print the QR code."
+      }
+    },
+    "nextStep": "Next step:",
+    "expand": "Show steps",
+    "collapse": "Collapse"
+  },
+  "announcement": {
+    "titleLabel": "Title",
+    "titlePlaceholder": "E.g. New autumn menu",
+    "messageLabel": "Message (optional)",
+    "messagePlaceholder": "E.g. Available from Friday lunchtime.",
+    "toneLabel": "Style",
+    "tone_theme": "Theme colours",
+    "tone_alert": "Alert banner",
+    "scheduleHint": "Leave the dates empty to show it all the time. Outside these dates, the announcement disappears from your page on its own.",
+    "titleRequired": "Add a title.",
+    "saveError": "Saving failed. Please try again.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "premiumOnly": "Hidden on your page without Premium."
   }
 }

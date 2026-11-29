@@ -14,7 +14,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/stats", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/favicon", "/images"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 export function proxy(req: NextRequest) {
@@ -68,7 +68,9 @@ export function proxy(req: NextRequest) {
   const isPublic =
     pathname === "/" ||
     PUBLIC_PATHS.some((p) => pathname.startsWith(p)) ||
-    /^\/[a-z0-9_-]+$/.test(pathname);
+    /^\/[a-z0-9_-]+$/.test(pathname) ||
+    // Link preview image of a public page
+    /^\/[a-z0-9_-]+\/opengraph-image$/.test(pathname);
 
   if (isPublic) return NextResponse.next();
 

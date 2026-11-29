@@ -12,3 +12,10 @@ export async function dismissExampleLinksAction() {
     data: { isExample: false },
   });
 }
+
+export async function dismissOnboardingAction() {
+  const session = await auth();
+  if (!session) return;
+
+  await db.user.update({ where: { id: session.user.id }, data: { onboardingDismissed: true } });
+}

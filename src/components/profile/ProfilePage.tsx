@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import { useEffect } from "react";
 import type { Theme, CustomThemeData } from "@/lib/themes";
 import { buildCustomThemeVars } from "@/lib/themes";
 import { MarkdownBio } from "./MarkdownBio";
@@ -10,9 +11,12 @@ import { HoursBlock } from "./HoursBlock";
 import { AddressBlock } from "./AddressBlock";
 import { SocialsBlock } from "./SocialsBlock";
 import { MediaBlock } from "./MediaBlock";
+import { AnnouncementBlock } from "./AnnouncementBlock";
+import { ShareButton } from "./ShareButton";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
+import { CONTACT_ICON_PATH } from "@/lib/contact";
 import { Logo } from "@/components/Logo";
 import Image from "next/image";
 
@@ -44,10 +48,29 @@ interface Props {
   theme: Theme;
   isPremium: boolean;
   appUrl: string;
+  /** Public address of the page (subdomain in SaaS mode), for the Share button. */
+  profileUrl: string;
   customTheme?: CustomThemeData;
 }
 
-export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Props) {
+export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme }: Props) {
+  // Count the visit (the page is static, so this is done from the browser).
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const src = url.searchParams.get("src");
+    fetch(`/api/view/${encodeURIComponent(user.username)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ src, referrer: document.referrer || null }),
+      keepalive: true,
+    }).catch(() => {});
+    // Drop the QR marker so a visitor who shares the page doesn't pass it on.
+    if (src) {
+      url.searchParams.delete("src");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+  }, [user.username]);
+
   function handleClick(linkId: string, url: string) {
     fetch(`/api/track/${linkId}`, { method: "POST" }).catch(() => {});
     window.open(url, "_blank", "noopener,noreferrer");
@@ -55,9 +78,10 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
 
   return (
     <main
-      className={`min-h-screen ${theme.bg} py-16 px-4`}
+      className={`relative min-h-screen ${theme.bg} py-16 px-4`}
       style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
     >
+      <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
       <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
         <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
@@ -100,7 +124,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
         <div className="space-y-3">
           {user.links.map((link) =>
             link.type === "hours" ? (
-              <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+              <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} isPremium={isPremium} />
             ) : link.type === "address" ? (
               <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "socials" ? (
@@ -115,6 +139,21 @@ export function ProfilePage({ user, theme, isPremium, appUrl, customTheme }: Pro
                   onTrack={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
                 />
               ) : null
+            ) : link.type === "announcement" ? (
+              isPremium ? <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
+            ) : link.type === "contact" ? (
+              <a
+                key={link.id}
+                href={`/api/vcard/${link.id}`}
+                download
+                onClick={() => fetch(`/api/track/${link.id}`, { method: "POST" }).catch(() => {})}
+                className={`relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+              >
+                <svg className="absolute left-4 w-5 h-5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                  <path d={CONTACT_ICON_PATH} />
+                </svg>
+                {link.title}
+              </a>
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />

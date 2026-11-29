@@ -4,10 +4,11 @@ import { db } from "@/lib/db";
 import Link from "next/link";
 import { Fragment } from "react";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { AnalyticsLinkTable } from "@/components/dashboard/AnalyticsLinkTable";
 import { getPremiumStatus } from "@/lib/premium";
 import { deviceBreakdown, isBot, weekHourGrid, type Device } from "@/lib/click-stats";
+import type { VisitSource } from "@/lib/visit-source";
 
 /** Time zone of the "when do visitors click" grid. */
 const ANALYTICS_TZ = process.env.ANALYTICS_TIMEZONE || "Europe/Paris";
@@ -32,6 +33,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   if (!session) redirect("/login");
 
   const sp = await searchParams;
+  const locale = await getLocale();
   const isPremium = await getPremiumStatus(session.user.id);
   const requested = (VALID_PERIODS.includes(sp.period as Period) ? sp.period : "30d") as Period;
   const period: Period = PREMIUM_PERIODS.has(requested) && !isPremium ? "30d" : requested;
@@ -43,7 +45,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const thirtyDaysAgo = new Date(now - 30 * 86_400_000);
   const windowStart = new Date(now - Math.max(30, days) * 86_400_000);
 
-  const [links, windowClicks, allTimeTotal, t] = await Promise.all([
+  const [links, windowClicks, allTimeTotal, windowViews, firstView, t] = await Promise.all([
     db.link.findMany({
       where: { userId: session.user.id, type: "link" },
       orderBy: { position: "asc" },
@@ -54,6 +56,15 @@ export default async function AnalyticsPage({ searchParams }: Props) {
       select: { clickedAt: true, linkId: true, userAgent: true },
     }),
     db.click.count({ where: { userId: session.user.id } }),
+    db.pageView.findMany({
+      where: { userId: session.user.id, viewedAt: { gte: windowStart } },
+      select: { viewedAt: true, source: true, refererHost: true },
+    }),
+    db.pageView.findFirst({
+      where: { userId: session.user.id },
+      orderBy: { viewedAt: "asc" },
+      select: { viewedAt: true },
+    }),
     getTranslations("analytics"),
   ]);
 
@@ -75,9 +86,34 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   ).length;
   const trendPct = prev7 === 0 ? null : Math.round(((last7 - prev7) / prev7) * 100);
 
+  // ── Visits ───────────────────────────────────────────────────────
+  const views30 = windowViews.filter((v) => v.viewedAt >= thirtyDaysAgo);
+  const viewsLast7 = views30.filter((v) => v.viewedAt >= sevenDaysAgo).length;
+  const viewsPrev7 = views30.filter((v) => v.viewedAt >= fourteenDaysAgo && v.viewedAt < sevenDaysAgo).length;
+  const viewsTrendPct = viewsPrev7 === 0 ? null : Math.round(((viewsLast7 - viewsPrev7) / viewsPrev7) * 100);
+  // Visits are counted since this feature shipped: compare them with the
+  // clicks of the same period only, or the click rate would be inflated.
+  const trackingStart = firstView && firstView.viewedAt > thirtyDaysAgo ? firstView.viewedAt : thirtyDaysAgo;
+  const clicksSinceTracking = thirtyDayClicks.filter((c) => c.clickedAt >= trackingStart).length;
+  const clickRate = views30.length > 0 ? Math.min(100, Math.round((clicksSinceTracking / views30.length) * 100)) : null;
+  const trackingSince = firstView && firstView.viewedAt > thirtyDaysAgo ? firstView.viewedAt : null;
+
   // ── Build chart data helper ──────────────────────────────────────
   const periodStart = new Date(now - days * 86_400_000);
   const periodClicks = windowClicks.filter((c) => c.clickedAt >= periodStart);
+  const periodViews = windowViews.filter((v) => v.viewedAt >= periodStart);
+
+  // ── Premium: where visits come from ──────────────────────────────
+  const sourceCounts = new Map<VisitSource, number>();
+  const otherHosts = new Map<string, number>();
+  if (isPremium) {
+    for (const v of periodViews) {
+      sourceCounts.set(v.source as VisitSource, (sourceCounts.get(v.source as VisitSource) ?? 0) + 1);
+      if (v.source === "other" && v.refererHost) otherHosts.set(v.refererHost, (otherHosts.get(v.refererHost) ?? 0) + 1);
+    }
+  }
+  const sources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1]);
+  const topOtherHosts = [...otherHosts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
 
   // ── Premium breakdowns (bots excluded) ───────────────────────────
   const humanClicks = isPremium ? periodClicks.filter((c) => !isBot(c.userAgent)) : [];
@@ -94,9 +130,9 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const weekdays = t("weekdays").split(",");
   const weekdaysLong = t("weekdaysLong").split(",");
 
-  function buildChartData(clicks: typeof periodClicks) {
+  function buildChartData(dates: Date[]) {
     const byBucket: Record<string, number> = {};
-    for (const { clickedAt } of clicks) {
+    for (const clickedAt of dates) {
       const key = hourly
         ? new Date(Math.floor(clickedAt.getTime() / 3_600_000) * 3_600_000)
             .toISOString()
@@ -122,15 +158,16 @@ export default async function AnalyticsPage({ searchParams }: Props) {
     return data;
   }
 
-  const chartData = buildChartData(periodClicks);
-  const chartMax = Math.max(...chartData.map((d) => d.clicks), 1);
+  const chartData = buildChartData(periodClicks.map((c) => c.clickedAt));
+  const viewsChartData = buildChartData(periodViews.map((v) => v.viewedAt));
+  const chartMax = Math.max(...chartData.map((d) => d.clicks), ...viewsChartData.map((d) => d.clicks), 1);
 
   // ── Per-link filtered chart ──────────────────────────────────────
   const selectedPeriodClicks =
     selectedIds.length > 0
       ? periodClicks.filter((c) => selectedIds.includes(c.linkId))
       : [];
-  const selectedChartData = selectedIds.length > 0 ? buildChartData(selectedPeriodClicks) : [];
+  const selectedChartData = selectedIds.length > 0 ? buildChartData(selectedPeriodClicks.map((c) => c.clickedAt)) : [];
   const selectedChartMax = Math.max(...selectedChartData.map((d) => d.clicks), 1);
   const selectedLinksInfo = links.filter((l) => selectedIds.includes(l.id));
 
@@ -141,21 +178,18 @@ export default async function AnalyticsPage({ searchParams }: Props) {
       <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("pageTitle")}</h1>
 
       {/* ── Stats ─────────────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <StatCard label={t("totalClicks")} value={allTimeTotal} />
-        <StatCard label={t("last30Days")} value={last30} />
-        <StatCard label={t("last7Days")} value={last7} />
-        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
-          <p className="text-sm text-gray-500 dark:text-gray-400">{t("activeLinks")}</p>
-          <p className="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-1">
-            {links.filter((l) => l.enabled).length}
-          </p>
-          {trendPct !== null && (
-            <p className={`text-xs mt-2 font-medium ${trendPct >= 0 ? "text-green-600" : "text-red-500"}`}>
-              {t("trendVsLastWeek", { sign: trendPct >= 0 ? "+" : "", pct: Math.abs(trendPct) })}
-            </p>
-          )}
+      <div className="space-y-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <StatCard label={t("visits30")} value={views30.length} trend={viewsTrendPct} trendLabel={t} />
+          <StatCard label={t("clicks30")} value={last30} trend={trendPct} trendLabel={t} />
+          <StatCard label={t("clickRate")} value={clickRate === null ? "—" : `${clickRate} %`} hint={t("clickRateHint")} />
+          <StatCard label={t("totalClicks")} value={allTimeTotal} />
         </div>
+        {trackingSince && (
+          <p className="text-xs text-gray-400 dark:text-gray-500">
+            {t("visitsSince", { date: trackingSince.toLocaleDateString(locale, { day: "numeric", month: "long" }) })}
+          </p>
+        )}
       </div>
 
       {/* ── Global chart ──────────────────────────────────────────── */}
@@ -185,25 +219,36 @@ export default async function AnalyticsPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {periodClicks.length === 0 ? (
+        {periodClicks.length === 0 && periodViews.length === 0 ? (
           <p className="text-sm text-gray-400 dark:text-gray-600 py-8 text-center">{t("noData")}</p>
         ) : (
           <>
+            <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400">
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-gray-300 dark:bg-gray-600" />{t("legendVisits")}</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-gray-800 dark:bg-gray-200" />{t("legendClicks")}</span>
+            </div>
             <div className="flex items-end gap-px h-28">
-              {chartData.map((d, i) => (
-                <div
-                  key={i}
-                  title={`${d.tooltip} — ${d.clicks}`}
-                  className={`flex-1 rounded-t-sm transition-colors ${
-                    d.clicks === 0
-                      ? "bg-gray-100 dark:bg-gray-800"
-                      : "bg-gray-800 dark:bg-gray-200 hover:bg-gray-600 dark:hover:bg-gray-100"
-                  }`}
-                  style={{
-                    height: d.clicks === 0 ? "3px" : `${Math.max((d.clicks / chartMax) * 100, 4)}%`,
-                  }}
-                />
-              ))}
+              {chartData.map((d, i) => {
+                const views = viewsChartData[i]?.clicks ?? 0;
+                return (
+                  <div
+                    key={i}
+                    title={`${d.tooltip} — ${t("tooltipVisits", { count: views })} · ${t("tooltipClicks", { count: d.clicks })}`}
+                    className="relative flex-1 h-full flex items-end"
+                  >
+                    <div
+                      className={`absolute inset-x-0 bottom-0 rounded-t-sm ${views === 0 ? "bg-gray-100 dark:bg-gray-800" : "bg-gray-300 dark:bg-gray-600"}`}
+                      style={{ height: views === 0 ? "3px" : `${Math.max((views / chartMax) * 100, 4)}%` }}
+                    />
+                    {d.clicks > 0 && (
+                      <div
+                        className="absolute inset-x-0 bottom-0 rounded-t-sm bg-gray-800 dark:bg-gray-200"
+                        style={{ height: `${Math.max((d.clicks / chartMax) * 100, 4)}%` }}
+                      />
+                    )}
+                  </div>
+                );
+              })}
             </div>
             <div className="flex justify-between text-[10px] text-gray-400 dark:text-gray-600 tabular-nums">
               <span>{chartData[0]?.tooltip}</span>
@@ -254,6 +299,50 @@ export default async function AnalyticsPage({ searchParams }: Props) {
 
       {/* ── Premium: devices, when visitors click, CSV export ─────── */}
       {isPremium ? (
+        <>
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-4">
+          <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("sourcesTitle")}</h2>
+          {sources.length === 0 ? (
+            <p className="text-sm text-gray-400 dark:text-gray-600">{t("noVisits")}</p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2">
+              <ul className="space-y-3">
+                {sources.map(([source, count]) => {
+                  const pct = Math.round((count / periodViews.length) * 100);
+                  return (
+                    <li key={source}>
+                      <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
+                        <span className={source === "qr" ? "font-semibold text-gray-900 dark:text-gray-100" : ""}>
+                          {t(`source_${source}` as "source_qr")}
+                        </span>
+                        <span className="tabular-nums">{pct} % · {count}</span>
+                      </div>
+                      <div className="mt-1 h-2 rounded-full bg-gray-100 dark:bg-gray-800">
+                        <div className={`h-2 rounded-full ${source === "qr" ? "bg-indigo-500" : "bg-gray-800 dark:bg-gray-200"}`} style={{ width: `${pct}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="space-y-3 text-xs text-gray-500 dark:text-gray-400">
+                <p>{t("sourcesHint")}</p>
+                {topOtherHosts.length > 0 && (
+                  <div>
+                    <p className="font-medium text-gray-700 dark:text-gray-300 mb-1">{t("otherSites")}</p>
+                    <ul className="space-y-1">
+                      {topOtherHosts.map(([host, count]) => (
+                        <li key={host} className="flex justify-between gap-2">
+                          <span className="truncate">{host}</span>
+                          <span className="tabular-nums">{count}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-4">
             <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("devices")}</h2>
@@ -324,6 +413,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
             )}
           </div>
         </div>
+        </>
       ) : (
         <Link
           href="/premium"
@@ -368,11 +458,29 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   );
 }
 
-function StatCard({ label, value }: { label: string; value: number }) {
+function StatCard({
+  label,
+  value,
+  trend,
+  trendLabel,
+  hint,
+}: {
+  label: string;
+  value: number | string;
+  trend?: number | null;
+  trendLabel?: (key: "trendVsLastWeek", values: { sign: string; pct: number }) => string;
+  hint?: string;
+}) {
   return (
     <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
       <p className="text-sm text-gray-500 dark:text-gray-400">{label}</p>
       <p className="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-1">{value}</p>
+      {trend != null && trendLabel && (
+        <p className={`text-xs mt-2 font-medium ${trend >= 0 ? "text-green-600" : "text-red-500"}`}>
+          {trendLabel("trendVsLastWeek", { sign: trend >= 0 ? "+" : "", pct: Math.abs(trend) })}
+        </p>
+      )}
+      {hint && <p className="text-xs mt-2 text-gray-400 dark:text-gray-500">{hint}</p>}
     </div>
   );
 }

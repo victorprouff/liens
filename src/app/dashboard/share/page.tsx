@@ -25,7 +25,9 @@ export default async function SharePage() {
   if (!user) redirect("/login");
 
   const profileUrl = getProfileUrl(user.username);
-  const [svg, png] = await Promise.all([qrSvg(profileUrl), qrPngDataUrl(profileUrl)]);
+  // The marker lets the statistics count QR scans; the page removes it from the address bar.
+  const qrUrl = `${profileUrl}${profileUrl.includes("?") ? "&" : "?"}src=qr`;
+  const [svg, png] = await Promise.all([qrSvg(qrUrl), qrPngDataUrl(qrUrl)]);
   const svgHref = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   const fileName = `liens-${user.username}-qr`;
   const tips = [0, 1, 2].map((i) => t(`tips.${i}`));
@@ -82,6 +84,7 @@ export default async function SharePage() {
             </a>
           </div>
           <p className="text-xs text-gray-400 dark:text-gray-500">{t("formatHint")}</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{t("qrTracking")}</p>
         </div>
       </section>
 
