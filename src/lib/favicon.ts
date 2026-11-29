@@ -1,7 +1,4 @@
-// Generic link icon shown when /favicon.ico fails to load
-export const DEFAULT_FAVICON = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e5e7eb"/><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.36-.04-.72-.14-1.06l.49-.49a3.003 3.003 0 0 0 0-4.24 3.003 3.003 0 0 0-4.24 0l-3.53 3.54a3.003 3.003 0 0 0 0 4.24zm2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.36.04.72.14 1.06l-.49.49a3.003 3.003 0 0 0 0 4.24 3.003 3.003 0 0 0 4.24 0l3.53-3.54a3.003 3.003 0 0 0 0-4.24.973.973 0 0 1 .28-.06z" fill="#9ca3af"/></svg>'
-)}`;
+export { DEFAULT_FAVICON } from "./favicon-default";
 
 // path-based: circle bg + SVG path icon
 interface ServiceIconPath {

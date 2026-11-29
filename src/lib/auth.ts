@@ -1,3 +1,4 @@
+import { revalidateProfile } from "@/lib/public-profile";
 import NextAuth from "next-auth";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import Email from "next-auth/providers/nodemailer";
@@ -27,6 +28,7 @@ const adapter: any = {
     const created = await db.user.create({
       data: { email: user.email, emailVerified: user.emailVerified, username, language },
     });
+    revalidateProfile(username);
     sendWelcomeEmail({ email: created.email, username, language });
     await trackServerEvent("signup", "/verify", { method: "magic-link" });
     return created;

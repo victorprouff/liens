@@ -342,7 +342,12 @@
     "save": "Salva",
     "saving": "Salvataggio…",
     "saved": "Salvato ✓",
-    "genericError": "Si è verificato un errore."
+    "genericError": "Si è verificato un errore.",
+    "branding": {
+      "title": "Menzione liens.app",
+      "label": "Mostra «Crea la mia pagina · liens.app» in fondo alla mia pagina",
+      "hint": "Nascosto per impostazione predefinita con Premium. Attivalo se vuoi far conoscere liens.app."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",

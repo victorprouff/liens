@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidateProfile, revalidateProfileOf } from "@/lib/public-profile";
 import bcrypt from "bcryptjs";
 import { removeUserDomainRoute } from "@/lib/custom-domain";
 import { isStrongPassword } from "@/lib/password";
@@ -162,6 +163,7 @@ export async function importDataAction(
     }
   });
 
+  await revalidateProfileOf(session.user.id);
   return { success: "importSuccess" };
 }
 
@@ -186,6 +188,7 @@ export async function deleteAccountAction() {
     }),
     db.user.delete({ where: { id: session.user.id } }),
   ]);
+  revalidateProfile(user.username);
 
   if (adminEmail) {
     sendMail({

@@ -44,5 +44,7 @@ export async function POST(req: Request) {
   const filename = `${session.user.id}.webp`;
   await writeFile(path.join(bgDir, filename), compressed);
 
-  return NextResponse.json({ url: `/api/file/bg/${filename}` });
+  // Versioned URL: the file is served with a 1-year immutable cache, so a new
+  // background needs a new address or returning visitors keep the old one.
+  return NextResponse.json({ url: `/api/file/bg/${filename}?t=${Date.now()}` });
 }

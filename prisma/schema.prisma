@@ -77,6 +77,8 @@ model User {
   isActive     Boolean  @default(true)
   isAdmin      Boolean  @default(false)
   isPremium    Boolean  @default(false)
+  // Premium pages hide the "liens.app" footer unless the owner keeps it.
+  showBranding Boolean  @default(false)
   // Paddle subscription (SaaS only). isPremium stays the source of truth for
   // feature gating; webhooks keep it in sync with the subscription status.
   paddleCustomerId     String?

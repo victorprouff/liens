@@ -342,7 +342,12 @@
     "save": "Guardar",
     "saving": "Guardando…",
     "saved": "Guardado ✓",
-    "genericError": "Se ha producido un error."
+    "genericError": "Se ha producido un error.",
+    "branding": {
+      "title": "Mención liens.app",
+      "label": "Mostrar «Crear mi página · liens.app» al pie de mi página",
+      "hint": "Oculto por defecto con Premium. Actívalo si quieres dar a conocer liens.app."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",

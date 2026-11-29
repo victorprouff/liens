@@ -342,7 +342,12 @@
     "save": "Speichern",
     "saving": "Speichern…",
     "saved": "Gespeichert ✓",
-    "genericError": "Ein Fehler ist aufgetreten."
+    "genericError": "Ein Fehler ist aufgetreten.",
+    "branding": {
+      "title": "liens.app-Hinweis",
+      "label": "„Meine Seite erstellen · liens.app“ unten auf meiner Seite anzeigen",
+      "hint": "Mit Premium standardmäßig ausgeblendet. Aktiviere es, wenn du liens.app weiterempfehlen möchtest."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",

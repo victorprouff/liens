@@ -1,5 +1,6 @@
 "use client";
 
+import { trackClick } from "@/lib/track-click";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import type { Theme } from "@/lib/themes";
@@ -13,10 +14,10 @@ interface Props {
   title: string;
   metadata?: unknown;
   theme: Theme;
-  onTrack: () => void;
+  linkId: string;
 }
 
-export function MediaBlock({ title, metadata, theme, onTrack }: Props) {
+export function MediaBlock({ linkId, title, metadata, theme }: Props) {
   const [open, setOpen] = useState(false);
   const { fileUrl, fileType } = (metadata ?? {}) as MediaMeta;
 
@@ -32,7 +33,7 @@ export function MediaBlock({ title, metadata, theme, onTrack }: Props) {
   if (!fileUrl) return null;
 
   function handleClick() {
-    onTrack();
+    trackClick(linkId);
     if (fileType === "pdf") {
       window.open(fileUrl!, "_blank", "noopener,noreferrer");
     } else {

@@ -342,7 +342,12 @@
     "save": "Save",
     "saving": "Saving…",
     "saved": "Saved ✓",
-    "genericError": "An error occurred."
+    "genericError": "An error occurred.",
+    "branding": {
+      "title": "liens.app mention",
+      "label": "Show “Create my page · liens.app” at the bottom of my page",
+      "hint": "Hidden by default with Premium. Turn it on if you want to spread the word about liens.app."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",

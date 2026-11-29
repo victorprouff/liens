@@ -342,7 +342,12 @@
     "save": "Enregistrer",
     "saving": "Enregistrement…",
     "saved": "Enregistré ✓",
-    "genericError": "Une erreur est survenue."
+    "genericError": "Une erreur est survenue.",
+    "branding": {
+      "title": "Mention liens.app",
+      "label": "Afficher « Créer ma page · liens.app » en bas de ma page",
+      "hint": "Masqué par défaut avec Premium. Activez-le si vous voulez faire connaître liens.app."
+    }
   },
   "analytics": {
     "pageTitle": "Analytics",

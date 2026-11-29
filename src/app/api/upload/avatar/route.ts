@@ -1,3 +1,4 @@
+import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import { writeFile, mkdir, unlink } from "fs/promises";
@@ -67,6 +68,7 @@ export async function POST(req: Request) {
   await db.user.update({ where: { id: session.user.id }, data: { avatarUrl: url, avatarZoom: 1, avatarPosX: 50, avatarPosY: 50 } });
 
   revalidatePath("/dashboard", "layout");
+  await revalidateProfileOf(session.user.id);
 
   return NextResponse.json({ url });
 }

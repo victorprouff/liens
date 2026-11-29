@@ -1,3 +1,4 @@
+import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
       db.link.update({ where: { id }, data: { position } })
     )
   );
+  await revalidateProfileOf(session.user.id);
 
   return new NextResponse(null, { status: 204 });
 }

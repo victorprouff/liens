@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 
@@ -11,6 +12,7 @@ export async function dismissExampleLinksAction() {
     where: { userId: session.user.id, isExample: true },
     data: { isExample: false },
   });
+  await revalidateProfileOf(session.user.id);
 }
 
 export async function dismissOnboardingAction() {
