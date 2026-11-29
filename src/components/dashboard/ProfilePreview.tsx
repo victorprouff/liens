@@ -9,6 +9,7 @@ import { EventsBlock } from "@/components/profile/EventsBlock";
 import { ContactFormBlock } from "@/components/profile/ContactFormBlock";
 import { Avatar } from "@/components/profile/Avatar";
 import { BookingBlock } from "@/components/profile/BookingBlock";
+import { ReviewBlock } from "@/components/profile/ReviewBlock";
 import type { AvatarCrop } from "@/lib/avatar-crop";
 import { useState } from "react";
 import type React from "react";
@@ -176,6 +177,8 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                 <EventsBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "booking" ? (
                 <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} metadata={link.metadata} theme={theme} isPremium preview compact={mode === "mobile"} />
+              ) : link.type === "review" ? (
+                <ReviewBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} theme={theme} preview compact={mode === "mobile"} />
               ) : link.type === "contact" ? (
                 <div
                   key={link.id}

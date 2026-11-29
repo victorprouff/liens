@@ -167,7 +167,8 @@
     "addEvents": "★ Eventos",
     "defaultEventsTitle": "Próximas fechas",
     "addForm": "★ Formulario de contacto",
-    "defaultFormTitle": "Contáctame"
+    "defaultFormTitle": "Contáctame",
+    "addReview": "+ Reseña Google"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -477,6 +478,9 @@
     },
     "booking": {
       "openNewTab": "Abrir en una pestaña nueva"
+    },
+    "review": {
+      "on": "en {platform}"
     }
   },
   "settings": {
@@ -1055,5 +1059,23 @@
     "error_unreachable": "Linktree no responde en este momento, inténtalo más tarde.",
     "error_unreadable": "No se pudo leer esta página de Linktree.",
     "error_invalid": "La importación ha fallado, inténtalo de nuevo."
+  },
+  "review": {
+    "defaultTitle": "Déjanos una reseña",
+    "urlLabel": "Enlace a tu página de reseñas",
+    "urlHint": "Enlace de Google, Tripadvisor, Facebook, Trustpilot… o Place ID de Google.",
+    "detected": "{platform} detectado",
+    "urlInvalid": "Indica una dirección https válida o un Place ID de Google.",
+    "helpTitle": "¿Dónde encuentro mi enlace de reseñas de Google?",
+    "help1": "Abre tu Perfil de Empresa de Google (busca tu negocio en Google con la sesión iniciada).",
+    "help2": "Haz clic en «Pedir reseñas» (o «Leer reseñas» y luego «Conseguir más reseñas»).",
+    "help3": "Copia el enlace (parecido a g.page/r/…/review) y pégalo aquí.",
+    "titleLabel": "Texto del botón",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "saveError": "Error al guardar.",
+    "otherSite": "Sitio de reseñas",
+    "qrLabel": "Código QR para imprimir (cuenta, mostrador):"
   }
 }

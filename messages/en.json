@@ -167,7 +167,8 @@
     "addEvents": "★ Events",
     "defaultEventsTitle": "Upcoming dates",
     "addForm": "★ Contact form",
-    "defaultFormTitle": "Contact me"
+    "defaultFormTitle": "Contact me",
+    "addReview": "+ Google review"
   },
   "link": {
     "reorder": "Reorder",
@@ -477,6 +478,9 @@
     },
     "booking": {
       "openNewTab": "Open in a new tab"
+    },
+    "review": {
+      "on": "on {platform}"
     }
   },
   "settings": {
@@ -1055,5 +1059,23 @@
     "error_unreachable": "Linktree isn't responding right now, try again later.",
     "error_unreadable": "This Linktree page couldn't be read.",
     "error_invalid": "The import failed, please try again."
+  },
+  "review": {
+    "defaultTitle": "Leave us a review",
+    "urlLabel": "Link to your review page",
+    "urlHint": "Google, Tripadvisor, Facebook, Trustpilot… link or a Google Place ID.",
+    "detected": "{platform} detected",
+    "urlInvalid": "Enter a valid https address or a Google Place ID.",
+    "helpTitle": "Where do I find my Google review link?",
+    "help1": "Open your Google Business Profile (search for your business on Google while signed in).",
+    "help2": "Click “Ask for reviews” (or “Read reviews”, then “Get more reviews”).",
+    "help3": "Copy the link shown (it looks like g.page/r/…/review) and paste it here.",
+    "titleLabel": "Button text",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Error while saving.",
+    "otherSite": "Review site",
+    "qrLabel": "QR code to print (receipt, counter):"
   }
 }

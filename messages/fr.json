@@ -167,7 +167,8 @@
     "addEvents": "★ Événements",
     "defaultEventsTitle": "Prochaines dates",
     "addForm": "★ Formulaire de contact",
-    "defaultFormTitle": "Me contacter"
+    "defaultFormTitle": "Me contacter",
+    "addReview": "+ Avis Google"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -477,6 +478,9 @@
     },
     "booking": {
       "openNewTab": "Ouvrir dans un nouvel onglet"
+    },
+    "review": {
+      "on": "sur {platform}"
     }
   },
   "settings": {
@@ -1055,5 +1059,23 @@
     "error_unreachable": "Linktree ne répond pas pour le moment, réessayez plus tard.",
     "error_unreadable": "Impossible de lire cette page Linktree.",
     "error_invalid": "L'import a échoué, réessayez."
+  },
+  "review": {
+    "defaultTitle": "Laissez-nous un avis",
+    "urlLabel": "Lien vers votre page d'avis",
+    "urlHint": "Lien Google, Tripadvisor, Facebook, Trustpilot… ou Place ID Google.",
+    "detected": "{platform} détecté",
+    "urlInvalid": "Indiquez une adresse https valide ou un Place ID Google.",
+    "helpTitle": "Où trouver mon lien d'avis Google ?",
+    "help1": "Connectez-vous à votre fiche d'établissement Google (recherchez le nom de votre établissement sur Google en étant connecté).",
+    "help2": "Cliquez sur « Demander des avis » (ou « Lire les avis » puis « Obtenir plus d'avis »).",
+    "help3": "Copiez le lien proposé (il ressemble à g.page/r/…/review) et collez-le ici.",
+    "titleLabel": "Texte du bouton",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement.",
+    "otherSite": "Site d'avis",
+    "qrLabel": "QR code à imprimer (addition, comptoir) :"
   }
 }

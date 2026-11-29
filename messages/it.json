@@ -167,7 +167,8 @@
     "addEvents": "★ Eventi",
     "defaultEventsTitle": "Prossime date",
     "addForm": "★ Modulo di contatto",
-    "defaultFormTitle": "Contattami"
+    "defaultFormTitle": "Contattami",
+    "addReview": "+ Recensione Google"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -477,6 +478,9 @@
     },
     "booking": {
       "openNewTab": "Apri in una nuova scheda"
+    },
+    "review": {
+      "on": "su {platform}"
     }
   },
   "settings": {
@@ -1055,5 +1059,23 @@
     "error_unreachable": "Linktree non risponde al momento, riprova più tardi.",
     "error_unreadable": "Impossibile leggere questa pagina Linktree.",
     "error_invalid": "L'importazione non è riuscita, riprova."
+  },
+  "review": {
+    "defaultTitle": "Lasciaci una recensione",
+    "urlLabel": "Link alla tua pagina di recensioni",
+    "urlHint": "Link Google, Tripadvisor, Facebook, Trustpilot… o Place ID Google.",
+    "detected": "{platform} rilevato",
+    "urlInvalid": "Inserisci un indirizzo https valido o un Place ID Google.",
+    "helpTitle": "Dove trovo il mio link per le recensioni Google?",
+    "help1": "Apri il tuo Profilo dell'attività su Google (cerca la tua attività su Google dopo aver effettuato l'accesso).",
+    "help2": "Clicca su «Chiedi recensioni» (oppure «Leggi le recensioni» e poi «Ottieni più recensioni»).",
+    "help3": "Copia il link proposto (simile a g.page/r/…/review) e incollalo qui.",
+    "titleLabel": "Testo del pulsante",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "saveError": "Errore durante il salvataggio.",
+    "otherSite": "Sito di recensioni",
+    "qrLabel": "Codice QR da stampare (conto, bancone):"
   }
 }

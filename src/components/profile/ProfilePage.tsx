@@ -15,6 +15,7 @@ import { ContactFormBlock } from "./ContactFormBlock";
 import { ShareButton } from "./ShareButton";
 import { Avatar } from "./Avatar";
 import { BookingBlock } from "./BookingBlock";
+import { ReviewBlock } from "./ReviewBlock";
 import { cropFromUser } from "@/lib/avatar-crop";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
@@ -142,6 +143,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
               isPremium ? <EventsBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "booking" ? (
               <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url} metadata={link.metadata} theme={theme} isPremium={isPremium} />
+            ) : link.type === "review" ? (
+              <ReviewBlock key={link.id} linkId={link.id} title={link.title} url={link.url} theme={theme} />
             ) : link.type === "contact" ? (
               <a
                 key={link.id}
