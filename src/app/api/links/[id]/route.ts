@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { getPremiumStatus } from "@/lib/premium";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -9,6 +10,9 @@ const updateSchema = z.object({
   enabled: z.boolean().optional(),
   showPreview: z.boolean().optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
+  // Scheduling (Premium). ISO datetime, or null to clear.
+  startsAt: z.string().datetime({ offset: true }).nullable().optional(),
+  endsAt: z.string().datetime({ offset: true }).nullable().optional(),
 });
 
 async function ownsLink(userId: string, linkId: string) {
@@ -21,7 +25,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await params;
-  if (!(await ownsLink(session.user.id, id))) {
+  const existing = await ownsLink(session.user.id, id);
+  if (!existing) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
@@ -31,10 +36,23 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: parsed.error.flatten() }, { status: 422 });
   }
 
-  const { metadata, ...rest } = parsed.data;
+  const { metadata, startsAt, endsAt, ...rest } = parsed.data;
+
+  const schedule: { startsAt?: Date | null; endsAt?: Date | null } = {};
+  if (startsAt !== undefined) schedule.startsAt = startsAt ? new Date(startsAt) : null;
+  if (endsAt !== undefined) schedule.endsAt = endsAt ? new Date(endsAt) : null;
+  if (schedule.startsAt || schedule.endsAt) {
+    if (!(await getPremiumStatus(session.user.id))) return NextResponse.json({ error: "Premium required" }, { status: 403 });
+  }
+  const start = schedule.startsAt !== undefined ? schedule.startsAt : existing.startsAt;
+  const end = schedule.endsAt !== undefined ? schedule.endsAt : existing.endsAt;
+  if (start && end && end <= start) {
+    return NextResponse.json({ error: "endsAt must be after startsAt" }, { status: 422 });
+  }
+
   const link = await db.link.update({
     where: { id },
-    data: { ...rest, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
+    data: { ...rest, ...schedule, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
   });
   return NextResponse.json(link);
 }

@@ -80,7 +80,13 @@ export default async function UserPage({ params }: Props) {
       customButtonTextColor: true,
       customCss: true,
       links: {
-        where: { enabled: true },
+        where: {
+          enabled: true,
+          AND: [
+            { OR: [{ startsAt: null }, { startsAt: { lte: new Date() } }] },
+            { OR: [{ endsAt: null }, { endsAt: { gt: new Date() } }] },
+          ],
+        },
         orderBy: { position: "asc" },
         select: { id: true, type: true, title: true, url: true, showPreview: true, metadata: true, iconUrl: true, isExample: true },
       },

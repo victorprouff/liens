@@ -173,7 +173,16 @@
     "saving": "Salvataggio…",
     "save": "Salva",
     "cancel": "Annulla",
-    "descriptionPlaceholder": "Breve descrizione (opzionale)"
+    "descriptionPlaceholder": "Breve descrizione (opzionale)",
+    "schedule": "Programmazione",
+    "scheduleStart": "Visibile dal",
+    "scheduleEnd": "Fino al",
+    "scheduleHint": "Lascia vuoto per non limitare.",
+    "scheduleLocked": "Programma la comparsa e la scomparsa dei tuoi link con Premium.",
+    "scheduleError": "La data di fine deve essere successiva a quella di inizio.",
+    "scheduleUpcoming": "Programmato",
+    "scheduleLive": "Fino al {date}",
+    "scheduleExpired": "Scaduto"
   },
   "separator": {
     "titlePlaceholder": "Titolo sezione (opzionale)",
@@ -323,7 +332,7 @@
     "clicksColumn": "Clic",
     "last30Days": "Ultimi 30 giorni",
     "last7Days": "Ultimi 7 giorni",
-    "chartTitle": "Andamento · 30 giorni",
+    "chartTitle": "Andamento",
     "noData": "Nessun clic in questo periodo",
     "trendVsLastWeek": "{sign}{pct} % vs settimana prec.",
     "period24h": "24 h",
@@ -332,7 +341,22 @@
     "period30d": "30 g",
     "selectedChartTitle": "Andamento — link selezionati",
     "clearSelection": "Cancella selezione",
-    "clickToFilter": "clic per filtrare"
+    "clickToFilter": "clic per filtrare",
+    "period90d": "90 g",
+    "period365d": "12 mesi",
+    "premiumPeriodLocked": "Storico di 12 mesi con Premium",
+    "devices": "Dispositivi",
+    "device_mobile": "Mobile",
+    "device_desktop": "Computer",
+    "device_tablet": "Tablet",
+    "exportCsv": "Esporta CSV",
+    "heatmapTitle": "Quando cliccano i tuoi visitatori",
+    "heatmapTimezone": "Fuso orario: {tz}",
+    "heatmapPeak": "Picco di attività: {day} verso le {hour}",
+    "weekdays": "Lun,Mar,Mer,Gio,Ven,Sab,Dom",
+    "lockedTitle": "Statistiche dettagliate con Premium",
+    "lockedText": "Storico di 12 mesi, ripartizione per dispositivo, giorni e orari di punta ed esportazione CSV.",
+    "weekdaysLong": "lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica"
   },
   "profile": {
     "hours": {
@@ -534,6 +558,8 @@
         "Tutto il piano gratuito",
         "{count} temi esclusivi e un tema 100% personalizzato (colori, immagine di sfondo, CSS)",
         "Blocco File/Menu: PDF e immagini (menu, listini, volantini)",
+        "Link programmati: un'offerta, un evento o un menu del giorno che appare e scompare da solo",
+        "Statistiche dettagliate: 12 mesi di storico, dispositivi, giorni e orari di punta, esportazione CSV",
         "Senza la dicitura «Made with liens.app»"
       ]
     },
