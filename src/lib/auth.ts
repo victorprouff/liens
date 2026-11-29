@@ -8,6 +8,7 @@ import { uniqueUsername } from "@/lib/username";
 import { sendVerificationRequest } from "@/lib/magic-link-email";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { sendWelcomeEmail } from "@/lib/welcome-email";
+import { trackServerEvent } from "@/lib/umami";
 import { cookies } from "next/headers";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
@@ -27,6 +28,7 @@ const adapter: any = {
       data: { email: user.email, emailVerified: user.emailVerified, username, language },
     });
     sendWelcomeEmail({ email: created.email, username, language });
+    await trackServerEvent("signup", "/verify", { method: "magic-link" });
     return created;
   },
 };

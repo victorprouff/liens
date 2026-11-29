@@ -25,7 +25,7 @@ export async function SiteHeader() {
           <Link href="/login" className="text-sm text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 transition-colors hidden sm:block">
             {t("nav.login")}
           </Link>
-          <Link href="/register" className="rounded-lg bg-gray-900 dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors">
+          <Link href="/register" data-umami-event="cta-register" data-umami-event-location="header" className="rounded-lg bg-gray-900 dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors">
             {t("nav.register")}
           </Link>
         </div>

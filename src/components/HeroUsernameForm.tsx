@@ -31,6 +31,8 @@ export function HeroUsernameForm() {
       </div>
       <button
         type="submit"
+        data-umami-event="cta-register"
+        data-umami-event-location="home-hero"
         className="w-full sm:w-auto shrink-0 rounded-xl bg-gray-900 dark:bg-white px-6 py-3 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors"
       >
         {t("usernameSubmit")}

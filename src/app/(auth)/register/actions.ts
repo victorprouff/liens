@@ -9,6 +9,7 @@ import { sendMail, adminEmail } from "@/lib/mailer";
 import { DEFAULT_HOURS } from "@/lib/hours";
 import { isStrongPassword } from "@/lib/password";
 import { sendWelcomeEmail } from "@/lib/welcome-email";
+import { trackServerEvent } from "@/lib/umami";
 
 export type RegisterState = { error: string } | { success: true } | null;
 
@@ -62,6 +63,7 @@ export async function registerAction(
   });
 
   sendWelcomeEmail({ email, username, language });
+  await trackServerEvent("signup", "/register", { method: "password" });
 
   if (adminEmail) {
     sendMail({
