@@ -112,6 +112,9 @@ model Link {
   isExample   Boolean  @default(false)
   metadata    Json?
   iconUrl     String?
+  // Scheduling (Premium): the link only shows on the public page between these dates.
+  startsAt    DateTime?
+  endsAt      DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

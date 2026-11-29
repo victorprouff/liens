@@ -85,7 +85,7 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
     update((prev) => prev.map((l) => (l.id === id ? { ...l, enabled } : l)));
   }
 
-  function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown }) {
+  function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown; startsAt?: Date | null; endsAt?: Date | null }) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     update((prev) => prev.map((l) => (l.id === id ? { ...l, ...(data as any) } : l)));
   }
@@ -131,7 +131,7 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
               ) : link.type === "media" ? (
                 <SortableMedia key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               ) : (
-                <SortableLink key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+                <SortableLink key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
               )
             )}
           </div>

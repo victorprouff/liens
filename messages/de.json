@@ -173,7 +173,16 @@
     "saving": "Speichern…",
     "save": "Speichern",
     "cancel": "Abbrechen",
-    "descriptionPlaceholder": "Kurzbeschreibung (optional)"
+    "descriptionPlaceholder": "Kurzbeschreibung (optional)",
+    "schedule": "Zeitplanung",
+    "scheduleStart": "Sichtbar ab",
+    "scheduleEnd": "Bis",
+    "scheduleHint": "Leer lassen für keine Begrenzung.",
+    "scheduleLocked": "Plane mit Premium, wann deine Links erscheinen und verschwinden.",
+    "scheduleError": "Das Enddatum muss nach dem Startdatum liegen.",
+    "scheduleUpcoming": "Geplant",
+    "scheduleLive": "Bis {date}",
+    "scheduleExpired": "Abgelaufen"
   },
   "separator": {
     "titlePlaceholder": "Abschnittstitel (optional)",
@@ -534,6 +543,7 @@
         "Alles aus dem kostenlosen Tarif",
         "{count} exklusive Themes und ein komplett eigenes Theme (Farben, Hintergrundbild, CSS)",
         "Datei/Menü-Block: PDFs und Bilder (Speisekarten, Preislisten, Flyer)",
+        "Geplante Links: ein Angebot, ein Event oder ein Tagesmenü, das von selbst erscheint und verschwindet",
         "Ohne den Hinweis „Made with liens.app“"
       ]
     },
