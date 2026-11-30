@@ -35,13 +35,13 @@
       "subtitle": "From minimal to bold, find the one that suits you."
     },
     "usecases": {
-      "title": "For every use case",
-      "subtitle": "Restaurants, artists, creators, professionals — liens.app adapts to your world.",
+      "title": "Pages ready to go",
+      "subtitle": "Restaurants, artists, healthcare professionals, shops: click an example to try it for real.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Artist",
-        "influencer": "Influencer",
-        "freelance": "Freelancer"
+        "health": "Healthcare",
+        "shop": "Shop"
       }
     },
     "cta": {
@@ -1116,5 +1116,15 @@
     "cancel": "Cancel",
     "saveError": "Could not save.",
     "emptyError": "Add a title or some text."
+  },
+  "demo": {
+    "open": "Try the page of {name}",
+    "try": "Try the page",
+    "close": "Close",
+    "newTab": "Open in a new tab",
+    "hint": "A real liens.app page: scroll, open the menu, send the form…",
+    "premiumLegend": "Premium option",
+    "cta": "Create my page",
+    "back": "liens.app"
   }
 }

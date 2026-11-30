@@ -35,13 +35,13 @@
       "subtitle": "Du plus sobre au plus coloré, trouvez celui qui vous ressemble."
     },
     "usecases": {
-      "title": "Pour tous les usages",
-      "subtitle": "Restaurants, artistes, créateurs, professionnels — liens.app s'adapte à votre univers.",
+      "title": "Des pages prêtes à l'emploi",
+      "subtitle": "Restaurants, artistes, professionnels de santé, commerçants : cliquez sur un exemple pour le tester en vrai.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Artiste",
-        "influencer": "Influenceur·se",
-        "freelance": "Freelance"
+        "health": "Santé",
+        "shop": "Commerce"
       }
     },
     "cta": {
@@ -1116,5 +1116,15 @@
     "cancel": "Annuler",
     "saveError": "Impossible d'enregistrer.",
     "emptyError": "Ajoutez un titre ou du texte."
+  },
+  "demo": {
+    "open": "Tester la page de {name}",
+    "try": "Tester la page",
+    "close": "Fermer",
+    "newTab": "Ouvrir dans un nouvel onglet",
+    "hint": "Une vraie page liens.app : faites défiler, ouvrez la carte, envoyez le formulaire…",
+    "premiumLegend": "Option Premium",
+    "cta": "Créer ma page",
+    "back": "liens.app"
   }
 }

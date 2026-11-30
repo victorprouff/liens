@@ -35,13 +35,13 @@
       "subtitle": "De lo más sobrio a lo más colorido, encuentra el que te representa."
     },
     "usecases": {
-      "title": "Para todos los usos",
-      "subtitle": "Restaurantes, artistas, creadores, profesionales — liens.app se adapta a tu mundo.",
+      "title": "Páginas listas para usar",
+      "subtitle": "Restaurantes, artistas, profesionales de la salud, comercios: haz clic en un ejemplo para probarlo de verdad.",
       "labels": {
         "restaurant": "Restaurante",
         "artist": "Artista",
-        "influencer": "Influencer",
-        "freelance": "Freelance"
+        "health": "Salud",
+        "shop": "Comercio"
       }
     },
     "cta": {
@@ -1116,5 +1116,15 @@
     "cancel": "Cancelar",
     "saveError": "No se pudo guardar.",
     "emptyError": "Añade un título o un texto."
+  },
+  "demo": {
+    "open": "Probar la página de {name}",
+    "try": "Probar la página",
+    "close": "Cerrar",
+    "newTab": "Abrir en una pestaña nueva",
+    "hint": "Una página liens.app real: desplázate, abre la carta, envía el formulario…",
+    "premiumLegend": "Opción Premium",
+    "cta": "Crear mi página",
+    "back": "liens.app"
   }
 }
