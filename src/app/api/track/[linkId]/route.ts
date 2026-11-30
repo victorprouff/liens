@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
+import { isExcludedFromStats } from "@/lib/stats-exclusion";
 
 function anonymizeIp(ip: string | null): string | null {
   if (!ip) return null;
@@ -31,10 +32,14 @@ export async function POST(
 
   const link = await db.link.findUnique({
     where: { id: linkId, enabled: true },
-    select: { id: true, url: true, userId: true },
+    select: { id: true, url: true, userId: true, user: { select: { excludedIps: true } } },
   });
 
   if (!link) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  // The owner's own clicks (signed in, or from an excluded IP) are not counted.
+  if (await isExcludedFromStats(headersList, { id: link.userId, excludedIps: link.user.excludedIps })) {
+    return NextResponse.json({ url: link.url });
+  }
 
   const rawIp = headersList.get("x-forwarded-for")?.split(",")[0] ?? null;
   const ip = anonymizeIp(rawIp);

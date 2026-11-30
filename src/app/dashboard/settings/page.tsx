@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { ChangeEmailForm } from "./_components/ChangeEmailForm";
 import { ChangePasswordForm } from "./_components/ChangePasswordForm";
 import { ExportImportSection } from "./_components/ExportImportSection";
+import { LinktreeImportSection } from "./_components/LinktreeImportSection";
 import { DeleteAccountSection } from "./_components/DeleteAccountSection";
 import { SubscriptionSection } from "./_components/SubscriptionSection";
 import { RecapSection } from "./_components/RecapSection";
@@ -59,6 +60,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       )}
       <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} />
       <ChangePasswordForm hasPassword={hasPassword} />
+      <LinktreeImportSection />
       <ExportImportSection />
       <DeleteAccountSection />
     </div>

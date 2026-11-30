@@ -9,6 +9,10 @@ import { EventsBlock } from "@/components/profile/EventsBlock";
 import { ContactFormBlock } from "@/components/profile/ContactFormBlock";
 import { Avatar } from "@/components/profile/Avatar";
 import { BookingBlock } from "@/components/profile/BookingBlock";
+import { ReviewBlock } from "@/components/profile/ReviewBlock";
+import { PaymentBlock } from "@/components/profile/PaymentBlock";
+import { TextBlock } from "@/components/profile/TextBlock";
+import { groupLinksIntoRows } from "@/lib/link-grid";
 import type { AvatarCrop } from "@/lib/avatar-crop";
 import { useState } from "react";
 import type React from "react";
@@ -32,6 +36,13 @@ interface Link {
   enabled?: boolean;
   showPreview?: boolean;
   metadata?: unknown;
+}
+
+/** Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns. */
+function isPlainLink(link: Link): boolean {
+  if (link.type === "contact") return true;
+  if ((link.type ?? "link") !== "link") return false;
+  return !(link.showPreview && link.url && (getVideoInfo(link.url) || getAudioInfo(link.url)));
 }
 
 interface Props {
@@ -62,43 +73,10 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
-  const screen = (
-    <div
-      className={`h-full overflow-y-auto overscroll-contain ${theme.bg} ${PAGE_FONT_CLASS[pageStyle.fontFamily]}`}
-      data-btn-shape={pageStyle.buttonShape}
-      data-btn-shadow={pageStyle.buttonShadow}
-      style={{
-        scrollbarWidth: "none",
-        ...(theme.id === "custom" && customTheme ? buildCustomThemeVars(customTheme) : {}),
-      } as React.CSSProperties}
-    >
-      <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
-        <div className={`text-center space-y-2 ${customTheme?.bgImage ? "cc-card rounded-2xl px-4 py-6" : ""}`}>
-          {avatarUrl ? (
-            <Avatar src={avatarUrl} alt={name} size={avatarSize * 0.5} crop={avatarCrop} className="mx-auto" />
-          ) : (
-            <div
-              style={{ width: avatarSize * 0.5, height: avatarSize * 0.5 }}
-              className={`rounded-full mx-auto flex items-center justify-center font-bold opacity-20 text-xl ${theme.card}`}
-            >
-              {name.charAt(0).toUpperCase()}
-            </div>
-          )}
-          <p className={`${mode === "mobile" ? "text-sm" : "text-base"} font-bold ${theme.text}`}>{name}</p>
-          {tagline && (
-            <p className={`${mode === "mobile" ? "text-xs" : "text-sm"} font-medium ${theme.subtext}`}>{tagline}</p>
-          )}
-          {bio && (
-            <div className={mode === "mobile" ? "text-xs" : "text-sm"}>
-              <MarkdownBio content={bio} textClass={theme.text} subtextClass={theme.subtext} />
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          {links.length > 0 ? (
-            links.filter(l => l.enabled !== false).map((link) =>
-              link.type === "socials" ? (
+  const renderBlock = (link: Link) => (
+              link.type === "text" ? (
+                <TextBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} compact={mode === "mobile"} />
+              ) : link.type === "socials" ? (
                 <div key={link.id} className="flex flex-wrap justify-center gap-1.5">
                   {(() => {
                     const mono = (link.metadata as { monochrome?: boolean } | null)?.monochrome ?? false;
@@ -169,13 +147,17 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               ) : link.type === "announcement" ? (
                 <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "menu" ? (
-                <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+                <MenuBlock key={link.id} id={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "form" ? (
                 <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={name} preview />
               ) : link.type === "events" ? (
                 <EventsBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "booking" ? (
                 <BookingBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} metadata={link.metadata} theme={theme} isPremium preview compact={mode === "mobile"} />
+              ) : link.type === "review" ? (
+                <ReviewBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} theme={theme} preview compact={mode === "mobile"} />
+              ) : link.type === "payment" ? (
+                <PaymentBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} theme={theme} preview compact={mode === "mobile"} />
               ) : link.type === "contact" ? (
                 <div
                   key={link.id}
@@ -326,6 +308,69 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                     </div>
                   );
                 })()
+  );
+
+  const screen = (
+    <div
+      className={`h-full overflow-y-auto overscroll-contain ${theme.bg} ${PAGE_FONT_CLASS[pageStyle.fontFamily]}`}
+      data-btn-shape={pageStyle.buttonShape}
+      data-btn-shadow={pageStyle.buttonShadow}
+      style={{
+        scrollbarWidth: "none",
+        ...(theme.id === "custom" && customTheme ? buildCustomThemeVars(customTheme) : {}),
+      } as React.CSSProperties}
+    >
+      <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
+        <div className={`text-center space-y-2 ${customTheme?.bgImage ? "cc-card rounded-2xl px-4 py-6" : ""}`}>
+          {avatarUrl ? (
+            <Avatar src={avatarUrl} alt={name} size={avatarSize * 0.5} crop={avatarCrop} className="mx-auto" />
+          ) : (
+            <div
+              style={{ width: avatarSize * 0.5, height: avatarSize * 0.5 }}
+              className={`rounded-full mx-auto flex items-center justify-center font-bold opacity-20 text-xl ${theme.card}`}
+            >
+              {name.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <p className={`${mode === "mobile" ? "text-sm" : "text-base"} font-bold ${theme.text}`}>{name}</p>
+          {tagline && (
+            <p className={`${mode === "mobile" ? "text-xs" : "text-sm"} font-medium ${theme.subtext}`}>{tagline}</p>
+          )}
+          {bio && (
+            <div className={mode === "mobile" ? "text-xs" : "text-sm"}>
+              <MarkdownBio content={bio} textClass={theme.text} subtextClass={theme.subtext} />
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          {links.length > 0 ? (
+            groupLinksIntoRows(links.filter(l => l.enabled !== false), isPlainLink).map((row) =>
+              row.kind === "grid" ? (
+                <div key={row.links[0].id} className={`grid gap-2 ${row.columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                  {row.links.map((link) => {
+                    const favicon = link.type === "contact" ? null : getFaviconUrl(link.url);
+                    return (
+                      <div
+                        key={link.id}
+                        className={`lb-btn h-full rounded-xl px-2 py-2.5 ${mode === "mobile" ? "text-[10px]" : "text-xs"} font-medium flex flex-col items-center justify-center gap-1 text-center break-words ${theme.button} ${theme.buttonText}`}
+                      >
+                        {link.type === "contact" ? (
+                          <svg className="w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                            <path d={CONTACT_ICON_PATH} />
+                          </svg>
+                        ) : favicon ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={favicon} alt="" aria-hidden className="w-4 h-4 rounded object-contain" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+                        ) : null}
+                        <span className="min-w-0 max-w-full">{link.title}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                renderBlock(row.link)
+              )
             )
           ) : (
             <div className={`w-full rounded-xl px-4 py-3 text-xs font-medium text-center opacity-30 ${theme.button} ${theme.buttonText}`}>

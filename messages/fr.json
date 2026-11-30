@@ -35,13 +35,13 @@
       "subtitle": "Du plus sobre au plus coloré, trouvez celui qui vous ressemble."
     },
     "usecases": {
-      "title": "Pour tous les usages",
-      "subtitle": "Restaurants, artistes, créateurs, professionnels — liens.app s'adapte à votre univers.",
+      "title": "Des pages prêtes à l'emploi",
+      "subtitle": "Restaurants, artistes, professionnels de santé, commerçants : cliquez sur un exemple pour le tester en vrai.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Artiste",
-        "influencer": "Influenceur·se",
-        "freelance": "Freelance"
+        "health": "Santé",
+        "shop": "Commerce"
       }
     },
     "cta": {
@@ -145,6 +145,7 @@
     "exampleBannerDismiss": "Ignorer",
     "addLink": "+ Lien",
     "addSeparator": "+ Séparateur",
+    "addText": "+ Texte",
     "addHours": "+ Horaires",
     "addAddress": "+ Adresse",
     "addSocials": "+ Réseaux",
@@ -167,7 +168,10 @@
     "addEvents": "★ Événements",
     "defaultEventsTitle": "Prochaines dates",
     "addForm": "★ Formulaire de contact",
-    "defaultFormTitle": "Me contacter"
+    "defaultFormTitle": "Me contacter",
+    "addReview": "+ Avis Google",
+    "addPayment": "+ Pourboire / Paiement",
+    "insertHere": "Insérer un bloc ici"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -198,7 +202,13 @@
   "separator": {
     "titlePlaceholder": "Titre de la section (optionnel)",
     "defaultTitle": "Séparateur",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "columnsLabel": "Liens de cette section",
+    "columns_1": "1 colonne",
+    "columns_2": "2 colonnes",
+    "columns_3": "3 colonnes",
+    "columnsHint": "Les liens simples et le bouton contact placés sous ce séparateur (jusqu'au suivant) s'affichent côte à côte. Sur un très petit écran, 3 colonnes passent à 2.",
+    "columnsBadge": "{count} colonnes"
   },
   "hours": {
     "titlePlaceholder": "Titre (ex : Nos horaires)",
@@ -434,7 +444,17 @@
     "source_search": "Autres moteurs de recherche",
     "source_email": "Email",
     "source_direct": "Accès direct",
-    "source_other": "Autres sites"
+    "source_other": "Autres sites",
+    "excludeTitle": "Exclure mes visites",
+    "excludeOwner": "Vos propres visites et clics ne sont jamais comptés quand vous êtes connecté à liens.app, sur tous vos appareils.",
+    "excludeIpsHint": "Ajoutez des adresses IP à ignorer, par exemple le wifi de votre boutique ou de votre bureau (aussi utile si votre page est sur votre propre domaine). Les IP de vos visiteurs ne sont jamais enregistrées.",
+    "excludePlaceholder": "ex. 203.0.113.42 ou 203.0.113.0/24",
+    "excludeAdd": "Ajouter",
+    "excludeAddMine": "Ajouter mon IP actuelle ({ip})",
+    "excludeMineDone": "Votre IP actuelle est exclue.",
+    "excludeRemove": "Retirer {ip}",
+    "excludeInvalid": "Adresse IP ou plage invalide.",
+    "excludeMax": "{max} adresses au maximum."
   },
   "profile": {
     "hours": {
@@ -477,6 +497,12 @@
     },
     "booking": {
       "openNewTab": "Ouvrir dans un nouvel onglet"
+    },
+    "review": {
+      "on": "sur {platform}"
+    },
+    "payment": {
+      "via": "via {provider}"
     }
   },
   "settings": {
@@ -684,7 +710,7 @@
       "soon": "Bientôt",
       "unlimited": "Illimités",
       "links": "Liens",
-      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio",
+      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio, rendez-vous, avis et pourboire",
       "analytics": "Statistiques de clics",
       "freeThemes": "{count} thèmes gratuits",
       "premiumThemes": "{count} thèmes exclusifs",
@@ -698,7 +724,7 @@
       "closures": "Fermetures exceptionnelles (congés, jours fériés)",
       "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)",
       "bookingEmbed": "Agenda de réservation intégré (Calendly, Cal.com)",
-      "menu": "Bloc Carte / Tarifs (sections, prix, végétarien, sans gluten…)",
+      "menu": "Bloc Carte / Tarifs (sections, prix, photos des plats, végétarien, sans gluten…)",
       "buttonStyles": "Formes de boutons, ombres et 6 polices",
       "contactForm": "Formulaire de contact (messages reçus par e-mail, export CSV)"
     },
@@ -862,7 +888,7 @@
       },
       "links": {
         "title": "Ajoutez vos liens",
-        "desc": "Au moins deux liens à vous, à la place des exemples."
+        "desc": "Au moins deux liens à vous, à la place des exemples. Vous venez de Linktree ? Importez vos liens depuis Paramètres."
       },
       "infos": {
         "title": "Ajoutez vos infos pratiques",
@@ -944,7 +970,14 @@
     "tag_vegan": "Vegan",
     "tag_glutenFree": "Sans gluten",
     "tag_spicy": "Épicé",
-    "tag_homemade": "Fait maison"
+    "tag_homemade": "Fait maison",
+    "addPhoto": "Photo",
+    "removePhoto": "Retirer la photo",
+    "photoUploading": "Envoi…",
+    "photoError": "L'envoi de la photo a échoué. Réessayez.",
+    "photoFormatError": "Photo refusée : JPG, PNG, WebP ou GIF, 10 Mo maximum.",
+    "showPhoto": "Voir la photo : {name}",
+    "closePhoto": "Fermer la photo"
   },
   "recapEmail": {
     "subject": "Votre page liens.app en {month}",
@@ -1035,5 +1068,81 @@
     "email": "E-mail",
     "phone": "Téléphone",
     "all": "Tous vos messages : {url}"
+  },
+  "linktreeImport": {
+    "title": "Importer depuis Linktree",
+    "description": "Récupérez en un clic les liens, titres de section et réseaux sociaux de votre page Linktree publique. Rien n'est supprimé de votre page actuelle.",
+    "inputLabel": "Adresse ou nom de votre page Linktree",
+    "analyse": "Analyser",
+    "analysing": "Analyse…",
+    "import": "Importer {count, plural, =0 {} one {# élément} other {# éléments}}",
+    "importing": "Import…",
+    "socials": "Icônes réseaux sociaux : {list}",
+    "profile": "Reprendre aussi le nom affiché et la bio",
+    "appendNote": "Les éléments sont ajoutés à la fin de vos liens.",
+    "done": "{count, plural, one {# élément importé.} other {# éléments importés.}}",
+    "seeLinks": "Voir mes liens",
+    "error_invalidUsername": "Indiquez une adresse linktr.ee ou un nom de page valide.",
+    "error_rate": "Trop d'essais, réessayez dans quelques minutes.",
+    "error_notFound": "Aucune page Linktree publique à ce nom.",
+    "error_unreachable": "Linktree ne répond pas pour le moment, réessayez plus tard.",
+    "error_unreadable": "Impossible de lire cette page Linktree.",
+    "error_invalid": "L'import a échoué, réessayez."
+  },
+  "review": {
+    "defaultTitle": "Laissez-nous un avis",
+    "urlLabel": "Lien vers votre page d'avis",
+    "urlHint": "Lien Google, Tripadvisor, Facebook, Trustpilot… ou Place ID Google.",
+    "detected": "{platform} détecté",
+    "urlInvalid": "Indiquez une adresse https valide ou un Place ID Google.",
+    "helpTitle": "Où trouver mon lien d'avis Google ?",
+    "help1": "Connectez-vous à votre fiche d'établissement Google (recherchez le nom de votre établissement sur Google en étant connecté).",
+    "help2": "Cliquez sur « Demander des avis » (ou « Lire les avis » puis « Obtenir plus d'avis »).",
+    "help3": "Copiez le lien proposé (il ressemble à g.page/r/…/review) et collez-le ici.",
+    "titleLabel": "Texte du bouton",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement.",
+    "otherSite": "Site d'avis",
+    "qrLabel": "QR code à imprimer (addition, comptoir) :"
+  },
+  "payment": {
+    "defaultTitle": "Laisser un pourboire",
+    "urlLabel": "Lien de votre page de paiement",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} détecté",
+    "urlInvalid": "Indiquez une adresse https valide.",
+    "notice": "Le paiement se fait directement sur le site de votre prestataire : liens.app ne touche pas à l'argent et ne prend aucune commission.",
+    "titleLabel": "Texte du bouton",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement.",
+    "otherSite": "Page de paiement",
+    "qrLabel": "QR code à imprimer (comptoir, addition) :"
+  },
+  "textBlock": {
+    "defaultTitle": "Texte",
+    "titleLabel": "Titre (optionnel)",
+    "titlePlaceholder": "Ex : Ma patientèle",
+    "contentLabel": "Texte",
+    "contentPlaceholder": "Présentez votre activité, vos spécialités, votre démarche…",
+    "markdownHint": "**gras**, *italique*, listes avec « - », [lien](https://…)",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Impossible d'enregistrer.",
+    "emptyError": "Ajoutez un titre ou du texte."
+  },
+  "demo": {
+    "open": "Tester la page de {name}",
+    "try": "Tester la page",
+    "close": "Fermer",
+    "newTab": "Ouvrir dans un nouvel onglet",
+    "hint": "Une vraie page liens.app : faites défiler, ouvrez la carte, envoyez le formulaire…",
+    "premiumLegend": "Option Premium",
+    "cta": "Créer ma page",
+    "back": "liens.app"
   }
 }

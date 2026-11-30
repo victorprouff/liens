@@ -3,9 +3,10 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const securityHeaders = [
+function buildSecurityHeaders(frameable: boolean) {
+  return [
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Frame-Options", value: frameable ? "SAMEORIGIN" : "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   {
@@ -35,10 +36,12 @@ const securityHeaders = [
       "base-uri 'self'",
       // Paddle customer portal: the "manage subscription" form redirects there.
       "form-action 'self' https://*.paddle.com",
-      "frame-ancestors 'none'",
+      // Example pages are shown in the landing's phone frame (same site only).
+      frameable ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
     ].join("; "),
   },
-];
+  ];
+}
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -52,7 +55,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: buildSecurityHeaders(false),
+      },
+      // Declared last: overrides the frame headers above for the example pages.
+      {
+        source: "/exemples/:path*",
+        headers: buildSecurityHeaders(true),
       },
     ];
   },

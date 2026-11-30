@@ -21,6 +21,10 @@ const createSchema = z.discriminatedUnion("type", [
     title: z.string().max(100).default(""),
   }),
   z.object({
+    type: z.literal("text"),
+    title: z.string().max(100).default(""),
+  }),
+  z.object({
     type: z.literal("hours"),
     title: z.string().max(100).default("Nos horaires"),
   }),
@@ -50,6 +54,14 @@ const createSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("menu"),
+    title: z.string().min(1).max(100),
+  }),
+  z.object({
+    type: z.literal("payment"),
+    title: z.string().min(1).max(100),
+  }),
+  z.object({
+    type: z.literal("review"),
     title: z.string().min(1).max(100),
   }),
   z.object({
@@ -102,6 +114,7 @@ export async function POST(req: Request) {
       url: data.type === "link" ? data.url : null,
       metadata:
         data.type === "hours" ? ({ hours: DEFAULT_HOURS } as object)
+        : data.type === "text" ? ({ content: "" } as object)
         : data.type === "address" ? ({ address: DEFAULT_ADDRESS } as object)
         : data.type === "socials" ? ({ socials: {} } as object)
         : data.type === "contact" ? ({ contact: DEFAULT_CONTACT } as object)

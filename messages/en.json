@@ -35,13 +35,13 @@
       "subtitle": "From minimal to bold, find the one that suits you."
     },
     "usecases": {
-      "title": "For every use case",
-      "subtitle": "Restaurants, artists, creators, professionals — liens.app adapts to your world.",
+      "title": "Pages ready to go",
+      "subtitle": "Restaurants, artists, healthcare professionals, shops: click an example to try it for real.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Artist",
-        "influencer": "Influencer",
-        "freelance": "Freelancer"
+        "health": "Healthcare",
+        "shop": "Shop"
       }
     },
     "cta": {
@@ -145,6 +145,7 @@
     "exampleBannerDismiss": "Dismiss",
     "addLink": "+ Link",
     "addSeparator": "+ Separator",
+    "addText": "+ Text",
     "addHours": "+ Hours",
     "addAddress": "+ Address",
     "addSocials": "+ Socials",
@@ -167,7 +168,10 @@
     "addEvents": "★ Events",
     "defaultEventsTitle": "Upcoming dates",
     "addForm": "★ Contact form",
-    "defaultFormTitle": "Contact me"
+    "defaultFormTitle": "Contact me",
+    "addReview": "+ Google review",
+    "addPayment": "+ Tip / Payment",
+    "insertHere": "Insert a block here"
   },
   "link": {
     "reorder": "Reorder",
@@ -198,7 +202,13 @@
   "separator": {
     "titlePlaceholder": "Section title (optional)",
     "defaultTitle": "Separator",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "columnsLabel": "Links in this section",
+    "columns_1": "1 column",
+    "columns_2": "2 columns",
+    "columns_3": "3 columns",
+    "columnsHint": "Simple links and the contact button placed under this separator (until the next one) are shown side by side. On very small screens, 3 columns become 2.",
+    "columnsBadge": "{count} columns"
   },
   "hours": {
     "titlePlaceholder": "Title (e.g. Our hours)",
@@ -434,7 +444,17 @@
     "source_search": "Other search engines",
     "source_email": "Email",
     "source_direct": "Direct",
-    "source_other": "Other sites"
+    "source_other": "Other sites",
+    "excludeTitle": "Exclude my visits",
+    "excludeOwner": "Your own visits and clicks are never counted while you are signed in to liens.app, on all your devices.",
+    "excludeIpsHint": "Add IP addresses to ignore, for example your shop or office wifi (also useful if your page is on your own domain). Your visitors' IPs are never stored.",
+    "excludePlaceholder": "e.g. 203.0.113.42 or 203.0.113.0/24",
+    "excludeAdd": "Add",
+    "excludeAddMine": "Add my current IP ({ip})",
+    "excludeMineDone": "Your current IP is excluded.",
+    "excludeRemove": "Remove {ip}",
+    "excludeInvalid": "Invalid IP address or range.",
+    "excludeMax": "{max} addresses at most."
   },
   "profile": {
     "hours": {
@@ -477,6 +497,12 @@
     },
     "booking": {
       "openNewTab": "Open in a new tab"
+    },
+    "review": {
+      "on": "on {platform}"
+    },
+    "payment": {
+      "via": "via {provider}"
     }
   },
   "settings": {
@@ -684,7 +710,7 @@
       "soon": "Soon",
       "unlimited": "Unlimited",
       "links": "Links",
-      "blocks": "Hours, address, social, video and audio blocks",
+      "blocks": "Hours, address, social, video, audio, booking, review and tip blocks",
       "analytics": "Click statistics",
       "freeThemes": "{count} free themes",
       "premiumThemes": "{count} exclusive themes",
@@ -698,7 +724,7 @@
       "closures": "Exceptional closures (holidays, bank holidays)",
       "announcement": "Scheduled Announcement block (news, offer, event)",
       "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)",
-      "menu": "Menu / price list block (sections, prices, vegetarian, gluten-free…)",
+      "menu": "Menu / price list block (sections, prices, dish photos, vegetarian, gluten-free…)",
       "buttonStyles": "Button shapes, shadows and 6 fonts",
       "contactForm": "Contact form (messages by email, CSV export)"
     },
@@ -862,7 +888,7 @@
       },
       "links": {
         "title": "Add your links",
-        "desc": "At least two links of your own, instead of the examples."
+        "desc": "At least two links of your own instead of the examples. Coming from Linktree? Import your links from Settings."
       },
       "infos": {
         "title": "Add practical info",
@@ -944,7 +970,14 @@
     "tag_vegan": "Vegan",
     "tag_glutenFree": "Gluten-free",
     "tag_spicy": "Spicy",
-    "tag_homemade": "Homemade"
+    "tag_homemade": "Homemade",
+    "addPhoto": "Photo",
+    "removePhoto": "Remove photo",
+    "photoUploading": "Uploading…",
+    "photoError": "The photo upload failed. Please try again.",
+    "photoFormatError": "Photo rejected: JPG, PNG, WebP or GIF, 10 MB max.",
+    "showPhoto": "View photo: {name}",
+    "closePhoto": "Close photo"
   },
   "recapEmail": {
     "subject": "Your liens.app page in {month}",
@@ -1035,5 +1068,81 @@
     "email": "Email",
     "phone": "Phone",
     "all": "All your messages: {url}"
+  },
+  "linktreeImport": {
+    "title": "Import from Linktree",
+    "description": "Bring over the links, section headers and social icons of your public Linktree page in one click. Nothing is removed from your current page.",
+    "inputLabel": "Your Linktree address or page name",
+    "analyse": "Analyse",
+    "analysing": "Analysing…",
+    "import": "Import {count, plural, =0 {} one {# item} other {# items}}",
+    "importing": "Importing…",
+    "socials": "Social icons: {list}",
+    "profile": "Also use the display name and bio",
+    "appendNote": "Items are added after your existing links.",
+    "done": "{count, plural, one {# item imported.} other {# items imported.}}",
+    "seeLinks": "See my links",
+    "error_invalidUsername": "Enter a valid linktr.ee address or page name.",
+    "error_rate": "Too many attempts, try again in a few minutes.",
+    "error_notFound": "No public Linktree page with that name.",
+    "error_unreachable": "Linktree isn't responding right now, try again later.",
+    "error_unreadable": "This Linktree page couldn't be read.",
+    "error_invalid": "The import failed, please try again."
+  },
+  "review": {
+    "defaultTitle": "Leave us a review",
+    "urlLabel": "Link to your review page",
+    "urlHint": "Google, Tripadvisor, Facebook, Trustpilot… link or a Google Place ID.",
+    "detected": "{platform} detected",
+    "urlInvalid": "Enter a valid https address or a Google Place ID.",
+    "helpTitle": "Where do I find my Google review link?",
+    "help1": "Open your Google Business Profile (search for your business on Google while signed in).",
+    "help2": "Click “Ask for reviews” (or “Read reviews”, then “Get more reviews”).",
+    "help3": "Copy the link shown (it looks like g.page/r/…/review) and paste it here.",
+    "titleLabel": "Button text",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Error while saving.",
+    "otherSite": "Review site",
+    "qrLabel": "QR code to print (receipt, counter):"
+  },
+  "payment": {
+    "defaultTitle": "Leave a tip",
+    "urlLabel": "Link to your payment page",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} detected",
+    "urlInvalid": "Enter a valid https address.",
+    "notice": "Payment happens on your provider's site: liens.app never handles the money and takes no fee.",
+    "titleLabel": "Button text",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Error while saving.",
+    "otherSite": "Payment page",
+    "qrLabel": "QR code to print (counter, receipt):"
+  },
+  "textBlock": {
+    "defaultTitle": "Text",
+    "titleLabel": "Title (optional)",
+    "titlePlaceholder": "E.g. About my practice",
+    "contentLabel": "Text",
+    "contentPlaceholder": "Introduce your business, your specialties, your approach…",
+    "markdownHint": "**bold**, *italic*, lists with \"- \", [link](https://…)",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Could not save.",
+    "emptyError": "Add a title or some text."
+  },
+  "demo": {
+    "open": "Try the page of {name}",
+    "try": "Try the page",
+    "close": "Close",
+    "newTab": "Open in a new tab",
+    "hint": "A real liens.app page: scroll, open the menu, send the form…",
+    "premiumLegend": "Premium option",
+    "cta": "Create my page",
+    "back": "liens.app"
   }
 }
