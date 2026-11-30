@@ -52,7 +52,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   // Everything is aggregated by PostgreSQL (see lib/analytics-queries.ts).
   const [links, dailyClicks, hourlyClicks, allTimeTotal, dailyViews, hourlyViews, firstView, t, sourceRows, devices, grid] = await Promise.all([
     db.link.findMany({
-      where: { userId, type: { in: ["link", "booking", "contact"] } },
+      where: { userId, type: { in: ["link", "booking", "contact", "events"] } },
       orderBy: { position: "asc" },
       include: { _count: { select: { clicks: true } } },
     }),

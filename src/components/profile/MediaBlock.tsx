@@ -45,7 +45,7 @@ export function MediaBlock({ linkId, title, metadata, theme }: Props) {
     <>
       <button
         onClick={handleClick}
-        className={`relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+        className={`lb-btn relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
       >
         {title}
       </button>

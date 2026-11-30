@@ -6,6 +6,7 @@ import { THEMES, PREMIUM_THEME_IDS } from "@/lib/themes";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { getPremiumStatus } from "@/lib/premium";
 import { revalidateProfile } from "@/lib/public-profile";
+import { BUTTON_SHAPES, BUTTON_SHADOWS, PAGE_FONTS, isDefaultPageStyle } from "@/lib/page-style";
 
 const schema = z.object({
   username: z
@@ -21,6 +22,7 @@ const schema = z.object({
     z.string().url(),           // URL externe (https://…)
     z.string().startsWith("/"), // chemin interne (/api/file/…)
     z.literal(""),
+    z.null(),                   // no photo (sent by the Appearance form)
   ]).optional(),
   avatarSize: z.number().int().min(40).max(256).optional(),
   avatarZoom: z.number().min(1).max(3).optional(),
@@ -34,6 +36,9 @@ const schema = z.object({
   customButtonTextColor: z.string().max(50).optional().nullable(),
   customCss: z.string().max(10000).optional().nullable(),
   showBranding: z.boolean().optional(),
+  buttonShape: z.enum(BUTTON_SHAPES).optional(),
+  buttonShadow: z.enum(BUTTON_SHADOWS).optional(),
+  fontFamily: z.enum(PAGE_FONTS).optional(),
 });
 
 export async function PATCH(req: Request) {
@@ -52,7 +57,8 @@ export async function PATCH(req: Request) {
   const needsPremium =
     (rest.theme && PREMIUM_THEME_IDS.has(rest.theme as never)) ||
     rest.customBgColor || rest.customBgImage || rest.customTextColor ||
-    rest.customButtonColor || rest.customButtonTextColor || rest.customCss;
+    rest.customButtonColor || rest.customButtonTextColor || rest.customCss ||
+    !isDefaultPageStyle(rest);
 
   if (needsPremium) {
     const premium = await getPremiumStatus(session.user.id);

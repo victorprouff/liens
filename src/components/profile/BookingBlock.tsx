@@ -40,7 +40,7 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
       <path d={BOOKING_ICON_PATH} />
     </svg>
   );
-  const buttonCls = `relative w-full rounded-xl ${compact ? "px-10 py-3 text-xs" : "px-12 py-4 text-sm"} font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${preview ? "" : theme.buttonHover}`;
+  const buttonCls = `lb-btn relative w-full rounded-xl ${compact ? "px-10 py-3 text-xs" : "px-12 py-4 text-sm"} font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${preview ? "" : theme.buttonHover}`;
 
   if (preview || !page) {
     return <div className={buttonCls}>{icon}{title}</div>;

@@ -135,7 +135,8 @@
     "feedback": "Retours",
     "darkMode": "Mode sombre",
     "lightMode": "Mode clair",
-    "share": "Partager"
+    "share": "Partager",
+    "messages": "Messages"
   },
   "links": {
     "pageTitle": "Mes liens",
@@ -162,7 +163,11 @@
     "defaultAnnouncementTitle": "Nouveau",
     "addBooking": "+ Rendez-vous",
     "addMenu": "★ Carte / Tarifs",
-    "defaultMenuTitle": "La carte"
+    "defaultMenuTitle": "La carte",
+    "addEvents": "★ Événements",
+    "defaultEventsTitle": "Prochaines dates",
+    "addForm": "★ Formulaire de contact",
+    "defaultFormTitle": "Me contacter"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -349,6 +354,25 @@
       "title": "Mention liens.app",
       "label": "Afficher « Créer ma page · liens.app » en bas de ma page",
       "hint": "Masqué par défaut avec Premium. Activez-le si vous voulez faire connaître liens.app."
+    },
+    "style": {
+      "title": "Boutons et police",
+      "shape": "Forme des boutons",
+      "shadow": "Ombre",
+      "font": "Police",
+      "buttonShape_rounded": "Arrondis",
+      "buttonShape_pill": "Pilule",
+      "buttonShape_square": "Carrés",
+      "buttonShadow_none": "Aucune",
+      "buttonShadow_soft": "Douce",
+      "buttonShadow_hard": "Marquée",
+      "fontFamily_default": "Standard",
+      "fontFamily_modern": "Moderne",
+      "fontFamily_rounded": "Arrondie",
+      "fontFamily_serif": "Classique",
+      "fontFamily_elegant": "Élégante",
+      "fontFamily_mono": "Machine à écrire",
+      "premiumNotice": "Formes de boutons, ombres et polices sont disponibles avec Premium."
     }
   },
   "analytics": {
@@ -581,7 +605,9 @@
     "s6DarkText": "mémorise le thème d'interface.",
     "s6Footer": "Aucun cookie de tracking ou publicitaire n'est utilisé. Aucun consentement au dépôt de cookies n'est requis.",
     "s7Title": "7. Contact",
-    "s7Text": "Pour exercer vos droits ou pour toute question relative à cette politique :"
+    "s7Text": "Pour exercer vos droits ou pour toute question relative à cette politique :",
+    "s4MessagesLabel": "Messages des formulaires de contact :",
+    "s4MessagesText": "transmis au propriétaire de la page, conservés 12 mois puis supprimés automatiquement."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -672,7 +698,9 @@
       "closures": "Fermetures exceptionnelles (congés, jours fériés)",
       "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)",
       "bookingEmbed": "Agenda de réservation intégré (Calendly, Cal.com)",
-      "menu": "Bloc Carte / Tarifs (sections, prix, végétarien, sans gluten…)"
+      "menu": "Bloc Carte / Tarifs (sections, prix, végétarien, sans gluten…)",
+      "buttonStyles": "Formes de boutons, ombres et 6 polices",
+      "contactForm": "Formulaire de contact (messages reçus par e-mail, export CSV)"
     },
     "why": {
       "title": "Pourquoi un abonnement ?",
@@ -932,5 +960,80 @@
     "page": "Votre page : {url}",
     "signature": "Bon mois !\nL'équipe liens.app",
     "unsubscribe": "Vous recevez ce bilan car vous êtes abonné Premium. Ne plus le recevoir : {url}"
+  },
+  "events": {
+    "defaultTitle": "Prochaines dates",
+    "titleLabel": "Titre du bloc",
+    "titlePlaceholder": "Ex : Concerts, Agenda, Nos soirées",
+    "date": "Date",
+    "time": "Heure (facultatif)",
+    "eventTitle": "Nom de l'événement",
+    "place": "Lieu (facultatif)",
+    "url": "Lien billetterie (facultatif)",
+    "soldOut": "Complet",
+    "tickets": "Billets",
+    "past": "Passé",
+    "remove": "Supprimer la date",
+    "add": "Ajouter une date",
+    "removePast": "Supprimer les dates passées",
+    "hint": "Les dates passées disparaissent toutes seules de votre page. Les clics sur « Billets » sont comptés dans vos statistiques.",
+    "incomplete": "Chaque date a besoin d'un jour et d'un nom.",
+    "badUrl": "Un lien billetterie doit commencer par https://",
+    "titleRequired": "Ajoutez un titre.",
+    "saveError": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "noUpcoming": "Aucune date à venir : cliquez sur le crayon pour en ajouter.",
+    "summary": "{count, plural, one {# date à venir} other {# dates à venir}} · prochaine le {date}",
+    "moreDates": "{count, plural, one {Voir # autre date} other {Voir les # autres dates}}",
+    "lessDates": "Masquer",
+    "premiumOnly": "Masqué sur votre page sans Premium."
+  },
+  "contactForm": {
+    "defaultTitle": "Me contacter",
+    "name": "Votre nom",
+    "email": "Votre e-mail",
+    "phone": "Téléphone",
+    "message": "Votre message",
+    "consent": "J'accepte que ces informations soient transmises à {name} pour être recontacté(e).",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sent": "Message envoyé, merci ! Vous serez recontacté(e) rapidement.",
+    "error_error": "L'envoi a échoué. Réessayez dans un instant.",
+    "error_rate": "Trop de messages envoyés. Réessayez dans quelques minutes.",
+    "error_contact": "Indiquez un e-mail ou un téléphone pour être recontacté(e)."
+  },
+  "contactFormEditor": {
+    "titleLabel": "Titre du bloc",
+    "titlePlaceholder": "Ex : Réserver une table, Demande de devis",
+    "introLabel": "Texte d'introduction (facultatif)",
+    "introPlaceholder": "Ex : Une question, un devis ? Écrivez-nous, réponse sous 24 h.",
+    "askPhone": "Demander aussi un numéro de téléphone",
+    "notify": "Me prévenir par e-mail à chaque nouveau message",
+    "hint": "Les messages arrivent dans l'onglet Messages. Ils sont supprimés automatiquement au bout de 12 mois.",
+    "seeMessages": "Voir les messages",
+    "titleRequired": "Ajoutez un titre.",
+    "saveError": "L'enregistrement a échoué. Réessayez.",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "premiumOnly": "Masqué sur votre page sans Premium."
+  },
+  "messages": {
+    "pageTitle": "Messages",
+    "export": "Exporter en CSV",
+    "empty": "Aucun message pour l'instant. Ils arriveront ici quand un visiteur utilisera votre formulaire de contact.",
+    "new": "Nouveau",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer ce message ?",
+    "retention": "Les messages sont supprimés automatiquement au bout de 12 mois."
+  },
+  "contactEmail": {
+    "subject": "Nouveau message de {name}",
+    "intro": "{name} vous a écrit depuis votre page liens.app :",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "all": "Tous vos messages : {url}"
   }
 }

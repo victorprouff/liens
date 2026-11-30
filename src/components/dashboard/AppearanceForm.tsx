@@ -1,5 +1,7 @@
 "use client";
 
+import { BUTTON_SHAPES, BUTTON_SHADOWS, PAGE_FONTS, parsePageStyle, type PageFont, type PageStyle } from "@/lib/page-style";
+import { PAGE_FONT_CLASS } from "@/lib/page-fonts";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { THEMES, getTheme, buildCustomThemeCSS, type ThemeId, PREMIUM_THEME_IDS } from "@/lib/themes";
@@ -35,6 +37,9 @@ interface Props {
     customButtonTextColor?: string | null;
     customCss?: string | null;
     showBranding?: boolean;
+    buttonShape?: string;
+    buttonShadow?: string;
+    fontFamily?: string;
   };
   links: Link[];
   appUrl: string;
@@ -72,6 +77,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
   const [customButtonTextColor, setCustomButtonTextColor] = useState(user.customButtonTextColor ?? "");
   const [customCss, setCustomCss] = useState(user.customCss ?? "");
   const [showBranding, setShowBranding] = useState(user.showBranding ?? false);
+  const [pageStyle, setPageStyle] = useState<PageStyle>(() => parsePageStyle(user));
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
@@ -96,7 +102,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
         username, displayName, tagline, bio, avatarUrl: avatarUrl || null, avatarSize,
         avatarZoom: avatarCrop.zoom, avatarPosX: avatarCrop.x, avatarPosY: avatarCrop.y,
         theme,
-        ...(isPremium ? { showBranding } : {}),
+        ...(isPremium ? { showBranding, ...pageStyle } : {}),
         ...(theme === "custom" ? {
           customBgColor: customBgColor || null,
           customBgImage: customBgImage || null,
@@ -492,6 +498,52 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           </div>
         )}
 
+        {/* Buttons and font (Premium) */}
+        <div className={cardCls}>
+          <h2 className="font-semibold text-gray-900 dark:text-gray-100">{t("style.title")}</h2>
+          {(
+            [
+              { key: "buttonShape", label: t("style.shape"), options: BUTTON_SHAPES },
+              { key: "buttonShadow", label: t("style.shadow"), options: BUTTON_SHADOWS },
+              { key: "fontFamily", label: t("style.font"), options: PAGE_FONTS },
+            ] as const
+          ).map(({ key, label, options }) => (
+            <fieldset key={key} className="space-y-1.5">
+              <legend className="text-xs font-medium text-gray-600 dark:text-gray-400">{label}</legend>
+              <div className="flex flex-wrap gap-2">
+                {options.map((opt) => {
+                  const selected = pageStyle[key] === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      disabled={!isPremium}
+                      aria-pressed={selected}
+                      onClick={() => setPageStyle((s) => ({ ...s, [key]: opt }))}
+                      className={`border px-3 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                        key === "buttonShape" ? (opt === "pill" ? "rounded-full" : opt === "square" ? "rounded" : "rounded-lg") : "rounded-lg"
+                      } ${key === "fontFamily" ? PAGE_FONT_CLASS[opt as PageFont] : ""} ${
+                        key === "buttonShadow" && opt === "soft" ? "shadow-md" : key === "buttonShadow" && opt === "hard" ? "shadow-[3px_3px_0_0_rgba(0,0,0,0.85)]" : ""
+                      } ${
+                        selected ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100" : "border-gray-200 dark:border-gray-700 text-gray-500"
+                      }`}
+                    >
+                      {t(`style.${key}_${opt}`)}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+          {!isPremium && (
+            <p className="text-xs text-gray-400 dark:text-gray-600">
+              <span className="inline-flex items-center justify-center w-3.5 h-3.5 mr-1 rounded-full bg-amber-400 text-amber-900 text-[8px]">★</span>
+              {t("style.premiumNotice")}{" "}
+              <a href="/premium" className="underline hover:text-amber-500 transition-colors">{t("theme.premiumCta")}</a>
+            </p>
+          )}
+        </div>
+
         {/* "liens.app" footer: always on free pages, optional on Premium */}
         {isPremium && (
           <div className={cardCls}>
@@ -539,6 +591,7 @@ export function AppearanceForm({ user, links, appUrl, bioMaxLength, isMultiTenan
           appUrl={appUrl}
           isMultiTenant={isMultiTenant}
           customTheme={theme === "custom" ? { bgColor: customBgColor || null, bgImage: customBgImage || null, textColor: customTextColor || null, buttonColor: customButtonColor || null, buttonTextColor: customButtonTextColor || null, css: customCss || null } : undefined}
+          pageStyle={isPremium ? pageStyle : undefined}
         />
       </div>
     </div>
