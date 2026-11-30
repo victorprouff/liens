@@ -147,7 +147,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               ) : link.type === "announcement" ? (
                 <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "menu" ? (
-                <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+                <MenuBlock key={link.id} id={link.id} title={link.title} metadata={link.metadata} theme={theme} />
               ) : link.type === "form" ? (
                 <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={name} preview />
               ) : link.type === "events" ? (

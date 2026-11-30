@@ -713,7 +713,7 @@
       "closures": "Fermetures exceptionnelles (congés, jours fériés)",
       "announcement": "Bloc Annonce programmable (nouveauté, promo, événement)",
       "bookingEmbed": "Agenda de réservation intégré (Calendly, Cal.com)",
-      "menu": "Bloc Carte / Tarifs (sections, prix, végétarien, sans gluten…)",
+      "menu": "Bloc Carte / Tarifs (sections, prix, photos des plats, végétarien, sans gluten…)",
       "buttonStyles": "Formes de boutons, ombres et 6 polices",
       "contactForm": "Formulaire de contact (messages reçus par e-mail, export CSV)"
     },
@@ -959,7 +959,14 @@
     "tag_vegan": "Vegan",
     "tag_glutenFree": "Sans gluten",
     "tag_spicy": "Épicé",
-    "tag_homemade": "Fait maison"
+    "tag_homemade": "Fait maison",
+    "addPhoto": "Photo",
+    "removePhoto": "Retirer la photo",
+    "photoUploading": "Envoi…",
+    "photoError": "L'envoi de la photo a échoué. Réessayez.",
+    "photoFormatError": "Photo refusée : JPG, PNG, WebP ou GIF, 10 Mo maximum.",
+    "showPhoto": "Voir la photo : {name}",
+    "closePhoto": "Fermer la photo"
   },
   "recapEmail": {
     "subject": "Votre page liens.app en {month}",

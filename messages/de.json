@@ -713,7 +713,7 @@
       "closures": "Ausnahmsweise Schließungen (Ferien, Feiertage)",
       "announcement": "Planbarer Ankündigungs-Block (Neuheit, Angebot, Event)",
       "bookingEmbed": "Eingebetteter Buchungskalender (Calendly, Cal.com)",
-      "menu": "Block Speisekarte / Preise (Abschnitte, Preise, vegetarisch, glutenfrei…)",
+      "menu": "Block Speisekarte / Preise (Abschnitte, Preise, Fotos der Gerichte, vegetarisch, glutenfrei…)",
       "buttonStyles": "Button-Formen, Schatten und 6 Schriften",
       "contactForm": "Kontaktformular (Nachrichten per E-Mail, CSV-Export)"
     },
@@ -959,7 +959,14 @@
     "tag_vegan": "Vegan",
     "tag_glutenFree": "Glutenfrei",
     "tag_spicy": "Scharf",
-    "tag_homemade": "Hausgemacht"
+    "tag_homemade": "Hausgemacht",
+    "addPhoto": "Foto",
+    "removePhoto": "Foto entfernen",
+    "photoUploading": "Wird hochgeladen…",
+    "photoError": "Das Hochladen des Fotos ist fehlgeschlagen. Bitte erneut versuchen.",
+    "photoFormatError": "Foto abgelehnt: JPG, PNG, WebP oder GIF, max. 10 MB.",
+    "showPhoto": "Foto ansehen: {name}",
+    "closePhoto": "Foto schließen"
   },
   "recapEmail": {
     "subject": "Deine liens.app-Seite im {month}",

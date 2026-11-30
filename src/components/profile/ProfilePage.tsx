@@ -110,7 +110,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             ) : link.type === "announcement" ? (
               isPremium ? <AnnouncementBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "menu" ? (
-              isPremium ? <MenuBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
+              isPremium ? <MenuBlock key={link.id} id={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "form" ? (
               isPremium ? <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={user.displayName ?? user.username} /> : null
             ) : link.type === "events" ? (
