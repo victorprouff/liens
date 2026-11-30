@@ -206,7 +206,7 @@
     "columns_1": "1 Spalte",
     "columns_2": "2 Spalten",
     "columns_3": "3 Spalten",
-    "columnsHint": "Einfache Links unter dieser Trennlinie (bis zur nächsten) werden nebeneinander angezeigt. Auf sehr kleinen Bildschirmen werden aus 3 Spalten 2.",
+    "columnsHint": "Einfache Links und der Kontakt-Button unter dieser Trennlinie (bis zur nächsten) werden nebeneinander angezeigt. Auf sehr kleinen Bildschirmen werden aus 3 Spalten 2.",
     "columnsBadge": "{count} Spalten"
   },
   "hours": {

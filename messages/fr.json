@@ -206,7 +206,7 @@
     "columns_1": "1 colonne",
     "columns_2": "2 colonnes",
     "columns_3": "3 colonnes",
-    "columnsHint": "Les liens simples placés sous ce séparateur (jusqu'au suivant) s'affichent côte à côte. Sur un très petit écran, 3 colonnes passent à 2.",
+    "columnsHint": "Les liens simples et le bouton contact placés sous ce séparateur (jusqu'au suivant) s'affichent côte à côte. Sur un très petit écran, 3 colonnes passent à 2.",
     "columnsBadge": "{count} colonnes"
   },
   "hours": {

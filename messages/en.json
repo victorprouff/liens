@@ -206,7 +206,7 @@
     "columns_1": "1 column",
     "columns_2": "2 columns",
     "columns_3": "3 columns",
-    "columnsHint": "Simple links placed under this separator (until the next one) are shown side by side. On very small screens, 3 columns become 2.",
+    "columnsHint": "Simple links and the contact button placed under this separator (until the next one) are shown side by side. On very small screens, 3 columns become 2.",
     "columnsBadge": "{count} columns"
   },
   "hours": {

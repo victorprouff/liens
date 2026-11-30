@@ -38,8 +38,9 @@ interface Link {
   metadata?: unknown;
 }
 
-/** Simple link buttons: the only blocks a separator can lay out in columns. */
+/** Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns. */
 function isPlainLink(link: Link): boolean {
+  if (link.type === "contact") return true;
   if ((link.type ?? "link") !== "link") return false;
   return !(link.showPreview && link.url && (getVideoInfo(link.url) || getAudioInfo(link.url)));
 }
@@ -348,13 +349,17 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               row.kind === "grid" ? (
                 <div key={row.links[0].id} className={`grid gap-2 ${row.columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
                   {row.links.map((link) => {
-                    const favicon = getFaviconUrl(link.url);
+                    const favicon = link.type === "contact" ? null : getFaviconUrl(link.url);
                     return (
                       <div
                         key={link.id}
                         className={`lb-btn h-full rounded-xl px-2 py-2.5 ${mode === "mobile" ? "text-[10px]" : "text-xs"} font-medium flex flex-col items-center justify-center gap-1 text-center break-words ${theme.button} ${theme.buttonText}`}
                       >
-                        {favicon ? (
+                        {link.type === "contact" ? (
+                          <svg className="w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                            <path d={CONTACT_ICON_PATH} />
+                          </svg>
+                        ) : favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={favicon} alt="" aria-hidden className="w-4 h-4 rounded object-contain" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
                         ) : null}
