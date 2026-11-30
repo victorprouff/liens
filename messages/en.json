@@ -145,6 +145,7 @@
     "exampleBannerDismiss": "Dismiss",
     "addLink": "+ Link",
     "addSeparator": "+ Separator",
+    "addText": "+ Text",
     "addHours": "+ Hours",
     "addAddress": "+ Address",
     "addSocials": "+ Socials",
@@ -200,7 +201,13 @@
   "separator": {
     "titlePlaceholder": "Section title (optional)",
     "defaultTitle": "Separator",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "columnsLabel": "Links in this section",
+    "columns_1": "1 column",
+    "columns_2": "2 columns",
+    "columns_3": "3 columns",
+    "columnsHint": "Simple links placed under this separator (until the next one) are shown side by side. On very small screens, 3 columns become 2.",
+    "columnsBadge": "{count} columns"
   },
   "hours": {
     "titlePlaceholder": "Title (e.g. Our hours)",
@@ -1096,5 +1103,18 @@
     "saveError": "Error while saving.",
     "otherSite": "Payment page",
     "qrLabel": "QR code to print (counter, receipt):"
+  },
+  "textBlock": {
+    "defaultTitle": "Text",
+    "titleLabel": "Title (optional)",
+    "titlePlaceholder": "E.g. About my practice",
+    "contentLabel": "Text",
+    "contentPlaceholder": "Introduce your business, your specialties, your approach…",
+    "markdownHint": "**bold**, *italic*, lists with \"- \", [link](https://…)",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saveError": "Could not save.",
+    "emptyError": "Add a title or some text."
   }
 }

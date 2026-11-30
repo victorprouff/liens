@@ -145,6 +145,7 @@
     "exampleBannerDismiss": "Verwerfen",
     "addLink": "+ Link",
     "addSeparator": "+ Trennlinie",
+    "addText": "+ Text",
     "addHours": "+ Öffnungszeiten",
     "addAddress": "+ Adresse",
     "addSocials": "+ Netzwerke",
@@ -200,7 +201,13 @@
   "separator": {
     "titlePlaceholder": "Abschnittstitel (optional)",
     "defaultTitle": "Trennlinie",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "columnsLabel": "Links in diesem Abschnitt",
+    "columns_1": "1 Spalte",
+    "columns_2": "2 Spalten",
+    "columns_3": "3 Spalten",
+    "columnsHint": "Einfache Links unter dieser Trennlinie (bis zur nächsten) werden nebeneinander angezeigt. Auf sehr kleinen Bildschirmen werden aus 3 Spalten 2.",
+    "columnsBadge": "{count} Spalten"
   },
   "hours": {
     "titlePlaceholder": "Titel (z.B. Unsere Öffnungszeiten)",
@@ -1096,5 +1103,18 @@
     "saveError": "Fehler beim Speichern.",
     "otherSite": "Zahlungsseite",
     "qrLabel": "QR-Code zum Ausdrucken (Theke, Rechnung):"
+  },
+  "textBlock": {
+    "defaultTitle": "Text",
+    "titleLabel": "Titel (optional)",
+    "titlePlaceholder": "z.B. Meine Praxis",
+    "contentLabel": "Text",
+    "contentPlaceholder": "Stellen Sie Ihre Tätigkeit, Ihre Schwerpunkte, Ihren Ansatz vor…",
+    "markdownHint": "**fett**, *kursiv*, Listen mit „- “, [Link](https://…)",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "saveError": "Speichern fehlgeschlagen.",
+    "emptyError": "Fügen Sie einen Titel oder Text hinzu."
   }
 }

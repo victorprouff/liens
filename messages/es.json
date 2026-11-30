@@ -145,6 +145,7 @@
     "exampleBannerDismiss": "Ignorar",
     "addLink": "+ Enlace",
     "addSeparator": "+ Separador",
+    "addText": "+ Texto",
     "addHours": "+ Horarios",
     "addAddress": "+ Dirección",
     "addSocials": "+ Redes",
@@ -200,7 +201,13 @@
   "separator": {
     "titlePlaceholder": "Título de sección (opcional)",
     "defaultTitle": "Separador",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "columnsLabel": "Enlaces de esta sección",
+    "columns_1": "1 columna",
+    "columns_2": "2 columnas",
+    "columns_3": "3 columnas",
+    "columnsHint": "Los enlaces simples bajo este separador (hasta el siguiente) se muestran uno al lado del otro. En pantallas muy pequeñas, 3 columnas pasan a 2.",
+    "columnsBadge": "{count} columnas"
   },
   "hours": {
     "titlePlaceholder": "Título (ej: Nuestros horarios)",
@@ -1096,5 +1103,18 @@
     "saveError": "Error al guardar.",
     "otherSite": "Página de pago",
     "qrLabel": "Código QR para imprimir (mostrador, cuenta):"
+  },
+  "textBlock": {
+    "defaultTitle": "Texto",
+    "titleLabel": "Título (opcional)",
+    "titlePlaceholder": "Ej.: Mi consulta",
+    "contentLabel": "Texto",
+    "contentPlaceholder": "Presenta tu actividad, tus especialidades, tu enfoque…",
+    "markdownHint": "**negrita**, *cursiva*, listas con «- », [enlace](https://…)",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "saveError": "No se pudo guardar.",
+    "emptyError": "Añade un título o un texto."
   }
 }
