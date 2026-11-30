@@ -167,7 +167,9 @@
     "addEvents": "★ Eventos",
     "defaultEventsTitle": "Próximas fechas",
     "addForm": "★ Formulario de contacto",
-    "defaultFormTitle": "Contáctame"
+    "defaultFormTitle": "Contáctame",
+    "addReview": "+ Reseña Google",
+    "addPayment": "+ Propina / Pago"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -477,6 +479,12 @@
     },
     "booking": {
       "openNewTab": "Abrir en una pestaña nueva"
+    },
+    "review": {
+      "on": "en {platform}"
+    },
+    "payment": {
+      "via": "con {provider}"
     }
   },
   "settings": {
@@ -684,7 +692,7 @@
       "soon": "Pronto",
       "unlimited": "Ilimitados",
       "links": "Enlaces",
-      "blocks": "Bloques de horario, dirección, redes sociales, vídeo y audio",
+      "blocks": "Bloques de horario, dirección, redes sociales, vídeo, audio, citas, reseñas y propinas",
       "analytics": "Estadísticas de clics",
       "freeThemes": "{count} temas gratuitos",
       "premiumThemes": "{count} temas exclusivos",
@@ -862,7 +870,7 @@
       },
       "links": {
         "title": "Añade tus enlaces",
-        "desc": "Al menos dos enlaces tuyos, en lugar de los ejemplos."
+        "desc": "Al menos dos enlaces tuyos en lugar de los ejemplos. ¿Vienes de Linktree? Importa tus enlaces desde Ajustes."
       },
       "infos": {
         "title": "Añade tu información práctica",
@@ -1035,5 +1043,58 @@
     "email": "E-mail",
     "phone": "Teléfono",
     "all": "Todos tus mensajes: {url}"
+  },
+  "linktreeImport": {
+    "title": "Importar desde Linktree",
+    "description": "Recupera con un clic los enlaces, títulos de sección y redes sociales de tu página pública de Linktree. No se elimina nada de tu página actual.",
+    "inputLabel": "Dirección o nombre de tu página de Linktree",
+    "analyse": "Analizar",
+    "analysing": "Analizando…",
+    "import": "Importar {count, plural, =0 {} one {# elemento} other {# elementos}}",
+    "importing": "Importando…",
+    "socials": "Iconos de redes sociales: {list}",
+    "profile": "Usar también el nombre visible y la bio",
+    "appendNote": "Los elementos se añaden al final de tus enlaces.",
+    "done": "{count, plural, one {# elemento importado.} other {# elementos importados.}}",
+    "seeLinks": "Ver mis enlaces",
+    "error_invalidUsername": "Indica una dirección linktr.ee o un nombre de página válido.",
+    "error_rate": "Demasiados intentos, vuelve a intentarlo en unos minutos.",
+    "error_notFound": "No hay ninguna página pública de Linktree con ese nombre.",
+    "error_unreachable": "Linktree no responde en este momento, inténtalo más tarde.",
+    "error_unreadable": "No se pudo leer esta página de Linktree.",
+    "error_invalid": "La importación ha fallado, inténtalo de nuevo."
+  },
+  "review": {
+    "defaultTitle": "Déjanos una reseña",
+    "urlLabel": "Enlace a tu página de reseñas",
+    "urlHint": "Enlace de Google, Tripadvisor, Facebook, Trustpilot… o Place ID de Google.",
+    "detected": "{platform} detectado",
+    "urlInvalid": "Indica una dirección https válida o un Place ID de Google.",
+    "helpTitle": "¿Dónde encuentro mi enlace de reseñas de Google?",
+    "help1": "Abre tu Perfil de Empresa de Google (busca tu negocio en Google con la sesión iniciada).",
+    "help2": "Haz clic en «Pedir reseñas» (o «Leer reseñas» y luego «Conseguir más reseñas»).",
+    "help3": "Copia el enlace (parecido a g.page/r/…/review) y pégalo aquí.",
+    "titleLabel": "Texto del botón",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "saveError": "Error al guardar.",
+    "otherSite": "Sitio de reseñas",
+    "qrLabel": "Código QR para imprimir (cuenta, mostrador):"
+  },
+  "payment": {
+    "defaultTitle": "Dejar una propina",
+    "urlLabel": "Enlace a tu página de pago",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} detectado",
+    "urlInvalid": "Indica una dirección https válida.",
+    "notice": "El pago se realiza en el sitio de tu proveedor: liens.app no toca el dinero ni cobra comisión.",
+    "titleLabel": "Texto del botón",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "saveError": "Error al guardar.",
+    "otherSite": "Página de pago",
+    "qrLabel": "Código QR para imprimir (mostrador, cuenta):"
   }
 }

@@ -167,7 +167,9 @@
     "addEvents": "★ Termine",
     "defaultEventsTitle": "Nächste Termine",
     "addForm": "★ Kontaktformular",
-    "defaultFormTitle": "Kontakt"
+    "defaultFormTitle": "Kontakt",
+    "addReview": "+ Google-Bewertung",
+    "addPayment": "+ Trinkgeld / Zahlung"
   },
   "link": {
     "reorder": "Neu anordnen",
@@ -477,6 +479,12 @@
     },
     "booking": {
       "openNewTab": "In neuem Tab öffnen"
+    },
+    "review": {
+      "on": "auf {platform}"
+    },
+    "payment": {
+      "via": "über {provider}"
     }
   },
   "settings": {
@@ -684,7 +692,7 @@
       "soon": "Bald",
       "unlimited": "Unbegrenzt",
       "links": "Links",
-      "blocks": "Blöcke für Öffnungszeiten, Adresse, soziale Netzwerke, Video und Audio",
+      "blocks": "Blöcke für Öffnungszeiten, Adresse, soziale Netzwerke, Video, Audio, Termine, Bewertungen und Trinkgeld",
       "analytics": "Klickstatistiken",
       "freeThemes": "{count} kostenlose Themes",
       "premiumThemes": "{count} exklusive Themes",
@@ -862,7 +870,7 @@
       },
       "links": {
         "title": "Eigene Links hinzufügen",
-        "desc": "Mindestens zwei eigene Links statt der Beispiele."
+        "desc": "Mindestens zwei eigene Links statt der Beispiele. Du kommst von Linktree? Importiere deine Links in den Einstellungen."
       },
       "infos": {
         "title": "Praktische Infos hinzufügen",
@@ -1035,5 +1043,58 @@
     "email": "E-Mail",
     "phone": "Telefon",
     "all": "Alle deine Nachrichten: {url}"
+  },
+  "linktreeImport": {
+    "title": "Aus Linktree importieren",
+    "description": "Übernimm mit einem Klick die Links, Abschnittstitel und Social-Media-Icons deiner öffentlichen Linktree-Seite. Von deiner aktuellen Seite wird nichts gelöscht.",
+    "inputLabel": "Adresse oder Name deiner Linktree-Seite",
+    "analyse": "Analysieren",
+    "analysing": "Analyse…",
+    "import": "{count, plural, =0 {Importieren} one {# Element importieren} other {# Elemente importieren}}",
+    "importing": "Import…",
+    "socials": "Social-Media-Icons: {list}",
+    "profile": "Auch Anzeigename und Bio übernehmen",
+    "appendNote": "Die Elemente werden am Ende deiner Links hinzugefügt.",
+    "done": "{count, plural, one {# Element importiert.} other {# Elemente importiert.}}",
+    "seeLinks": "Meine Links ansehen",
+    "error_invalidUsername": "Gib eine gültige linktr.ee-Adresse oder einen Seitennamen ein.",
+    "error_rate": "Zu viele Versuche, versuche es in ein paar Minuten erneut.",
+    "error_notFound": "Keine öffentliche Linktree-Seite mit diesem Namen.",
+    "error_unreachable": "Linktree antwortet gerade nicht, versuche es später erneut.",
+    "error_unreadable": "Diese Linktree-Seite konnte nicht gelesen werden.",
+    "error_invalid": "Der Import ist fehlgeschlagen, bitte erneut versuchen."
+  },
+  "review": {
+    "defaultTitle": "Bewerte uns",
+    "urlLabel": "Link zu deiner Bewertungsseite",
+    "urlHint": "Link von Google, Tripadvisor, Facebook, Trustpilot… oder eine Google Place ID.",
+    "detected": "{platform} erkannt",
+    "urlInvalid": "Gib eine gültige https-Adresse oder eine Google Place ID ein.",
+    "helpTitle": "Wo finde ich meinen Google-Bewertungslink?",
+    "help1": "Öffne dein Google-Unternehmensprofil (suche angemeldet bei Google nach deinem Unternehmen).",
+    "help2": "Klicke auf „Nach Rezensionen fragen“ (oder „Rezensionen lesen“, dann „Mehr Rezensionen erhalten“).",
+    "help3": "Kopiere den Link (ähnlich wie g.page/r/…/review) und füge ihn hier ein.",
+    "titleLabel": "Button-Text",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "cancel": "Abbrechen",
+    "saveError": "Fehler beim Speichern.",
+    "otherSite": "Bewertungsseite",
+    "qrLabel": "QR-Code zum Ausdrucken (Rechnung, Theke):"
+  },
+  "payment": {
+    "defaultTitle": "Trinkgeld geben",
+    "urlLabel": "Link zu deiner Zahlungsseite",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} erkannt",
+    "urlInvalid": "Gib eine gültige https-Adresse ein.",
+    "notice": "Die Zahlung erfolgt direkt bei deinem Anbieter: liens.app berührt kein Geld und nimmt keine Provision.",
+    "titleLabel": "Button-Text",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "cancel": "Abbrechen",
+    "saveError": "Fehler beim Speichern.",
+    "otherSite": "Zahlungsseite",
+    "qrLabel": "QR-Code zum Ausdrucken (Theke, Rechnung):"
   }
 }

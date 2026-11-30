@@ -167,7 +167,9 @@
     "addEvents": "★ Eventi",
     "defaultEventsTitle": "Prossime date",
     "addForm": "★ Modulo di contatto",
-    "defaultFormTitle": "Contattami"
+    "defaultFormTitle": "Contattami",
+    "addReview": "+ Recensione Google",
+    "addPayment": "+ Mancia / Pagamento"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -477,6 +479,12 @@
     },
     "booking": {
       "openNewTab": "Apri in una nuova scheda"
+    },
+    "review": {
+      "on": "su {platform}"
+    },
+    "payment": {
+      "via": "con {provider}"
     }
   },
   "settings": {
@@ -684,7 +692,7 @@
       "soon": "Presto",
       "unlimited": "Illimitati",
       "links": "Link",
-      "blocks": "Blocchi orari, indirizzo, social, video e audio",
+      "blocks": "Blocchi orari, indirizzo, social, video, audio, appuntamenti, recensioni e mance",
       "analytics": "Statistiche dei clic",
       "freeThemes": "{count} temi gratuiti",
       "premiumThemes": "{count} temi esclusivi",
@@ -862,7 +870,7 @@
       },
       "links": {
         "title": "Aggiungi i tuoi link",
-        "desc": "Almeno due link tuoi, al posto degli esempi."
+        "desc": "Almeno due link tuoi al posto degli esempi. Arrivi da Linktree? Importa i tuoi link dalle Impostazioni."
       },
       "infos": {
         "title": "Aggiungi le info pratiche",
@@ -1035,5 +1043,58 @@
     "email": "E-mail",
     "phone": "Telefono",
     "all": "Tutti i tuoi messaggi: {url}"
+  },
+  "linktreeImport": {
+    "title": "Importa da Linktree",
+    "description": "Recupera con un clic i link, i titoli di sezione e i social della tua pagina Linktree pubblica. Niente viene rimosso dalla tua pagina attuale.",
+    "inputLabel": "Indirizzo o nome della tua pagina Linktree",
+    "analyse": "Analizza",
+    "analysing": "Analisi…",
+    "import": "Importa {count, plural, =0 {} one {# elemento} other {# elementi}}",
+    "importing": "Importazione…",
+    "socials": "Icone social: {list}",
+    "profile": "Riprendi anche il nome visualizzato e la bio",
+    "appendNote": "Gli elementi vengono aggiunti in fondo ai tuoi link.",
+    "done": "{count, plural, one {# elemento importato.} other {# elementi importati.}}",
+    "seeLinks": "Vedi i miei link",
+    "error_invalidUsername": "Inserisci un indirizzo linktr.ee o un nome di pagina valido.",
+    "error_rate": "Troppi tentativi, riprova tra qualche minuto.",
+    "error_notFound": "Nessuna pagina Linktree pubblica con questo nome.",
+    "error_unreachable": "Linktree non risponde al momento, riprova più tardi.",
+    "error_unreadable": "Impossibile leggere questa pagina Linktree.",
+    "error_invalid": "L'importazione non è riuscita, riprova."
+  },
+  "review": {
+    "defaultTitle": "Lasciaci una recensione",
+    "urlLabel": "Link alla tua pagina di recensioni",
+    "urlHint": "Link Google, Tripadvisor, Facebook, Trustpilot… o Place ID Google.",
+    "detected": "{platform} rilevato",
+    "urlInvalid": "Inserisci un indirizzo https valido o un Place ID Google.",
+    "helpTitle": "Dove trovo il mio link per le recensioni Google?",
+    "help1": "Apri il tuo Profilo dell'attività su Google (cerca la tua attività su Google dopo aver effettuato l'accesso).",
+    "help2": "Clicca su «Chiedi recensioni» (oppure «Leggi le recensioni» e poi «Ottieni più recensioni»).",
+    "help3": "Copia il link proposto (simile a g.page/r/…/review) e incollalo qui.",
+    "titleLabel": "Testo del pulsante",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "saveError": "Errore durante il salvataggio.",
+    "otherSite": "Sito di recensioni",
+    "qrLabel": "Codice QR da stampare (conto, bancone):"
+  },
+  "payment": {
+    "defaultTitle": "Lascia una mancia",
+    "urlLabel": "Link alla tua pagina di pagamento",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} rilevato",
+    "urlInvalid": "Inserisci un indirizzo https valido.",
+    "notice": "Il pagamento avviene sul sito del tuo fornitore: liens.app non tocca il denaro e non prende commissioni.",
+    "titleLabel": "Testo del pulsante",
+    "save": "Salva",
+    "saving": "Salvataggio…",
+    "cancel": "Annulla",
+    "saveError": "Errore durante il salvataggio.",
+    "otherSite": "Pagina di pagamento",
+    "qrLabel": "Codice QR da stampare (bancone, conto):"
   }
 }

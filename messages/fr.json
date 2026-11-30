@@ -167,7 +167,9 @@
     "addEvents": "★ Événements",
     "defaultEventsTitle": "Prochaines dates",
     "addForm": "★ Formulaire de contact",
-    "defaultFormTitle": "Me contacter"
+    "defaultFormTitle": "Me contacter",
+    "addReview": "+ Avis Google",
+    "addPayment": "+ Pourboire / Paiement"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -477,6 +479,12 @@
     },
     "booking": {
       "openNewTab": "Ouvrir dans un nouvel onglet"
+    },
+    "review": {
+      "on": "sur {platform}"
+    },
+    "payment": {
+      "via": "via {provider}"
     }
   },
   "settings": {
@@ -684,7 +692,7 @@
       "soon": "Bientôt",
       "unlimited": "Illimités",
       "links": "Liens",
-      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio",
+      "blocks": "Blocs horaires, adresse, réseaux sociaux, vidéo, audio, rendez-vous, avis et pourboire",
       "analytics": "Statistiques de clics",
       "freeThemes": "{count} thèmes gratuits",
       "premiumThemes": "{count} thèmes exclusifs",
@@ -862,7 +870,7 @@
       },
       "links": {
         "title": "Ajoutez vos liens",
-        "desc": "Au moins deux liens à vous, à la place des exemples."
+        "desc": "Au moins deux liens à vous, à la place des exemples. Vous venez de Linktree ? Importez vos liens depuis Paramètres."
       },
       "infos": {
         "title": "Ajoutez vos infos pratiques",
@@ -1035,5 +1043,58 @@
     "email": "E-mail",
     "phone": "Téléphone",
     "all": "Tous vos messages : {url}"
+  },
+  "linktreeImport": {
+    "title": "Importer depuis Linktree",
+    "description": "Récupérez en un clic les liens, titres de section et réseaux sociaux de votre page Linktree publique. Rien n'est supprimé de votre page actuelle.",
+    "inputLabel": "Adresse ou nom de votre page Linktree",
+    "analyse": "Analyser",
+    "analysing": "Analyse…",
+    "import": "Importer {count, plural, =0 {} one {# élément} other {# éléments}}",
+    "importing": "Import…",
+    "socials": "Icônes réseaux sociaux : {list}",
+    "profile": "Reprendre aussi le nom affiché et la bio",
+    "appendNote": "Les éléments sont ajoutés à la fin de vos liens.",
+    "done": "{count, plural, one {# élément importé.} other {# éléments importés.}}",
+    "seeLinks": "Voir mes liens",
+    "error_invalidUsername": "Indiquez une adresse linktr.ee ou un nom de page valide.",
+    "error_rate": "Trop d'essais, réessayez dans quelques minutes.",
+    "error_notFound": "Aucune page Linktree publique à ce nom.",
+    "error_unreachable": "Linktree ne répond pas pour le moment, réessayez plus tard.",
+    "error_unreadable": "Impossible de lire cette page Linktree.",
+    "error_invalid": "L'import a échoué, réessayez."
+  },
+  "review": {
+    "defaultTitle": "Laissez-nous un avis",
+    "urlLabel": "Lien vers votre page d'avis",
+    "urlHint": "Lien Google, Tripadvisor, Facebook, Trustpilot… ou Place ID Google.",
+    "detected": "{platform} détecté",
+    "urlInvalid": "Indiquez une adresse https valide ou un Place ID Google.",
+    "helpTitle": "Où trouver mon lien d'avis Google ?",
+    "help1": "Connectez-vous à votre fiche d'établissement Google (recherchez le nom de votre établissement sur Google en étant connecté).",
+    "help2": "Cliquez sur « Demander des avis » (ou « Lire les avis » puis « Obtenir plus d'avis »).",
+    "help3": "Copiez le lien proposé (il ressemble à g.page/r/…/review) et collez-le ici.",
+    "titleLabel": "Texte du bouton",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement.",
+    "otherSite": "Site d'avis",
+    "qrLabel": "QR code à imprimer (addition, comptoir) :"
+  },
+  "payment": {
+    "defaultTitle": "Laisser un pourboire",
+    "urlLabel": "Lien de votre page de paiement",
+    "urlHint": "PayPal.me, Lydia, Stripe, SumUp, Revolut, HelloAsso, Ko-fi…",
+    "detected": "{provider} détecté",
+    "urlInvalid": "Indiquez une adresse https valide.",
+    "notice": "Le paiement se fait directement sur le site de votre prestataire : liens.app ne touche pas à l'argent et ne prend aucune commission.",
+    "titleLabel": "Texte du bouton",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Erreur lors de l'enregistrement.",
+    "otherSite": "Page de paiement",
+    "qrLabel": "QR code à imprimer (comptoir, addition) :"
   }
 }
