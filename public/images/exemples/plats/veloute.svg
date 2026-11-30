@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img"><title>Velouté de potimarron</title>
+<defs><radialGradient id="s" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#FDBA74"/><stop offset="1" stop-color="#EA580C"/></radialGradient></defs>
+<rect width="640" height="480" fill="#7C4A2D"/>
+<g opacity=".18" stroke="#3B2314" stroke-width="3"><path d="M0 60h640M0 150h640M0 240h640M0 330h640M0 420h640"/></g>
+<ellipse cx="320" cy="262" rx="230" ry="200" fill="#1C1917" opacity=".35"/>
+<circle cx="320" cy="240" r="200" fill="#F5F5F4"/><circle cx="320" cy="240" r="180" fill="#E7E5E4"/>
+<circle cx="320" cy="240" r="140" fill="url(#s)"/>
+<path d="M250 230 C290 200 350 280 400 235" stroke="#FFF7ED" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+<g fill="#92400E"><ellipse cx="300" cy="275" rx="9" ry="6"/><ellipse cx="335" cy="285" rx="8" ry="6"/><ellipse cx="355" cy="262" rx="9" ry="6"/><ellipse cx="285" cy="250" rx="7" ry="5"/></g>
+<g fill="#4D7C0F"><circle cx="318" cy="208" r="5"/><circle cx="330" cy="215" r="4"/><circle cx="310" cy="218" r="4"/></g>
+<rect x="540" y="100" width="22" height="300" rx="11" fill="#D6D3D1"/><ellipse cx="551" cy="110" rx="26" ry="40" fill="#D6D3D1"/>
+</svg>

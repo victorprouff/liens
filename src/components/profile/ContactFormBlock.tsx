@@ -14,12 +14,14 @@ interface Props {
   ownerName: string;
   /** Dashboard preview: the form can't be sent. */
   preview?: boolean;
+  /** Example page: the form "works" but nothing is sent. */
+  demo?: boolean;
 }
 
 type Status = "idle" | "sending" | "sent" | "error" | "rate" | "contact";
 
 /** Contact form (Premium): the message is stored for the owner, who can be emailed. */
-export function ContactFormBlock({ linkId, title, metadata, theme, ownerName, preview = false }: Props) {
+export function ContactFormBlock({ linkId, title, metadata, theme, ownerName, preview = false, demo = false }: Props) {
   const t = useTranslations("contactForm");
   const { intro, askPhone } = parseContactFormData(metadata);
   const [status, setStatus] = useState<Status>("idle");
@@ -37,6 +39,7 @@ export function ContactFormBlock({ linkId, title, metadata, theme, ownerName, pr
       website: String(form.get("website") ?? ""),
     };
     if (!body.email && !body.phone) { setStatus("contact"); return; }
+    if (demo) { setStatus("sent"); return; }
     setStatus("sending");
     try {
       const res = await fetch(`/api/contact/${encodeURIComponent(linkId)}`, {

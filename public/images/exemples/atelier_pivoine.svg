@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img"><title>Atelier Pivoine</title>
+<circle cx="100" cy="100" r="100" fill="#FCE7F3"/>
+<path d="M100 120 C98 140 96 160 92 185" stroke="#4D7C0F" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M96 150 C78 140 66 142 58 150 C70 158 84 158 96 150Z" fill="#65A30D"/>
+<path d="M98 138 C114 126 128 126 138 132 C126 142 112 144 98 138Z" fill="#84CC16"/>
+<g transform="translate(100 88)">
+<circle r="46" fill="#F9A8D4"/>
+<g fill="#EC4899">
+<ellipse rx="20" ry="34" transform="rotate(0)" opacity=".85"/>
+<ellipse rx="20" ry="34" transform="rotate(60)" opacity=".85"/>
+<ellipse rx="20" ry="34" transform="rotate(120)" opacity=".85"/>
+</g>
+<g fill="#F472B6">
+<ellipse rx="14" ry="24" transform="rotate(30)"/>
+<ellipse rx="14" ry="24" transform="rotate(90)"/>
+<ellipse rx="14" ry="24" transform="rotate(150)"/>
+</g>
+<circle r="10" fill="#FDE68A"/>
+</g>
+</svg>

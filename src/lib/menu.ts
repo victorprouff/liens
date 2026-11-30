@@ -32,8 +32,8 @@ export const MENU_LIMITS = { sections: 20, itemsPerSection: 60, name: 100, descr
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-/** Only photos stored by our own upload route are accepted. */
-export const MENU_PHOTO_RE = /^\/api\/file\/menu\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.webp$/;
+/** Only photos stored by our own upload route (or the landing's example images) are accepted. */
+export const MENU_PHOTO_RE = /^(\/api\/file\/menu\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.webp|\/images\/exemples\/plats\/[a-z0-9_-]+\.svg)$/;
 const photo = (v: unknown) => (typeof v === "string" && MENU_PHOTO_RE.test(v) ? v : "");
 
 /** Photo file names referenced by a menu (used to delete the orphans). */

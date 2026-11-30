@@ -35,13 +35,13 @@
       "subtitle": "Von schlicht bis farbenfroh – finde das passende."
     },
     "usecases": {
-      "title": "Für jeden Anwendungsfall",
-      "subtitle": "Restaurants, Künstler, Creator, Freelancer — liens.app passt sich deiner Welt an.",
+      "title": "Seiten, sofort einsatzbereit",
+      "subtitle": "Restaurants, Künstler, Gesundheitsberufe, Geschäfte: Klicken Sie auf ein Beispiel und testen Sie es live.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Künstler·in",
-        "influencer": "Influencer·in",
-        "freelance": "Freelancer·in"
+        "health": "Gesundheit",
+        "shop": "Geschäft"
       }
     },
     "cta": {
@@ -1124,5 +1124,15 @@
     "cancel": "Abbrechen",
     "saveError": "Speichern fehlgeschlagen.",
     "emptyError": "Fügen Sie einen Titel oder Text hinzu."
+  },
+  "demo": {
+    "open": "Seite von {name} testen",
+    "try": "Seite testen",
+    "close": "Schließen",
+    "newTab": "In neuem Tab öffnen",
+    "hint": "Eine echte liens.app-Seite: scrollen, Speisekarte öffnen, Formular absenden…",
+    "premiumLegend": "Premium-Option",
+    "cta": "Meine Seite erstellen",
+    "back": "liens.app"
   }
 }

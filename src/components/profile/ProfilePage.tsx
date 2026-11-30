@@ -27,7 +27,9 @@ import { ProfileTracker } from "./ProfileTracker";
 import { LinkFavicon } from "./LinkFavicon";
 import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
 import { PAGE_FONT_CLASS } from "@/lib/page-fonts";
-import { CONTACT_ICON_PATH } from "@/lib/contact";
+import { CONTACT_ICON_PATH, buildVCard, parseContactData } from "@/lib/contact";
+import { parseAddressData } from "@/lib/address";
+import { isPremiumBlock } from "@/lib/demo-profiles";
 import { Logo } from "@/components/Logo";
 import Image from "next/image";
 
@@ -76,9 +78,11 @@ interface Props {
   customTheme?: CustomThemeData;
   /** Premium: button shape/shadow and font. */
   pageStyle?: PageStyle;
+  /** Example page of the landing: nothing is tracked or sent, Premium blocks get a star. */
+  demo?: boolean;
 }
 
-export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme, pageStyle = DEFAULT_PAGE_STYLE }: Props) {
+export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme, pageStyle = DEFAULT_PAGE_STYLE, demo = false }: Props) {
   // Server component: only the tracker and interactive blocks ship JS to visitors.
   // Links are real <a> elements; clicks are counted by ProfileTracker (data-track).
   const linkProps = (link: { id: string; url: string | null }) => ({
@@ -88,7 +92,37 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
     "data-track": link.id,
   });
 
-  const renderBlock = (link: Link) => (
+  // Example pages have no saved block: the contact card is built into the link itself.
+  const vcardHref = (link: Link) => {
+    if (!demo) return `/api/vcard/${link.id}`;
+    const address = user.links.find((l) => l.type === "address");
+    const vcard = buildVCard({
+      contact: parseContactData(link.metadata),
+      fallbackName: user.displayName ?? user.username,
+      profileUrl,
+      address: address ? parseAddressData(address.metadata) : null,
+      note: user.tagline,
+    });
+    return `data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}`;
+  };
+
+  const premiumStar = (
+    <span
+      className="pointer-events-none absolute -top-2 -right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-xs text-white shadow ring-2 ring-white/80"
+      title="Premium"
+      aria-label="Premium"
+    >
+      ★
+    </span>
+  );
+
+  const renderBlock = (link: Link) => {
+    const block = renderBlockContent(link);
+    if (!demo || !block || !isPremiumBlock(link)) return block;
+    return <div key={link.id} className="relative">{block}{premiumStar}</div>;
+  };
+
+  const renderBlockContent = (link: Link) => (
             link.type === "text" ? (
               <TextBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
             ) : link.type === "hours" ? (
@@ -112,7 +146,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             ) : link.type === "menu" ? (
               isPremium ? <MenuBlock key={link.id} id={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "form" ? (
-              isPremium ? <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={user.displayName ?? user.username} /> : null
+              isPremium ? <ContactFormBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} ownerName={user.displayName ?? user.username} demo={demo} /> : null
             ) : link.type === "events" ? (
               isPremium ? <EventsBlock key={link.id} linkId={link.id} title={link.title} metadata={link.metadata} theme={theme} /> : null
             ) : link.type === "booking" ? (
@@ -124,8 +158,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             ) : link.type === "contact" ? (
               <a
                 key={link.id}
-                href={`/api/vcard/${link.id}`}
-                download
+                href={vcardHref(link)}
+                download={demo ? `${user.username}.vcf` : true}
                 data-track={link.id}
                 className={`lb-btn relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
               >
@@ -249,7 +283,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
       data-btn-shadow={pageStyle.buttonShadow}
       style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
     >
-      <ProfileTracker username={user.username} />
+      {!demo && <ProfileTracker username={user.username} />}
       <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
       <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
@@ -291,8 +325,8 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                     return (
                       <a
                         key={link.id}
-                        href={`/api/vcard/${link.id}`}
-                        download
+                        href={vcardHref(link)}
+                        download={demo ? `${user.username}.vcf` : true}
                         data-track={link.id}
                         className={`lb-btn h-full rounded-xl px-3 py-3.5 text-sm font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                       >
