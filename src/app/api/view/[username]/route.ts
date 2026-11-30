@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { deviceOf, isBot } from "@/lib/click-stats";
 import { classifyVisit } from "@/lib/visit-source";
+import { isExcludedFromStats } from "@/lib/stats-exclusion";
 
 /** A visitor who reloads or comes back within this window counts once. */
 const DEDUP_WINDOW_MS = 30 * 60_000;
@@ -31,8 +32,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ usernam
     return new NextResponse(null, { status: 204 });
   }
 
-  const user = await db.user.findUnique({ where: { username, isActive: true }, select: { id: true } });
+  const user = await db.user.findUnique({ where: { username, isActive: true }, select: { id: true, excludedIps: true } });
   if (!user) return new NextResponse(null, { status: 404 });
+  // The owner's own visits (signed in, or from an excluded IP) are not counted.
+  if (await isExcludedFromStats(h, user)) return new NextResponse(null, { status: 204 });
 
   let body: { src?: unknown; referrer?: unknown } = {};
   try {

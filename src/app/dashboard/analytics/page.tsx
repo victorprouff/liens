@@ -10,6 +10,9 @@ import { getPremiumStatus } from "@/lib/premium";
 import type { Device } from "@/lib/click-stats";
 import { clickBuckets, clickDevices, clickWeekHourGrid, viewBuckets, viewSources, windowCounts } from "@/lib/analytics-queries";
 import type { VisitSource } from "@/lib/visit-source";
+import { headers } from "next/headers";
+import { clientIp, MAX_EXCLUDED_IPS } from "@/lib/excluded-ips";
+import { ExcludedIpsSection } from "./_components/ExcludedIpsSection";
 
 /** Time zone of the "when do visitors click" grid. */
 const ANALYTICS_TZ = process.env.ANALYTICS_TIMEZONE || "Europe/Paris";
@@ -50,6 +53,11 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   const userId = session.user.id;
 
   // Everything is aggregated by PostgreSQL (see lib/analytics-queries.ts).
+  const [{ excludedIps }, currentIp] = await Promise.all([
+    db.user.findUniqueOrThrow({ where: { id: userId }, select: { excludedIps: true } }),
+    headers().then(clientIp),
+  ]);
+
   const [links, dailyClicks, hourlyClicks, allTimeTotal, dailyViews, hourlyViews, firstView, t, sourceRows, devices, grid] = await Promise.all([
     db.link.findMany({
       where: { userId, type: { in: ["link", "booking", "contact", "events", "review", "payment"] } },
@@ -442,6 +450,8 @@ export default async function AnalyticsPage({ searchParams }: Props) {
           </tbody>
         </table>
       </div>
+
+      <ExcludedIpsSection initial={excludedIps} currentIp={currentIp} max={MAX_EXCLUDED_IPS} />
     </div>
   );
 }
