@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { useTranslations } from "next-intl";
 import {
-  parseMenuData, MENU_ICON_PATH, MENU_LIMITS, MENU_TAGS, MENU_TAG_EMOJI,
+  parseMenuData, MENU_ICON_PATH, MENU_PHOTO_ICON_PATH, MENU_LIMITS, MENU_TAGS, MENU_TAG_EMOJI,
   type MenuData, type MenuItem, type MenuSection, type MenuTag,
 } from "@/lib/menu";
 
@@ -20,7 +20,7 @@ interface Props {
   onUpdate: (id: string, data: { title?: string; metadata?: unknown }) => void;
 }
 
-const emptyItem = (): MenuItem => ({ name: "", description: "", price: "", tags: [] });
+const emptyItem = (): MenuItem => ({ name: "", description: "", price: "", tags: [], photo: "" });
 
 function move<T>(list: T[], from: number, to: number): T[] {
   if (to < 0 || to >= list.length) return list;
@@ -40,6 +40,7 @@ export function SortableMenu({ link, isPremium, onDelete, onToggle, onUpdate }: 
   const [data, setData] = useState<MenuData>(() => parseMenuData(link.metadata));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState<string | null>(null);
   const titleRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { if (editing) titleRef.current?.focus(); }, [editing]);
@@ -66,6 +67,20 @@ export function SortableMenu({ link, isPremium, onDelete, onToggle, onUpdate }: 
       ...x,
       items: x.items.map((it, j) => j !== ii ? it : { ...it, tags: it.tags.includes(tag) ? it.tags.filter((g) => g !== tag) : [...it.tags, tag] }),
     }));
+
+  async function uploadPhoto(si: number, ii: number, file: File) {
+    const key = `${si}-${ii}`;
+    setUploading(key);
+    setError(null);
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("linkId", link.id);
+    const res = await fetch("/api/upload/menu-photo", { method: "POST", body: fd }).catch(() => null);
+    const json = res?.ok ? ((await res.json()) as { url?: string }) : null;
+    if (json?.url) setItem(si, ii, { photo: json.url });
+    else setError(res?.status === 400 ? t("photoFormatError") : t("photoError"));
+    setUploading(null);
+  }
 
   async function handleSave() {
     if (!title.trim()) { setError(t("titleRequired")); return; }
@@ -138,7 +153,32 @@ export function SortableMenu({ link, isPremium, onDelete, onToggle, onUpdate }: 
                     <button type="button" className={`${iconBtn} hover:text-red-500`} onClick={() => setSection(si, { items: section.items.filter((_, j) => j !== ii) })} aria-label={t("removeItem")}>✕</button>
                   </div>
                   <textarea value={item.description} onChange={(e) => setItem(si, ii, { description: e.target.value })} maxLength={MENU_LIMITS.description} rows={1} placeholder={t("itemDescription")} aria-label={t("itemDescription")} className={`${inputCls} text-xs resize-y`} />
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {item.photo ? (
+                      <span className="mr-1 inline-flex items-center gap-1">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={item.photo} alt="" className="h-8 w-8 rounded object-cover" />
+                        <button type="button" className={`${iconBtn} hover:text-red-500`} onClick={() => setItem(si, ii, { photo: "" })} aria-label={t("removePhoto")}>✕</button>
+                      </span>
+                    ) : (
+                      <label className={`mr-1 inline-flex cursor-pointer items-center gap-1 rounded-full border border-gray-200 dark:border-gray-700 px-2 py-0.5 text-[11px] text-gray-500 hover:border-gray-400 ${uploading ? "pointer-events-none opacity-50" : ""}`}>
+                        <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                          <path d={MENU_PHOTO_ICON_PATH} />
+                        </svg>
+                        {uploading === `${si}-${ii}` ? t("photoUploading") : t("addPhoto")}
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
+                          className="sr-only"
+                          disabled={!!uploading}
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            e.target.value = "";
+                            if (f) uploadPhoto(si, ii, f);
+                          }}
+                        />
+                      </label>
+                    )}
                     {MENU_TAGS.map((tag) => (
                       <button
                         key={tag}
@@ -178,7 +218,7 @@ export function SortableMenu({ link, isPremium, onDelete, onToggle, onUpdate }: 
 
           {error && <p className="text-xs text-red-500">{error}</p>}
           <div className="flex gap-2 pt-1">
-            <button onClick={handleSave} disabled={saving} className="rounded-lg bg-gray-900 dark:bg-gray-100 px-3 py-1.5 text-xs font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors">
+            <button onClick={handleSave} disabled={saving || !!uploading} className="rounded-lg bg-gray-900 dark:bg-gray-100 px-3 py-1.5 text-xs font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors">
               {saving ? t("saving") : t("save")}
             </button>
             <button onClick={() => setEditing(false)} className="rounded-lg border border-gray-300 dark:border-gray-700 px-3 py-1.5 text-xs text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">

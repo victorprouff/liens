@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { getPremiumStatus } from "@/lib/premium";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
 
 const updateSchema = z.object({
   title: z.string().max(100).optional(),
@@ -61,6 +62,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     where: { id },
     data: { ...rest, ...schedule, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
   });
+  if (existing.type === "menu" && metadata !== undefined) await pruneMenuPhotos(id, metadata);
   await revalidateProfileOf(session.user.id);
   return NextResponse.json(link);
 }
@@ -70,11 +72,13 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { id } = await params;
-  if (!(await ownsLink(session.user.id, id))) {
+  const existing = await ownsLink(session.user.id, id);
+  if (!existing) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
   await db.link.delete({ where: { id } });
+  if (existing.type === "menu") await removeMenuPhotos(id);
   await revalidateProfileOf(session.user.id);
   return new NextResponse(null, { status: 204 });
 }
