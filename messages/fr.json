@@ -170,7 +170,8 @@
     "addForm": "★ Formulaire de contact",
     "defaultFormTitle": "Me contacter",
     "addReview": "+ Avis Google",
-    "addPayment": "+ Pourboire / Paiement"
+    "addPayment": "+ Pourboire / Paiement",
+    "insertHere": "Insérer un bloc ici"
   },
   "link": {
     "reorder": "Réorganiser",
