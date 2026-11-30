@@ -444,7 +444,17 @@
     "source_search": "Other search engines",
     "source_email": "Email",
     "source_direct": "Direct",
-    "source_other": "Other sites"
+    "source_other": "Other sites",
+    "excludeTitle": "Exclude my visits",
+    "excludeOwner": "Your own visits and clicks are never counted while you are signed in to liens.app, on all your devices.",
+    "excludeIpsHint": "Add IP addresses to ignore, for example your shop or office wifi (also useful if your page is on your own domain). Your visitors' IPs are never stored.",
+    "excludePlaceholder": "e.g. 203.0.113.42 or 203.0.113.0/24",
+    "excludeAdd": "Add",
+    "excludeAddMine": "Add my current IP ({ip})",
+    "excludeMineDone": "Your current IP is excluded.",
+    "excludeRemove": "Remove {ip}",
+    "excludeInvalid": "Invalid IP address or range.",
+    "excludeMax": "{max} addresses at most."
   },
   "profile": {
     "hours": {

@@ -444,7 +444,17 @@
     "source_search": "Autres moteurs de recherche",
     "source_email": "Email",
     "source_direct": "Accès direct",
-    "source_other": "Autres sites"
+    "source_other": "Autres sites",
+    "excludeTitle": "Exclure mes visites",
+    "excludeOwner": "Vos propres visites et clics ne sont jamais comptés quand vous êtes connecté à liens.app, sur tous vos appareils.",
+    "excludeIpsHint": "Ajoutez des adresses IP à ignorer, par exemple le wifi de votre boutique ou de votre bureau (aussi utile si votre page est sur votre propre domaine). Les IP de vos visiteurs ne sont jamais enregistrées.",
+    "excludePlaceholder": "ex. 203.0.113.42 ou 203.0.113.0/24",
+    "excludeAdd": "Ajouter",
+    "excludeAddMine": "Ajouter mon IP actuelle ({ip})",
+    "excludeMineDone": "Votre IP actuelle est exclue.",
+    "excludeRemove": "Retirer {ip}",
+    "excludeInvalid": "Adresse IP ou plage invalide.",
+    "excludeMax": "{max} adresses au maximum."
   },
   "profile": {
     "hours": {
