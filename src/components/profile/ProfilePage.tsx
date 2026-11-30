@@ -43,8 +43,9 @@ interface Link {
   audioEmbedUrl?: string | null;
 }
 
-/** Simple link buttons: the only blocks a separator can lay out in columns. */
+/** Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns. */
 function isPlainLink(link: Link): boolean {
+  if (link.type === "contact") return true;
   if (link.type !== "link") return false;
   return !(link.showPreview && link.url && (getVideoInfo(link.url) || getAudioInfo(link.url)));
 }
@@ -286,6 +287,22 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                 className={`grid gap-3 grid-cols-2 ${row.columns === 3 ? "min-[360px]:grid-cols-3" : ""}`}
               >
                 {row.links.map((link) => {
+                  if (link.type === "contact") {
+                    return (
+                      <a
+                        key={link.id}
+                        href={`/api/vcard/${link.id}`}
+                        download
+                        data-track={link.id}
+                        className={`lb-btn h-full rounded-xl px-3 py-3.5 text-sm font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                      >
+                        <svg className="w-6 h-6 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                          <path d={CONTACT_ICON_PATH} />
+                        </svg>
+                        <span className="min-w-0 max-w-full">{link.title}</span>
+                      </a>
+                    );
+                  }
                   const favicon = link.iconUrl || getFaviconUrl(link.url);
                   const desc = (link.metadata as { description?: string } | null)?.description;
                   return (
