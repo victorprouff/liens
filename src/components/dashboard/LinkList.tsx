@@ -8,6 +8,7 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type DragStartEvent,
 } from "@dnd-kit/core";
 import {
   SortableContext,
@@ -15,7 +16,7 @@ import {
   verticalListSortingStrategy,
   arrayMove,
 } from "@dnd-kit/sortable";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { SortableLink } from "./SortableLink";
 import { SortableSeparator } from "./SortableSeparator";
 import { SortableHours } from "./SortableHours";
@@ -62,14 +63,51 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
   function update(updater: (prev: LinkWithClicks[]) => LinkWithClicks[]) {
     setLinks(updater);
   }
+  // Position where the "add" form/palette is open: null = closed,
+  // "end" = bottom palette (link form), number = insert before that index.
   const [showForm, setShowForm] = useState(false);
+  const [insertAt, setInsertAt] = useState<number | null>(null);
+  const [insertLinkForm, setInsertLinkForm] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
+  type BlockType = { type: string; label: string; title: () => string; premium?: boolean };
+  const blockTypes: BlockType[] = [
+    { type: "separator", label: t("addSeparator"), title: () => "" },
+    { type: "text", label: t("addText"), title: () => "" },
+    { type: "hours", label: t("addHours"), title: () => t("form.titlePlaceholder") },
+    { type: "address", label: t("addAddress"), title: () => "" },
+    { type: "socials", label: t("addSocials"), title: () => "" },
+    { type: "contact", label: t("addContact"), title: () => tContact("defaultTitle") },
+    { type: "booking", label: t("addBooking"), title: () => tBooking("defaultTitle") },
+    { type: "review", label: t("addReview"), title: () => tReview("defaultTitle") },
+    { type: "payment", label: t("addPayment"), title: () => tPayment("defaultTitle") },
+    { type: "media", label: t("addMedia"), title: () => t("defaultMediaTitle"), premium: true },
+    { type: "announcement", label: t("addAnnouncement"), title: () => t("defaultAnnouncementTitle"), premium: true },
+    { type: "menu", label: t("addMenu"), title: () => t("defaultMenuTitle"), premium: true },
+    { type: "events", label: t("addEvents"), title: () => t("defaultEventsTitle"), premium: true },
+    { type: "form", label: t("addForm"), title: () => t("defaultFormTitle"), premium: true },
+  ].filter((b) => !b.premium || isPremium);
+
+  async function persistOrder(ordered: LinkWithClicks[]) {
+    await fetch("/api/links/reorder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids: ordered.map((l) => l.id) }),
+    });
+  }
+
+  function handleDragStart(_event: DragStartEvent) {
+    setDragging(true);
+    closeInsert();
+  }
+
   async function handleDragEnd(event: DragEndEvent) {
+    setDragging(false);
     const { active, over } = event;
     if (!over || active.id === over.id) return;
 
@@ -77,12 +115,42 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
     const newIndex = links.findIndex((l) => l.id === over.id);
     const reordered = arrayMove(links, oldIndex, newIndex);
     update(() => reordered);
+    await persistOrder(reordered);
+  }
 
-    await fetch("/api/links/reorder", {
+  /** Adds a block created by the API (always appended server-side) at `index`, or at the end. */
+  async function placeNewLink(link: LinkWithClicks, index: number | null) {
+    if (index === null || index >= links.length) {
+      update((prev) => [...prev, link]);
+      return;
+    }
+    const next = [...links];
+    next.splice(index, 0, link);
+    update(() => next);
+    await persistOrder(next);
+  }
+
+  async function createBlock(block: BlockType, index: number | null) {
+    const res = await fetch("/api/links", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ids: reordered.map((l) => l.id) }),
+      body: JSON.stringify({ type: block.type, title: block.title() }),
     });
+    if (!res.ok) return;
+    const link = await res.json();
+    if (index !== null) closeInsert();
+    await placeNewLink({ ...link, _count: { clicks: 0 } }, index);
+  }
+
+  function openInsert(index: number) {
+    setShowForm(false);
+    setInsertLinkForm(false);
+    setInsertAt(index);
+  }
+
+  function closeInsert() {
+    setInsertAt(null);
+    setInsertLinkForm(false);
   }
 
   function handleAdd(link: LinkWithClicks) {
@@ -103,68 +171,126 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
     update((prev) => prev.map((l) => (l.id === id ? { ...l, ...(data as any) } : l)));
   }
 
-  async function handleAddSeparator() {
-    const res = await fetch("/api/links", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "separator", title: "" }),
-    });
-    if (res.ok) {
-      const link = await res.json();
-      update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-    }
+  const paletteButton =
+    "rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors";
+
+  function renderPalette(index: number | null, onLink: () => void) {
+    return (
+      <div className="grid grid-cols-3 gap-2">
+        <button type="button" onClick={onLink} className={paletteButton}>
+          {t("addLink")}
+        </button>
+        {blockTypes.map((block) => (
+          <button key={block.type} type="button" onClick={() => createBlock(block, index)} className={paletteButton}>
+            {block.label}
+          </button>
+        ))}
+      </div>
+    );
   }
 
-  async function handleAddHours() {
-    const res = await fetch("/api/links", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "hours", title: t("form.titlePlaceholder") }),
-    });
-    if (res.ok) {
-      const link = await res.json();
-      update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-    }
+  function renderInsertPanel(index: number) {
+    return (
+      <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/60 p-3 space-y-3">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{t("insertHere")}</p>
+          <button
+            type="button"
+            onClick={closeInsert}
+            aria-label={t("form.cancel")}
+            className="rounded-md px-2 py-0.5 text-sm text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+        {insertLinkForm ? (
+          <LinkForm
+            onAdd={async (link) => {
+              closeInsert();
+              await placeNewLink(link, index);
+            }}
+            onCancel={() => setInsertLinkForm(false)}
+          />
+        ) : (
+          renderPalette(index, () => setInsertLinkForm(true))
+        )}
+      </div>
+    );
+  }
+
+  /** Thin "+" between two blocks: shown on hover with a mouse, always visible on touch screens. */
+  function renderInsertSlot(index: number) {
+    if (dragging || insertAt !== null) return null;
+    return (
+      <div className="group absolute inset-x-0 -top-3 z-10 flex h-4 items-center justify-center">
+        <div className="absolute inset-x-6 top-1/2 h-px bg-gray-300 dark:bg-gray-600 opacity-0 transition-opacity group-hover:opacity-100" />
+        <button
+          type="button"
+          onClick={() => openInsert(index)}
+          aria-label={t("insertHere")}
+          title={t("insertHere")}
+          className="relative flex h-5 w-5 items-center justify-center rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 text-xs leading-none text-gray-500 dark:text-gray-400 shadow-sm opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 hover:border-gray-500 hover:text-gray-800 dark:hover:text-gray-100"
+        >
+          +
+        </button>
+      </div>
+    );
+  }
+
+  function renderLink(link: LinkWithClicks) {
+    return link.type === "separator" ? (
+      <SortableSeparator link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "text" ? (
+      <SortableText link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "hours" ? (
+      <SortableHours link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "address" ? (
+      <SortableAddress link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "socials" ? (
+      <SortableSocials link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "announcement" ? (
+      <SortableAnnouncement link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "form" ? (
+      <SortableContactForm link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "events" ? (
+      <SortableEvents link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "menu" ? (
+      <SortableMenu link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "payment" ? (
+      <SortablePayment link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "review" ? (
+      <SortableReview link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "booking" ? (
+      <SortableBooking link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "contact" ? (
+      <SortableContact link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : link.type === "media" ? (
+      <SortableMedia link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    ) : (
+      <SortableLink link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
+    );
   }
 
   return (
     <div className="space-y-4">
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+        onDragCancel={() => setDragging(false)}
+      >
         <SortableContext items={links.map((l) => l.id)} strategy={verticalListSortingStrategy}>
-          <div className="space-y-2">
-            {links.map((link) =>
-              link.type === "separator" ? (
-                <SortableSeparator key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "text" ? (
-                <SortableText key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "hours" ? (
-                <SortableHours key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "address" ? (
-                <SortableAddress key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "socials" ? (
-                <SortableSocials key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "announcement" ? (
-                <SortableAnnouncement key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "form" ? (
-                <SortableContactForm key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "events" ? (
-                <SortableEvents key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "menu" ? (
-                <SortableMenu key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "payment" ? (
-                <SortablePayment key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "review" ? (
-                <SortableReview key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "booking" ? (
-                <SortableBooking key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "contact" ? (
-                <SortableContact key={link.id} link={link} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : link.type === "media" ? (
-                <SortableMedia key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              ) : (
-                <SortableLink key={link.id} link={link} isPremium={isPremium} onDelete={handleDelete} onToggle={handleToggle} onUpdate={handleUpdate} />
-              )
-            )}
+          <div className="space-y-2 pt-1">
+            {links.map((link, index) => (
+              <Fragment key={link.id}>
+                {insertAt === index && renderInsertPanel(index)}
+                <div className="relative">
+                  {renderInsertSlot(index)}
+                  {renderLink(link)}
+                </div>
+              </Fragment>
+            ))}
           </div>
         </SortableContext>
       </DndContext>
@@ -178,227 +304,11 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
       {showForm ? (
         <LinkForm onAdd={handleAdd} onCancel={() => setShowForm(false)} />
       ) : (
-        <div id="add-block" className="grid grid-cols-3 gap-2 scroll-mt-24">
-          <button
-            onClick={() => setShowForm(true)}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addLink")}
-          </button>
-          <button
-            onClick={handleAddSeparator}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addSeparator")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "text", title: "" }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addText")}
-          </button>
-          <button
-            onClick={handleAddHours}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addHours")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "address", title: "" }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addAddress")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "socials", title: "" }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addSocials")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "contact", title: tContact("defaultTitle") }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addContact")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "booking", title: tBooking("defaultTitle") }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addBooking")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "review", title: tReview("defaultTitle") }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addReview")}
-          </button>
-          <button
-            onClick={async () => {
-              const res = await fetch("/api/links", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ type: "payment", title: tPayment("defaultTitle") }),
-              });
-              if (res.ok) {
-                const link = await res.json();
-                update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-              }
-            }}
-            className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-          >
-            {t("addPayment")}
-          </button>
-          {isPremium && (
-            <button
-              onClick={async () => {
-                const res = await fetch("/api/links", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ type: "media", title: t("defaultMediaTitle") }),
-                });
-                if (res.ok) {
-                  const link = await res.json();
-                  update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-                }
-              }}
-              className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-            >
-              {t("addMedia")}
-            </button>
-          )}
-          {isPremium && (
-            <button
-              onClick={async () => {
-                const res = await fetch("/api/links", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ type: "announcement", title: t("defaultAnnouncementTitle") }),
-                });
-                if (res.ok) {
-                  const link = await res.json();
-                  update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-                }
-              }}
-              className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-            >
-              {t("addAnnouncement")}
-            </button>
-          )}
-          {isPremium && (
-            <button
-              onClick={async () => {
-                const res = await fetch("/api/links", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ type: "menu", title: t("defaultMenuTitle") }),
-                });
-                if (res.ok) {
-                  const link = await res.json();
-                  update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-                }
-              }}
-              className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-            >
-              {t("addMenu")}
-            </button>
-          )}
-          {isPremium && (
-            <button
-              onClick={async () => {
-                const res = await fetch("/api/links", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ type: "events", title: t("defaultEventsTitle") }),
-                });
-                if (res.ok) {
-                  const link = await res.json();
-                  update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-                }
-              }}
-              className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-            >
-              {t("addEvents")}
-            </button>
-          )}
-          {isPremium && (
-            <button
-              onClick={async () => {
-                const res = await fetch("/api/links", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ type: "form", title: t("defaultFormTitle") }),
-                });
-                if (res.ok) {
-                  const link = await res.json();
-                  update((prev) => [...prev, { ...link, _count: { clicks: 0 } }]);
-                }
-              }}
-              className="rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 py-4 text-sm text-gray-500 dark:text-gray-500 hover:border-gray-400 dark:hover:border-gray-600 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-            >
-              {t("addForm")}
-            </button>
-          )}
+        <div id="add-block" className="scroll-mt-24">
+          {renderPalette(null, () => {
+            closeInsert();
+            setShowForm(true);
+          })}
         </div>
       )}
     </div>

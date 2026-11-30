@@ -170,7 +170,8 @@
     "addForm": "★ Contact form",
     "defaultFormTitle": "Contact me",
     "addReview": "+ Google review",
-    "addPayment": "+ Tip / Payment"
+    "addPayment": "+ Tip / Payment",
+    "insertHere": "Insert a block here"
   },
   "link": {
     "reorder": "Reorder",
@@ -713,7 +714,7 @@
       "closures": "Exceptional closures (holidays, bank holidays)",
       "announcement": "Scheduled Announcement block (news, offer, event)",
       "bookingEmbed": "Inline booking calendar (Calendly, Cal.com)",
-      "menu": "Menu / price list block (sections, prices, vegetarian, gluten-free…)",
+      "menu": "Menu / price list block (sections, prices, dish photos, vegetarian, gluten-free…)",
       "buttonStyles": "Button shapes, shadows and 6 fonts",
       "contactForm": "Contact form (messages by email, CSV export)"
     },
@@ -959,7 +960,14 @@
     "tag_vegan": "Vegan",
     "tag_glutenFree": "Gluten-free",
     "tag_spicy": "Spicy",
-    "tag_homemade": "Homemade"
+    "tag_homemade": "Homemade",
+    "addPhoto": "Photo",
+    "removePhoto": "Remove photo",
+    "photoUploading": "Uploading…",
+    "photoError": "The photo upload failed. Please try again.",
+    "photoFormatError": "Photo rejected: JPG, PNG, WebP or GIF, 10 MB max.",
+    "showPhoto": "View photo: {name}",
+    "closePhoto": "Close photo"
   },
   "recapEmail": {
     "subject": "Your liens.app page in {month}",

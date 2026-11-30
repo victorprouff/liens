@@ -70,18 +70,18 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
           note: "Prix nets, service compris. Pain et café de torréfacteurs parisiens.",
           sections: [
             { title: "Entrées", items: [
-              { name: "Velouté de potimarron", description: "Noisettes torréfiées, crème crue", price: "8", tags: ["vegetarian", "glutenFree"] },
+              { name: "Velouté de potimarron", description: "Noisettes torréfiées, crème crue", price: "8", photo: "/images/exemples/plats/veloute.svg", tags: ["vegetarian", "glutenFree"] },
               { name: "Œuf parfait", description: "Champignons des bois, émulsion au lard", price: "11", tags: [] },
               { name: "Terrine de campagne maison", description: "Pickles d'oignons rouges", price: "9", tags: ["homemade"] },
             ] },
             { title: "Plats", items: [
-              { name: "Pithiviers de canard", description: "Jus corsé, purée de céleri", price: "24", tags: ["homemade"] },
+              { name: "Pithiviers de canard", description: "Jus corsé, purée de céleri", price: "24", photo: "/images/exemples/plats/pithiviers.svg", tags: ["homemade"] },
               { name: "Dos de cabillaud", description: "Beurre blanc, poireaux fondants", price: "22", tags: ["glutenFree"] },
               { name: "Risotto d'épeautre", description: "Courge rôtie, sauge, parmesan", price: "18", tags: ["vegetarian"] },
             ] },
             { title: "Desserts", items: [
               { name: "Tarte fine aux pommes", description: "Glace caramel beurre salé", price: "9", tags: ["homemade"] },
-              { name: "Mousse au chocolat noir", description: "Fleur de sel, huile d'olive", price: "8", tags: ["vegan"] },
+              { name: "Mousse au chocolat noir", description: "Fleur de sel, huile d'olive", price: "8", photo: "/images/exemples/plats/mousse.svg", tags: ["vegan"] },
             ] },
           ],
         }),

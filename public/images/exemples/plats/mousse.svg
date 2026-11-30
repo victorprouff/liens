@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img"><title>Mousse au chocolat noir</title>
+<rect width="640" height="480" fill="#E7E5E4"/>
+<ellipse cx="320" cy="400" rx="180" ry="30" fill="#000" opacity=".15"/>
+<path d="M190 170 L210 390 Q320 420 430 390 L450 170 Z" fill="#FFFFFF" opacity=".55" stroke="#D6D3D1" stroke-width="4"/>
+<path d="M200 220 L214 385 Q320 412 426 385 L440 220 Z" fill="#3F1D0B"/>
+<ellipse cx="320" cy="220" rx="120" ry="22" fill="#5B2A12"/>
+<path d="M240 212 C270 180 300 230 330 200 C360 175 380 215 400 205" stroke="#7C3A17" stroke-width="16" fill="none" stroke-linecap="round"/>
+<g fill="#FAFAF9"><rect x="300" y="196" width="7" height="7" transform="rotate(20 303 199)"/><rect x="330" y="206" width="6" height="6" transform="rotate(-15 333 209)"/><rect x="352" y="196" width="5" height="5"/></g>
+<path d="M370 205 C380 199 392 201 398 210" stroke="#CA8A04" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+<ellipse cx="320" cy="170" rx="130" ry="20" fill="none" stroke="#D6D3D1" stroke-width="4"/>
+</svg>

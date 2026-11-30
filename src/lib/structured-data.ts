@@ -81,6 +81,7 @@ export function buildProfileStructuredData(user: ProfileInput, profileUrl: strin
               "@type": "MenuItem",
               name: i.name,
               ...(i.description ? { description: i.description } : {}),
+              ...(i.photo ? { image: `${appUrl}${i.photo}` } : {}),
               ...(price ? { offers: { "@type": "Offer", price, priceCurrency: "EUR" } } : {}),
               ...(i.tags.includes("vegan") ? { suitableForDiet: "https://schema.org/VeganDiet" }
                 : i.tags.includes("vegetarian") ? { suitableForDiet: "https://schema.org/VegetarianDiet" }
