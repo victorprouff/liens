@@ -145,6 +145,7 @@
     "exampleBannerDismiss": "Ignorer",
     "addLink": "+ Lien",
     "addSeparator": "+ Séparateur",
+    "addText": "+ Texte",
     "addHours": "+ Horaires",
     "addAddress": "+ Adresse",
     "addSocials": "+ Réseaux",
@@ -200,7 +201,13 @@
   "separator": {
     "titlePlaceholder": "Titre de la section (optionnel)",
     "defaultTitle": "Séparateur",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "columnsLabel": "Liens de cette section",
+    "columns_1": "1 colonne",
+    "columns_2": "2 colonnes",
+    "columns_3": "3 colonnes",
+    "columnsHint": "Les liens simples placés sous ce séparateur (jusqu'au suivant) s'affichent côte à côte. Sur un très petit écran, 3 colonnes passent à 2.",
+    "columnsBadge": "{count} colonnes"
   },
   "hours": {
     "titlePlaceholder": "Titre (ex : Nos horaires)",
@@ -1096,5 +1103,18 @@
     "saveError": "Erreur lors de l'enregistrement.",
     "otherSite": "Page de paiement",
     "qrLabel": "QR code à imprimer (comptoir, addition) :"
+  },
+  "textBlock": {
+    "defaultTitle": "Texte",
+    "titleLabel": "Titre (optionnel)",
+    "titlePlaceholder": "Ex : Ma patientèle",
+    "contentLabel": "Texte",
+    "contentPlaceholder": "Présentez votre activité, vos spécialités, votre démarche…",
+    "markdownHint": "**gras**, *italique*, listes avec « - », [lien](https://…)",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saveError": "Impossible d'enregistrer.",
+    "emptyError": "Ajoutez un titre ou du texte."
   }
 }

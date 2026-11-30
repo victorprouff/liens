@@ -5,14 +5,18 @@ interface Props {
   content: string;
   textClass: string;
   subtextClass: string;
+  /** Text blocks also render [links](https://…), opened in a new tab. */
+  allowLinks?: boolean;
 }
 
-export function MarkdownBio({ content, textClass, subtextClass }: Props) {
+const BASE_ELEMENTS = ["p", "strong", "em", "hr", "br", "ul", "ol", "li"];
+
+export function MarkdownBio({ content, textClass, subtextClass, allowLinks = false }: Props) {
   return (
     <div className="space-y-2">
       <ReactMarkdown
         remarkPlugins={[remarkBreaks]}
-        allowedElements={["p", "strong", "em", "hr", "br", "ul", "ol", "li"]}
+        allowedElements={allowLinks ? [...BASE_ELEMENTS, "a"] : BASE_ELEMENTS}
         unwrapDisallowed
         components={{
           p: ({ children }) => (
@@ -33,6 +37,12 @@ export function MarkdownBio({ content, textClass, subtextClass }: Props) {
           ol: ({ children }) => (
             <ol className={`text-sm list-decimal list-inside space-y-0.5 ${subtextClass}`}>{children}</ol>
           ),
+          a: ({ href, children }) =>
+            href && /^(https?:|mailto:|tel:)/i.test(href) ? (
+              <a href={href} target="_blank" rel="noopener noreferrer nofollow" className={`underline underline-offset-2 ${textClass}`}>{children}</a>
+            ) : (
+              <>{children}</>
+            ),
           li: ({ children }) => (
             <li className="leading-relaxed">{children}</li>
           ),

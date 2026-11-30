@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 const updateSchema = z.object({
-  title: z.string().min(1).max(100).optional(),
+  title: z.string().max(100).optional(),
   url: z.string().url().optional(),
   enabled: z.boolean().optional(),
   showPreview: z.boolean().optional(),
@@ -15,6 +15,8 @@ const updateSchema = z.object({
   startsAt: z.string().datetime({ offset: true }).nullable().optional(),
   endsAt: z.string().datetime({ offset: true }).nullable().optional(),
 });
+
+const OPTIONAL_TITLE_TYPES = new Set(["separator", "text", "socials", "address"]);
 
 async function ownsLink(userId: string, linkId: string) {
   const link = await db.link.findUnique({ where: { id: linkId } });
@@ -38,6 +40,10 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   }
 
   const { metadata, startsAt, endsAt, ...rest } = parsed.data;
+  // Only separators and text blocks may have no title.
+  if (rest.title !== undefined && !rest.title.trim() && !OPTIONAL_TITLE_TYPES.has(existing.type)) {
+    return NextResponse.json({ error: "Title required" }, { status: 422 });
+  }
 
   const schedule: { startsAt?: Date | null; endsAt?: Date | null } = {};
   if (startsAt !== undefined) schedule.startsAt = startsAt ? new Date(startsAt) : null;

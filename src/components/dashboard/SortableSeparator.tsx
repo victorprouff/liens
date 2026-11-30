@@ -5,6 +5,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { useTranslations } from "next-intl";
+import { parseSeparatorColumns, type LinkColumns } from "@/lib/link-grid";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -12,7 +13,7 @@ interface Props {
   link: LinkWithClicks;
   onDelete: (id: string) => void;
   onToggle: (id: string, enabled: boolean) => void;
-  onUpdate: (id: string, data: { title: string }) => void;
+  onUpdate: (id: string, data: { title: string; metadata?: unknown }) => void;
 }
 
 export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props) {
@@ -23,6 +24,7 @@ export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props)
 
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(link.title);
+  const [columns, setColumns] = useState<LinkColumns>(() => parseSeparatorColumns(link.metadata));
   const [saving, setSaving] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -38,18 +40,20 @@ export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props)
 
   function handleCancel() {
     setTitle(link.title);
+    setColumns(parseSeparatorColumns(link.metadata));
     setEditing(false);
   }
 
   async function handleSave() {
     setSaving(true);
+    const metadata = { ...((link.metadata as object | null) ?? {}), columns };
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title }),
+      body: JSON.stringify({ title, metadata }),
     });
     if (res.ok) {
-      onUpdate(link.id, { title });
+      onUpdate(link.id, { title, metadata });
       setEditing(false);
     }
     setSaving(false);
@@ -77,7 +81,8 @@ export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props)
   return (
     <div ref={setNodeRef} style={style}>
       {editing ? (
-        <div className="flex items-center gap-2 rounded-xl border border-dashed border-gray-400 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
+        <div className="rounded-xl border border-dashed border-gray-400 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-4 py-2.5 space-y-2.5">
+        <div className="flex items-center gap-2">
           <input
             ref={inputRef}
             value={title}
@@ -101,6 +106,29 @@ export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props)
             {t("cancel")}
           </button>
         </div>
+        <fieldset>
+          <legend className="text-xs font-medium text-gray-600 dark:text-gray-400">{t("columnsLabel")}</legend>
+          <div className="mt-1 flex gap-2">
+            {([1, 2, 3] as LinkColumns[]).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setColumns(c)}
+                aria-pressed={columns === c}
+                className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+                  columns === c ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100" : "border-gray-200 dark:border-gray-700 text-gray-500"
+                }`}
+              >
+                <span className="flex gap-0.5" aria-hidden>
+                  {Array.from({ length: c }, (_, i) => <span key={i} className="block h-3 w-1.5 rounded-sm bg-current opacity-60" />)}
+                </span>
+                {t(`columns_${c}`)}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1.5 text-[11px] text-gray-400 dark:text-gray-500">{t("columnsHint")}</p>
+        </fieldset>
+        </div>
       ) : (
         <div className="flex items-center gap-3 rounded-xl border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-4 py-2.5">
           <button
@@ -120,6 +148,11 @@ export function SortableSeparator({ link, onDelete, onToggle, onUpdate }: Props)
             </span>
             <div className="h-px flex-1 bg-gray-300 dark:bg-gray-600" />
           </div>
+          {parseSeparatorColumns(link.metadata) > 1 && (
+            <span className="rounded-full bg-gray-200 dark:bg-gray-700 px-2 py-0.5 text-[10px] font-medium text-gray-600 dark:text-gray-300 whitespace-nowrap">
+              {t("columnsBadge", { count: parseSeparatorColumns(link.metadata) })}
+            </span>
+          )}
 
           <button
             onClick={() => setEditing(true)}

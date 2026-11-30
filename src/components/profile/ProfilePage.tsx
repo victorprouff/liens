@@ -17,6 +17,8 @@ import { Avatar } from "./Avatar";
 import { BookingBlock } from "./BookingBlock";
 import { ReviewBlock } from "./ReviewBlock";
 import { PaymentBlock } from "./PaymentBlock";
+import { TextBlock } from "./TextBlock";
+import { groupLinksIntoRows } from "@/lib/link-grid";
 import { cropFromUser } from "@/lib/avatar-crop";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
@@ -39,6 +41,12 @@ interface Link {
   metadata?: unknown;
   audioThumb?: string | null;
   audioEmbedUrl?: string | null;
+}
+
+/** Simple link buttons: the only blocks a separator can lay out in columns. */
+function isPlainLink(link: Link): boolean {
+  if (link.type !== "link") return false;
+  return !(link.showPreview && link.url && (getVideoInfo(link.url) || getAudioInfo(link.url)));
 }
 
 interface User {
@@ -79,46 +87,10 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
     "data-track": link.id,
   });
 
-  return (
-    <main
-      className={`relative min-h-screen ${theme.bg} py-16 px-4 ${PAGE_FONT_CLASS[pageStyle.fontFamily]}`}
-      data-btn-shape={pageStyle.buttonShape}
-      data-btn-shadow={pageStyle.buttonShadow}
-      style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
-    >
-      <ProfileTracker username={user.username} />
-      <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
-      <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
-        {/* Header */}
-        <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
-          {user.avatarUrl && (
-            <Avatar
-              src={user.avatarUrl}
-              alt={user.displayName ?? user.username}
-              size={user.avatarSize}
-              crop={cropFromUser(user)}
-              className="mx-auto"
-            />
-          )}
-          <h1 className={`text-2xl font-bold ${theme.text}`}>
-            {user.displayName ?? user.username}
-          </h1>
-          {user.tagline && (
-            <p className={`text-sm font-medium ${theme.subtext}`}>{user.tagline}</p>
-          )}
-          {user.bio && (
-            <MarkdownBio
-              content={user.bio}
-              textClass={theme.text}
-              subtextClass={theme.subtext}
-            />
-          )}
-        </div>
-
-        {/* Links & separators */}
-        <div className="space-y-3">
-          {user.links.map((link) =>
-            link.type === "hours" ? (
+  const renderBlock = (link: Link) => (
+            link.type === "text" ? (
+              <TextBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
+            ) : link.type === "hours" ? (
               <HoursBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} isPremium={isPremium} />
             ) : link.type === "address" ? (
               <AddressBlock key={link.id} title={link.title} metadata={link.metadata} theme={theme} />
@@ -162,7 +134,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                 {link.title}
               </a>
             ) : link.type === "separator" ? (
-              <div key={link.id} className={`flex items-center gap-3 py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
+              <div key={link.id} className={`flex items-center ${link.title ? "gap-3" : ""} py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />
                 {link.title && (
                   <span className="text-xs font-medium uppercase tracking-wider whitespace-nowrap">
@@ -266,6 +238,71 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                   </div>
                 );
               })()
+            )
+  );
+
+  return (
+    <main
+      className={`relative min-h-screen ${theme.bg} py-16 px-4 ${PAGE_FONT_CLASS[pageStyle.fontFamily]}`}
+      data-btn-shape={pageStyle.buttonShape}
+      data-btn-shadow={pageStyle.buttonShadow}
+      style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
+    >
+      <ProfileTracker username={user.username} />
+      <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
+      <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
+        {/* Header */}
+        <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
+          {user.avatarUrl && (
+            <Avatar
+              src={user.avatarUrl}
+              alt={user.displayName ?? user.username}
+              size={user.avatarSize}
+              crop={cropFromUser(user)}
+              className="mx-auto"
+            />
+          )}
+          <h1 className={`text-2xl font-bold ${theme.text}`}>
+            {user.displayName ?? user.username}
+          </h1>
+          {user.tagline && (
+            <p className={`text-sm font-medium ${theme.subtext}`}>{user.tagline}</p>
+          )}
+          {user.bio && (
+            <MarkdownBio
+              content={user.bio}
+              textClass={theme.text}
+              subtextClass={theme.subtext}
+            />
+          )}
+        </div>
+
+        {/* Links & separators */}
+        <div className="space-y-3">
+          {groupLinksIntoRows(user.links, isPlainLink).map((row) =>
+            row.kind === "grid" ? (
+              <div
+                key={row.links[0].id}
+                className={`grid gap-3 grid-cols-2 ${row.columns === 3 ? "min-[360px]:grid-cols-3" : ""}`}
+              >
+                {row.links.map((link) => {
+                  const favicon = link.iconUrl || getFaviconUrl(link.url);
+                  const desc = (link.metadata as { description?: string } | null)?.description;
+                  return (
+                    <a
+                      key={link.id}
+                      {...linkProps(link)}
+                      title={desc || undefined}
+                      className={`lb-btn h-full rounded-xl px-3 py-3.5 text-sm font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                    >
+                      {favicon ? <LinkFavicon src={favicon} className="w-6 h-6 rounded object-contain" /> : null}
+                      <span className="min-w-0 max-w-full">{link.title}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              renderBlock(row.link)
             )
           )}
         </div>
