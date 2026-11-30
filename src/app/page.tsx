@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { getAppUrl } from "@/lib/app-url";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter, SOURCE_CODE_URL } from "@/components/site/SiteFooter";
 import { THEMES } from "@/lib/themes";
@@ -26,7 +27,10 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  if (process.env.MULTI_TENANT !== "true") {
+  // SHOW_LANDING=true previews the landing on a self-hosted instance (the dev
+  // environment). Never on production, even if the variable is set there by mistake.
+  const previewLanding = process.env.SHOW_LANDING === "true" && new URL(getAppUrl()).hostname !== "liens.app";
+  if (process.env.MULTI_TENANT !== "true" && !previewLanding) {
     const session = await auth();
     redirect(session ? "/dashboard" : "/login");
   }
