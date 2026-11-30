@@ -170,7 +170,8 @@
     "addForm": "★ Modulo di contatto",
     "defaultFormTitle": "Contattami",
     "addReview": "+ Recensione Google",
-    "addPayment": "+ Mancia / Pagamento"
+    "addPayment": "+ Mancia / Pagamento",
+    "insertHere": "Inserisci un blocco qui"
   },
   "link": {
     "reorder": "Riorganizza",

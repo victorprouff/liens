@@ -170,7 +170,8 @@
     "addForm": "★ Kontaktformular",
     "defaultFormTitle": "Kontakt",
     "addReview": "+ Google-Bewertung",
-    "addPayment": "+ Trinkgeld / Zahlung"
+    "addPayment": "+ Trinkgeld / Zahlung",
+    "insertHere": "Hier einen Block einfügen"
   },
   "link": {
     "reorder": "Neu anordnen",

@@ -170,7 +170,8 @@
     "addForm": "★ Formulario de contacto",
     "defaultFormTitle": "Contáctame",
     "addReview": "+ Reseña Google",
-    "addPayment": "+ Propina / Pago"
+    "addPayment": "+ Propina / Pago",
+    "insertHere": "Insertar un bloque aquí"
   },
   "link": {
     "reorder": "Reorganizar",
