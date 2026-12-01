@@ -124,7 +124,7 @@ export async function POST(req: Request) {
         : data.type === "menu" ? ({ ...DEFAULT_MENU } as object)
         : data.type === "events" ? ({ events: [] } as object)
         : data.type === "form" ? ({ ...DEFAULT_CONTACT_FORM } as object)
-        : data.type === "booking" ? ({ display: "button" } as object)
+        : data.type === "booking" ? ({ display: "button", mobile: "same" } as object)
         : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,
       position: (maxPosition._max.position ?? -1) + 1,

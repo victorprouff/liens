@@ -47,7 +47,7 @@ const blockFields = {
   enabled: { type: "boolean", description: "false hides the block" },
   startsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block shows from then (null to clear)" },
   endsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block hides after then (null to clear)" },
-  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; others: as returned by get_block." },
+  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; booking: {display: button|embed, mobile: same|link} (mobile 'link' opens the booking page directly on phones instead of the inline agenda); others: as returned by get_block." },
 };
 
 const TOOLS = [
