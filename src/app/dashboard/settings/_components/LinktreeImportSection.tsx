@@ -4,13 +4,17 @@ import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { SOCIAL_NETWORKS } from "@/lib/socials";
-import type { LinktreePreview } from "@/lib/linktree-import";
-import { previewLinktreeAction, importLinktreeAction } from "../linktree-actions";
+import { extractLinktree, type LinktreePreview } from "@/lib/linktree-import";
+import { importLinktreeAction } from "../linktree-actions";
 
 const box = "rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-4";
 const btn = "rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50";
 
-/** Import links, headers, social icons and profile text from a public Linktree page. */
+/**
+ * Import links, headers, social icons and profile text from a Linktree page.
+ * Linktree refuses requests from our server, so the user pastes the page
+ * source and it is read here, in the browser.
+ */
 export function LinktreeImportSection() {
   const t = useTranslations("linktreeImport");
   const [input, setInput] = useState("");
@@ -26,14 +30,13 @@ export function LinktreeImportSection() {
     e.preventDefault();
     setError(null);
     setDone(null);
-    startTransition(async () => {
-      const res = await previewLinktreeAction(input);
-      if ("error" in res) { setError(res.error); setPreview(null); return; }
-      setPreview(res.preview);
-      setSelected(new Set(res.preview.items.map((_, i) => i)));
-      setWithSocials(true);
-      setWithProfile(false);
-    });
+    if (/^\s*(https?:\/\/)?(www\.)?linktr\.ee\/\S*\s*$/i.test(input)) { setError("url"); setPreview(null); return; }
+    const res = extractLinktree(input);
+    if (!res) { setError("unreadable"); setPreview(null); return; }
+    setPreview(res);
+    setSelected(new Set(res.items.map((_, i) => i)));
+    setWithSocials(true);
+    setWithProfile(false);
   }
 
   function runImport() {
@@ -70,17 +73,25 @@ export function LinktreeImportSection() {
         <p className="text-sm text-gray-500 dark:text-gray-400">{t("description")}</p>
       </div>
 
-      <form onSubmit={analyse} className="flex flex-wrap gap-2">
-        <input
+      <ol className="list-decimal pl-5 space-y-1 text-sm text-gray-600 dark:text-gray-400">
+        <li>{t("step1")}</li>
+        <li>{t("step2")}</li>
+        <li>{t("step3")}</li>
+      </ol>
+
+      <form onSubmit={analyse} className="space-y-2">
+        <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="linktr.ee/votre-nom"
+          placeholder={t("placeholder")}
           aria-label={t("inputLabel")}
           required
-          className="flex-1 min-w-48 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900/20"
+          rows={4}
+          spellCheck={false}
+          className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 font-mono text-xs text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900/20"
         />
         <button type="submit" disabled={pending || !input.trim()} className={`${btn} border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800`}>
-          {pending && !preview ? t("analysing") : t("analyse")}
+          {t("analyse")}
         </button>
       </form>
 
@@ -103,9 +114,16 @@ export function LinktreeImportSection() {
                     {it.type === "separator" ? (
                       <span className="text-xs font-medium uppercase tracking-wider text-gray-500">— {it.title} —</span>
                     ) : (
-                      <span className="min-w-0">
-                        <span className="font-medium">{it.title}</span>
-                        <span className="block truncate text-xs text-gray-400">{it.url}</span>
+                      <span className="min-w-0 flex items-start gap-2">
+                        {it.iconUrl && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={it.iconUrl} alt="" className="w-8 h-8 shrink-0 rounded object-cover" />
+                        )}
+                        <span className="min-w-0">
+                          <span className="font-medium">{it.title}</span>
+                          {it.isDocument && <span className="ml-1.5 rounded bg-gray-100 dark:bg-gray-800 px-1 text-[10px] font-medium text-gray-500">PDF</span>}
+                          <span className="block truncate text-xs text-gray-400">{it.url}</span>
+                        </span>
                       </span>
                     )}
                   </label>

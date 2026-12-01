@@ -3,28 +3,20 @@
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { rateLimit } from "@/lib/rate-limit";
 import { revalidateProfileOf } from "@/lib/public-profile";
 import { parseSocialsData, SOCIAL_NETWORKS } from "@/lib/socials";
-import { fetchLinktree, parseLinktreeUsername, IMPORT_MAX_ITEMS, type LinktreePreview } from "@/lib/linktree-import";
-
-export type LinktreePreviewResult = { preview: LinktreePreview } | { error: "invalidUsername" | "rate" | "notFound" | "unreachable" | "unreadable" };
-
-/** Reads a public Linktree page and returns what can be imported. Nothing is saved. */
-export async function previewLinktreeAction(input: string): Promise<LinktreePreviewResult> {
-  const session = await auth();
-  if (!session) return { error: "unreachable" };
-  const username = parseLinktreeUsername(String(input ?? ""));
-  if (!username) return { error: "invalidUsername" };
-  if (!rateLimit(`linktree:${session.user.id}`, 10, 10 * 60_000).allowed) return { error: "rate" };
-  const res = await fetchLinktree(username);
-  return res.ok ? { preview: res.preview } : { error: res.error };
-}
+import { IMPORT_MAX_ITEMS, isLinktreeImageUrl } from "@/lib/linktree-import";
 
 const httpUrl = z.string().max(2000).regex(/^https?:\/\/\S+$/i);
 const importSchema = z.object({
   items: z.array(z.discriminatedUnion("type", [
-    z.object({ type: z.literal("link"), title: z.string().trim().min(1).max(100), url: httpUrl }),
+    z.object({
+      type: z.literal("link"),
+      title: z.string().trim().min(1).max(100),
+      url: httpUrl,
+      iconUrl: z.string().refine(isLinktreeImageUrl).nullable().optional(),
+      description: z.string().trim().max(300).nullable().optional(),
+    }),
     z.object({ type: z.literal("separator"), title: z.string().trim().max(100), url: z.null() }),
   ])).max(IMPORT_MAX_ITEMS),
   socials: z.record(z.string(), httpUrl).default({}),
@@ -50,7 +42,15 @@ export async function importLinktreeAction(input: unknown): Promise<{ imported: 
 
     if (items.length) {
       await tx.link.createMany({
-        data: items.map((it) => ({ userId, type: it.type, title: it.title, url: it.url, position: position++ })),
+        data: items.map((it) => ({
+          userId,
+          type: it.type,
+          title: it.title,
+          url: it.url,
+          ...(it.type === "link" && it.iconUrl ? { iconUrl: it.iconUrl } : {}),
+          ...(it.type === "link" && it.description ? { metadata: { description: it.description } } : {}),
+          position: position++,
+        })),
       });
       imported += items.length;
     }

@@ -1,4 +1,3 @@
-import { safeFetch } from "@/lib/safe-fetch";
 import { SOCIAL_NETWORKS } from "@/lib/socials";
 
 /** One item found on a Linktree page: a link, or a header (imported as a separator). */
@@ -6,6 +5,17 @@ export interface ImportedItem {
   type: "link" | "separator";
   title: string;
   url: string | null;
+  /** Thumbnail shown in the button (hosted by Linktree). */
+  iconUrl?: string | null;
+  /** Short text shown above the button (e.g. a PDF's description). */
+  description?: string | null;
+  /** The link opens a PDF document. */
+  isDocument?: boolean;
+}
+
+/** Linktree's image CDN: the only host we accept for imported thumbnails. */
+export function isLinktreeImageUrl(u: unknown): u is string {
+  return typeof u === "string" && u.length <= 2000 && /^https:\/\/ugc\.production\.linktr\.ee\/[^\s"'<>]+$/i.test(u);
 }
 
 export interface LinktreePreview {
@@ -18,16 +28,6 @@ export interface LinktreePreview {
 }
 
 export const IMPORT_MAX_ITEMS = 100;
-const MAX_HTML = 3 * 1024 * 1024;
-
-/** "linktr.ee/name", "https://linktr.ee/name", "@name" or "name" → "name". */
-export function parseLinktreeUsername(input: string): string | null {
-  let s = input.trim();
-  const m = s.match(/^(?:https?:\/\/)?(?:www\.)?linktr\.ee\/([^/?#]+)/i);
-  s = m ? m[1] : s.replace(/^@/, "");
-  try { s = decodeURIComponent(s); } catch { return null; }
-  return /^[A-Za-z0-9._-]{1,64}$/.test(s) ? s : null;
-}
 
 const SOCIAL_HOSTS: Record<string, string[]> = {
   youtube: ["youtube.com", "youtu.be"],
@@ -62,12 +62,17 @@ const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice
 
 type Raw = Record<string, unknown>;
 
-/** Reads the data Linktree embeds in its pages (Next.js __NEXT_DATA__). */
-export function extractLinktree(html: string, username: string): LinktreePreview | null {
-  const m = html.match(/<script[^>]*id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
-  if (!m) return null;
+/**
+ * Reads the data Linktree embeds in its pages (Next.js __NEXT_DATA__), from the
+ * page source pasted by the user. Linktree refuses requests from servers (406),
+ * so the page is never downloaded by us. Pure function, runs in the browser.
+ */
+export function extractLinktree(source: string): LinktreePreview | null {
+  const m = source.match(/<script[^>]*id=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+  const json = m ? m[1] : source.trim().startsWith("{") ? source.trim() : null;
+  if (!json) return null;
   let data: Raw;
-  try { data = JSON.parse(m[1]); } catch { return null; }
+  try { data = JSON.parse(json); } catch { return null; }
   const pageProps = ((data.props as Raw | undefined)?.pageProps ?? {}) as Raw;
   const account = (pageProps.account ?? {}) as Raw;
 
@@ -80,9 +85,20 @@ export function extractLinktree(html: string, username: string): LinktreePreview
     if (!l || typeof l !== "object" || l.locked === true) continue;
     const title = str(l.title, 100);
     const type = String(l.type ?? "").toUpperCase();
-    if (isHttpUrl(l.url) && !/^https?:\/\/(www\.)?linktr\.ee\//i.test(l.url)) {
-      items.push({ type: "link", title: title || hostLabel(l.url), url: l.url });
-    } else if (title && (type === "HEADER" || !l.url)) {
+    const modifiers = (l.modifiers ?? {}) as Raw;
+    const thumb = [l.thumbnail, modifiers.thumbnailUrl].find(isLinktreeImageUrl) ?? null;
+    const doc = documentOf(l);
+    const url = doc?.url ?? l.url;
+    if (isHttpUrl(url) && !/^https?:\/\/(www\.)?linktr\.ee\//i.test(url)) {
+      items.push({
+        type: "link",
+        title: title || hostLabel(url),
+        url,
+        iconUrl: thumb,
+        description: doc?.description || null,
+        isDocument: !!doc,
+      });
+    } else if (title && type === "HEADER") {
       items.push({ type: "separator", title, url: null });
     }
     if (items.length >= IMPORT_MAX_ITEMS) break;
@@ -97,10 +113,21 @@ export function extractLinktree(html: string, username: string): LinktreePreview
     if (id && !socials[id]) socials[id] = s.url;
   }
 
+  const username = str(account.username, 64);
   const displayName = str(account.pageTitle, 60) || null;
   const bio = str(account.description, 500) || null;
   if (items.length === 0 && Object.keys(socials).length === 0 && !displayName) return null;
   return { username, displayName, bio, items, socials };
+}
+
+/** Linktree "document" blocks (PDF): the file URL and description live in context.data (a JSON string). */
+function documentOf(l: Raw): { url: string; description: string } | null {
+  const ctx = (l.context ?? {}) as Raw;
+  if (ctx.linkTypeId !== "document") return null;
+  let d: Raw = {};
+  try { d = typeof ctx.data === "string" ? JSON.parse(ctx.data) : ((ctx.data ?? {}) as Raw); } catch { /* ignore */ }
+  const url = isHttpUrl(d.documentUrl) ? d.documentUrl : isHttpUrl(l.url) ? l.url : null;
+  return url ? { url, description: str(d.description, 300) } : null;
 }
 
 /** Fallback when the page layout changes: any {title, url} objects in the page data. */
@@ -124,46 +151,4 @@ function findLinkLikeObjects(root: unknown): Raw[] {
 
 function hostLabel(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url.slice(0, 100); }
-}
-
-export type FetchLinktreeResult = { ok: true; preview: LinktreePreview } | { ok: false; error: "notFound" | "unreachable" | "unreadable" };
-
-// Linktree sits behind Cloudflare, which rejects (403) requests whose
-// User-Agent looks like a bot. Send the headers of a regular browser.
-const BROWSER_HEADERS = {
-  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-  "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
-};
-
-/** Downloads a public Linktree page. Only linktr.ee is ever requested. */
-export async function fetchLinktree(username: string): Promise<FetchLinktreeResult> {
-  let url = `https://linktr.ee/${encodeURIComponent(username)}`;
-  let res: Response | null = null;
-  for (let hop = 0; hop < 3; hop++) {
-    res = await safeFetch(url, {
-      headers: BROWSER_HEADERS,
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res) {
-      console.warn(`[linktree-import] ${url}: network error or timeout`);
-      return { ok: false, error: "unreachable" };
-    }
-    if (res.status < 300 || res.status >= 400) break;
-    const next = res.headers.get("location");
-    if (!next) break;
-    const target = new URL(next, url);
-    // Follow redirects within linktr.ee only (e.g. case changes in the username).
-    if (target.protocol !== "https:" || !/^(www\.)?linktr\.ee$/i.test(target.hostname)) return { ok: false, error: "notFound" };
-    url = target.toString();
-  }
-  if (!res || res.status === 404) return { ok: false, error: "notFound" };
-  if (!res.ok) {
-    console.warn(`[linktree-import] ${url}: HTTP ${res.status}`);
-    return { ok: false, error: "unreachable" };
-  }
-  const html = await res.text().catch(() => "");
-  if (!html || html.length > MAX_HTML) return { ok: false, error: "unreadable" };
-  const preview = extractLinktree(html, username);
-  return preview ? { ok: true, preview } : { ok: false, error: "unreadable" };
 }

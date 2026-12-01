@@ -1199,10 +1199,9 @@
   },
   "linktreeImport": {
     "title": "Importar desde Linktree",
-    "description": "Recupera con un clic los enlaces, títulos de sección y redes sociales de tu página pública de Linktree. No se elimina nada de tu página actual.",
-    "inputLabel": "Dirección o nombre de tu página de Linktree",
+    "description": "Recupera los enlaces, títulos de sección y redes sociales de tu página de Linktree. No se elimina nada de tu página actual.",
+    "inputLabel": "Código fuente de tu página de Linktree",
     "analyse": "Analizar",
-    "analysing": "Analizando…",
     "import": "Importar {count, plural, =0 {} one {# elemento} other {# elementos}}",
     "importing": "Importando…",
     "socials": "Iconos de redes sociales: {list}",
@@ -1210,12 +1209,13 @@
     "appendNote": "Los elementos se añaden al final de tus enlaces.",
     "done": "{count, plural, one {# elemento importado.} other {# elementos importados.}}",
     "seeLinks": "Ver mis enlaces",
-    "error_invalidUsername": "Indica una dirección linktr.ee o un nombre de página válido.",
-    "error_rate": "Demasiados intentos, vuelve a intentarlo en unos minutos.",
-    "error_notFound": "No hay ninguna página pública de Linktree con ese nombre.",
-    "error_unreachable": "Linktree no responde en este momento, inténtalo más tarde.",
-    "error_unreadable": "No se pudo leer esta página de Linktree.",
-    "error_invalid": "La importación ha fallado, inténtalo de nuevo."
+    "error_unreadable": "Este texto no parece el código fuente de una página de Linktree. Copia todo el código fuente.",
+    "error_invalid": "La importación ha fallado, inténtalo de nuevo.",
+    "step1": "En un ordenador, abre tu página de Linktree en el navegador.",
+    "step2": "Muestra su código fuente (clic derecho y «Ver código fuente», o Ctrl+U / Cmd+Opción+U) y cópialo todo (Ctrl+A y luego Ctrl+C).",
+    "step3": "Pégalo abajo y haz clic en Analizar.",
+    "placeholder": "<!DOCTYPE html><html…",
+    "error_url": "Pega el código fuente de la página, no su dirección: sigue los pasos de arriba."
   },
   "review": {
     "defaultTitle": "Déjanos una reseña",
