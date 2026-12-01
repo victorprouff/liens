@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/Logo";
 import { MarketingAnalytics } from "@/components/site/MarketingAnalytics";
+import { SEO_PAGES } from "@/lib/seo-pages";
 
 export const SOURCE_CODE_URL = "https://github.com/victorprouff/liens";
 
@@ -26,6 +27,14 @@ export async function SiteFooter() {
         {isMultiTenant && <Link href="/refund" className={linkCls}>{t("refund")}</Link>}
         <a href={SOURCE_CODE_URL} className={linkCls} rel="noopener">{t("sourceCode")}</a>
       </div>
+      {isMultiTenant && (
+        <nav lang="fr" aria-label={t("forPros")} className="max-w-5xl mx-auto mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <span className="text-xs text-gray-400 dark:text-gray-500">{t("forPros")}</span>
+          {SEO_PAGES.map((p) => (
+            <Link key={p.path} href={`/${p.path}`} className={linkCls}>{p.navLabel}</Link>
+          ))}
+        </nav>
+      )}
       <MarketingAnalytics />
     </footer>
   );

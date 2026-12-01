@@ -14,7 +14,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/recap/unsubscribe", "/api/contact", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/recap/unsubscribe", "/api/contact", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 /** A host that is neither liens.app, one of its subdomains, nor a local/IP address. */

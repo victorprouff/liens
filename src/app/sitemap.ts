@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 import { getProfileUrl } from "@/lib/utils";
 import { getAppUrl } from "@/lib/app-url";
+import { SEO_PAGES } from "@/lib/seo-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [
           { url: appUrl, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 1 },
           { url: `${appUrl}/premium`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.7 },
+          ...SEO_PAGES.map((p) => ({
+            url: `${appUrl}/${p.path}`,
+            lastModified: new Date(),
+            changeFrequency: "monthly" as const,
+            priority: 0.9,
+          })),
           { url: `${appUrl}/terms`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
           { url: `${appUrl}/refund`, lastModified: new Date(), changeFrequency: "yearly" as const, priority: 0.2 },
         ]
