@@ -1198,5 +1198,60 @@
     "premiumLegend": "Premium-Option",
     "cta": "Meine Seite erstellen",
     "back": "liens.app"
+  },
+  "sync": {
+    "lockedEvents": "Termine automatisch aus Ihrem Kalender oder HelloAsso aktualisieren",
+    "lockedHours": "Öffnungszeiten automatisch aus Ihrem Google-Unternehmensprofil aktualisieren",
+    "autoEvents": "Automatisch aus meinem Kalender oder Ticketing aktualisieren",
+    "choice": {
+      "ical": "Mein Kalender",
+      "helloasso": "HelloAsso"
+    },
+    "label": {
+      "ical": "Link zu Ihrem Kalender",
+      "helloasso": "Link zu Ihrer HelloAsso-Seite"
+    },
+    "placeholder": {
+      "ical": "https://calendar.google.com/calendar/ical/…",
+      "helloasso": "https://www.helloasso.com/associations/mein-verein"
+    },
+    "help": {
+      "ical": "Google Kalender: Kalendereinstellungen › „Öffentliche Adresse im iCal-Format“. Apple, Outlook, Bandsintown, Songkick…: Kopieren Sie den „Abonnieren“- oder „.ics“-Link. Der Kalender muss öffentlich sein.",
+      "helloasso": "Fügen Sie die Adresse der HelloAsso-Seite Ihres Vereins ein. Ihre öffentlichen Veranstaltungen erscheinen hier."
+    },
+    "connect": "Verbinden",
+    "cancel": "Abbrechen",
+    "working": "Wird aktualisiert…",
+    "replaceWarning": "Die Termine dieses Blocks werden durch die Ihres Kalenders ersetzt und dann mehrmals täglich automatisch aktualisiert.",
+    "googleIntro": "Ihre Öffnungszeiten und Schließtage stehen schon bei Google? Verbinden Sie Ihr Profil: Dieser Block aktualisiert sich, sobald Sie sie bei Google ändern.",
+    "googleConnect": "Mein Google-Profil verbinden",
+    "connected": {
+      "ical": "Mit Ihrem Kalender synchronisiert ({name})",
+      "helloasso": "Mit HelloAsso synchronisiert ({name})",
+      "google": "Mit Ihrem Google-Profil {name} synchronisiert"
+    },
+    "updated": "aktualisiert {when}",
+    "syncedHintEvents": "Termine in Ihrem Kalender hinzufügen oder ändern: Ihre Seite folgt mehrmals täglich von selbst.",
+    "syncedHintHours": "Ändern Sie Ihre Öffnungszeiten bei Google: Ihre Seite folgt mehrmals täglich von selbst.",
+    "chooseListing": "Welches Profil soll diese Seite zeigen?",
+    "loading": "Wird geladen…",
+    "refresh": "Jetzt aktualisieren",
+    "reconnect": "Google-Profil erneut verbinden",
+    "disconnect": "Synchronisierung beenden",
+    "lockedField": "Synchronisiert: Änderungen im Kalender oder bei Google.",
+    "badge": "Synchronisiert",
+    "errors": {
+      "unreachable": "Der Dienst antwortet gerade nicht. Wir versuchen es automatisch erneut.",
+      "invalid": "Dieser Link führt nicht zu einem öffentlichen Kalender. Prüfen Sie, ob er öffentlich geteilt ist.",
+      "not_found": "Unter dieser Adresse wurde nichts gefunden. Prüfen Sie den Link.",
+      "auth": "Google gewährt keinen Zugriff mehr auf Ihr Profil. Bitte erneut verbinden.",
+      "api_access": "Google erlaubt diese Verbindung noch nicht. Bitte später erneut versuchen.",
+      "premium": "Synchronisierung pausiert: Sie läuft mit Premium weiter.",
+      "not_configured": "Dieser Dienst ist derzeit nicht verfügbar.",
+      "rate_limited": "Zu viele Versuche hintereinander. Warten Sie eine Minute.",
+      "cancelled": "Verbindung bei Google abgebrochen.",
+      "no_listing": "Mit diesem Konto ist kein Google-Profil verknüpft. Melden Sie sich mit dem Konto an, das Ihr Unternehmen verwaltet.",
+      "error": "Die Verbindung zu Google ist fehlgeschlagen. Bitte erneut versuchen."
+    }
   }
 }

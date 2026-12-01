@@ -1,5 +1,5 @@
 # Checks every pull request (and pushes to develop/main) before it can reach
-# a deployment: types, lint and a production build.
+# a deployment: types, lint, tests and a production build.
 name: Vérifications
 
 on:
@@ -33,5 +33,7 @@ jobs:
         run: npx tsc --noEmit
       - name: Lint (ESLint)
         run: npm run lint
+      - name: Tests
+        run: npm test
       - name: Build de production
         run: npx next build

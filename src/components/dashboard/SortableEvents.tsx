@@ -5,6 +5,8 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { useTranslations } from "next-intl";
+import { SyncPanel } from "./SyncPanel";
+import { parseSyncMarker } from "@/lib/sync/marker";
 import { parseEventsData, eventsToday, upcomingEvents, EVENTS_ICON_PATH, EVENTS_LIMITS, type EventItem } from "@/lib/events";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
@@ -22,6 +24,7 @@ const emptyEvent = (): EventItem => ({ date: "", time: "", title: "", place: "",
 export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("events");
   const tLink = useTranslations("link");
+  const tSync = useTranslations("sync");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: link.id });
 
   const [editing, setEditing] = useState(false);
@@ -54,7 +57,8 @@ export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }
     if (incomplete) { setError(t("incomplete")); return; }
     const badUrl = events.some((e) => e.url.trim() && !/^https?:\/\/\S+\.\S+/.test(e.url.trim()));
     if (badUrl) { setError(t("badUrl")); return; }
-    const metadata = parseEventsData({ events });
+    const sync = (link.metadata as { sync?: unknown } | null)?.sync;
+    const metadata = { ...parseEventsData({ events }), ...(sync ? { sync } : {}) };
     setSaving(true);
     setError(null);
     const res = await fetch(`/api/links/${link.id}`, {
@@ -85,6 +89,15 @@ export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }
     if (res.ok) onToggle(link.id, !link.enabled);
   }
 
+  const synced = !!parseSyncMarker(link.metadata);
+
+  // The sync changed the block: show its new dates in the open editor too.
+  function handleSyncChange(metadata: Record<string, unknown>) {
+    onUpdate(link.id, { metadata });
+    const list = parseEventsData(metadata).events;
+    setEvents(list.length ? list : [emptyEvent()]);
+  }
+
   const all = parseEventsData(link.metadata).events;
   const upcoming = upcomingEvents(all, today);
   const hasPast = events.some((e) => e.date && e.date < today);
@@ -98,7 +111,10 @@ export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }
             <input ref={titleRef} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={100} placeholder={t("titlePlaceholder")} className={`mt-1 ${inputCls}`} />
           </label>
 
-          <div className="space-y-2">
+          <SyncPanel linkId={link.id} type="events" metadata={link.metadata} isPremium={isPremium} onChange={handleSyncChange} />
+
+          <fieldset disabled={synced} className={`space-y-2 ${synced ? "opacity-60" : ""}`}>
+            {synced && <legend className="mb-2 text-[11px] text-gray-500 dark:text-gray-400">{tSync("lockedField")}</legend>}
             {events.map((ev, i) => {
               const past = !!ev.date && ev.date < today;
               return (
@@ -121,9 +137,9 @@ export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }
                 </div>
               );
             })}
-          </div>
+          </fieldset>
 
-          <div className="flex flex-wrap gap-3">
+          {!synced && <div className="flex flex-wrap gap-3">
             {events.length < EVENTS_LIMITS.events && (
               <button type="button" onClick={() => setEvents((list) => [...list, emptyEvent()])} className="text-xs font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
                 + {t("add")}
@@ -134,7 +150,7 @@ export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }
                 {t("removePast")}
               </button>
             )}
-          </div>
+          </div>}
           <p className="text-[11px] text-gray-400 dark:text-gray-500">{t("hint")}</p>
 
           {error && <p className="text-xs text-red-500">{error}</p>}
@@ -157,6 +173,7 @@ export function SortableEvents({ link, isPremium, onDelete, onToggle, onUpdate }
               <path d={EVENTS_ICON_PATH} />
             </svg>
             <span className="flex-1 min-w-0 truncate text-sm font-medium text-gray-900 dark:text-gray-100">{link.title}</span>
+            {synced && <span className="rounded-full bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">⟳ {tSync("badge")}</span>}
             <span className="hidden sm:inline text-xs text-gray-400 dark:text-gray-600">{tLink("clicks", { count: link._count.clicks })}</span>
             {isPremium && (
               <button onClick={openEditor} className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors" aria-label={tLink("edit")}>

@@ -7,6 +7,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { linkUrlSchema, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
+import { keepSyncedFields } from "@/lib/sync/marker";
 
 const updateSchema = z.object({
   title: z.string().max(100).optional(),
@@ -63,9 +64,11 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: "endsAt must be after startsAt" }, { status: 422 });
   }
 
+  // A synced block keeps what the outside service gave (and its sync status).
+  const nextMetadata = metadata !== undefined ? keepSyncedFields(existing.type, existing.metadata, metadata) : undefined;
   const link = await db.link.update({
     where: { id },
-    data: { ...rest, ...schedule, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
+    data: { ...rest, ...schedule, ...(nextMetadata !== undefined ? { metadata: nextMetadata as object } : {}), isExample: false },
   });
   if (existing.type === "menu" && metadata !== undefined) await pruneMenuPhotos(id, metadata);
   await revalidateProfileOf(session.user.id);

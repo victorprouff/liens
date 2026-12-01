@@ -112,6 +112,7 @@ model User {
   feedbackMessages FeedbackMessage[]
   customDomain     CustomDomain?
   contactMessages  ContactMessage[]
+  syncSources      SyncSource[]
   apiKeys          ApiKey[]
   webhooks         Webhook[]
 
@@ -142,6 +143,7 @@ model Link {
 
   user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   clicks Click[]
+  syncSource SyncSource?
 
   @@index([userId, position])
 }
@@ -256,6 +258,34 @@ model ContactMessage {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+// Automatic sync of a block with an outside service (Premium): an "Events"
+// block fed by a calendar link (iCal) or HelloAsso, an "Opening hours" block
+// fed by a Google Business Profile listing. lib/sync/run.ts refreshes it
+// every few hours and writes the result into the block's metadata.
+model SyncSource {
+  id             String    @id @default(cuid())
+  userId         String
+  linkId         String    @unique
+  provider       String    // ical | helloasso | google
+  // ical: { url } · helloasso: { slug } · google: { locationName, locationTitle }
+  config         Json      @default("{}")
+  // Google only, encrypted (lib/sync/crypto.ts).
+  accessToken    String?   @db.Text
+  refreshToken   String?   @db.Text
+  tokenExpiresAt DateTime?
+  status         String    @default("ok") // ok | error | choose (Google: listing not picked yet)
+  lastSyncAt     DateTime?
+  lastError      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  link Link @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([lastSyncAt])
 }
 
 // Personal API key (Premium): lets the owner's scripts, automations (n8n,

@@ -1198,5 +1198,60 @@
     "premiumLegend": "Opción Premium",
     "cta": "Crear mi página",
     "back": "liens.app"
+  },
+  "sync": {
+    "lockedEvents": "Actualiza tus fechas automáticamente desde tu calendario o HelloAsso",
+    "lockedHours": "Actualiza tu horario automáticamente desde tu ficha de Google",
+    "autoEvents": "Actualizar automáticamente desde mi calendario o mi ticketing",
+    "choice": {
+      "ical": "Mi calendario",
+      "helloasso": "HelloAsso"
+    },
+    "label": {
+      "ical": "Enlace de tu calendario",
+      "helloasso": "Enlace de tu página HelloAsso"
+    },
+    "placeholder": {
+      "ical": "https://calendar.google.com/calendar/ical/…",
+      "helloasso": "https://www.helloasso.com/associations/mi-asociacion"
+    },
+    "help": {
+      "ical": "Google Calendar: configuración del calendario › «Dirección pública en formato iCal». Apple, Outlook, Bandsintown, Songkick…: copia el enlace «Suscribirse» o «.ics». El calendario debe ser público.",
+      "helloasso": "Pega la dirección de la página de tu asociación en HelloAsso. Tus eventos públicos aparecerán aquí."
+    },
+    "connect": "Conectar",
+    "cancel": "Cancelar",
+    "working": "Actualizando…",
+    "replaceWarning": "Las fechas de este bloque se sustituirán por las de tu calendario y se actualizarán solas varias veces al día.",
+    "googleIntro": "¿Tu horario y cierres excepcionales ya están en Google? Conecta tu ficha: este bloque se actualizará solo cuando los cambies en Google.",
+    "googleConnect": "Conectar mi ficha de Google",
+    "connected": {
+      "ical": "Sincronizado con tu calendario ({name})",
+      "helloasso": "Sincronizado con HelloAsso ({name})",
+      "google": "Sincronizado con tu ficha de Google {name}"
+    },
+    "updated": "actualizado {when}",
+    "syncedHintEvents": "Añade o cambia fechas en tu calendario: tu página lo sigue sola, varias veces al día.",
+    "syncedHintHours": "Cambia tu horario en Google: tu página lo sigue sola, varias veces al día.",
+    "chooseListing": "¿Qué ficha mostrar en esta página?",
+    "loading": "Cargando…",
+    "refresh": "Actualizar ahora",
+    "reconnect": "Reconectar mi ficha de Google",
+    "disconnect": "Detener la sincronización",
+    "lockedField": "Sincronizado: modifícalo en tu calendario o en Google.",
+    "badge": "Sincronizado",
+    "errors": {
+      "unreachable": "El servicio no responde por ahora. Lo volveremos a intentar automáticamente.",
+      "invalid": "Este enlace no lleva a un calendario público. Comprueba que esté compartido públicamente.",
+      "not_found": "No encontramos nada en esta dirección. Comprueba el enlace.",
+      "auth": "Google ya no nos da acceso a tu ficha. Vuelve a conectarla.",
+      "api_access": "Google aún no permite esta conexión. Inténtalo más tarde.",
+      "premium": "Sincronización en pausa: se reanudará con Premium.",
+      "not_configured": "Este servicio no está disponible por ahora.",
+      "rate_limited": "Demasiados intentos seguidos. Espera un minuto.",
+      "cancelled": "Conexión cancelada en Google.",
+      "no_listing": "Ninguna ficha de Google está vinculada a esta cuenta. Inicia sesión con la cuenta que gestiona tu negocio.",
+      "error": "La conexión con Google ha fallado. Inténtalo de nuevo."
+    }
   }
 }

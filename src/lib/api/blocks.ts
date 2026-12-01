@@ -1,3 +1,4 @@
+import { parseSyncMarker, SYNCED_FIELDS, withoutSync } from "@/lib/sync/marker";
 import { z } from "zod";
 import { linkUrlSchema } from "@/lib/url-schema";
 import type { Link } from "@prisma/client";
@@ -117,6 +118,8 @@ function issue(err: z.ZodError): string {
 
 /** New metadata of a block: `data` is merged into the current one, then validated. */
 function mergeBlockData(type: string, current: unknown, data: Record<string, unknown>): object {
+  // The sync status is written by the sync only (lib/sync/run.ts), never through the API.
+  data = withoutSync(data);
   const base = (current && typeof current === "object" ? current : {}) as Record<string, unknown>;
   if (type === "hours") {
     const parsed = hoursDataSchema.safeParse(data);
@@ -327,6 +330,10 @@ export async function updateBlock(actor: ApiActor, id: string, input: unknown) {
     schedule.endsAt !== undefined ? schedule.endsAt : existing.endsAt,
   );
 
+  // A synced block gets these fields from the outside service: an API change would be overwritten.
+  if (data && parseSyncMarker(existing.metadata) && (SYNCED_FIELDS[existing.type] ?? []).some((f) => f in data)) {
+    throw new ApiError(409, "This block is synced with an outside service (calendar, HelloAsso or Google listing): change it there, or stop the sync in the dashboard");
+  }
   const metadata = data ? mergeBlockData(existing.type, existing.metadata, data) : undefined;
   const link = await db.link.update({
     where: { id },
