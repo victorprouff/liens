@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { linkUrlSchema } from "@/lib/url-schema";
 import type { Link } from "@prisma/client";
 import { db } from "@/lib/db";
 import { revalidateProfile, revalidateProfileOf } from "@/lib/public-profile";
@@ -86,7 +87,7 @@ export const eventSchema = z.object({
   time: z.union([time, z.literal("")]).default(""),
   title: z.string().trim().min(1).max(EVENTS_LIMITS.title),
   place: z.string().max(EVENTS_LIMITS.place).default(""),
-  url: z.union([z.string().url(), z.literal("")]).default(""),
+  url: z.union([linkUrlSchema, z.literal("")]).default(""),
   soldOut: z.boolean().default(false),
 });
 
@@ -238,7 +239,7 @@ const iso = z.string().datetime({ offset: true }).nullable().optional();
 export const blockCreateSchema = z.object({
   type: z.enum(BLOCK_TYPES),
   title: z.string().max(100).default(""),
-  url: z.string().url().optional(),
+  url: linkUrlSchema.optional(),
   enabled: z.boolean().default(true),
   startsAt: iso,
   endsAt: iso,
@@ -247,7 +248,7 @@ export const blockCreateSchema = z.object({
 
 export const blockUpdateSchema = z.object({
   title: z.string().max(100).optional(),
-  url: z.string().url().optional(),
+  url: linkUrlSchema.optional(),
   enabled: z.boolean().optional(),
   startsAt: iso,
   endsAt: iso,
