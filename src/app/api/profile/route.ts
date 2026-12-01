@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { notifyPageChange } from "@/lib/api/webhooks";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { THEMES, PREMIUM_THEME_IDS } from "@/lib/themes";
@@ -83,6 +84,7 @@ export async function PATCH(req: Request) {
   });
   // A new username may have a cached "not found" page.
   revalidateProfile(previous?.username, user.username);
+  notifyPageChange(session.user.id, { action: "profile.updated", source: { type: "dashboard" } });
 
   return NextResponse.json(user);
 }

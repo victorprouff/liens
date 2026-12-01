@@ -11,6 +11,9 @@ import { DeleteAccountSection } from "./_components/DeleteAccountSection";
 import { SubscriptionSection } from "./_components/SubscriptionSection";
 import { RecapSection } from "./_components/RecapSection";
 import { canUseCheckout } from "@/lib/paddle";
+import { ApiSection } from "./_components/ApiSection";
+import { getPremiumStatus } from "@/lib/premium";
+import { getAppUrl } from "@/lib/app-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -38,6 +41,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   });
   if (!user) redirect("/login");
 
+  const [isPremium, apiKeys, webhooks] = await Promise.all([
+    getPremiumStatus(session.user.id),
+    db.apiKey.findMany({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, prefix: true, lastUsedAt: true, createdAt: true } }),
+    db.webhook.findMany({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" }, select: { id: true, url: true, enabled: true, lastStatus: true, lastError: true, lastDeliveredAt: true } }),
+  ]);
+
   const t = await getTranslations("settings");
   const hasPassword = !!user.passwordHash;
   const { checkout, recap } = await searchParams;
@@ -58,6 +67,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       {isMultiTenant && (user.isPremium || recap === "off") && (
         <RecapSection enabled={user.monthlyRecap} justUnsubscribed={recap === "off"} />
       )}
+      <ApiSection
+        isPremium={isPremium}
+        appUrl={getAppUrl()}
+        keys={apiKeys.map((k) => ({ ...k, lastUsedAt: k.lastUsedAt?.toISOString() ?? null, createdAt: k.createdAt.toISOString() }))}
+        webhooks={webhooks.map((w) => ({ ...w, lastDeliveredAt: w.lastDeliveredAt?.toISOString() ?? null }))}
+      />
       <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} />
       <ChangePasswordForm hasPassword={hasPassword} />
       <LinktreeImportSection />

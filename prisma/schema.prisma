@@ -112,6 +112,8 @@ model User {
   feedbackMessages FeedbackMessage[]
   customDomain     CustomDomain?
   contactMessages  ContactMessage[]
+  apiKeys          ApiKey[]
+  webhooks         Webhook[]
 
   @@index([username])
   // Plain indexes, not @unique: adding a unique constraint makes the
@@ -254,4 +256,42 @@ model ContactMessage {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+// Personal API key (Premium): lets the owner's scripts, automations (n8n,
+// Zapier, Make) and AI agents (MCP) read and change their page.
+// Only a SHA-256 hash of the key is stored; the key is shown once.
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String
+  keyHash    String    @unique
+  // First characters of the key ("lk_ab12…"), to recognise it in the list.
+  prefix     String
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Outgoing webhook (Premium): liens.app POSTs a signed JSON payload to this
+// URL each time the page changes (from the dashboard or the API).
+model Webhook {
+  id              String    @id @default(cuid())
+  userId          String
+  url             String
+  // HMAC-SHA256 secret used for the X-Liens-Signature header.
+  secret          String
+  enabled         Boolean   @default(true)
+  failureCount    Int       @default(0)
+  lastStatus      Int?
+  lastError       String?
+  lastDeliveredAt DateTime?
+  createdAt       DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

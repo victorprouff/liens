@@ -1,6 +1,7 @@
 import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { notifyPageChange } from "@/lib/api/webhooks";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -35,6 +36,7 @@ export async function POST(req: Request) {
     )
   );
   await revalidateProfileOf(session.user.id);
+  notifyPageChange(session.user.id, { action: "blocks.reordered", source: { type: "dashboard" } });
 
   return new NextResponse(null, { status: 204 });
 }
