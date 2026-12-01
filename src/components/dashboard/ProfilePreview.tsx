@@ -320,7 +320,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
         ...(theme.id === "custom" && customTheme ? buildCustomThemeVars(customTheme) : {}),
       } as React.CSSProperties}
     >
-      <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-4 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
+      <div className={`mx-auto space-y-6 ${mode === "mobile" ? "px-3 pt-14 pb-10" : "px-10 pt-10 pb-10"} max-w-sm`}>
         <div className={`text-center space-y-2 ${customTheme?.bgImage ? "cc-card rounded-2xl px-4 py-6" : ""}`}>
           {avatarUrl ? (
             <Avatar src={avatarUrl} alt={name} size={avatarSize * 0.5} crop={avatarCrop} className="mx-auto" />
@@ -347,13 +347,13 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
           {links.length > 0 ? (
             groupLinksIntoRows(links.filter(l => l.enabled !== false), isPlainLink).map((row) =>
               row.kind === "grid" ? (
-                <div key={row.links[0].id} className={`grid gap-2 ${row.columns === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                <div key={row.links[0].id} className={`grid ${row.columns === 3 ? "grid-cols-3 gap-1" : "grid-cols-2 gap-1.5"}`}>
                   {row.links.map((link) => {
                     const favicon = link.type === "contact" ? null : getFaviconUrl(link.url);
                     return (
                       <div
                         key={link.id}
-                        className={`lb-btn h-full rounded-xl px-2 py-2.5 ${mode === "mobile" ? "text-[10px]" : "text-xs"} font-medium flex flex-col items-center justify-center gap-1 text-center break-words ${theme.button} ${theme.buttonText}`}
+                        className={`lb-btn h-full rounded-xl ${row.columns === 3 ? "px-1" : "px-2"} py-2.5 ${mode === "mobile" ? "text-[10px]" : "text-xs"} font-medium flex flex-col items-center justify-center gap-1 text-center break-words hyphens-auto ${theme.button} ${theme.buttonText}`}
                       >
                         {link.type === "contact" ? (
                           <svg className="w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
