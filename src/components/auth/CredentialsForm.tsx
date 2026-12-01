@@ -15,7 +15,7 @@ const noopSubscribe = () => () => {};
  * Sign-in: passkey (button, or straight from the email field's autofill on
  * browsers that offer it) or email + password.
  */
-export function CredentialsForm() {
+export function CredentialsForm({ next = null }: { next?: string | null } = {}) {
   const t = useTranslations("auth");
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -46,7 +46,7 @@ export function CredentialsForm() {
       setPasskeyLoading(false);
       return;
     }
-    router.push("/dashboard");
+    router.push(next ?? "/dashboard");
     router.refresh();
   }
 
@@ -85,7 +85,7 @@ export function CredentialsForm() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push(next ?? "/dashboard");
     router.refresh();
   }
 

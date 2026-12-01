@@ -8,10 +8,11 @@ import { useTranslations } from "next-intl";
  * created the snippets contain it, so the owner only has to paste.
  */
 
-const CLIENTS = ["claudeCode", "cursor", "claudeDesktop", "n8n", "curl"] as const;
+const CLIENTS = ["connector", "claudeCode", "cursor", "claudeDesktop", "n8n", "curl"] as const;
 type Client = (typeof CLIENTS)[number];
 
 const LABELS: Record<Client, string> = {
+  connector: "claude.ai / ChatGPT",
   claudeCode: "Claude Code",
   cursor: "Cursor",
   claudeDesktop: "Claude Desktop",
@@ -22,6 +23,8 @@ const LABELS: Record<Client, string> = {
 export function mcpSnippet(client: Client, appUrl: string, key: string): string {
   const url = `${appUrl}/api/mcp`;
   switch (client) {
+    case "connector":
+      return url;
     case "claudeCode":
       return `claude mcp add --transport http liens ${url} --header "Authorization: Bearer ${key}"`;
     case "cursor":
@@ -37,7 +40,7 @@ export function mcpSnippet(client: Client, appUrl: string, key: string): string 
 
 export function McpConnectGuide({ appUrl, apiKey }: { appUrl: string; apiKey: string | null }) {
   const t = useTranslations("settings");
-  const [client, setClient] = useState<Client>("claudeCode");
+  const [client, setClient] = useState<Client>(apiKey ? "claudeCode" : "connector");
   const [copied, setCopied] = useState(false);
   const snippet = mcpSnippet(client, appUrl, apiKey ?? "lk_…");
 
@@ -77,7 +80,7 @@ export function McpConnectGuide({ appUrl, apiKey }: { appUrl: string; apiKey: st
           {copied ? t("apiCopied") : t("apiCopy")}
         </button>
       </div>
-      <p className="text-xs text-gray-400 dark:text-gray-500">{apiKey ? t("apiGuideWithKey") : t("apiGuideNoKey")}</p>
+      {client !== "connector" && <p className="text-xs text-gray-400 dark:text-gray-500">{apiKey ? t("apiGuideWithKey") : t("apiGuideNoKey")}</p>}
     </div>
   );
 }

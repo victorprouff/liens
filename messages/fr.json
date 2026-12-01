@@ -591,7 +591,7 @@
     "apiRevoke": "Révoquer",
     "apiRevokeConfirm": "Confirmer la révocation",
     "apiMcpTitle": "Connecter un assistant IA ou un outil",
-    "apiMcpHint": "Choisissez votre outil et copiez la configuration. L'authentification se fait avec une clé d'API, envoyée dans l'en-tête Authorization: Bearer.",
+    "apiMcpHint": "Choisissez votre outil et copiez la configuration. claude.ai et ChatGPT se connectent avec votre compte (OAuth) ; les autres outils utilisent une clé d'API dans l'en-tête Authorization: Bearer.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "À chaque modification de votre page, liens.app envoie un POST signé à ces adresses.",
     "webhookAdd": "Ajouter",
@@ -655,7 +655,8 @@
     "apiGuide_curl": "Pour tester l'API ou l'appeler depuis un script :",
     "apiGuideWithKey": "Votre nouvelle clé est déjà dans la configuration : copiez-la maintenant, elle ne sera plus affichée.",
     "apiGuideNoKey": "Créez une clé ci-dessus : elle sera insérée directement dans la configuration. Sinon, remplacez lk_… par votre clé.",
-    "apiMcpOauth": "Les connecteurs de claude.ai et de ChatGPT ne sont pas encore pris en charge (ils exigent une connexion OAuth)."
+    "apiGuide_connector": "Dans claude.ai (Paramètres → Connecteurs → Ajouter un connecteur personnalisé) ou ChatGPT (connecteurs, mode développeur), collez cette adresse. Vous vous connecterez à liens.app et choisirez les droits : aucune clé à copier.",
+    "apiOauthBadge": "connecté via OAuth"
   },
   "feedback": {
     "title": "Retours & suggestions",

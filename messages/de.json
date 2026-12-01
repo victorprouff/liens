@@ -591,7 +591,7 @@
     "apiRevoke": "Widerrufen",
     "apiRevokeConfirm": "Widerruf bestätigen",
     "apiMcpTitle": "KI-Assistenten oder Tool verbinden",
-    "apiMcpHint": "Wähle dein Tool und kopiere die Konfiguration. Die Authentifizierung erfolgt mit einem API-Schlüssel im Header Authorization: Bearer.",
+    "apiMcpHint": "Wähle dein Tool und kopiere die Konfiguration. claude.ai und ChatGPT verbinden sich mit deinem Konto (OAuth); andere Tools nutzen einen API-Schlüssel im Header Authorization: Bearer.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "Bei jeder Änderung deiner Seite sendet liens.app einen signierten POST an diese Adressen.",
     "webhookAdd": "Hinzufügen",
@@ -655,7 +655,8 @@
     "apiGuide_curl": "Um die API zu testen oder aus einem Skript aufzurufen:",
     "apiGuideWithKey": "Dein neuer Schlüssel steht schon in der Konfiguration: Kopiere sie jetzt, er wird nicht erneut angezeigt.",
     "apiGuideNoKey": "Erstelle oben einen Schlüssel: Er wird direkt in die Konfiguration eingefügt. Sonst ersetze lk_… durch deinen Schlüssel.",
-    "apiMcpOauth": "Connectoren von claude.ai und ChatGPT werden noch nicht unterstützt (sie verlangen eine OAuth-Anmeldung)."
+    "apiGuide_connector": "In claude.ai (Einstellungen → Connectoren → Eigenen Connector hinzufügen) oder ChatGPT (Connectoren, Entwicklermodus) diese Adresse einfügen. Du meldest dich bei liens.app an und wählst die Rechte: kein Schlüssel zum Kopieren.",
+    "apiOauthBadge": "über OAuth verbunden"
   },
   "feedback": {
     "title": "Feedback & Vorschläge",

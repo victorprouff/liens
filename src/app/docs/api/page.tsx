@@ -49,8 +49,8 @@ const T = {
   },
   mcpTitle: { fr: "Serveur MCP (assistants IA)", en: "MCP server (AI assistants)" },
   mcp: {
-    fr: "Le serveur MCP permet à un assistant IA de lire et modifier votre page en langage naturel : « ajoute notre concert du 12 décembre au Trianon », « on est fermés du 24 au 26 », « mets à jour ma bio ». Transport Streamable HTTP, avec la même clé que l'API. En trois étapes : créez une clé dans Paramètres → API, donnez à votre outil l'adresse du serveur, et ajoutez l'en-tête Authorization: Bearer suivi de la clé. La page Paramètres → API affiche ces configurations avec votre clé déjà insérée.",
-    en: "The MCP server lets an AI assistant read and change your page in plain language: \"add our concert on December 12 at Le Trianon\", \"we're closed from the 24th to the 26th\", \"update my bio\". Streamable HTTP transport, with the same key as the API. Three steps: create a key in Settings → API, give your tool the server address, and add the Authorization: Bearer header followed by the key. Settings → API shows these setups with your key already filled in.",
+    fr: "Le serveur MCP permet à un assistant IA de lire et modifier votre page en langage naturel : « ajoute notre concert du 12 décembre au Trianon », « on est fermés du 24 au 26 », « mets à jour ma bio ». Transport Streamable HTTP, avec la même clé que l'API. En trois étapes : créez une clé dans Paramètres → API, donnez à votre outil l'adresse du serveur, et ajoutez l'en-tête Authorization: Bearer suivi de la clé. La page Paramètres → API affiche ces configurations avec votre clé déjà insérée. Dans claude.ai et ChatGPT, ajoutez simplement un connecteur personnalisé avec l'adresse du serveur : la connexion se fait avec votre compte liens.app (OAuth 2.1, PKCE), et vous choisissez les droits sur l'écran d'autorisation.",
+    en: "The MCP server lets an AI assistant read and change your page in plain language: \"add our concert on December 12 at Le Trianon\", \"we're closed from the 24th to the 26th\", \"update my bio\". Streamable HTTP transport, with the same key as the API. Three steps: create a key in Settings → API, give your tool the server address, and add the Authorization: Bearer header followed by the key. Settings → API shows these setups with your key already filled in. In claude.ai and ChatGPT, just add a custom connector with the server address: you sign in with your liens.app account (OAuth 2.1, PKCE) and pick the rights on the consent screen.",
   },
   mcpTools: { fr: "Outils proposés", en: "Available tools" },
   settings: { fr: "Gérer mes clés", en: "Manage my keys" },
@@ -139,7 +139,10 @@ X-Liens-Signature: sha256=<HMAC-SHA256(secret, raw body), hex>
 import { createHmac, timingSafeEqual } from "crypto";
 const expected = "sha256=" + createHmac("sha256", process.env.LIENS_WEBHOOK_SECRET).update(rawBody).digest("hex");
 const ok = timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers["x-liens-signature"]));`,
-    mcp: `# 1. Create a key: Settings → API (starts with lk_, shown once)
+    mcp: `# claude.ai / ChatGPT: add a custom connector with ${base}/api/mcp
+#   → sign in to liens.app and pick the rights (OAuth), no key needed.
+
+# 1. Create a key: Settings → API (starts with lk_, shown once)
 # 2. Server URL:  ${base}/api/mcp
 # 3. Header:      Authorization: Bearer lk_…
 

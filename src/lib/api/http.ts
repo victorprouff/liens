@@ -3,6 +3,7 @@ import { apiKeyFromHeaders, findApiKeyOwner, type ApiKeyOwner } from "@/lib/api/
 import { ApiError, type ApiActor } from "@/lib/api/blocks";
 import { getPremiumStatus } from "@/lib/premium";
 import { clientIpKey, rateLimit } from "@/lib/rate-limit";
+import { protectedResourceMetadataUrl } from "@/lib/oauth";
 
 /** Requests per minute and per key (API and MCP together). */
 export const API_RATE_LIMIT = 120;
@@ -16,13 +17,13 @@ export type ApiAuth = ApiActor & { owner: ApiKeyOwner };
 export async function authenticateApiRequest(req: Request): Promise<ApiAuth | NextResponse> {
   const key = apiKeyFromHeaders(req.headers);
   if (!key) {
-    return apiError(401, "Missing API key. Send it as: Authorization: Bearer lk_…");
+    return unauthorized("Missing API key. Send it as: Authorization: Bearer lk_…");
   }
   // Against key guessing: few unknown-key attempts per IP.
   const owner = await findApiKeyOwner(key);
   if (!owner) {
     const ip = rateLimit(`api-badkey:${clientIpKey(req.headers)}`, 20, 60_000);
-    return apiError(ip.allowed ? 401 : 429, ip.allowed ? "Invalid or revoked API key" : "Too many requests");
+    return ip.allowed ? unauthorized("Invalid, expired or revoked API key") : apiError(429, "Too many requests");
   }
   const limit = rateLimit(`api:${owner.keyId}`, API_RATE_LIMIT, 60_000);
   if (!limit.allowed) {
@@ -34,6 +35,13 @@ export async function authenticateApiRequest(req: Request): Promise<ApiAuth | Ne
     return apiError(403, "The API is a Premium feature: https://liens.app/premium");
   }
   return { userId: owner.userId, keyName: owner.keyName, scopes: owner.scopes, owner };
+}
+
+/** 401 that points OAuth clients (claude.ai, ChatGPT…) to the sign-in flow. */
+function unauthorized(message: string): NextResponse {
+  const res = apiError(401, message);
+  res.headers.set("WWW-Authenticate", `Bearer resource_metadata="${protectedResourceMetadataUrl()}"`);
+  return res;
 }
 
 export function apiError(status: number, message: string): NextResponse {

@@ -15,6 +15,8 @@ export interface ApiKeyRow {
   name: string;
   prefix: string;
   scopes: string[];
+  /** Connected through OAuth (claude.ai, ChatGPT…) rather than a personal key. */
+  oauth: boolean;
   lastUsedAt: string | null;
   createdAt: string;
 }
@@ -123,9 +125,9 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
                 {keys.map((k) => (
                   <li key={k.id} className="flex items-center justify-between gap-3 py-2">
                     <div className="min-w-0">
-                      <p className="text-sm text-gray-900 dark:text-gray-100 truncate">{k.name} <code className="text-xs text-gray-400">{k.prefix}…</code></p>
+                      <p className="text-sm text-gray-900 dark:text-gray-100 truncate">{k.name}{" "}{k.oauth ? <span className="rounded bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 text-[11px] text-gray-500 dark:text-gray-400">{t("apiOauthBadge")}</span> : <code className="text-xs text-gray-400">{k.prefix}…</code>}</p>
                       <p className="text-xs text-gray-500 dark:text-gray-400">{rightsLabel(k.scopes)}</p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500">
+                      <p suppressHydrationWarning className="text-xs text-gray-400 dark:text-gray-500">
                         {k.lastUsedAt ? t("apiLastUsed", { date: formatDate(k.lastUsedAt) }) : t("apiNeverUsed")}
                       </p>
                     </div>
@@ -190,7 +192,6 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("apiMcpTitle")}</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">{t("apiMcpHint")}</p>
             {!newKey && <McpConnectGuide appUrl={appUrl} apiKey={null} />}
-            <p className="text-xs text-gray-400 dark:text-gray-500">{t("apiMcpOauth")}</p>
           </div>
 
           <hr className="border-gray-100 dark:border-gray-800" />
@@ -205,7 +206,7 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
                 {webhooks.map((w) => (
                   <li key={w.id} className="py-2 space-y-1.5">
                     <p className="text-sm text-gray-900 dark:text-gray-100 break-all">{w.url}</p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500">
+                    <p suppressHydrationWarning className="text-xs text-gray-400 dark:text-gray-500">
                       {!w.enabled
                         ? t("webhookDisabled")
                         : w.lastDeliveredAt

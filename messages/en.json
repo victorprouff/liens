@@ -591,7 +591,7 @@
     "apiRevoke": "Revoke",
     "apiRevokeConfirm": "Confirm revocation",
     "apiMcpTitle": "Connect an AI assistant or a tool",
-    "apiMcpHint": "Pick your tool and copy the setup. Authentication uses an API key, sent in the Authorization: Bearer header.",
+    "apiMcpHint": "Pick your tool and copy the setup. claude.ai and ChatGPT connect with your account (OAuth); other tools use an API key in the Authorization: Bearer header.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "Each time your page changes, liens.app sends a signed POST to these addresses.",
     "webhookAdd": "Add",
@@ -655,7 +655,8 @@
     "apiGuide_curl": "To test the API or call it from a script:",
     "apiGuideWithKey": "Your new key is already in the setup: copy it now, it won't be shown again.",
     "apiGuideNoKey": "Create a key above: it will be inserted straight into the setup. Otherwise, replace lk_… with your key.",
-    "apiMcpOauth": "claude.ai and ChatGPT connectors are not supported yet (they require an OAuth sign-in)."
+    "apiGuide_connector": "In claude.ai (Settings → Connectors → Add custom connector) or ChatGPT (connectors, developer mode), paste this address. You'll sign in to liens.app and pick the rights: no key to copy.",
+    "apiOauthBadge": "connected via OAuth"
   },
   "feedback": {
     "title": "Feedback & suggestions",
