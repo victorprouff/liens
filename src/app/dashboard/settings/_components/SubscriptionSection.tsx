@@ -34,7 +34,7 @@ export async function SubscriptionSection({ userId, email, isPremium, subscripti
   else status = t("statusFree");
 
   return (
-    <div id="subscription" className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-4 scroll-mt-20">
+    <div id="subscription" className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-4">
       <div>
         <h2 className="font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
           {t("title")}

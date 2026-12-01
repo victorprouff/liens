@@ -25,7 +25,7 @@ export async function createApiKeyAction(name: string): Promise<Result<{ key: st
   if ((await db.apiKey.count({ where: { userId } })) >= MAX_API_KEYS) return { ok: false, error: "apiKeyLimit" };
   const { key, hash, prefix } = generateApiKey();
   await db.apiKey.create({ data: { userId, name: clean, keyHash: hash, prefix } });
-  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings", "layout");
   return { ok: true, key };
 }
 
@@ -34,7 +34,7 @@ export async function revokeApiKeyAction(id: string): Promise<void> {
   const session = await auth();
   if (!session) return;
   await db.apiKey.deleteMany({ where: { id, userId: session.user.id } });
-  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings", "layout");
 }
 
 const urlSchema = z.string().trim().url().max(2048);
@@ -51,7 +51,7 @@ export async function createWebhookAction(url: string): Promise<Result<{ secret:
   if ((await db.webhook.count({ where: { userId } })) >= MAX_WEBHOOKS) return { ok: false, error: "webhookLimit" };
   const secret = generateWebhookSecret();
   await db.webhook.create({ data: { userId, url: target, secret } });
-  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings", "layout");
   return { ok: true, secret };
 }
 
@@ -59,7 +59,7 @@ export async function deleteWebhookAction(id: string): Promise<void> {
   const session = await auth();
   if (!session) return;
   await db.webhook.deleteMany({ where: { id, userId: session.user.id } });
-  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings", "layout");
 }
 
 /** Re-enables a webhook switched off after repeated failures (or pauses it). */
@@ -67,7 +67,7 @@ export async function setWebhookEnabledAction(id: string, enabled: boolean): Pro
   const userId = await premiumUser();
   if (!userId) return;
   await db.webhook.updateMany({ where: { id, userId }, data: { enabled, ...(enabled ? { failureCount: 0 } : {}) } });
-  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings", "layout");
 }
 
 /** Sends a "webhook.test" event right away and reports the answer. */
@@ -80,6 +80,6 @@ export async function testWebhookAction(id: string): Promise<Result<{ status: nu
   });
   if (!hook) return { ok: false, error: "webhookInvalidUrl" };
   const res = await deliverWebhook(hook, "webhook.test", { username: hook.user.username, message: "Test from liens.app" });
-  revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings", "layout");
   return res.ok ? { ok: true, status: res.status } : { ok: false, error: "webhookTestFailed" };
 }

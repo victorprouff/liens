@@ -585,7 +585,11 @@
     "webhookInvalidUrl": "Invalid or forbidden address.",
     "webhookHttpsOnly": "The address must start with https://.",
     "webhookLimit": "You have reached the maximum number of webhooks (5).",
-    "webhookUnreachable": "address unreachable or forbidden"
+    "webhookUnreachable": "address unreachable or forbidden",
+    "navAccount": "Account",
+    "navSubscription": "Subscription",
+    "navApi": "API",
+    "navData": "Data"
   },
   "feedback": {
     "title": "Feedback & suggestions",

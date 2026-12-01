@@ -186,7 +186,7 @@ export default async function ApiDocsPage() {
           <p>{T.description[l]}</p>
           <p className="rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 px-4 py-3 text-sm text-amber-900 dark:text-amber-200">
             {T.premium[l]}{" "}
-            <Link href="/dashboard/settings" className="underline font-medium">{T.settings[l]}</Link>
+            <Link href="/dashboard/settings/api" className="underline font-medium">{T.settings[l]}</Link>
           </p>
         </div>
 

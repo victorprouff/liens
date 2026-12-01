@@ -585,7 +585,11 @@
     "webhookInvalidUrl": "Indirizzo non valido o non consentito.",
     "webhookHttpsOnly": "L'indirizzo deve iniziare con https://.",
     "webhookLimit": "Hai raggiunto il numero massimo di webhook (5).",
-    "webhookUnreachable": "indirizzo irraggiungibile o non consentito"
+    "webhookUnreachable": "indirizzo irraggiungibile o non consentito",
+    "navAccount": "Account",
+    "navSubscription": "Abbonamento",
+    "navApi": "API",
+    "navData": "Dati"
   },
   "feedback": {
     "title": "Feedback e suggerimenti",
