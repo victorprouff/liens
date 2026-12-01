@@ -33,7 +33,7 @@ export async function authenticateApiRequest(req: Request): Promise<ApiAuth | Ne
   if (!(await getPremiumStatus(owner.userId))) {
     return apiError(403, "The API is a Premium feature: https://liens.app/premium");
   }
-  return { userId: owner.userId, keyName: owner.keyName, owner };
+  return { userId: owner.userId, keyName: owner.keyName, scopes: owner.scopes, owner };
 }
 
 export function apiError(status: number, message: string): NextResponse {

@@ -12,6 +12,7 @@ import { DEFAULT_CONTACT_FORM } from "@/lib/contact-form";
 import { EVENTS_LIMITS, parseEventsData } from "@/lib/events";
 import { TEXT_BLOCK_MAX } from "@/lib/text-block";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
+import { hasScope, scopeForBlockType, type ApiScope } from "@/lib/api/scopes";
 import { notifyPageChange, type PageChange } from "@/lib/api/webhooks";
 
 /**
@@ -29,6 +30,8 @@ export class ApiError extends Error {
 export interface ApiActor {
   userId: string;
   keyName: string;
+  /** Write rights of the key (see lib/api/scopes.ts). */
+  scopes: string[];
 }
 
 export const BLOCK_TYPES = [
@@ -179,6 +182,17 @@ async function changed(actor: ApiActor, change: Omit<PageChange, "source">) {
   notifyPageChange(actor.userId, { ...change, source: { type: "api", keyName: actor.keyName } });
 }
 
+const SCOPE_LABELS: Record<ApiScope, string> = {
+  profile: "profile", hours: "opening hours", events: "events", menu: "menu", links: "links", blocks: "other blocks",
+};
+
+/** Throws 403 when the key may not change this part of the page. */
+export function requireScope(actor: ApiActor, scope: ApiScope): void {
+  if (!hasScope(actor.scopes, scope)) {
+    throw new ApiError(403, `This API key is not allowed to change ${SCOPE_LABELS[scope]} (read-only for this part). Create a key with this right in the settings.`);
+  }
+}
+
 async function ownBlock(actor: ApiActor, id: string): Promise<Link> {
   const link = await db.link.findUnique({ where: { id } });
   if (!link || link.userId !== actor.userId) throw new ApiError(404, "Block not found");
@@ -212,6 +226,7 @@ export async function getProfile(actor: ApiActor) {
 }
 
 export async function updateProfile(actor: ApiActor, input: unknown) {
+  requireScope(actor, "profile");
   const parsed = profileUpdateSchema.safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
   const user = await db.user.update({ where: { id: actor.userId }, data: parsed.data, select: PROFILE_SELECT });
@@ -263,6 +278,7 @@ export async function createBlock(actor: ApiActor, input: unknown) {
   const parsed = blockCreateSchema.safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
   const { type, title, url, enabled, startsAt, endsAt, data } = parsed.data;
+  requireScope(actor, scopeForBlockType(type));
   if (type === "link" && !url) throw new ApiError(422, "url is required for a link block");
   if (!title.trim() && !OPTIONAL_TITLE_TYPES.has(type)) throw new ApiError(422, "title is required for this block type");
   const start = startsAt ? new Date(startsAt) : null;
@@ -294,6 +310,7 @@ export async function createBlock(actor: ApiActor, input: unknown) {
 
 export async function updateBlock(actor: ApiActor, id: string, input: unknown) {
   const existing = await ownBlock(actor, id);
+  requireScope(actor, scopeForBlockType(existing.type));
   const parsed = blockUpdateSchema.safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
   const { data, startsAt, endsAt, ...rest } = parsed.data;
@@ -322,12 +339,14 @@ export async function updateBlock(actor: ApiActor, id: string, input: unknown) {
 
 export async function deleteBlock(actor: ApiActor, id: string) {
   const existing = await ownBlock(actor, id);
+  requireScope(actor, scopeForBlockType(existing.type));
   await db.link.delete({ where: { id } });
   if (existing.type === "menu") await removeMenuPhotos(id);
   await changed(actor, { action: "block.deleted", block: { id, type: existing.type, title: existing.title } });
 }
 
 export async function reorderBlocks(actor: ApiActor, input: unknown) {
+  requireScope(actor, "blocks");
   const parsed = z.object({ ids: z.array(z.string()).min(1).max(200) }).safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
   const ids = [...new Set(parsed.data.ids)];
@@ -345,6 +364,7 @@ export async function reorderBlocks(actor: ApiActor, input: unknown) {
 export async function addEvent(actor: ApiActor, id: string, input: unknown) {
   const existing = await ownBlock(actor, id);
   if (existing.type !== "events") throw new ApiError(422, "This block is not an events block");
+  requireScope(actor, "events");
   const parsed = eventSchema.safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
   const { events } = parseEventsData(existing.metadata);
@@ -356,6 +376,7 @@ export async function addEvent(actor: ApiActor, id: string, input: unknown) {
 export async function removeEvents(actor: ApiActor, id: string, match: { date: string; title?: string }) {
   const existing = await ownBlock(actor, id);
   if (existing.type !== "events") throw new ApiError(422, "This block is not an events block");
+  requireScope(actor, "events");
   const { events } = parseEventsData(existing.metadata);
   const kept = events.filter((e) => !(e.date === match.date && (!match.title || e.title.toLowerCase() === match.title.toLowerCase())));
   if (kept.length === events.length) throw new ApiError(404, "No matching event");
@@ -366,6 +387,7 @@ export async function removeEvents(actor: ApiActor, id: string, match: { date: s
 export async function addClosure(actor: ApiActor, id: string, input: unknown) {
   const existing = await ownBlock(actor, id);
   if (existing.type !== "hours") throw new ApiError(422, "This block is not an opening hours block");
+  requireScope(actor, "hours");
   const parsed = closureSchema.safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
   // Past closures are dropped to make room (10 max).
@@ -379,6 +401,7 @@ export async function addClosure(actor: ApiActor, id: string, input: unknown) {
 export async function removeClosures(actor: ApiActor, id: string, from: string) {
   const existing = await ownBlock(actor, id);
   if (existing.type !== "hours") throw new ApiError(422, "This block is not an opening hours block");
+  requireScope(actor, "hours");
   const closures = parseClosures(existing.metadata);
   const kept = closures.filter((c) => c.from !== from);
   if (kept.length === closures.length) throw new ApiError(404, "No closure starts on this date");

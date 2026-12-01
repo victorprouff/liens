@@ -589,7 +589,18 @@
     "navAccount": "Account",
     "navSubscription": "Abbonamento",
     "navApi": "API",
-    "navData": "Dati"
+    "navData": "Dati",
+    "apiRightsTitle": "Permessi della chiave",
+    "apiRightsHint": "La chiave può sempre leggere la tua pagina. Seleziona solo ciò che può modificare: nessuna casella, è una chiave in sola lettura.",
+    "apiRightsFull": "Accesso completo",
+    "apiRightsReadOnly": "Sola lettura",
+    "apiRightsSome": "Lettura e modifica di: {parts}",
+    "apiScope_profile": "Profilo (nome, slogan, bio)",
+    "apiScope_hours": "Orari e chiusure",
+    "apiScope_events": "Eventi",
+    "apiScope_menu": "Menu / prezzi",
+    "apiScope_links": "Link",
+    "apiScope_blocks": "Altri blocchi e ordine"
   },
   "feedback": {
     "title": "Feedback e suggerimenti",

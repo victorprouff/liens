@@ -589,7 +589,18 @@
     "navAccount": "Konto",
     "navSubscription": "Abo",
     "navApi": "API",
-    "navData": "Daten"
+    "navData": "Daten",
+    "apiRightsTitle": "Rechte des Schlüssels",
+    "apiRightsHint": "Der Schlüssel kann deine Seite immer lesen. Kreuze nur an, was er ändern darf: ohne Häkchen ist es ein reiner Leseschlüssel.",
+    "apiRightsFull": "Vollzugriff",
+    "apiRightsReadOnly": "Nur lesen",
+    "apiRightsSome": "Lesen und ändern: {parts}",
+    "apiScope_profile": "Profil (Name, Slogan, Bio)",
+    "apiScope_hours": "Öffnungszeiten und Schließungen",
+    "apiScope_events": "Veranstaltungen",
+    "apiScope_menu": "Speisekarte / Preise",
+    "apiScope_links": "Links",
+    "apiScope_blocks": "Andere Blöcke und Reihenfolge"
   },
   "feedback": {
     "title": "Feedback & Vorschläge",

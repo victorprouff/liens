@@ -4,6 +4,7 @@ import {
   ApiError, addClosure, addEvent, createBlock, deleteBlock, getBlock, getProfile, listBlocks,
   removeClosures, removeEvents, reorderBlocks, updateBlock, updateProfile, BLOCK_TYPES, type ApiActor,
 } from "@/lib/api/blocks";
+import { hasScope, type ApiScope } from "@/lib/api/scopes";
 
 /**
  * MCP server (Premium) — lets an AI agent (Claude, ChatGPT, Cursor…) read and
@@ -137,6 +138,24 @@ const TOOLS = [
   },
 ];
 
+/** Rights a tool needs (any of them); tools the key can't use are not listed. */
+const TOOL_SCOPES: Record<string, ApiScope[]> = {
+  update_profile: ["profile"],
+  create_block: ["hours", "events", "menu", "links", "blocks"],
+  update_block: ["hours", "events", "menu", "links", "blocks"],
+  delete_block: ["hours", "events", "menu", "links", "blocks"],
+  reorder_blocks: ["blocks"],
+  set_opening_hours: ["hours"],
+  add_closure: ["hours"],
+  remove_closure: ["hours"],
+  add_event: ["events"],
+  remove_event: ["events"],
+};
+
+function toolsFor(scopes: string[]) {
+  return TOOLS.filter((t) => !TOOL_SCOPES[t.name] || TOOL_SCOPES[t.name].some((sc) => hasScope(scopes, sc)));
+}
+
 type Args = Record<string, unknown>;
 
 function blockIdOf(args: Args): string {
@@ -151,6 +170,9 @@ function withoutBlockId(args: Args): Args {
 }
 
 async function callTool(actor: ApiActor, name: string, args: Args): Promise<unknown> {
+  if (TOOL_SCOPES[name] && !toolsFor(actor.scopes).some((t) => t.name === name)) {
+    throw new ApiError(403, "This API key is read-only for this part of the page. Create a key with this right in the settings.");
+  }
   switch (name) {
     case "get_page": {
       const [profile, blocks] = await Promise.all([getProfile(actor), listBlocks(actor)]);
@@ -210,7 +232,7 @@ async function handle(actor: ApiActor, msg: RpcMessage): Promise<object | null> 
         result = {};
         break;
       case "tools/list":
-        result = { tools: TOOLS };
+        result = { tools: toolsFor(actor.scopes) };
         break;
       case "tools/call": {
         const name = msg.params?.name;

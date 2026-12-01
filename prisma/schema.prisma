@@ -268,6 +268,9 @@ model ApiKey {
   keyHash    String    @unique
   // First characters of the key ("lk_ab12…"), to recognise it in the list.
   prefix     String
+  // Write rights (lib/api/scopes.ts): every key can read; ["*"] = full access,
+  // [] = read only. Keys created before rights existed keep full access.
+  scopes     String[]  @default(["*"])
   lastUsedAt DateTime?
   createdAt  DateTime  @default(now())
 

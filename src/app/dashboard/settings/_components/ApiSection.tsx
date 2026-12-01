@@ -7,11 +7,13 @@ import {
   createApiKeyAction, createWebhookAction, deleteWebhookAction, revokeApiKeyAction,
   setWebhookEnabledAction, testWebhookAction,
 } from "../api-actions";
+import { API_SCOPES, FULL_ACCESS } from "@/lib/api/scopes";
 
 export interface ApiKeyRow {
   id: string;
   name: string;
   prefix: string;
+  scopes: string[];
   lastUsedAt: string | null;
   createdAt: string;
 }
@@ -50,6 +52,15 @@ function SecretBox({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** "Full access", "Read only" or the list of the parts the key may change. */
+function useRightsLabel() {
+  const t = useTranslations("settings");
+  return (scopes: string[]) =>
+    scopes.includes(FULL_ACCESS) ? t("apiRightsFull")
+      : scopes.length === 0 ? t("apiRightsReadOnly")
+      : t("apiRightsSome", { parts: API_SCOPES.filter((s) => scopes.includes(s)).map((s) => t(`apiScope_${s}`)).join(", ") });
+}
+
 function formatDate(iso: string | null): string {
   return iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" }) : "";
 }
@@ -59,6 +70,8 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
   const t = useTranslations("settings");
   const [pending, startTransition] = useTransition();
   const [keyName, setKeyName] = useState("");
+  const [scopes, setScopes] = useState<string[]>([]);
+  const rightsLabel = useRightsLabel();
   const [newKey, setNewKey] = useState<string | null>(null);
   const [hookUrl, setHookUrl] = useState("");
   const [newSecret, setNewSecret] = useState<string | null>(null);
@@ -104,6 +117,7 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
                   <li key={k.id} className="flex items-center justify-between gap-3 py-2">
                     <div className="min-w-0">
                       <p className="text-sm text-gray-900 dark:text-gray-100 truncate">{k.name} <code className="text-xs text-gray-400">{k.prefix}…</code></p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{rightsLabel(k.scopes)}</p>
                       <p className="text-xs text-gray-400 dark:text-gray-500">
                         {k.lastUsedAt ? t("apiLastUsed", { date: formatDate(k.lastUsedAt) }) : t("apiNeverUsed")}
                       </p>
@@ -125,20 +139,39 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
               </ul>
             )}
             <form
-              className="flex gap-2"
+              className="space-y-3 rounded-lg border border-gray-100 dark:border-gray-800 p-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 run(async () => {
-                  const res = await createApiKeyAction(keyName);
+                  const res = await createApiKeyAction(keyName, scopes);
                   if (res.ok) {
                     setNewKey(res.key);
                     setKeyName("");
+                    setScopes([]);
                   } else setError({ at: "key", code: res.error });
                 });
               }}
             >
               <input value={keyName} onChange={(e) => setKeyName(e.target.value)} maxLength={60} placeholder={t("apiKeyName")} className={input} />
-              <button type="submit" disabled={pending} className={`${btn} shrink-0`}>{t("apiCreateKey")}</button>
+              <fieldset className="space-y-2">
+                <legend className="text-sm text-gray-700 dark:text-gray-300">{t("apiRightsTitle")}</legend>
+                <p className="text-xs text-gray-400 dark:text-gray-500">{t("apiRightsHint")}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                  {API_SCOPES.map((sc) => (
+                    <label key={sc} className="flex items-center gap-2 text-sm text-gray-800 dark:text-gray-200 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={scopes.includes(sc)}
+                        onChange={(e) => setScopes((cur) => (e.target.checked ? [...cur, sc] : cur.filter((x) => x !== sc)))}
+                        className="h-4 w-4 accent-gray-900 dark:accent-gray-100"
+                      />
+                      {t(`apiScope_${sc}`)}
+                    </label>
+                  ))}
+                </div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{rightsLabel(scopes.length === API_SCOPES.length ? [FULL_ACCESS] : scopes)}</p>
+              </fieldset>
+              <button type="submit" disabled={pending} className={btn}>{t("apiCreateKey")}</button>
             </form>
             {error?.at === "key" && <p className="text-sm text-red-600 dark:text-red-400">{t(error.code)}</p>}
           </div>
