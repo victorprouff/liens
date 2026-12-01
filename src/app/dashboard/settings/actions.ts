@@ -1,5 +1,7 @@
 "use server";
 
+import { withoutSync } from "@/lib/sync/marker";
+
 import { revalidateProfile, revalidateProfileOf } from "@/lib/public-profile";
 import bcrypt from "bcryptjs";
 import { removeUserDomainRoute } from "@/lib/custom-domain";
@@ -156,7 +158,8 @@ export async function importDataAction(
             enabled: link.enabled,
             showPreview: link.showPreview,
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            metadata: (link.metadata as any) ?? null,
+            // A sync isn't carried over by an import: the block becomes a normal one.
+            metadata: (withoutSync(link.metadata) as any) ?? null,
             iconUrl: link.iconUrl ?? null,
           })),
         });
@@ -210,14 +213,14 @@ export async function openBillingPortalAction() {
     where: { id: session.user.id },
     select: { paddleCustomerId: true, paddleSubscriptionId: true },
   });
-  if (!user?.paddleCustomerId) redirect("/dashboard/settings#subscription");
+  if (!user?.paddleCustomerId) redirect("/dashboard/settings/subscription");
 
   let url: string;
   try {
     url = await createPortalUrl(user.paddleCustomerId, user.paddleSubscriptionId);
   } catch (err) {
     console.error("[paddle] portal session failed:", err);
-    redirect("/dashboard/settings?portal=error#subscription");
+    redirect("/dashboard/settings/subscription?portal=error");
   }
   redirect(url);
 }

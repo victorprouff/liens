@@ -6,6 +6,8 @@ import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
 import { parseHoursData, parseHoursTimezone, parseClosures, formatSlots, isOvernight, type Closure, type DayHours, type TimeSlot } from "@/lib/hours";
 import { useTranslations } from "next-intl";
+import { SyncPanel } from "./SyncPanel";
+import { parseSyncMarker } from "@/lib/sync/marker";
 import NextLink from "next/link";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
@@ -31,6 +33,7 @@ interface Props {
 export function SortableHours({ link, isPremium = false, onDelete, onToggle, onUpdate }: Props) {
   const t = useTranslations("hours");
   const tLink = useTranslations("link");
+  const tSync = useTranslations("sync");
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
     useSortable({ id: link.id });
 
@@ -43,8 +46,22 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
   const titleRef = useRef<HTMLInputElement>(null);
 
   const dayShort = t.raw("days.short") as string[];
+  const synced = !!parseSyncMarker(link.metadata);
 
   useEffect(() => { if (editing) titleRef.current?.focus(); }, [editing]);
+
+  // Back from Google's consent page: reopen this block's editor.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("block") !== link.id) return;
+    const timer = setTimeout(() => setEditing(true), 0);
+    return () => clearTimeout(timer);
+  }, [link.id]);
+
+  function handleSyncChange(metadata: Record<string, unknown>) {
+    onUpdate(link.id, { metadata });
+    setHours(parseHoursData(metadata));
+    setClosures(parseClosures(metadata));
+  }
 
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 };
 
@@ -114,13 +131,14 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
 
   async function handleSave() {
     setSaving(true);
+    const sync = (link.metadata as { sync?: unknown } | null)?.sync;
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, metadata: { hours, timezone, closures } }),
     });
     if (res.ok) {
-      onUpdate(link.id, { title, metadata: { hours, timezone, closures } });
+      onUpdate(link.id, { title, metadata: { hours, timezone, closures, ...(sync ? { sync } : {}) } });
       setEditing(false);
     }
     setSaving(false);
@@ -155,7 +173,10 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
             className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent dark:bg-gray-800 px-3 py-1.5 text-sm font-medium text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400"
           />
 
-          <div className="space-y-3">
+          <SyncPanel linkId={link.id} type="hours" metadata={link.metadata} isPremium={isPremium} onChange={handleSyncChange} />
+
+          <fieldset disabled={synced} className={`space-y-3 ${synced ? "opacity-60" : ""}`}>
+            {synced && <legend className="mb-2 text-[11px] text-gray-500 dark:text-gray-400">{tSync("lockedField")}</legend>}
             {hours.map((day, i) => (
               <div key={i} className="space-y-1.5">
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -219,7 +240,7 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
                 )}
               </div>
             ))}
-          </div>
+          </fieldset>
 
           <label className="block text-xs font-medium text-gray-600 dark:text-gray-400">
             {t("timezone")}
@@ -235,7 +256,7 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
             <span className="mt-1 block font-normal text-[11px] text-gray-400 dark:text-gray-500">{t("timezoneHint")}</span>
           </label>
 
-          <div className="space-y-2 border-t border-gray-100 dark:border-gray-800 pt-3">
+          <fieldset disabled={synced} className={`space-y-2 border-t border-gray-100 dark:border-gray-800 pt-3 ${synced ? "opacity-60" : ""}`}>
             <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
               {t("closuresTitle")}{" "}
               <span className="ml-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">Premium</span>
@@ -286,7 +307,7 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
             ) : (
               <NextLink href="/premium" className="block text-xs text-gray-500 dark:text-gray-400 hover:text-amber-600">{t("closuresLocked")}</NextLink>
             )}
-          </div>
+          </fieldset>
 
           <div className="flex gap-2 pt-1">
             <button
@@ -321,6 +342,7 @@ export function SortableHours({ link, isPremium = false, onDelete, onToggle, onU
               <circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" />
             </svg>
             <span className="flex-1 text-sm font-medium text-gray-900 dark:text-gray-100">{link.title || t("defaultTitle")}</span>
+            {synced && <span className="rounded-full bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-300">⟳ {tSync("badge")}</span>}
             <button
               onClick={() => setEditing(true)}
               className="text-gray-300 dark:text-gray-700 hover:text-gray-600 dark:hover:text-gray-400 transition-colors"

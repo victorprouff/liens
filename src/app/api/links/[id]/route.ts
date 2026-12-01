@@ -2,10 +2,12 @@ import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getPremiumStatus } from "@/lib/premium";
+import { notifyPageChange } from "@/lib/api/webhooks";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { linkUrlSchema, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
+import { keepSyncedFields } from "@/lib/sync/marker";
 
 const updateSchema = z.object({
   title: z.string().max(100).optional(),
@@ -62,12 +64,15 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     return NextResponse.json({ error: "endsAt must be after startsAt" }, { status: 422 });
   }
 
+  // A synced block keeps what the outside service gave (and its sync status).
+  const nextMetadata = metadata !== undefined ? keepSyncedFields(existing.type, existing.metadata, metadata) : undefined;
   const link = await db.link.update({
     where: { id },
-    data: { ...rest, ...schedule, ...(metadata !== undefined ? { metadata: metadata as object } : {}), isExample: false },
+    data: { ...rest, ...schedule, ...(nextMetadata !== undefined ? { metadata: nextMetadata as object } : {}), isExample: false },
   });
   if (existing.type === "menu" && metadata !== undefined) await pruneMenuPhotos(id, metadata);
   await revalidateProfileOf(session.user.id);
+  notifyPageChange(session.user.id, { action: "block.updated", source: { type: "dashboard" }, block: { id, type: link.type, title: link.title } });
   return NextResponse.json(link);
 }
 
@@ -84,5 +89,6 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   await db.link.delete({ where: { id } });
   if (existing.type === "menu") await removeMenuPhotos(id);
   await revalidateProfileOf(session.user.id);
+  notifyPageChange(session.user.id, { action: "block.deleted", source: { type: "dashboard" }, block: { id, type: existing.type, title: existing.title } });
   return new NextResponse(null, { status: 204 });
 }
