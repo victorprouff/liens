@@ -210,14 +210,14 @@ export async function openBillingPortalAction() {
     where: { id: session.user.id },
     select: { paddleCustomerId: true, paddleSubscriptionId: true },
   });
-  if (!user?.paddleCustomerId) redirect("/dashboard/settings#subscription");
+  if (!user?.paddleCustomerId) redirect("/dashboard/settings/subscription");
 
   let url: string;
   try {
     url = await createPortalUrl(user.paddleCustomerId, user.paddleSubscriptionId);
   } catch (err) {
     console.error("[paddle] portal session failed:", err);
-    redirect("/dashboard/settings?portal=error#subscription");
+    redirect("/dashboard/settings/subscription?portal=error");
   }
   redirect(url);
 }
