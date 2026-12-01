@@ -125,7 +125,7 @@ export async function sendVerificationRequest({
   }
 
   const transport = nodemailer.createTransport(
-    provider.server as nodemailer.TransportOptions
+    provider.server as Parameters<typeof nodemailer.createTransport>[0]
   );
 
   await transport.sendMail({
