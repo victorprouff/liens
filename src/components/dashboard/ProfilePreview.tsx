@@ -2,7 +2,9 @@
 
 import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
 import { PAGE_FONT_CLASS } from "@/lib/page-fonts";
-import { CONTACT_ICON_PATH } from "@/lib/contact";
+import { CONTACT_ICON_PATH, hasQuickActions, parseContactData } from "@/lib/contact";
+import { ContactActions } from "@/components/profile/ContactActions";
+import { isFeaturedLink } from "@/lib/featured-link";
 import { AnnouncementBlock } from "@/components/profile/AnnouncementBlock";
 import { MenuBlock } from "@/components/profile/MenuBlock";
 import { EventsBlock } from "@/components/profile/EventsBlock";
@@ -40,8 +42,8 @@ interface Link {
 
 /** Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns. */
 function isPlainLink(link: Link): boolean {
-  if (link.type === "contact") return true;
-  if ((link.type ?? "link") !== "link") return false;
+  if (link.type === "contact") return !hasQuickActions(link.metadata);
+  if ((link.type ?? "link") !== "link" || isFeaturedLink(link)) return false;
   return !(link.showPreview && link.url && (getVideoInfo(link.url) || getAudioInfo(link.url)));
 }
 
@@ -159,14 +161,28 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               ) : link.type === "payment" ? (
                 <PaymentBlock key={link.id} linkId={link.id} title={link.title} url={link.url ?? null} theme={theme} preview compact={mode === "mobile"} />
               ) : link.type === "contact" ? (
-                <div
-                  key={link.id}
-                  className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
-                >
-                  <svg className="absolute left-3 w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
-                    <path d={CONTACT_ICON_PATH} />
-                  </svg>
-                  {link.title}
+                <div key={link.id} className="space-y-1.5">
+                  {hasQuickActions(link.metadata) && (() => {
+                    const contact = parseContactData(link.metadata);
+                    const address = links.find((l) => l.type === "address");
+                    return (
+                      <ContactActions
+                        phone={contact.phone || (address ? parseAddressData(address.metadata).phone : "")}
+                        email={contact.email}
+                        theme={theme}
+                        preview
+                        compact={mode === "mobile"}
+                      />
+                    );
+                  })()}
+                  <div
+                    className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
+                  >
+                    <svg className="absolute left-3 w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                      <path d={CONTACT_ICON_PATH} />
+                    </svg>
+                    {link.title}
+                  </div>
                 </div>
               ) : link.type === "separator" ? (
                 <div key={link.id} className={`flex items-center gap-2 py-0.5 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
@@ -291,7 +307,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                         <p className={`text-[9px] text-center px-1 ${theme.subtext} opacity-70 leading-tight`}>{desc}</p>
                       )}
                       <div
-                        className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${theme.button} ${theme.buttonText}`}
+                        className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${isFeaturedLink(link) ? `lb-featured ${theme.featured}` : `${theme.button} ${theme.buttonText}`}`}
                       >
                         {favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element

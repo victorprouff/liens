@@ -119,12 +119,12 @@ export async function POST(req: Request) {
         : data.type === "text" ? ({ content: "" } as object)
         : data.type === "address" ? ({ address: DEFAULT_ADDRESS } as object)
         : data.type === "socials" ? ({ socials: {} } as object)
-        : data.type === "contact" ? ({ contact: DEFAULT_CONTACT } as object)
+        : data.type === "contact" ? ({ contact: DEFAULT_CONTACT, quickActions: true } as object)
         : data.type === "announcement" ? ({ message: "", tone: "theme" } as object)
         : data.type === "menu" ? ({ ...DEFAULT_MENU } as object)
         : data.type === "events" ? ({ events: [] } as object)
         : data.type === "form" ? ({ ...DEFAULT_CONTACT_FORM } as object)
-        : data.type === "booking" ? ({ display: "button" } as object)
+        : data.type === "booking" ? ({ display: "button", mobile: "same" } as object)
         : data.type === "media" ? ({ fileUrl: null, fileType: null } as object)
         : undefined,
       position: (maxPosition._max.position ?? -1) + 1,

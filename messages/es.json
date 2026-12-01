@@ -223,7 +223,11 @@
     "scheduleError": "La fecha de fin debe ser posterior a la de inicio.",
     "scheduleUpcoming": "Programado",
     "scheduleLive": "Hasta el {date}",
-    "scheduleExpired": "Caducado"
+    "scheduleExpired": "Caducado",
+    "featured": "Destacar",
+    "featuredHint": "El botón usa los colores invertidos de tu tema para llamar la atención (cita, presupuesto, pedido…). {max} enlaces como máximo.",
+    "featuredLimit": "Ya hay {max} enlaces destacados. Quita uno primero.",
+    "featuredBadge": "Destacado"
   },
   "separator": {
     "titlePlaceholder": "Título de sección (opcional)",
@@ -529,7 +533,12 @@
     },
     "payment": {
       "via": "con {provider}"
-    }
+    },
+    "contact": {
+      "call": "Llamar",
+      "write": "Escribir"
+    },
+    "legalNotice": "Aviso legal"
   },
   "settings": {
     "title": "Configuración de la cuenta",
@@ -656,7 +665,8 @@
     "apiGuideWithKey": "Tu nueva clave ya está en la configuración: cópiala ahora, no se volverá a mostrar.",
     "apiGuideNoKey": "Crea una clave arriba: se insertará directamente en la configuración. Si no, sustituye lk_… por tu clave.",
     "apiGuide_connector": "En claude.ai (Ajustes → Conectores → Añadir conector personalizado) o ChatGPT (conectores, modo desarrollador), pega esta dirección. Iniciarás sesión en liens.app y elegirás los permisos: sin clave que copiar.",
-    "apiOauthBadge": "conectado vía OAuth"
+    "apiOauthBadge": "conectado vía OAuth",
+    "navLegal": "Aviso legal"
   },
   "feedback": {
     "title": "Comentarios y sugerencias",
@@ -979,7 +989,9 @@
       "phone": "+34 612 34 56 78",
       "email": "hola@ejemplo.es",
       "website": "https://ejemplo.es"
-    }
+    },
+    "quickActions": "Mostrar los botones «Llamar» y «Escribir»",
+    "quickActionsHint": "Tus visitantes te llaman o te escriben con un toque, sin guardar la ficha. Tu teléfono y tu email serán visibles en la página."
   },
   "onboarding": {
     "title": "Primeros pasos",
@@ -1044,6 +1056,12 @@
     "embedPremium": "La agenda integrada está incluida en Premium.",
     "seePremium": "Ver Premium",
     "embedUnsupported": "La agenda integrada funciona con Calendly y Cal.com. Para otras herramientas, el botón abre tu página de reservas.",
+    "mobileLabel": "En móvil",
+    "mobile_same": "Igual que en ordenador",
+    "mobile_sameHint": "La agenda también se abre en la página.",
+    "mobile_link": "Abrir la página de reservas",
+    "mobile_linkHint": "En el teléfono, el botón lleva directamente a tu página de reservas, más cómoda en pantallas pequeñas.",
+    "mobile_linkShort": "página de reservas en móvil",
     "save": "Guardar",
     "saving": "Guardando…",
     "cancel": "Cancelar",
@@ -1324,5 +1342,57 @@
     "passwordChangedSubject": "Tu contraseña ha cambiado — liens.app",
     "passwordChangedBody": "La contraseña de tu cuenta de liens.app se acaba de cambiar con un enlace de restablecimiento.",
     "passwordChangedNote": "Si no has sido tú, pide ahora mismo un nuevo enlace desde la página de inicio de sesión («¿Olvidaste tu contraseña?») y responde a este email."
+  },
+  "legalNotice": {
+    "title": "Aviso legal",
+    "back": "Volver a la página de {name}",
+    "publisherTitle": "Editor de la página",
+    "hostTitle": "Alojamiento",
+    "hostService": " (servicio liens.app)",
+    "hostInfra": "Servidores: {name}",
+    "settingsTitle": "Aviso legal de tu página",
+    "settingsIntro": "Obligatorio para una actividad profesional (en Francia, ley LCEN; en España, LSSI). Rellena al menos el nombre: aparecerá un enlace «Aviso legal» al final de tu página.",
+    "published": "Publicado",
+    "view": "Ver la página del aviso legal",
+    "hostAuto": "Se añade automáticamente, no hay que rellenar nada.",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado, el enlace está al final de tu página.",
+    "removed": "Aviso legal retirado de la página.",
+    "remove": "Quitar de mi página",
+    "error": "No se ha podido guardar. Inténtalo de nuevo.",
+    "fields": {
+      "name": "Nombre o razón social",
+      "legalForm": "Forma jurídica",
+      "address": "Dirección",
+      "registration": "Número de registro (NIF, SIRET…)",
+      "vat": "NIF-IVA intracomunitario",
+      "director": "Director de la publicación",
+      "email": "Email de contacto",
+      "phone": "Teléfono",
+      "extra": "Información adicional"
+    },
+    "placeholders": {
+      "name": "Marie Dupont o Chez Marcel SL",
+      "legalForm": "Autónomo, SL con capital de 3 000 €…",
+      "address": "Calle de las Lilas 12, Madrid",
+      "registration": "SIRET 123 456 789 00012",
+      "vat": "ES12345678A",
+      "director": "Marie Dupont",
+      "email": "contacto@ejemplo.es",
+      "phone": "+34 912 345 678",
+      "extra": "Profesión regulada, colegio profesional, seguro…"
+    },
+    "hints": {
+      "name": "Tu nombre si trabajas por cuenta propia, si no el nombre de la empresa.",
+      "legalForm": "Forma jurídica y, para una sociedad, capital.",
+      "address": "Domicilio social o de la actividad.",
+      "registration": "Número de inscripción.",
+      "vat": "Si tienes uno.",
+      "director": "La persona responsable del contenido. Vacío: el nombre de arriba.",
+      "email": "Al menos una forma de contactarte.",
+      "phone": "Opcional si el email está rellenado.",
+      "extra": "Opcional."
+    }
   }
 }

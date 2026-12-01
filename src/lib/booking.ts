@@ -4,11 +4,15 @@
  * inline on the public page (Premium); other tools open in a new tab.
  */
 
+import { parseMobileBehavior, type MobileBehavior } from "@/lib/mobile-display";
+
 export type BookingProvider = "calendly" | "calcom" | "other";
 export type BookingDisplay = "button" | "embed";
 
 export interface BookingData {
   display: BookingDisplay;
+  /** On phones: keep the inline agenda, or open the booking page directly. */
+  mobile: MobileBehavior;
 }
 
 export const BOOKING_PROVIDER_NAMES: Record<BookingProvider, string | null> = {
@@ -22,7 +26,7 @@ const CALCOM_HOSTS = new Set(["cal.com", "app.cal.com", "cal.eu", "app.cal.eu"])
 
 export function parseBookingData(metadata: unknown): BookingData {
   const m = metadata as { display?: unknown } | null;
-  return { display: m?.display === "embed" ? "embed" : "button" };
+  return { display: m?.display === "embed" ? "embed" : "button", mobile: parseMobileBehavior(metadata) };
 }
 
 /** The scheduling page as a URL, only when it is https (anything else is not shown). */

@@ -84,6 +84,7 @@ async function loadProfile(username: string) {
       customButtonColor: true,
       customButtonTextColor: true,
       customCss: true,
+      legalNotice: true,
       links: {
         where: { enabled: true },
         orderBy: { position: "asc" },

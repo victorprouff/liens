@@ -26,6 +26,9 @@
 .cc-btn { background-color: var(--cc-btn, #333); border: 1px solid color-mix(in srgb, var(--cc-btn, #333) 70%, #000) }
 .cc-btn:hover { filter: brightness(0.92) }
 .cc-btn-text { color: var(--cc-btn-text, #fff) }
+/* Featured link of a custom theme: page text colour as background, page background as text. */
+.cc-featured { background-color: var(--cc-text, #111); color: var(--cc-bg, #fff); border: 1px solid var(--cc-text, #111) }
+.cc-featured:hover { filter: brightness(1.12) }
 
 @layer utilities {
   .scrollbar-hide {
@@ -36,6 +39,10 @@
     display: none;
   }
 }
+
+/* ── Featured link (lib/featured-link.ts): light shadow, the page style may override it ── */
+.lb-featured { box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.55); font-weight: 600; }
+.lb-featured:hover { transform: translateY(-1px); }
 
 /* ── Page style (Premium): button shape and shadow, see lib/page-style.ts ── */
 [data-btn-shape="pill"] .lb-btn { border-radius: 9999px; }

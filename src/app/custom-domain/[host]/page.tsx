@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { resolveCustomDomain as resolve } from "./resolve";
 import { getAppUrl } from "@/lib/app-url";
 import { getProfileUrl } from "@/lib/utils";
-import { findUserByDomain, isCustomDomainsEnabled } from "@/lib/custom-domain";
+import { isCustomDomainsEnabled } from "@/lib/custom-domain";
 import { PublicProfile, buildProfileMetadata } from "@/components/profile/PublicProfile";
 
 /**
@@ -14,16 +14,6 @@ import { PublicProfile, buildProfileMetadata } from "@/components/profile/Public
 
 interface Props {
   params: Promise<{ host: string }>;
-}
-
-async function resolve(params: Props["params"]) {
-  if (!isCustomDomainsEnabled()) return null;
-  const { host } = await params;
-  const hostname = decodeURIComponent(host).toLowerCase();
-  const requestHost = (await headers()).get("host")?.split(":")[0].toLowerCase();
-  if (requestHost !== hostname) return null;
-  const user = await findUserByDomain(hostname);
-  return user ? { hostname, user } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

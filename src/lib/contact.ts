@@ -22,6 +22,26 @@ export const DEFAULT_CONTACT: ContactData = {
   website: "",
 };
 
+/**
+ * "Call" and "Write" buttons under the block (Link.metadata.quickActions):
+ * the phone and email become one tap away, without saving the card.
+ */
+export function hasQuickActions(metadata: unknown): boolean {
+  return (metadata as { quickActions?: unknown } | null)?.quickActions === true;
+}
+
+/** tel: link of a phone number as typed ("06 12 34 56 78" → "tel:0612345678"). */
+export function telHref(phone: string): string | null {
+  const digits = phone.replace(/[^\d+]/g, "");
+  return digits.replace(/\D/g, "").length >= 3 ? `tel:${digits}` : null;
+}
+
+/** mailto: link of an email address, or null when it doesn't look like one. */
+export function mailtoHref(email: string): string | null {
+  const e = email.trim();
+  return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e) ? `mailto:${e}` : null;
+}
+
 export function parseContactData(metadata: unknown): ContactData {
   const m = metadata as { contact?: Partial<ContactData> } | null;
   if (m?.contact && typeof m.contact === "object") {

@@ -4,6 +4,7 @@ import { trackClick } from "@/lib/track-click";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import type { Theme } from "@/lib/themes";
+import { isMobileViewport } from "@/lib/mobile-display";
 import { BOOKING_ICON_PATH, canEmbedBooking, getBookingEmbedUrl, parseBookingData, parseBookingUrl } from "@/lib/booking";
 
 interface Props {
@@ -32,7 +33,8 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
   const page = parseBookingUrl(url);
   if (!page && !preview) return null;
 
-  const inline = isPremium && parseBookingData(metadata).display === "embed" && canEmbedBooking(url);
+  const settings = parseBookingData(metadata);
+  const inline = isPremium && settings.display === "embed" && canEmbedBooking(url);
   const track = () => trackClick(linkId);
 
   const icon = (
@@ -47,12 +49,18 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
   }
 
   if (inline) {
+    // A link underneath, so phones set to "open the booking page" just follow it.
     return (
       <div className="space-y-2">
-        <button
-          type="button"
+        <a
+          href={page.toString()}
+          target="_blank"
+          rel="noopener noreferrer"
+          role="button"
           aria-expanded={open}
-          onClick={() => {
+          onClick={(e) => {
+            if (settings.mobile === "link" && isMobileViewport()) { track(); return; }
+            e.preventDefault();
             if (!open) {
               track();
               if (!embedUrl) setEmbedUrl(getBookingEmbedUrl(url, window.location.hostname));
@@ -63,10 +71,10 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
         >
           {icon}
           {title}
-          <svg className={`absolute right-4 w-4 h-4 opacity-60 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden>
+          <svg className={`absolute right-4 w-4 h-4 opacity-60 transition-transform ${open ? "rotate-180" : ""} ${settings.mobile === "link" ? "max-md:hidden" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden>
             <path d="m6 9 6 6 6-6" />
           </svg>
-        </button>
+        </a>
         {open && embedUrl && (
           <div className="rounded-xl overflow-hidden bg-white shadow-md">
             <iframe

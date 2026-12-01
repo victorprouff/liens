@@ -47,7 +47,7 @@ const blockFields = {
   enabled: { type: "boolean", description: "false hides the block" },
   startsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block shows from then (null to clear)" },
   endsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block hides after then (null to clear)" },
-  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; others: as returned by get_block." },
+  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; link: {description, featured} (featured: true = highlighted button in inverted theme colours, 2 per page max); contact: {contact:{name, organization, jobTitle, phone, email, website}, quickActions} (quickActions: true shows 'Call' and 'Write' buttons); booking: {display: button|embed, mobile: same|link} (mobile 'link' opens the booking page directly on phones instead of the inline agenda); others: as returned by get_block." },
 };
 
 const TOOLS = [
@@ -58,8 +58,30 @@ const TOOLS = [
   },
   {
     name: "update_profile",
-    description: "Change the display name, tagline and/or bio (Markdown) of the page.",
-    inputSchema: { type: "object", properties: { displayName: str("Name shown at the top"), tagline: str("Short line under the name"), bio: str("Biography, Markdown allowed") } },
+    description: "Change the display name, tagline, bio (Markdown) and/or legal notice (French 'mentions légales') of the page.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        displayName: str("Name shown at the top"),
+        tagline: str("Short line under the name"),
+        bio: str("Biography, Markdown allowed"),
+        legalNotice: {
+          type: "object",
+          description: "Legal notice, merged into the current one; published at <page>/mentions-legales and linked at the bottom once `name` is set. Empty every field to remove it. The host part is added automatically.",
+          properties: {
+            name: str("Person or company name"),
+            legalForm: str("Legal form and capital, e.g. 'SASU au capital de 1 000 €' or 'Entrepreneur individuel'"),
+            address: str("Postal address (registered office)"),
+            registration: str("SIRET / RCS / RM number"),
+            vat: str("Intra-EU VAT number, optional"),
+            director: str("Publication director (defaults to the name)"),
+            email: str("Contact email"),
+            phone: str("Contact phone"),
+            extra: str("Anything else: regulated profession, professional body, insurance…"),
+          },
+        },
+      },
+    },
   },
   {
     name: "list_blocks",

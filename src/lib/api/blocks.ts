@@ -14,7 +14,10 @@ import { EVENTS_LIMITS, parseEventsData } from "@/lib/events";
 import { TEXT_BLOCK_MAX } from "@/lib/text-block";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
 import { hasScope, scopeForBlockType, type ApiScope } from "@/lib/api/scopes";
+import { MOBILE_BEHAVIORS } from "@/lib/mobile-display";
 import { notifyPageChange, type PageChange } from "@/lib/api/webhooks";
+import { featuredLinksWhere, isFeaturedLink, MAX_FEATURED_LINKS } from "@/lib/featured-link";
+import { legalNoticeSchema, parseLegalNotice, toStoredLegalNotice, legalNoticeUrl, hasLegalNotice } from "@/lib/legal-notice";
 
 /**
  * Page content operations shared by the public REST API (/api/v1) and the
@@ -51,12 +54,12 @@ export function defaultBlockMetadata(type: string): object | undefined {
     case "text": return { content: "" };
     case "address": return { address: DEFAULT_ADDRESS };
     case "socials": return { socials: {} };
-    case "contact": return { contact: DEFAULT_CONTACT };
+    case "contact": return { contact: DEFAULT_CONTACT, quickActions: true };
     case "announcement": return { message: "", tone: "theme" };
     case "menu": return { ...DEFAULT_MENU };
     case "events": return { events: [] };
     case "form": return { ...DEFAULT_CONTACT_FORM };
-    case "booking": return { display: "button" };
+    case "booking": return { display: "button", mobile: "same" };
     case "media": return { fileUrl: null, fileType: null };
     default: return undefined;
   }
@@ -111,6 +114,11 @@ const menuDataSchema = z.object({
   })).max(20).optional(),
 });
 
+const bookingDataSchema = z.object({
+  display: z.enum(["button", "embed"]).optional(),
+  mobile: z.enum(MOBILE_BEHAVIORS).optional(),
+});
+
 function issue(err: z.ZodError): string {
   const i = err.issues[0];
   return i ? `${i.path.join(".") || "data"}: ${i.message}` : "Invalid data";
@@ -144,6 +152,13 @@ function mergeBlockData(type: string, current: unknown, data: Record<string, unk
     if (!parsed.success) throw new ApiError(422, issue(parsed.error));
     return parseMenuData({ ...base, ...parsed.data });
   }
+  if (type === "booking") {
+    const parsed = bookingDataSchema.safeParse(data);
+    if (!parsed.success) throw new ApiError(422, issue(parsed.error));
+    data = { ...data, ...parsed.data };
+  }
+  if ("featured" in data && typeof data.featured !== "boolean") throw new ApiError(422, "data.featured must be true or false");
+  if ("quickActions" in data && typeof data.quickActions !== "boolean") throw new ApiError(422, "data.quickActions must be true or false");
   if (type === "text") {
     const content = data.content;
     if (content !== undefined && typeof content !== "string") throw new ApiError(422, "data.content must be a string");
@@ -208,17 +223,22 @@ export const profileUpdateSchema = z.object({
   displayName: z.string().max(60).optional(),
   tagline: z.string().max(100).optional(),
   bio: z.string().max(Number(process.env.BIO_MAX_LENGTH ?? 600)).optional(),
+  // Merged into the current notice; every field empty removes it.
+  legalNotice: legalNoticeSchema.optional(),
 }).strict();
 
-const PROFILE_SELECT = { id: true, username: true, displayName: true, tagline: true, bio: true, isPremium: true } as const;
+const PROFILE_SELECT = { id: true, username: true, displayName: true, tagline: true, bio: true, isPremium: true, legalNotice: true } as const;
 
-async function serializeProfile(user: { id: string; username: string; displayName: string | null; tagline: string | null; bio: string | null }) {
+async function serializeProfile(user: { id: string; username: string; displayName: string | null; tagline: string | null; bio: string | null; legalNotice: unknown }) {
+  const url = await getPublicProfileUrl({ id: user.id, username: user.username });
   return {
     username: user.username,
-    url: await getPublicProfileUrl({ id: user.id, username: user.username }),
+    url,
     displayName: user.displayName,
     tagline: user.tagline,
     bio: user.bio,
+    legalNotice: parseLegalNotice(user.legalNotice),
+    legalNoticeUrl: hasLegalNotice(user.legalNotice) ? legalNoticeUrl(url) : null,
   };
 }
 
@@ -232,7 +252,13 @@ export async function updateProfile(actor: ApiActor, input: unknown) {
   requireScope(actor, "profile");
   const parsed = profileUpdateSchema.safeParse(input);
   if (!parsed.success) throw new ApiError(422, issue(parsed.error));
-  const user = await db.user.update({ where: { id: actor.userId }, data: parsed.data, select: PROFILE_SELECT });
+  const { legalNotice, ...fields } = parsed.data;
+  let notice: object | undefined;
+  if (legalNotice) {
+    const current = await db.user.findUnique({ where: { id: actor.userId }, select: { legalNotice: true } });
+    notice = toStoredLegalNotice({ ...parseLegalNotice(current?.legalNotice), ...legalNotice }) ?? {};
+  }
+  const user = await db.user.update({ where: { id: actor.userId }, data: { ...fields, ...(notice ? { legalNotice: notice } : {}) }, select: PROFILE_SELECT });
   revalidateProfile(user.username);
   notifyPageChange(actor.userId, { action: "profile.updated", source: { type: "api", keyName: actor.keyName } });
   return serializeProfile(user);
@@ -273,6 +299,14 @@ export const blockUpdateSchema = z.object({
   data: z.record(z.string(), z.unknown()).optional(),
 }).strict();
 
+/** At most MAX_FEATURED_LINKS featured links per page. */
+async function checkFeatured(actor: ApiActor, type: string, metadata: unknown, exceptId?: string) {
+  if (!isFeaturedLink({ type, metadata })) return;
+  if ((await db.link.count({ where: featuredLinksWhere(actor.userId, exceptId) })) >= MAX_FEATURED_LINKS) {
+    throw new ApiError(409, `At most ${MAX_FEATURED_LINKS} links can be featured: set data.featured to false on another link first`);
+  }
+}
+
 function checkSchedule(start: Date | null | undefined, end: Date | null | undefined) {
   if (start && end && end <= start) throw new ApiError(422, "endsAt must be after startsAt");
 }
@@ -293,6 +327,7 @@ export async function createBlock(actor: ApiActor, input: unknown) {
   const max = await db.link.aggregate({ where: { userId: actor.userId }, _max: { position: true } });
   const defaults = defaultBlockMetadata(type);
   const metadata = data ? mergeBlockData(type, defaults, data) : defaults;
+  await checkFeatured(actor, type, metadata);
 
   const link = await db.link.create({
     data: {
@@ -335,6 +370,7 @@ export async function updateBlock(actor: ApiActor, id: string, input: unknown) {
     throw new ApiError(409, "This block is synced with an outside service (calendar, HelloAsso or Google listing): change it there, or stop the sync in the dashboard");
   }
   const metadata = data ? mergeBlockData(existing.type, existing.metadata, data) : undefined;
+  if (metadata && !isFeaturedLink(existing)) await checkFeatured(actor, existing.type, metadata, id);
   const link = await db.link.update({
     where: { id },
     data: { ...rest, ...schedule, ...(metadata ? { metadata } : {}), isExample: false },
