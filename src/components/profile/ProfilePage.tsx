@@ -285,7 +285,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
     >
       {!demo && <ProfileTracker username={user.username} />}
       <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
-      <div className="max-w-sm md:max-w-2xl mx-auto space-y-8">
+      <div className="w-full max-w-xl md:max-w-2xl mx-auto space-y-8">
         {/* Header */}
         <div className={`text-center space-y-3 ${customTheme?.bgImage ? "cc-card rounded-2xl px-6 py-8" : ""}`}>
           {user.avatarUrl && (
@@ -318,7 +318,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             row.kind === "grid" ? (
               <div
                 key={row.links[0].id}
-                className={`grid gap-3 grid-cols-2 ${row.columns === 3 ? "min-[360px]:grid-cols-3" : ""}`}
+                className={`grid grid-cols-2 ${row.columns === 3 ? "gap-2 min-[360px]:grid-cols-3" : "gap-2.5"}`}
               >
                 {row.links.map((link) => {
                   if (link.type === "contact") {
@@ -328,7 +328,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                         href={vcardHref(link)}
                         download={demo ? `${user.username}.vcf` : true}
                         data-track={link.id}
-                        className={`lb-btn h-full rounded-xl px-3 py-3.5 text-sm font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                        className={`lb-btn h-full rounded-xl ${row.columns === 3 ? "px-1.5 text-[13px] sm:text-sm" : "px-3 text-sm"} py-3.5 font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words hyphens-auto ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                       >
                         <svg className="w-6 h-6 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
                           <path d={CONTACT_ICON_PATH} />
@@ -344,7 +344,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                       key={link.id}
                       {...linkProps(link)}
                       title={desc || undefined}
-                      className={`lb-btn h-full rounded-xl px-3 py-3.5 text-sm font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                      className={`lb-btn h-full rounded-xl ${row.columns === 3 ? "px-1.5 text-[13px] sm:text-sm" : "px-3 text-sm"} py-3.5 font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words hyphens-auto ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                     >
                       {favicon ? <LinkFavicon src={favicon} className="w-6 h-6 rounded object-contain" /> : null}
                       <span className="min-w-0 max-w-full">{link.title}</span>

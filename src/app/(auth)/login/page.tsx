@@ -13,6 +13,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("login"), robots: { index: false, follow: false } };
 }
 
+/** Where to go after signing in: only a path of this site (no open redirect). */
+function safeNext(next?: string): string | null {
+  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : null;
+}
+
 function errorKey(error?: string): string | null {
   if (!error) return null;
   if (error === "AccessDenied") return "auth.errorAccessDenied";
@@ -22,7 +27,7 @@ function errorKey(error?: string): string | null {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
   const [session, params, t, registrationOpen] = await Promise.all([
     auth(),
@@ -31,7 +36,8 @@ export default async function LoginPage({
     isRegistrationOpen(),
   ]);
 
-  if (session) redirect("/dashboard");
+  const next = safeNext(params.next);
+  if (session) redirect(next ?? "/dashboard");
 
   const key = errorKey(params.error);
 
@@ -48,7 +54,7 @@ export default async function LoginPage({
         </div>
 
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8 space-y-6">
-          <CredentialsForm />
+          <CredentialsForm next={next} />
           {/* Sign-in links by email were removed (2026-12): those accounts set a password. */}
           <p className="text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-4">
             {t("auth.magicLinkRemoved")}{" "}

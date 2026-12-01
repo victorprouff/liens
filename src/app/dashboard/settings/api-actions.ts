@@ -26,7 +26,7 @@ export async function createApiKeyAction(name: string, scopes: string[]): Promis
   const userId = await premiumUser();
   if (!userId) return { ok: false, error: "apiPremiumRequired" };
   const clean = name.trim().slice(0, 60) || "API";
-  if ((await db.apiKey.count({ where: { userId } })) >= MAX_API_KEYS) return { ok: false, error: "apiKeyLimit" };
+  if ((await db.apiKey.count({ where: { userId, oauthClientId: null } })) >= MAX_API_KEYS) return { ok: false, error: "apiKeyLimit" };
   const { key, hash, prefix } = generateApiKey();
   await db.apiKey.create({ data: { userId, name: clean, keyHash: hash, prefix, scopes: normalizeScopes(Array.isArray(scopes) ? scopes : []) } });
   revalidatePath("/dashboard/settings", "layout");

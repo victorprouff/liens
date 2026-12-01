@@ -590,8 +590,8 @@
     "apiNeverUsed": "Mai usata",
     "apiRevoke": "Revoca",
     "apiRevokeConfirm": "Conferma la revoca",
-    "apiMcpTitle": "Server MCP (assistenti IA)",
-    "apiMcpHint": "Aggiungi questo indirizzo come server MCP in Claude, ChatGPT, Cursor o n8n, con l'intestazione Authorization: Bearer seguita dalla tua chiave.",
+    "apiMcpTitle": "Collega un assistente IA o uno strumento",
+    "apiMcpHint": "Scegli il tuo strumento e copia la configurazione. claude.ai e ChatGPT si collegano con il tuo account (OAuth); gli altri strumenti usano una chiave API nell'intestazione Authorization: Bearer.",
     "webhooksTitle": "Webhook",
     "webhooksHint": "A ogni modifica della tua pagina, liens.app invia un POST firmato a questi indirizzi.",
     "webhookAdd": "Aggiungi",
@@ -647,7 +647,16 @@
     "passkeyNeverUsed": "mai usata",
     "passkeySynced": "sincronizzata",
     "passkeyOnlyOneHint": "Consiglio: aggiungi una password o una seconda passkey per non perdere l'accesso se cambi dispositivo.",
-    "passkeyUnsupported": "Questo browser non supporta le passkey."
+    "passkeyUnsupported": "Questo browser non supporta le passkey.",
+    "apiGuide_claudeCode": "In un terminale:",
+    "apiGuide_cursor": "Nel file ~/.cursor/mcp.json (o Impostazioni → MCP → Aggiungi):",
+    "apiGuide_claudeDesktop": "In Impostazioni → Sviluppatore → Modifica configurazione (richiede Node.js), poi riavvia Claude Desktop:",
+    "apiGuide_n8n": "Nodo «MCP Client Tool» collegato a un AI Agent, con una credenziale «Bearer Auth»:",
+    "apiGuide_curl": "Per provare l'API o chiamarla da uno script:",
+    "apiGuideWithKey": "La tua nuova chiave è già nella configurazione: copiala ora, non verrà più mostrata.",
+    "apiGuideNoKey": "Crea una chiave qui sopra: verrà inserita direttamente nella configurazione. Altrimenti sostituisci lk_… con la tua chiave.",
+    "apiGuide_connector": "In claude.ai (Impostazioni → Connettori → Aggiungi connettore personalizzato) o ChatGPT (connettori, modalità sviluppatore), incolla questo indirizzo. Accederai a liens.app e sceglierai i permessi: nessuna chiave da copiare.",
+    "apiOauthBadge": "collegato via OAuth"
   },
   "feedback": {
     "title": "Feedback e suggerimenti",

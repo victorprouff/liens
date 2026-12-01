@@ -590,8 +590,8 @@
     "apiNeverUsed": "Nunca usada",
     "apiRevoke": "Revocar",
     "apiRevokeConfirm": "Confirmar la revocación",
-    "apiMcpTitle": "Servidor MCP (asistentes de IA)",
-    "apiMcpHint": "Añade esta dirección como servidor MCP en Claude, ChatGPT, Cursor o n8n, con la cabecera Authorization: Bearer seguida de tu clave.",
+    "apiMcpTitle": "Conectar un asistente de IA o una herramienta",
+    "apiMcpHint": "Elige tu herramienta y copia la configuración. claude.ai y ChatGPT se conectan con tu cuenta (OAuth); las demás herramientas usan una clave de API en la cabecera Authorization: Bearer.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "Cada vez que cambia tu página, liens.app envía un POST firmado a estas direcciones.",
     "webhookAdd": "Añadir",
@@ -647,7 +647,16 @@
     "passkeyNeverUsed": "nunca usada",
     "passkeySynced": "sincronizada",
     "passkeyOnlyOneHint": "Consejo: añade una contraseña o una segunda passkey para no perder el acceso si cambias de dispositivo.",
-    "passkeyUnsupported": "Este navegador no admite passkeys."
+    "passkeyUnsupported": "Este navegador no admite passkeys.",
+    "apiGuide_claudeCode": "En un terminal:",
+    "apiGuide_cursor": "En el archivo ~/.cursor/mcp.json (o Ajustes → MCP → Añadir):",
+    "apiGuide_claudeDesktop": "En Ajustes → Desarrollador → Editar configuración (requiere Node.js) y reinicia Claude Desktop:",
+    "apiGuide_n8n": "Nodo «MCP Client Tool» conectado a un AI Agent, con una credencial «Bearer Auth»:",
+    "apiGuide_curl": "Para probar la API o llamarla desde un script:",
+    "apiGuideWithKey": "Tu nueva clave ya está en la configuración: cópiala ahora, no se volverá a mostrar.",
+    "apiGuideNoKey": "Crea una clave arriba: se insertará directamente en la configuración. Si no, sustituye lk_… por tu clave.",
+    "apiGuide_connector": "En claude.ai (Ajustes → Conectores → Añadir conector personalizado) o ChatGPT (conectores, modo desarrollador), pega esta dirección. Iniciarás sesión en liens.app y elegirás los permisos: sin clave que copiar.",
+    "apiOauthBadge": "conectado vía OAuth"
   },
   "feedback": {
     "title": "Comentarios y sugerencias",

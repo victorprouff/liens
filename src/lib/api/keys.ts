@@ -42,9 +42,11 @@ export interface ApiKeyOwner {
 export async function findApiKeyOwner(key: string): Promise<ApiKeyOwner | null> {
   const row = await db.apiKey.findUnique({
     where: { keyHash: hashApiKey(key) },
-    select: { id: true, name: true, scopes: true, lastUsedAt: true, user: { select: { id: true, username: true, isActive: true, isPremium: true } } },
+    select: { id: true, name: true, scopes: true, lastUsedAt: true, expiresAt: true, user: { select: { id: true, username: true, isActive: true, isPremium: true } } },
   });
   if (!row || !row.user.isActive) return null;
+  // OAuth access tokens expire (personal keys have no expiry).
+  if (row.expiresAt && row.expiresAt < new Date()) return null;
   // "Last used" only needs minute precision: avoid one write per request.
   if (!row.lastUsedAt || Date.now() - row.lastUsedAt.getTime() > 60_000) {
     await db.apiKey.update({ where: { id: row.id }, data: { lastUsedAt: new Date() } }).catch(() => {});

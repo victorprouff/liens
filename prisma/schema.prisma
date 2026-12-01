@@ -118,6 +118,7 @@ model User {
   contactMessages  ContactMessage[]
   syncSources      SyncSource[]
   apiKeys          ApiKey[]
+  oauthCodes       OAuthCode[]
   webhooks         Webhook[]
   passkeys         Passkey[]
 
@@ -308,10 +309,51 @@ model ApiKey {
   scopes     String[]  @default(["*"])
   lastUsedAt DateTime?
   createdAt  DateTime  @default(now())
+  // OAuth (lib/oauth.ts): a key issued to an app connected through OAuth
+  // (claude.ai, ChatGPT…) expires and is renewed with its refresh token.
+  // Plain index, not @unique (see the note on User indexes).
+  oauthClientId String?
+  expiresAt     DateTime?
+  refreshHash   String?
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  oauthClient OAuthClient? @relation(fields: [oauthClientId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([refreshHash])
+}
+
+// App registered through OAuth dynamic client registration (RFC 7591),
+// e.g. the claude.ai or ChatGPT connector. Anyone can register one: it gets
+// access to nothing until a liens.app user approves it.
+model OAuthClient {
+  id           String   @id @default(cuid())
+  name         String
+  redirectUris String[]
+  // Confidential clients only (client_secret_post / basic); SHA-256 hash.
+  secretHash   String?
+  createdAt    DateTime @default(now())
+
+  apiKeys ApiKey[]
+  codes   OAuthCode[]
+}
+
+// Authorization code (10 minutes, single use), with its PKCE challenge.
+model OAuthCode {
+  id            String   @id @default(cuid())
+  codeHash      String   @unique
+  clientId      String
+  userId        String
+  redirectUri   String
+  codeChallenge String
+  scopes        String[]
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+
+  client OAuthClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
 }
 
 // Outgoing webhook (Premium): liens.app POSTs a signed JSON payload to this

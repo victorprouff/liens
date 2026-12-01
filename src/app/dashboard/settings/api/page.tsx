@@ -12,7 +12,7 @@ export default async function ApiSettingsPage() {
 
   const [isPremium, apiKeys, webhooks] = await Promise.all([
     getPremiumStatus(session.user.id),
-    db.apiKey.findMany({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, prefix: true, scopes: true, lastUsedAt: true, createdAt: true } }),
+    db.apiKey.findMany({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" }, select: { id: true, name: true, prefix: true, scopes: true, lastUsedAt: true, createdAt: true, oauthClientId: true } }),
     db.webhook.findMany({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" }, select: { id: true, url: true, enabled: true, lastStatus: true, lastError: true, lastDeliveredAt: true } }),
   ]);
 
@@ -20,7 +20,7 @@ export default async function ApiSettingsPage() {
     <ApiSection
       isPremium={isPremium}
       appUrl={getAppUrl()}
-      keys={apiKeys.map((k) => ({ ...k, lastUsedAt: k.lastUsedAt?.toISOString() ?? null, createdAt: k.createdAt.toISOString() }))}
+      keys={apiKeys.map(({ oauthClientId, ...k }) => ({ ...k, oauth: !!oauthClientId, lastUsedAt: k.lastUsedAt?.toISOString() ?? null, createdAt: k.createdAt.toISOString() }))}
       webhooks={webhooks.map((w) => ({ ...w, lastDeliveredAt: w.lastDeliveredAt?.toISOString() ?? null }))}
     />
   );
