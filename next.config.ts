@@ -43,8 +43,14 @@ function buildSecurityHeaders(frameable: boolean) {
   ];
 }
 
+const ISOLATED_FILE_HEADERS = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Content-Security-Policy", value: "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox" },
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
+  poweredByHeader: false,
   transpilePackages: ["react-markdown", "remark-breaks"],
   images: {
     remotePatterns: [
@@ -61,6 +67,24 @@ const nextConfig: NextConfig = {
       {
         source: "/exemples/:path*",
         headers: buildSecurityHeaders(true),
+      },
+      // Files uploaded by users and favicons fetched from their sites are
+      // served from our origin: no script may ever run in them (an SVG opened
+      // in a tab would otherwise run as liens.app). These headers replace the
+      // app-wide policy above, which allows inline scripts.
+      {
+        source: "/api/file/:path*",
+        headers: ISOLATED_FILE_HEADERS,
+      },
+      {
+        source: "/api/favicon",
+        headers: ISOLATED_FILE_HEADERS,
+      },
+      // PDFs (media block): the browser's PDF viewer doesn't open in a
+      // sandbox; served as application/pdf with nosniff, they can't run as a page.
+      {
+        source: "/api/file/:path(.*\\.pdf)",
+        headers: buildSecurityHeaders(false),
       },
     ];
   },

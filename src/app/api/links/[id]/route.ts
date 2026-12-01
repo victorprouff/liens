@@ -4,11 +4,12 @@ import { db } from "@/lib/db";
 import { getPremiumStatus } from "@/lib/premium";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { linkUrlSchema, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
 
 const updateSchema = z.object({
   title: z.string().max(100).optional(),
-  url: z.string().url().optional(),
+  url: linkUrlSchema.optional(),
   enabled: z.boolean().optional(),
   showPreview: z.boolean().optional(),
   metadata: z.record(z.string(), z.unknown()).optional(),
@@ -41,6 +42,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   }
 
   const { metadata, startsAt, endsAt, ...rest } = parsed.data;
+  if (metadata !== undefined && JSON.stringify(metadata).length > MAX_BLOCK_METADATA_CHARS) {
+    return NextResponse.json({ error: "Block settings too large" }, { status: 413 });
+  }
   // Only separators and text blocks may have no title.
   if (rest.title !== undefined && !rest.title.trim() && !OPTIONAL_TITLE_TYPES.has(existing.type)) {
     return NextResponse.json({ error: "Title required" }, { status: 422 });

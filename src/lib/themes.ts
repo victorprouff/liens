@@ -24,8 +24,18 @@ export interface CustomThemeData {
   css?: string | null;
 }
 
+/**
+ * The custom CSS goes inside a <style> tag of the public page. "<" is never
+ * needed in CSS outside of strings, and "</style>" would close the tag and
+ * let the rest run as HTML (scripts included): it is written as the CSS
+ * escape "\\3c " instead, which CSS reads as the same character.
+ */
+export function sanitizeCustomCss(css: string | null | undefined): string {
+  return (css ?? "").trim().replace(/</g, "\\3c ");
+}
+
 export function buildCustomThemeCSS(data: CustomThemeData): string {
-  return data.css?.trim() ?? "";
+  return sanitizeCustomCss(data.css);
 }
 
 export function buildCustomThemeVars(data: CustomThemeData): Record<string, string> {

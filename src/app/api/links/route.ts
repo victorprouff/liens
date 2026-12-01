@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { linkUrlSchema } from "@/lib/url-schema";
 import { DEFAULT_HOURS } from "@/lib/hours";
 import { DEFAULT_ADDRESS } from "@/lib/address";
 import { DEFAULT_CONTACT } from "@/lib/contact";
@@ -14,7 +15,7 @@ const createSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("link"),
     title: z.string().min(1).max(100),
-    url: z.string().url(),
+    url: linkUrlSchema,
   }),
   z.object({
     type: z.literal("separator"),

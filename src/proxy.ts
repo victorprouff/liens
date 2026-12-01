@@ -35,6 +35,14 @@ function withDomainHsts(res: NextResponse): NextResponse {
   return res;
 }
 
+function safeDecode(pathname: string): string {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+}
+
 export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const host = req.headers.get("host") ?? "";
@@ -91,8 +99,12 @@ export function proxy(req: NextRequest) {
 
   // ── Redirect path-based profile URLs to subdomains (SaaS only) ───────────
   // liens.app/username → username.liens.app
-  if (isMultiTenant && hostname === appHostname && /^\/[a-z0-9_-]+$/.test(pathname)) {
-    const username = pathname.slice(1);
+  // The check runs on the decoded path: Next.js decodes "/%64emo" to the
+  // "demo" page, which must not be served on the app's own origin either
+  // (a page's custom CSS would then run next to the dashboard's cookies).
+  const decodedPath = safeDecode(pathname);
+  if (isMultiTenant && hostname === appHostname && /^\/[a-z0-9_-]+$/.test(decodedPath)) {
+    const username = decodedPath.slice(1);
     if (!RESERVED_USERNAMES.has(username)) {
       const url = req.nextUrl.clone();
       url.hostname = `${username}.${appHostname}`;

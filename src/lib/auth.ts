@@ -14,6 +14,9 @@ import { cookies } from "next/headers";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
+/** How often a session re-checks that its account is still active. */
+const SESSION_RECHECK_MS = 5 * 60_000;
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const adapter: any = {
   ...PrismaAdapter(db),
@@ -73,7 +76,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           where: { email: credentials.email as string },
         });
 
-        if (!user?.passwordHash) return null;
+        if (!user?.passwordHash || !user.isActive) return null;
 
         const valid = await bcrypt.compare(
           credentials.password as string,
@@ -85,10 +88,28 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    // A deactivated account can no longer sign in (password or magic link).
+    async signIn({ user }) {
+      const where = user?.id ? { id: user.id } : user?.email ? { email: user.email } : null;
+      if (!where) return true;
+      const existing = await db.user.findUnique({ where, select: { isActive: true } });
+      return !existing || existing.isActive;
+    },
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
         token.username = (user as { username?: string }).username ?? "";
+        token.checkedAt = Date.now();
+        return token;
+      }
+      // Sessions are stateless (JWT): every few minutes, make sure the account
+      // still exists and is active, so a deleted or deactivated account loses
+      // access without waiting for the cookie to expire.
+      const checkedAt = typeof token.checkedAt === "number" ? token.checkedAt : 0;
+      if (token.id && Date.now() - checkedAt > SESSION_RECHECK_MS) {
+        const current = await db.user.findUnique({ where: { id: token.id as string }, select: { isActive: true } });
+        if (!current?.isActive) return null;
+        token.checkedAt = Date.now();
       }
       return token;
     },
