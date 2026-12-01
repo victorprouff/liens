@@ -38,6 +38,7 @@ interface Link {
   enabled?: boolean;
   showPreview?: boolean;
   metadata?: unknown;
+  iconUrl?: string | null;
 }
 
 /** Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns. */
@@ -300,7 +301,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                     );
                   }
                   const desc = (link.metadata as { description?: string } | null)?.description;
-                  const favicon = getFaviconUrl(link.url);
+                  const favicon = link.iconUrl || getFaviconUrl(link.url);
                   return (
                     <div key={link.id} className={desc ? "space-y-0.5" : ""}>
                       {desc && (
@@ -365,7 +366,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
               row.kind === "grid" ? (
                 <div key={row.links[0].id} className={`grid ${row.columns === 3 ? "grid-cols-3 gap-1" : "grid-cols-2 gap-1.5"}`}>
                   {row.links.map((link) => {
-                    const favicon = link.type === "contact" ? null : getFaviconUrl(link.url);
+                    const favicon = link.type === "contact" ? null : link.iconUrl || getFaviconUrl(link.url);
                     return (
                       <div
                         key={link.id}
