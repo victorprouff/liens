@@ -10,6 +10,7 @@ import {
   BOOKING_ICON_PATH, BOOKING_PROVIDER_NAMES, canEmbedBooking, getBookingProvider, parseBookingData, parseBookingUrl,
   type BookingDisplay,
 } from "@/lib/booking";
+import { MOBILE_BEHAVIORS, type MobileBehavior } from "@/lib/mobile-display";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -31,6 +32,7 @@ export function SortableBooking({ link, isPremium, onDelete, onToggle, onUpdate 
   const [title, setTitle] = useState(link.title);
   const [url, setUrl] = useState(link.url ?? "");
   const [display, setDisplay] = useState<BookingDisplay>(parseBookingData(link.metadata).display);
+  const [mobile, setMobile] = useState<MobileBehavior>(parseBookingData(link.metadata).mobile);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const urlRef = useRef<HTMLInputElement>(null);
@@ -48,6 +50,7 @@ export function SortableBooking({ link, isPremium, onDelete, onToggle, onUpdate 
     setTitle(link.title);
     setUrl(link.url ?? "");
     setDisplay(parseBookingData(link.metadata).display);
+    setMobile(parseBookingData(link.metadata).mobile);
     setError(null);
     setEditing(false);
   }
@@ -55,7 +58,7 @@ export function SortableBooking({ link, isPremium, onDelete, onToggle, onUpdate 
   async function handleSave() {
     if (!parseBookingUrl(draftUrl)) { setError(t("urlInvalid")); return; }
     const finalTitle = title.trim() || t("defaultTitle");
-    const metadata = { display: embeddable && isPremium ? display : "button" };
+    const metadata = { display: embeddable && isPremium ? display : "button", mobile };
     setSaving(true);
     setError(null);
     const res = await fetch(`/api/links/${link.id}`, {
@@ -67,6 +70,7 @@ export function SortableBooking({ link, isPremium, onDelete, onToggle, onUpdate 
       setTitle(finalTitle);
       setUrl(draftUrl);
       setDisplay(metadata.display as BookingDisplay);
+      setMobile(metadata.mobile);
       onUpdate(link.id, { title: finalTitle, url: draftUrl, metadata });
       setEditing(false);
     } else {
@@ -150,6 +154,27 @@ export function SortableBooking({ link, isPremium, onDelete, onToggle, onUpdate 
               <p className="mt-1.5 text-[11px] font-normal text-gray-400 dark:text-gray-500">{t("embedUnsupported")}</p>
             ) : null}
           </fieldset>
+          {isPremium && embeddable && display === "embed" && (
+            <fieldset className="text-xs font-medium text-gray-600 dark:text-gray-400">
+              <legend>{t("mobileLabel")}</legend>
+              <div className="mt-1 grid gap-2 sm:grid-cols-2">
+                {MOBILE_BEHAVIORS.map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setMobile(v)}
+                    aria-pressed={mobile === v}
+                    className={`rounded-lg border px-3 py-2 text-left transition-colors ${
+                      mobile === v ? "border-gray-900 dark:border-gray-100 text-gray-900 dark:text-gray-100" : "border-gray-200 dark:border-gray-700 text-gray-500"
+                    }`}
+                  >
+                    <span className="block text-xs font-medium">{t(`mobile_${v}`)}</span>
+                    <span className="mt-0.5 block text-[11px] font-normal text-gray-400 dark:text-gray-500">{t(`mobile_${v}Hint`)}</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
           {error && <p className="text-xs text-red-500">{error}</p>}
           <div className="flex gap-2 pt-1">
             <button onClick={handleSave} disabled={saving} className="rounded-lg bg-gray-900 dark:bg-gray-100 px-3 py-1.5 text-xs font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-white disabled:opacity-50 transition-colors">
@@ -183,7 +208,11 @@ export function SortableBooking({ link, isPremium, onDelete, onToggle, onUpdate 
             <button onClick={handleDelete} className="text-gray-300 dark:text-gray-700 hover:text-red-500 transition-colors" aria-label={tLink("delete")}>✕</button>
           </div>
           <p className="pl-6 text-xs text-gray-500 dark:text-gray-400 truncate">
-            {[savedProvider, saved.display === "embed" && isPremium && canEmbedBooking(link.url) ? t("display_embed") : t("display_button")].filter(Boolean).join(" · ")}
+            {[
+              savedProvider,
+              saved.display === "embed" && isPremium && canEmbedBooking(link.url) ? t("display_embed") : t("display_button"),
+              saved.display === "embed" && isPremium && canEmbedBooking(link.url) && saved.mobile === "link" ? t("mobile_linkShort") : null,
+            ].filter(Boolean).join(" · ")}
             {link.url && <span className="text-gray-400 dark:text-gray-600"> · {link.url.replace(/^https:\/\//, "")}</span>}
           </p>
         </div>

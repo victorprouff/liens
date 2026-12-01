@@ -47,7 +47,7 @@ const blockFields = {
   enabled: { type: "boolean", description: "false hides the block" },
   startsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block shows from then (null to clear)" },
   endsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block hides after then (null to clear)" },
-  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; link: {description, featured} (featured: true = highlighted button in inverted theme colours, 2 per page max); contact: {contact:{name, organization, jobTitle, phone, email, website}, quickActions} (quickActions: true shows 'Call' and 'Write' buttons); others: as returned by get_block." },
+  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; link: {description, featured} (featured: true = highlighted button in inverted theme colours, 2 per page max); contact: {contact:{name, organization, jobTitle, phone, email, website}, quickActions} (quickActions: true shows 'Call' and 'Write' buttons); booking: {display: button|embed, mobile: same|link} (mobile 'link' opens the booking page directly on phones instead of the inline agenda); others: as returned by get_block." },
 };
 
 const TOOLS = [

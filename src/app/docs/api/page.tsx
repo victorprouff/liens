@@ -96,6 +96,9 @@ const BLOCK_DATA = `// type "hours"
 // type "text"
 { "content": "Markdown **allowed**" }
 
+// type "booking"
+{ "display": "embed", "mobile": "link" }   // display: button | embed (Premium) ; mobile: same | link (on phones, open the booking page directly)
+
 // type "announcement"
 { "message": "Fermé exceptionnellement ce soir", "tone": "alert" }   // tone: theme | alert
 

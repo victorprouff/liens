@@ -14,6 +14,7 @@ import { EVENTS_LIMITS, parseEventsData } from "@/lib/events";
 import { TEXT_BLOCK_MAX } from "@/lib/text-block";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
 import { hasScope, scopeForBlockType, type ApiScope } from "@/lib/api/scopes";
+import { MOBILE_BEHAVIORS } from "@/lib/mobile-display";
 import { notifyPageChange, type PageChange } from "@/lib/api/webhooks";
 import { featuredLinksWhere, isFeaturedLink, MAX_FEATURED_LINKS } from "@/lib/featured-link";
 import { legalNoticeSchema, parseLegalNotice, toStoredLegalNotice, legalNoticeUrl, hasLegalNotice } from "@/lib/legal-notice";
@@ -58,7 +59,7 @@ export function defaultBlockMetadata(type: string): object | undefined {
     case "menu": return { ...DEFAULT_MENU };
     case "events": return { events: [] };
     case "form": return { ...DEFAULT_CONTACT_FORM };
-    case "booking": return { display: "button" };
+    case "booking": return { display: "button", mobile: "same" };
     case "media": return { fileUrl: null, fileType: null };
     default: return undefined;
   }
@@ -113,6 +114,11 @@ const menuDataSchema = z.object({
   })).max(20).optional(),
 });
 
+const bookingDataSchema = z.object({
+  display: z.enum(["button", "embed"]).optional(),
+  mobile: z.enum(MOBILE_BEHAVIORS).optional(),
+});
+
 function issue(err: z.ZodError): string {
   const i = err.issues[0];
   return i ? `${i.path.join(".") || "data"}: ${i.message}` : "Invalid data";
@@ -145,6 +151,11 @@ function mergeBlockData(type: string, current: unknown, data: Record<string, unk
     const parsed = menuDataSchema.safeParse(data);
     if (!parsed.success) throw new ApiError(422, issue(parsed.error));
     return parseMenuData({ ...base, ...parsed.data });
+  }
+  if (type === "booking") {
+    const parsed = bookingDataSchema.safeParse(data);
+    if (!parsed.success) throw new ApiError(422, issue(parsed.error));
+    data = { ...data, ...parsed.data };
   }
   if ("featured" in data && typeof data.featured !== "boolean") throw new ApiError(422, "data.featured must be true or false");
   if ("quickActions" in data && typeof data.quickActions !== "boolean") throw new ApiError(422, "data.quickActions must be true or false");
