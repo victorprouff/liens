@@ -28,6 +28,7 @@ export default async function SettingsLayout({ children }: { children: React.Rea
     ...(showSubscriptionSettings(user)
       ? [{ href: "/dashboard/settings/subscription", label: t("navSubscription"), icon: "subscription" as const }]
       : []),
+    { href: "/dashboard/settings/legal", label: t("navLegal"), icon: "legal" as const },
     { href: "/dashboard/settings/api", label: t("navApi"), icon: "api" as const },
     { href: "/dashboard/settings/data", label: t("navData"), icon: "data" as const },
   ];

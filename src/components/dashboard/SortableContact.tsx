@@ -4,7 +4,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useState, useRef, useEffect } from "react";
 import type { Link } from "@prisma/client";
-import { parseContactData, CONTACT_ICON_PATH, type ContactData } from "@/lib/contact";
+import { parseContactData, hasQuickActions, CONTACT_ICON_PATH, type ContactData } from "@/lib/contact";
 import { useTranslations } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
@@ -25,6 +25,7 @@ export function SortableContact({ link, onDelete, onToggle, onUpdate }: Props) {
   const [editing, setEditing] = useState(false);
   const [title, setTitle] = useState(link.title);
   const [contact, setContact] = useState<ContactData>(parseContactData(link.metadata));
+  const [quickActions, setQuickActions] = useState(hasQuickActions(link.metadata));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
@@ -45,6 +46,7 @@ export function SortableContact({ link, onDelete, onToggle, onUpdate }: Props) {
   function handleCancel() {
     setTitle(link.title);
     setContact(parseContactData(link.metadata));
+    setQuickActions(hasQuickActions(link.metadata));
     setError(false);
     setEditing(false);
   }
@@ -54,14 +56,15 @@ export function SortableContact({ link, onDelete, onToggle, onUpdate }: Props) {
     setError(false);
     // The API requires a non-empty title: fall back to the default label.
     const finalTitle = title.trim() || t("defaultTitle");
+    const metadata = { ...((link.metadata as Record<string, unknown> | null) ?? {}), contact, quickActions };
     const res = await fetch(`/api/links/${link.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: finalTitle, metadata: { contact } }),
+      body: JSON.stringify({ title: finalTitle, metadata }),
     });
     if (res.ok) {
       setTitle(finalTitle);
-      onUpdate(link.id, { title: finalTitle, metadata: { contact } });
+      onUpdate(link.id, { title: finalTitle, metadata });
       setEditing(false);
     } else {
       setError(true);
@@ -119,6 +122,18 @@ export function SortableContact({ link, onDelete, onToggle, onUpdate }: Props) {
               </label>
             ))}
           </div>
+          <label className="flex items-start gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={quickActions}
+              onChange={(e) => setQuickActions(e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-gray-900 dark:accent-gray-100"
+            />
+            <span>
+              <span className="block text-sm text-gray-800 dark:text-gray-200">{t("quickActions")}</span>
+              <span className="block text-xs text-gray-400 dark:text-gray-500 mt-0.5">{t("quickActionsHint")}</span>
+            </span>
+          </label>
           <p className="text-xs text-gray-400 dark:text-gray-500">{t("hint")}</p>
           {error && <p className="text-xs text-red-500">{t("error")}</p>}
 

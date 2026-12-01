@@ -223,7 +223,11 @@
     "scheduleError": "Das Enddatum muss nach dem Startdatum liegen.",
     "scheduleUpcoming": "Geplant",
     "scheduleLive": "Bis {date}",
-    "scheduleExpired": "Abgelaufen"
+    "scheduleExpired": "Abgelaufen",
+    "featured": "Hervorheben",
+    "featuredHint": "Der Button nutzt die umgekehrten Farben Ihres Themes und fällt sofort auf (Termin, Angebot, Bestellung…). Höchstens {max} Links.",
+    "featuredLimit": "Es sind bereits {max} Links hervorgehoben. Entfernen Sie zuerst einen.",
+    "featuredBadge": "Hervorgehoben"
   },
   "separator": {
     "titlePlaceholder": "Abschnittstitel (optional)",
@@ -529,7 +533,12 @@
     },
     "payment": {
       "via": "über {provider}"
-    }
+    },
+    "contact": {
+      "call": "Anrufen",
+      "write": "Schreiben"
+    },
+    "legalNotice": "Impressum"
   },
   "settings": {
     "title": "Kontoeinstellungen",
@@ -656,7 +665,8 @@
     "apiGuideWithKey": "Dein neuer Schlüssel steht schon in der Konfiguration: Kopiere sie jetzt, er wird nicht erneut angezeigt.",
     "apiGuideNoKey": "Erstelle oben einen Schlüssel: Er wird direkt in die Konfiguration eingefügt. Sonst ersetze lk_… durch deinen Schlüssel.",
     "apiGuide_connector": "In claude.ai (Einstellungen → Connectoren → Eigenen Connector hinzufügen) oder ChatGPT (Connectoren, Entwicklermodus) diese Adresse einfügen. Du meldest dich bei liens.app an und wählst die Rechte: kein Schlüssel zum Kopieren.",
-    "apiOauthBadge": "über OAuth verbunden"
+    "apiOauthBadge": "über OAuth verbunden",
+    "navLegal": "Impressum"
   },
   "feedback": {
     "title": "Feedback & Vorschläge",
@@ -979,7 +989,9 @@
       "phone": "+49 151 23456789",
       "email": "hallo@beispiel.de",
       "website": "https://beispiel.de"
-    }
+    },
+    "quickActions": "Buttons „Anrufen“ und „Schreiben“ anzeigen",
+    "quickActionsHint": "Besucher rufen Sie mit einem Tipp an oder schreiben Ihnen, ohne die Karte zu speichern. Telefonnummer und E-Mail werden auf der Seite sichtbar."
   },
   "onboarding": {
     "title": "Erste Schritte",
@@ -1324,5 +1336,57 @@
     "passwordChangedSubject": "Dein Passwort wurde geändert — liens.app",
     "passwordChangedBody": "Das Passwort deines liens.app-Kontos wurde gerade über einen Zurücksetzungslink geändert.",
     "passwordChangedNote": "Wenn du das nicht warst, fordere sofort auf der Anmeldeseite einen neuen Link an („Passwort vergessen?“) und antworte auf diese E-Mail."
+  },
+  "legalNotice": {
+    "title": "Impressum",
+    "back": "Zurück zur Seite von {name}",
+    "publisherTitle": "Verantwortlich für die Seite",
+    "hostTitle": "Hosting",
+    "hostService": " (Dienst liens.app)",
+    "hostInfra": "Server: {name}",
+    "settingsTitle": "Impressum Ihrer Seite",
+    "settingsIntro": "Für geschäftliche Seiten Pflicht (in Frankreich LCEN, in Deutschland DDG). Füllen Sie mindestens den Namen aus: Unten auf Ihrer Seite erscheint dann ein Link „Impressum“.",
+    "published": "Online",
+    "view": "Impressum ansehen",
+    "hostAuto": "Wird automatisch ergänzt, nichts auszufüllen.",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Gespeichert, der Link steht unten auf Ihrer Seite.",
+    "removed": "Impressum von der Seite entfernt.",
+    "remove": "Von meiner Seite entfernen",
+    "error": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+    "fields": {
+      "name": "Name oder Firma",
+      "legalForm": "Rechtsform",
+      "address": "Anschrift",
+      "registration": "Registernummer",
+      "vat": "USt-IdNr.",
+      "director": "Verantwortlich für den Inhalt",
+      "email": "Kontakt-E-Mail",
+      "phone": "Telefon",
+      "extra": "Weitere Angaben"
+    },
+    "placeholders": {
+      "name": "Marie Dupont oder Chez Marcel GmbH",
+      "legalForm": "Einzelunternehmen, GmbH mit 25 000 € Stammkapital…",
+      "address": "Fliederstraße 12, 10115 Berlin",
+      "registration": "HRB 12345, Amtsgericht Berlin",
+      "vat": "DE123456789",
+      "director": "Marie Dupont",
+      "email": "kontakt@beispiel.de",
+      "phone": "+49 30 1234567",
+      "extra": "Reglementierter Beruf, Kammer, Versicherung…"
+    },
+    "hints": {
+      "name": "Ihr Name als Selbstständige(r), sonst der Firmenname.",
+      "legalForm": "Rechtsform, bei Gesellschaften mit Kapital.",
+      "address": "Sitz oder Geschäftsadresse.",
+      "registration": "Handelsregister- oder SIRET-Nummer.",
+      "vat": "Falls vorhanden.",
+      "director": "Die für den Inhalt verantwortliche Person. Leer: der Name oben.",
+      "email": "Mindestens ein Kontaktweg.",
+      "phone": "Optional, wenn die E-Mail ausgefüllt ist.",
+      "extra": "Optional."
+    }
   }
 }

@@ -44,6 +44,7 @@ export function buildCustomThemeVars(data: CustomThemeData): Record<string, stri
     "--cc-text": data.textColor || (data.bgImage ? "#ffffff" : "#111111"),
     "--cc-btn": data.buttonColor || "#111111",
     "--cc-btn-text": data.buttonTextColor || "#ffffff",
+    "--cc-bg": bgColor,
     "--cc-card-bg": `color-mix(in srgb, ${bgColor} 82%, transparent)`,
     "--cc-card-border": `color-mix(in srgb, ${bgColor} 55%, transparent)`,
     backgroundColor: bgColor,
@@ -66,6 +67,8 @@ export interface Theme {
   button: string;
   buttonText: string;
   buttonHover: string;
+  /** "Featured" link button: the theme's colours inverted (see lib/featured-link.ts). */
+  featured: string;
   premium?: boolean;
 }
 
@@ -80,6 +83,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white border border-gray-300 hover:border-gray-400",
     buttonText: "text-gray-800",
     buttonHover: "hover:bg-gray-50",
+    featured: "bg-gray-900 border border-gray-900 text-white hover:bg-gray-800",
   },
   dark: {
     id: "dark",
@@ -91,6 +95,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-white/20 hover:border-white/40",
     buttonText: "text-gray-100",
     buttonHover: "hover:bg-white/20",
+    featured: "bg-white border border-white text-gray-900 hover:bg-gray-200",
   },
   sunset: {
     id: "sunset",
@@ -102,6 +107,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/70 border border-orange-200 hover:border-orange-400",
     buttonText: "text-orange-900",
     buttonHover: "hover:bg-orange-50",
+    featured: "bg-orange-900 border border-orange-900 text-orange-50 hover:bg-orange-800",
   },
   forest: {
     id: "forest",
@@ -113,6 +119,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/70 border border-emerald-200 hover:border-emerald-400",
     buttonText: "text-emerald-900",
     buttonHover: "hover:bg-emerald-50",
+    featured: "bg-emerald-900 border border-emerald-900 text-emerald-50 hover:bg-emerald-800",
   },
   ocean: {
     id: "ocean",
@@ -124,6 +131,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/70 border border-sky-200 hover:border-sky-400",
     buttonText: "text-sky-900",
     buttonHover: "hover:bg-sky-50",
+    featured: "bg-sky-900 border border-sky-900 text-sky-50 hover:bg-sky-800",
   },
   chocolate: {
     id: "chocolate",
@@ -135,6 +143,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-amber-800/40 hover:border-amber-500",
     buttonText: "text-amber-100",
     buttonHover: "hover:bg-white/15",
+    featured: "bg-amber-100 border border-amber-100 text-stone-900 hover:bg-amber-50",
   },
   chocolatenoir: {
     id: "chocolatenoir",
@@ -146,6 +155,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-amber-950/30 border border-amber-900/30 hover:border-amber-700",
     buttonText: "text-stone-100",
     buttonHover: "hover:bg-amber-950/40",
+    featured: "bg-amber-200 border border-amber-200 text-stone-950 hover:bg-amber-100",
   },
   chocolatlait: {
     id: "chocolatlait",
@@ -157,6 +167,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/70 border border-amber-200 hover:border-amber-400",
     buttonText: "text-stone-700",
     buttonHover: "hover:bg-amber-50",
+    featured: "bg-stone-800 border border-stone-800 text-amber-50 hover:bg-stone-700",
   },
   minimal: {
     id: "minimal",
@@ -168,6 +179,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white border-2 border-zinc-900 hover:bg-zinc-900",
     buttonText: "text-zinc-900 hover:text-white",
     buttonHover: "",
+    featured: "bg-zinc-900 border-2 border-zinc-900 text-white hover:bg-zinc-700",
   },
 
   // ── Premium themes ────────────────────────────────────────────────────
@@ -182,6 +194,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-violet-700/40 hover:border-violet-400",
     buttonText: "text-violet-100",
     buttonHover: "hover:bg-violet-900/30",
+    featured: "bg-violet-100 border border-violet-100 text-violet-950 hover:bg-white",
   },
   rose: {
     id: "rose",
@@ -194,6 +207,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/70 border border-rose-200 hover:border-rose-400",
     buttonText: "text-rose-900",
     buttonHover: "hover:bg-rose-50",
+    featured: "bg-rose-900 border border-rose-900 text-rose-50 hover:bg-rose-800",
   },
   aurora: {
     id: "aurora",
@@ -206,6 +220,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-teal-600/30 hover:border-teal-400",
     buttonText: "text-teal-100",
     buttonHover: "hover:bg-teal-900/30",
+    featured: "bg-teal-100 border border-teal-100 text-teal-950 hover:bg-white",
   },
   sable: {
     id: "sable",
@@ -218,6 +233,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/70 border border-amber-300 hover:border-amber-500",
     buttonText: "text-amber-900",
     buttonHover: "hover:bg-amber-50",
+    featured: "bg-amber-900 border border-amber-900 text-amber-50 hover:bg-amber-800",
   },
   ecarlate: {
     id: "ecarlate",
@@ -230,6 +246,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "bg-white/10 border border-red-700/40 hover:border-red-400",
     buttonText: "text-red-100",
     buttonHover: "hover:bg-red-900/30",
+    featured: "bg-red-100 border border-red-100 text-red-950 hover:bg-white",
   },
   custom: {
     id: "custom",
@@ -242,6 +259,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     button: "cc-btn",
     buttonText: "cc-btn-text",
     buttonHover: "",
+    featured: "cc-featured",
   },
 };
 
