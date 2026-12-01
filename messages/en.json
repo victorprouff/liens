@@ -82,26 +82,15 @@
   "auth": {
     "loginSubtitle": "Sign in to your account",
     "errorAccessDenied": "Registrations are closed on this instance.",
-    "errorVerification": "This sign-in link has expired or has already been used.",
     "errorDefault": "An error occurred. Please try again.",
     "or": "or",
     "noAccount": "No account yet?",
     "registerLink": "Create an account",
-    "magicLink": {
-      "emailPlaceholder": "you@example.com",
-      "sending": "Sending…",
-      "submit": "Get a magic link"
-    },
     "credentials": {
       "password": "Password",
       "invalidError": "Incorrect email or password.",
       "loading": "Signing in…",
       "submit": "Sign in"
-    },
-    "verify": {
-      "title": "Check your email",
-      "description": "A sign-in link has been sent to you. Click it to access your account.",
-      "back": "Back to sign in"
     },
     "signOut": "Sign out",
     "register": {
@@ -125,6 +114,40 @@
       "errorUsernameInvalid": "Username must be 3–30 characters (lowercase letters, numbers, _).",
       "consentAnd": "and the",
       "termsLink": "terms of service"
+    },
+    "magicLinkRemoved": "Used to sign in with a link sent by email? That method was removed.",
+    "magicLinkRemovedCta": "Choose a password",
+    "forgotLink": "Forgot password?",
+    "backToLogin": "Back to sign in",
+    "passkey": {
+      "submit": "Sign in with a passkey",
+      "hint": "Face ID, fingerprint, Windows Hello, Bitwarden…",
+      "invalidError": "This passkey couldn't be verified. Try again or use your password.",
+      "rateLimited": "Too many attempts. Try again in a few minutes."
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "intro": "Enter your account's email address: we'll send you a link to choose a new password.",
+      "submit": "Send me the link",
+      "sending": "Sending…",
+      "sent": "If an account exists with this address, an email is on its way. The link is valid for 1 hour. Check your spam folder too.",
+      "invalidEmail": "Invalid email address.",
+      "rateLimited": "Too many requests from your network. Try again in an hour."
+    },
+    "reset": {
+      "title": "New password",
+      "password": "New password",
+      "confirmPassword": "Confirm password",
+      "hint": "At least 10 characters, including a letter and a digit. You can then add a passkey in Settings.",
+      "submit": "Save",
+      "saving": "Saving…",
+      "done": "Your password is saved. You can now sign in.",
+      "goToLogin": "Sign in",
+      "invalidToken": "This link has expired or was already used.",
+      "askAgain": "Request a new link",
+      "passwordTooShort": "The password must be at least 10 characters long, with at least one letter and one digit.",
+      "passwordMismatch": "Passwords don't match.",
+      "rateLimited": "Too many attempts. Try again in a few minutes."
     }
   },
   "nav": {
@@ -137,7 +160,9 @@
     "darkMode": "Dark mode",
     "lightMode": "Light mode",
     "share": "Share",
-    "messages": "Messages"
+    "messages": "Messages",
+    "signInMethodBanner": "Sign-in links by email were removed. Add a passkey or a password so you can sign in again.",
+    "signInMethodBannerCta": "Secure my account"
   },
   "links": {
     "pageTitle": "My links",
@@ -514,7 +539,7 @@
     "passwordConfirm": "Confirm with your password",
     "emailSubmit": "Update email",
     "passwordTitle": "Password",
-    "passwordNoPasswordHint": "You signed in via magic link. You can set a password to sign in without email.",
+    "passwordNoPasswordHint": "Your account has no password yet. Choose one, or add a passkey above.",
     "currentPassword": "Current password",
     "newPassword": "New password",
     "confirmNewPassword": "Confirm new password",
@@ -600,7 +625,29 @@
     "apiScope_events": "Events",
     "apiScope_menu": "Menu / prices",
     "apiScope_links": "Links",
-    "apiScope_blocks": "Other blocks and order"
+    "apiScope_blocks": "Other blocks and order",
+    "passkeysTitle": "Passkeys",
+    "passkeysDescription": "Sign in without a password using Face ID, your fingerprint, Windows Hello or your password manager (Bitwarden, 1Password…). Faster, and phishing-proof.",
+    "passkeyAdd": "Add a passkey",
+    "passkeyAdding": "Waiting for your device…",
+    "passkeyAdded": "Passkey added. You can use it next time you sign in.",
+    "passkeyError": "The passkey couldn't be saved. Try again.",
+    "passkeyRateLimited": "Too many attempts. Try again in a few minutes.",
+    "passkeyTooMany": "You've reached the maximum number of passkeys. Remove one first.",
+    "passkeyAlreadyRegistered": "This device or password manager already has a passkey for your account.",
+    "passkeyNameRequired": "Give this passkey a name.",
+    "passkeyLastMethod": "This is your only way to sign in: add a password or another passkey before removing it.",
+    "passkeyDeleteConfirm": "Remove the passkey \"{name}\"? It will no longer sign you in.",
+    "passkeyRename": "Rename",
+    "passkeyDelete": "Remove",
+    "passkeySave": "Save",
+    "passkeyCancel": "Cancel",
+    "passkeyCreated": "Added {date}",
+    "passkeyLastUsed": "used {date}",
+    "passkeyNeverUsed": "never used",
+    "passkeySynced": "synced",
+    "passkeyOnlyOneHint": "Tip: add a password or a second passkey so you don't lose access if you change devices.",
+    "passkeyUnsupported": "This browser doesn't support passkeys."
   },
   "feedback": {
     "title": "Feedback & suggestions",
@@ -622,11 +669,11 @@
     "login": "Sign in",
     "settings": "Settings",
     "register": "Create an account",
-    "verify": "Check your email",
     "links": "My links",
     "appearance": "Appearance",
     "analytics": "Analytics",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "forgotPassword": "Forgot password"
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -1253,5 +1300,20 @@
       "no_listing": "No Google listing is linked to this account. Sign in with the account that manages your business.",
       "error": "Connecting to Google failed. Please try again."
     }
+  },
+  "securityEmail": {
+    "greeting": "Hello,",
+    "footer": "This email was sent by liens.app",
+    "resetSubject": "Choose a new password — liens.app",
+    "resetBody": "You asked to choose a new password for your liens.app account. This link is valid for 1 hour and works only once.",
+    "resetButton": "Choose my password",
+    "resetIgnore": "If you didn't ask for this, ignore this email: your account stays unchanged.",
+    "passkeyAddedSubject": "New passkey on your account — liens.app",
+    "passkeyAddedBody": "A passkey (\"{name}\") was just added to your liens.app account. It lets you sign in without a password.",
+    "passkeyAddedButton": "See my passkeys",
+    "passkeyAddedNote": "If this wasn't you, remove it right away in Settings and change your password.",
+    "passwordChangedSubject": "Your password was changed — liens.app",
+    "passwordChangedBody": "The password of your liens.app account was just changed with a reset link.",
+    "passwordChangedNote": "If this wasn't you, request a new link right away from the sign-in page (\"Forgot password?\") and reply to this email."
   }
 }

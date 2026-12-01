@@ -6,7 +6,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 
 - **Landing page** with username claim input, use case carousel, theme preview and dark mode (SaaS only — redirects in self-hosted mode)
 - **Public links page** at `username.liens.app` (SaaS) or `your-domain.com/username` (self-hosted)
-- **Authentication** via magic link (email, multilingual HTML template), email / password, or classic sign-up at `/register` with username pre-selection
+- **Authentication** with passkeys (Face ID, Touch ID, fingerprint, Windows Hello, Bitwarden / 1Password…, including browser autofill) or email / password, with a "forgot password" email; classic sign-up at `/register` with username pre-selection
 - **Account settings**: change email, change/set password, export data (JSON), import data, delete account (GDPR right to erasure + portability)
 - **Feedback system**: users submit bug reports and feature requests with threaded conversation — admin replies from the interface, emails sent both ways
 - **Onboarding**: 3 example links created on registration (dismissible banner, auto-cleared when edited)
@@ -29,7 +29,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 | Layer | Technology |
 |-------|------------|
 | Framework | Next.js 15 (App Router) |
-| Auth | Auth.js v5 — magic link + credentials |
+| Auth | Auth.js v5 — passkeys (SimpleWebAuthn) + credentials |
 | ORM | Prisma 7 + PostgreSQL 16 |
 | UI | Tailwind CSS + dnd-kit |
 | Validation | Zod |
@@ -95,7 +95,7 @@ MULTI_TENANT="false"
 docker compose up -d
 ```
 
-The application is available on port `3000`. In self-hosted mode, create your account via `/register` or the magic link on first login — registration is automatically closed afterwards.
+The application is available on port `3000`. In self-hosted mode, create your account via `/register` on first launch — registration is automatically closed afterwards.
 
 ## Local development
 

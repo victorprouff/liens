@@ -21,7 +21,7 @@ Compte démo : `demo@liens.app` / `demo1234`
 | Couche | Techno |
 |--------|--------|
 | Framework | Next.js 15 (App Router, Turbopack) |
-| Auth | Auth.js v5 — magic link (nodemailer) + credentials |
+| Auth | Auth.js v5 — passkeys (SimpleWebAuthn, `src/lib/webauthn.ts`) + credentials ; mot de passe oublié par email |
 | ORM | Prisma 7 + PostgreSQL 16 (driver adapter `@prisma/adapter-pg`) |
 | UI | Tailwind CSS + dnd-kit (drag & drop) |
 | Validation | Zod |
@@ -32,7 +32,7 @@ Compte démo : `demo@liens.app` / `demo1234`
 ```
 src/
 ├── app/
-│   ├── (auth)/login|verify     # pages d'authentification
+│   ├── (auth)/login|register|forgot-password|reset-password
 │   ├── dashboard/links|appearance|analytics
 │   ├── api/links|profile|track|auth
 │   └── [username]/             # page publique

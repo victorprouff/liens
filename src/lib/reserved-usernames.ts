@@ -1,6 +1,6 @@
 export const RESERVED_USERNAMES = new Set([
   // App routes
-  "privacy", "login", "register", "verify", "dashboard", "api", "premium", "legal", "terms", "refund",
+  "privacy", "login", "register", "verify", "forgot-password", "reset-password", "dashboard", "api", "premium", "legal", "terms", "refund",
   "exemples", "examples", "pour", "alternative-linktree", "pricing", "tarifs", "cgv", "billing", "checkout", "subscription",
   // Metadata files served at the root (OG image, icons…)
   "opengraph-image", "twitter-image", "icon", "apple-icon", "manifest", "sitemap", "robots", "llms",

@@ -82,26 +82,15 @@
   "auth": {
     "loginSubtitle": "Inicia sesión en tu cuenta",
     "errorAccessDenied": "Los registros están cerrados en esta instancia.",
-    "errorVerification": "Este enlace de inicio de sesión ha caducado o ya ha sido utilizado.",
     "errorDefault": "Se produjo un error. Por favor, inténtalo de nuevo.",
     "or": "o",
     "noAccount": "¿No tienes cuenta?",
     "registerLink": "Crear una cuenta",
-    "magicLink": {
-      "emailPlaceholder": "tú@ejemplo.es",
-      "sending": "Enviando…",
-      "submit": "Recibir enlace mágico"
-    },
     "credentials": {
       "password": "Contraseña",
       "invalidError": "Email o contraseña incorrectos.",
       "loading": "Iniciando sesión…",
       "submit": "Iniciar sesión"
-    },
-    "verify": {
-      "title": "Revisa tu email",
-      "description": "Se te ha enviado un enlace de inicio de sesión. Haz clic en él para acceder a tu cuenta.",
-      "back": "Volver al inicio de sesión"
     },
     "signOut": "Cerrar sesión",
     "register": {
@@ -125,6 +114,40 @@
       "errorUsernameInvalid": "El nombre de usuario debe tener entre 3 y 30 caracteres (minúsculas, números, _).",
       "consentAnd": "y las",
       "termsLink": "condiciones generales"
+    },
+    "magicLinkRemoved": "¿Iniciabas sesión con un enlace recibido por email? Ese método se ha eliminado.",
+    "magicLinkRemovedCta": "Elige una contraseña",
+    "forgotLink": "¿Olvidaste tu contraseña?",
+    "backToLogin": "Volver al inicio de sesión",
+    "passkey": {
+      "submit": "Iniciar sesión con una passkey",
+      "hint": "Face ID, huella, Windows Hello, Bitwarden…",
+      "invalidError": "No se pudo verificar esta passkey. Inténtalo de nuevo o usa tu contraseña.",
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos."
+    },
+    "forgot": {
+      "title": "Contraseña olvidada",
+      "intro": "Indica el email de tu cuenta: te enviaremos un enlace para elegir una nueva contraseña.",
+      "submit": "Recibir el enlace",
+      "sending": "Enviando…",
+      "sent": "Si existe una cuenta con esta dirección, acabamos de enviar un email. El enlace es válido 1 hora. Revisa también la carpeta de spam.",
+      "invalidEmail": "Email no válido.",
+      "rateLimited": "Demasiadas solicitudes desde tu red. Inténtalo de nuevo en una hora."
+    },
+    "reset": {
+      "title": "Nueva contraseña",
+      "password": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "hint": "Al menos 10 caracteres, con una letra y un número. Después podrás añadir una passkey en Ajustes.",
+      "submit": "Guardar",
+      "saving": "Guardando…",
+      "done": "Tu contraseña se ha guardado. Ya puedes iniciar sesión.",
+      "goToLogin": "Iniciar sesión",
+      "invalidToken": "Este enlace ha caducado o ya se ha usado.",
+      "askAgain": "Pedir un nuevo enlace",
+      "passwordTooShort": "La contraseña debe tener al menos 10 caracteres, con al menos una letra y un número.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos."
     }
   },
   "nav": {
@@ -137,7 +160,9 @@
     "darkMode": "Modo oscuro",
     "lightMode": "Modo claro",
     "share": "Compartir",
-    "messages": "Mensajes"
+    "messages": "Mensajes",
+    "signInMethodBanner": "Se ha eliminado el inicio de sesión por enlace de email. Añade una passkey o una contraseña para poder volver a entrar.",
+    "signInMethodBannerCta": "Proteger mi cuenta"
   },
   "links": {
     "pageTitle": "Mis enlaces",
@@ -514,7 +539,7 @@
     "passwordConfirm": "Confirmar con tu contraseña",
     "emailSubmit": "Actualizar email",
     "passwordTitle": "Contraseña",
-    "passwordNoPasswordHint": "Iniciaste sesión con magic link. Puedes establecer una contraseña para iniciar sesión sin email.",
+    "passwordNoPasswordHint": "Tu cuenta aún no tiene contraseña. Elige una o añade una passkey arriba.",
     "currentPassword": "Contraseña actual",
     "newPassword": "Nueva contraseña",
     "confirmNewPassword": "Confirmar nueva contraseña",
@@ -600,7 +625,29 @@
     "apiScope_events": "Eventos",
     "apiScope_menu": "Carta / tarifas",
     "apiScope_links": "Enlaces",
-    "apiScope_blocks": "Otros bloques y orden"
+    "apiScope_blocks": "Otros bloques y orden",
+    "passkeysTitle": "Passkeys",
+    "passkeysDescription": "Inicia sesión sin contraseña con Face ID, tu huella, Windows Hello o tu gestor de contraseñas (Bitwarden, 1Password…). Más rápido e imposible de robar por phishing.",
+    "passkeyAdd": "Añadir una passkey",
+    "passkeyAdding": "Esperando a tu dispositivo…",
+    "passkeyAdded": "Passkey añadida. Podrás usarla la próxima vez que inicies sesión.",
+    "passkeyError": "No se pudo guardar la passkey. Inténtalo de nuevo.",
+    "passkeyRateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+    "passkeyTooMany": "Has alcanzado el número máximo de passkeys. Elimina una primero.",
+    "passkeyAlreadyRegistered": "Este dispositivo o gestor ya tiene una passkey para tu cuenta.",
+    "passkeyNameRequired": "Ponle un nombre a esta passkey.",
+    "passkeyLastMethod": "Es tu único método de acceso: añade una contraseña u otra passkey antes de eliminarla.",
+    "passkeyDeleteConfirm": "¿Eliminar la passkey «{name}»? Ya no permitirá iniciar sesión.",
+    "passkeyRename": "Renombrar",
+    "passkeyDelete": "Eliminar",
+    "passkeySave": "Guardar",
+    "passkeyCancel": "Cancelar",
+    "passkeyCreated": "Añadida el {date}",
+    "passkeyLastUsed": "usada el {date}",
+    "passkeyNeverUsed": "nunca usada",
+    "passkeySynced": "sincronizada",
+    "passkeyOnlyOneHint": "Consejo: añade una contraseña o una segunda passkey para no perder el acceso si cambias de dispositivo.",
+    "passkeyUnsupported": "Este navegador no admite passkeys."
   },
   "feedback": {
     "title": "Comentarios y sugerencias",
@@ -622,11 +669,11 @@
     "login": "Iniciar sesión",
     "settings": "Configuración",
     "register": "Crear una cuenta",
-    "verify": "Revisa tu email",
     "links": "Mis enlaces",
     "appearance": "Apariencia",
     "analytics": "Analytics",
-    "notFound": "Página no encontrada"
+    "notFound": "Página no encontrada",
+    "forgotPassword": "Contraseña olvidada"
   },
   "privacy": {
     "title": "Política de privacidad",
@@ -1253,5 +1300,20 @@
       "no_listing": "Ninguna ficha de Google está vinculada a esta cuenta. Inicia sesión con la cuenta que gestiona tu negocio.",
       "error": "La conexión con Google ha fallado. Inténtalo de nuevo."
     }
+  },
+  "securityEmail": {
+    "greeting": "Hola,",
+    "footer": "Este email fue enviado por liens.app",
+    "resetSubject": "Elige una nueva contraseña — liens.app",
+    "resetBody": "Has pedido elegir una nueva contraseña para tu cuenta de liens.app. Este enlace es válido 1 hora y solo funciona una vez.",
+    "resetButton": "Elegir mi contraseña",
+    "resetIgnore": "Si no lo has pedido tú, ignora este email: tu cuenta no cambia.",
+    "passkeyAddedSubject": "Nueva passkey en tu cuenta — liens.app",
+    "passkeyAddedBody": "Se acaba de añadir una passkey («{name}») a tu cuenta de liens.app. Permite iniciar sesión sin contraseña.",
+    "passkeyAddedButton": "Ver mis passkeys",
+    "passkeyAddedNote": "Si no has sido tú, elimínala ahora mismo en Ajustes y cambia tu contraseña.",
+    "passwordChangedSubject": "Tu contraseña ha cambiado — liens.app",
+    "passwordChangedBody": "La contraseña de tu cuenta de liens.app se acaba de cambiar con un enlace de restablecimiento.",
+    "passwordChangedNote": "Si no has sido tú, pide ahora mismo un nuevo enlace desde la página de inicio de sesión («¿Olvidaste tu contraseña?») y responde a este email."
   }
 }

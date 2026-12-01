@@ -1,64 +1,67 @@
-import { revalidateProfile } from "@/lib/public-profile";
 import NextAuth from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import Email from "next-auth/providers/nodemailer";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
+import { verifyAuthenticationResponse, type AuthenticationResponseJSON } from "@simplewebauthn/server";
 import { db } from "@/lib/db";
-import { uniqueUsername } from "@/lib/username";
-import { sendVerificationRequest } from "@/lib/magic-link-email";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
-import { sendWelcomeEmail } from "@/lib/welcome-email";
-import { trackServerEvent } from "@/lib/umami";
-import { cookies } from "next/headers";
-
-const isMultiTenant = process.env.MULTI_TENANT === "true";
+import { consumeChallenge, relyingParty } from "@/lib/webauthn";
 
 /** How often a session re-checks that its account is still active. */
 const SESSION_RECHECK_MS = 5 * 60_000;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const adapter: any = {
-  ...PrismaAdapter(db),
-  async createUser(user: { email: string; emailVerified: Date | null }) {
-    if (!isMultiTenant) {
-      // Self-hosted: allow only the first account (initial setup), block after that
-      const count = await db.user.count();
-      if (count > 0) throw new Error("Registration is closed in self-hosted mode.");
-    }
-    const username = await uniqueUsername(user.email);
-    const language = await cookies().then((c) => c.get("NEXT_LOCALE")?.value ?? null).catch(() => null);
-    const created = await db.user.create({
-      data: { email: user.email, emailVerified: user.emailVerified, username, language },
+/**
+ * Sign-in with a passkey: the browser's signed answer to a challenge from
+ * passkeyLoginOptionsAction. Returns the account, or null.
+ */
+async function authorizePasskey(rawResponse: unknown, headers: Headers) {
+  if (typeof rawResponse !== "string" || rawResponse.length > 20_000) return null;
+  if (!rateLimit(`passkey:login:${clientIpKey(headers)}`, 20, 10 * 60_000).allowed) return null;
+
+  let response: AuthenticationResponseJSON;
+  try {
+    response = JSON.parse(rawResponse);
+  } catch {
+    return null;
+  }
+  if (typeof response?.id !== "string") return null;
+
+  const passkey = await db.passkey.findUnique({ where: { credentialId: response.id }, include: { user: true } });
+  if (!passkey || !passkey.user.isActive) return null;
+
+  const { rpID, origin } = relyingParty();
+  try {
+    const { verified, authenticationInfo } = await verifyAuthenticationResponse({
+      response,
+      expectedChallenge: (challenge) => consumeChallenge(challenge, "authentication", null),
+      expectedOrigin: origin,
+      expectedRPID: rpID,
+      credential: {
+        id: passkey.credentialId,
+        publicKey: new Uint8Array(passkey.publicKey),
+        counter: passkey.counter,
+        transports: passkey.transports,
+      },
+      requireUserVerification: true,
     });
-    revalidateProfile(username);
-    sendWelcomeEmail({ email: created.email, username, language });
-    await trackServerEvent("signup", "/verify", { method: "magic-link" });
-    return created;
-  },
-};
+    if (!verified) return null;
+    await db.passkey.update({
+      where: { id: passkey.id },
+      data: { counter: authenticationInfo.newCounter, backedUp: authenticationInfo.credentialBackedUp, lastUsedAt: new Date() },
+    });
+  } catch (err) {
+    console.warn("[passkey] sign-in rejected:", (err as Error).message);
+    return null;
+  }
+  return passkey.user;
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
-    verifyRequest: "/verify",
     error: "/login",
   },
   providers: [
-    Email({
-      server: {
-        host: process.env.EMAIL_SERVER_HOST,
-        port: Number(process.env.EMAIL_SERVER_PORT),
-        auth: {
-          user: process.env.EMAIL_SERVER_USER,
-          pass: process.env.EMAIL_SERVER_PASSWORD,
-        },
-      },
-      from: process.env.EMAIL_FROM,
-      sendVerificationRequest,
-    }),
     Credentials({
       credentials: {
         email: { type: "email" },
@@ -86,9 +89,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         return valid ? user : null;
       },
     }),
+    Credentials({
+      id: "passkey",
+      name: "Passkey",
+      credentials: { response: { type: "text" } },
+      authorize: (credentials, request) => authorizePasskey(credentials?.response, new Headers(request?.headers)),
+    }),
   ],
   callbacks: {
-    // A deactivated account can no longer sign in (password or magic link).
+    // A deactivated account can no longer sign in (password or passkey).
     async signIn({ user }) {
       const where = user?.id ? { id: user.id } : user?.email ? { email: user.email } : null;
       if (!where) return true;
