@@ -8,6 +8,7 @@ import {
   setWebhookEnabledAction, testWebhookAction,
 } from "../api-actions";
 import { API_SCOPES, FULL_ACCESS } from "@/lib/api/scopes";
+import { McpConnectGuide } from "./McpConnectGuide";
 
 export interface ApiKeyRow {
   id: string;
@@ -109,6 +110,12 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
           <div className="space-y-3">
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("apiKeys")}</p>
             {newKey && <SecretBox label={t("apiKeyCreated")} value={newKey} />}
+            {newKey && (
+              <div className="rounded-lg border border-gray-100 dark:border-gray-800 p-3 space-y-1">
+                <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("apiMcpTitle")}</p>
+                {!newKey && <McpConnectGuide appUrl={appUrl} apiKey={null} />}
+              </div>
+            )}
             {keys.length === 0 ? (
               <p className="text-sm text-gray-400 dark:text-gray-500">{t("apiNoKeys")}</p>
             ) : (
@@ -182,7 +189,8 @@ export function ApiSection({ isPremium, appUrl, keys, webhooks }: { isPremium: b
           <div className="space-y-2">
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("apiMcpTitle")}</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">{t("apiMcpHint")}</p>
-            <code className="block break-all rounded bg-gray-50 dark:bg-gray-800 px-2 py-1.5 text-xs text-gray-900 dark:text-gray-100">{appUrl}/api/mcp</code>
+            {!newKey && <McpConnectGuide appUrl={appUrl} apiKey={null} />}
+            <p className="text-xs text-gray-400 dark:text-gray-500">{t("apiMcpOauth")}</p>
           </div>
 
           <hr className="border-gray-100 dark:border-gray-800" />

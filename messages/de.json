@@ -590,8 +590,8 @@
     "apiNeverUsed": "Nie verwendet",
     "apiRevoke": "Widerrufen",
     "apiRevokeConfirm": "Widerruf bestätigen",
-    "apiMcpTitle": "MCP-Server (KI-Assistenten)",
-    "apiMcpHint": "Füge diese Adresse als MCP-Server in Claude, ChatGPT, Cursor oder n8n hinzu, mit dem Header Authorization: Bearer gefolgt von deinem Schlüssel.",
+    "apiMcpTitle": "KI-Assistenten oder Tool verbinden",
+    "apiMcpHint": "Wähle dein Tool und kopiere die Konfiguration. Die Authentifizierung erfolgt mit einem API-Schlüssel im Header Authorization: Bearer.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "Bei jeder Änderung deiner Seite sendet liens.app einen signierten POST an diese Adressen.",
     "webhookAdd": "Hinzufügen",
@@ -647,7 +647,15 @@
     "passkeyNeverUsed": "nie verwendet",
     "passkeySynced": "synchronisiert",
     "passkeyOnlyOneHint": "Tipp: Füge ein Passwort oder einen zweiten Passkey hinzu, damit du beim Gerätewechsel den Zugang nicht verlierst.",
-    "passkeyUnsupported": "Dieser Browser unterstützt keine Passkeys."
+    "passkeyUnsupported": "Dieser Browser unterstützt keine Passkeys.",
+    "apiGuide_claudeCode": "In einem Terminal:",
+    "apiGuide_cursor": "In der Datei ~/.cursor/mcp.json (oder Einstellungen → MCP → Hinzufügen):",
+    "apiGuide_claudeDesktop": "Unter Einstellungen → Entwickler → Konfiguration bearbeiten (Node.js nötig), dann Claude Desktop neu starten:",
+    "apiGuide_n8n": "Knoten „MCP Client Tool“ an einem AI Agent, mit einer „Bearer Auth“-Anmeldung:",
+    "apiGuide_curl": "Um die API zu testen oder aus einem Skript aufzurufen:",
+    "apiGuideWithKey": "Dein neuer Schlüssel steht schon in der Konfiguration: Kopiere sie jetzt, er wird nicht erneut angezeigt.",
+    "apiGuideNoKey": "Erstelle oben einen Schlüssel: Er wird direkt in die Konfiguration eingefügt. Sonst ersetze lk_… durch deinen Schlüssel.",
+    "apiMcpOauth": "Connectoren von claude.ai und ChatGPT werden noch nicht unterstützt (sie verlangen eine OAuth-Anmeldung)."
   },
   "feedback": {
     "title": "Feedback & Vorschläge",

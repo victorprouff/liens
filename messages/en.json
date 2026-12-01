@@ -590,8 +590,8 @@
     "apiNeverUsed": "Never used",
     "apiRevoke": "Revoke",
     "apiRevokeConfirm": "Confirm revocation",
-    "apiMcpTitle": "MCP server (AI assistants)",
-    "apiMcpHint": "Add this address as an MCP server in Claude, ChatGPT, Cursor or n8n, with the header Authorization: Bearer followed by your key.",
+    "apiMcpTitle": "Connect an AI assistant or a tool",
+    "apiMcpHint": "Pick your tool and copy the setup. Authentication uses an API key, sent in the Authorization: Bearer header.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "Each time your page changes, liens.app sends a signed POST to these addresses.",
     "webhookAdd": "Add",
@@ -647,7 +647,15 @@
     "passkeyNeverUsed": "never used",
     "passkeySynced": "synced",
     "passkeyOnlyOneHint": "Tip: add a password or a second passkey so you don't lose access if you change devices.",
-    "passkeyUnsupported": "This browser doesn't support passkeys."
+    "passkeyUnsupported": "This browser doesn't support passkeys.",
+    "apiGuide_claudeCode": "In a terminal:",
+    "apiGuide_cursor": "In ~/.cursor/mcp.json (or Settings → MCP → Add):",
+    "apiGuide_claudeDesktop": "In Settings → Developer → Edit config (needs Node.js), then restart Claude Desktop:",
+    "apiGuide_n8n": "\"MCP Client Tool\" node linked to an AI Agent, with a \"Bearer Auth\" credential:",
+    "apiGuide_curl": "To test the API or call it from a script:",
+    "apiGuideWithKey": "Your new key is already in the setup: copy it now, it won't be shown again.",
+    "apiGuideNoKey": "Create a key above: it will be inserted straight into the setup. Otherwise, replace lk_… with your key.",
+    "apiMcpOauth": "claude.ai and ChatGPT connectors are not supported yet (they require an OAuth sign-in)."
   },
   "feedback": {
     "title": "Feedback & suggestions",
