@@ -23,6 +23,7 @@ import { buildCustomThemeVars } from "@/lib/themes";
 import { MarkdownBio } from "@/components/profile/MarkdownBio";
 import { getVideoInfo } from "@/lib/video";
 import { getFaviconUrl } from "@/lib/favicon";
+import { PdfIcon, isPdfUrl } from "@/components/profile/PdfIcon";
 import { getAudioInfo, AUDIO_PROVIDER_LABELS } from "@/lib/audio";
 import { parseHoursData, DAY_SHORT, formatSlots } from "@/lib/hours";
 import { parseAddressData, formatAddressLine } from "@/lib/address";
@@ -310,7 +311,9 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                       <div
                         className={`lb-btn relative w-full rounded-xl ${link.iconUrl ? "px-12 min-h-11" : "px-4"} py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center text-center ${isFeaturedLink(link) ? `lb-featured ${theme.featured}` : `${theme.button} ${theme.buttonText}`}`}
                       >
-                        {favicon ? (
+                        {!link.iconUrl && isPdfUrl(link.url) ? (
+                          <PdfIcon className="absolute left-2.5 w-5 h-5 opacity-80" />
+                        ) : favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={favicon}
@@ -376,6 +379,8 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                           <svg className="w-4 h-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
                             <path d={CONTACT_ICON_PATH} />
                           </svg>
+                        ) : !link.iconUrl && isPdfUrl(link.url) ? (
+                          <PdfIcon className="w-5 h-5 opacity-80" />
                         ) : favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={favicon} alt="" aria-hidden className={link.iconUrl ? "w-9 h-9 rounded-lg object-cover" : "w-4 h-4 rounded object-contain"} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
