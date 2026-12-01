@@ -118,6 +118,7 @@
       "errorPasswordMismatch": "Le password non corrispondono.",
       "errorPasswordTooShort": "La password deve contenere almeno 10 caratteri, di cui almeno una lettera e una cifra.",
       "errorRegistrationClosed": "Le registrazioni sono chiuse su questa istanza.",
+      "errorRateLimited": "Troppe registrazioni dalla tua rete. Riprova tra un'ora.",
       "errorGeneric": "Si è verificato un errore. Riprova.",
       "username": "Nome utente",
       "errorUsernameTaken": "Questo nome utente è già in uso.",
