@@ -14,6 +14,7 @@ import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
+import { parseLegalNotice, toStoredLegalNotice } from "@/lib/legal-notice";
 
 const LinkImportSchema = z.object({
   type: z.enum(["link", "separator", "text", "hours", "address", "socials", "contact", "announcement", "booking", "menu", "events", "form", "review", "payment"]),
@@ -33,6 +34,7 @@ const ImportSchema = z.object({
     tagline: z.string().nullable().optional(),
     bio: z.string().nullable().optional(),
     theme: z.string().optional(),
+    legalNotice: z.unknown().optional(),
     avatarSize: z.number().int().optional(),
     avatarZoom: z.number().min(1).max(3).optional(),
     avatarPosX: z.number().min(0).max(100).optional(),
@@ -141,6 +143,7 @@ export async function importDataAction(
           ...(profile.avatarZoom !== undefined && { avatarZoom: profile.avatarZoom }),
           ...(profile.avatarPosX !== undefined && { avatarPosX: profile.avatarPosX }),
           ...(profile.avatarPosY !== undefined && { avatarPosY: profile.avatarPosY }),
+          ...(profile.legalNotice !== undefined && { legalNotice: toStoredLegalNotice(parseLegalNotice(profile.legalNotice)) ?? {} }),
         },
       });
     }

@@ -58,7 +58,7 @@ const T = {
 
 const ENDPOINTS: [string, string, { fr: string; en: string }][] = [
   ["GET", "/api/v1/me", { fr: "Profil : nom, accroche, bio, adresse publique", en: "Profile: name, tagline, bio, public URL" }],
-  ["PATCH", "/api/v1/me", { fr: "Modifier displayName, tagline, bio", en: "Change displayName, tagline, bio" }],
+  ["PATCH", "/api/v1/me", { fr: "Modifier displayName, tagline, bio, legalNotice (mentions légales)", en: "Change displayName, tagline, bio, legalNotice" }],
   ["GET", "/api/v1/blocks?type=…", { fr: "Liste des blocs, dans l'ordre (filtre facultatif)", en: "Blocks in display order (optional filter)" }],
   ["POST", "/api/v1/blocks", { fr: "Ajouter un bloc en bas de la page", en: "Add a block at the bottom of the page" }],
   ["GET", "/api/v1/blocks/:id", { fr: "Un bloc", en: "One block" }],
@@ -100,7 +100,16 @@ const BLOCK_DATA = `// type "hours"
 { "display": "embed", "mobile": "link" }   // display: button | embed (Premium) ; mobile: same | link (on phones, open the booking page directly)
 
 // type "announcement"
-{ "message": "Fermé exceptionnellement ce soir", "tone": "alert" }   // tone: theme | alert`;
+{ "message": "Fermé exceptionnellement ce soir", "tone": "alert" }   // tone: theme | alert
+
+// type "link"
+{ "description": "Texte au-dessus du bouton", "featured": true }   // featured: highlighted button, 2 per page max
+
+// type "contact"
+{ "contact": { "name": "…", "organization": "…", "jobTitle": "…", "phone": "…", "email": "…", "website": "…" }, "quickActions": true }   // quickActions: "Call" / "Write" buttons
+
+// PATCH /api/v1/me — legal notice (shown at <page>/mentions-legales once "name" is filled in)
+{ "legalNotice": { "name": "…", "legalForm": "SASU au capital de 1 000 €", "address": "…", "registration": "SIRET 123 456 789 00012", "vat": "…", "director": "…", "email": "…", "phone": "…", "extra": "…" } }`;
 
 function code(base: string) {
   return {

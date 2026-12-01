@@ -8,6 +8,7 @@ import { z } from "zod";
 import { linkUrlSchema, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
 import { pruneMenuPhotos, removeMenuPhotos } from "@/lib/menu-photos";
 import { keepSyncedFields } from "@/lib/sync/marker";
+import { featuredLinksWhere, isFeaturedLink, MAX_FEATURED_LINKS } from "@/lib/featured-link";
 
 const updateSchema = z.object({
   title: z.string().max(100).optional(),
@@ -62,6 +63,13 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
   const end = schedule.endsAt !== undefined ? schedule.endsAt : existing.endsAt;
   if (start && end && end <= start) {
     return NextResponse.json({ error: "endsAt must be after startsAt" }, { status: 422 });
+  }
+
+  // At most MAX_FEATURED_LINKS featured links per page, or the effect is lost.
+  if (metadata !== undefined && isFeaturedLink({ type: existing.type, metadata }) && !isFeaturedLink(existing)) {
+    if ((await db.link.count({ where: featuredLinksWhere(session.user.id, id) })) >= MAX_FEATURED_LINKS) {
+      return NextResponse.json({ error: "featured_limit" }, { status: 409 });
+    }
   }
 
   // A synced block keeps what the outside service gave (and its sync status).

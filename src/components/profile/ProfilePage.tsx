@@ -27,7 +27,11 @@ import { ProfileTracker } from "./ProfileTracker";
 import { LinkFavicon } from "./LinkFavicon";
 import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
 import { PAGE_FONT_CLASS } from "@/lib/page-fonts";
-import { CONTACT_ICON_PATH, buildVCard, parseContactData } from "@/lib/contact";
+import { CONTACT_ICON_PATH, buildVCard, hasQuickActions, parseContactData } from "@/lib/contact";
+import { ContactActions } from "./ContactActions";
+import { isFeaturedLink } from "@/lib/featured-link";
+import { hasLegalNotice, legalNoticeUrl } from "@/lib/legal-notice";
+import { useTranslations } from "next-intl";
 import { parseAddressData } from "@/lib/address";
 import { isPremiumBlock } from "@/lib/demo-profiles";
 import { Logo } from "@/components/Logo";
@@ -45,10 +49,13 @@ interface Link {
   audioEmbedUrl?: string | null;
 }
 
-/** Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns. */
+/**
+ * Simple link buttons and the "save contact" button: the blocks a separator can lay out in columns.
+ * A featured link and a contact block with its Call/Write buttons always take the full width.
+ */
 function isPlainLink(link: Link): boolean {
-  if (link.type === "contact") return true;
-  if (link.type !== "link") return false;
+  if (link.type === "contact") return !hasQuickActions(link.metadata);
+  if (link.type !== "link" || isFeaturedLink(link)) return false;
   return !(link.showPreview && link.url && (getVideoInfo(link.url) || getAudioInfo(link.url)));
 }
 
@@ -65,6 +72,8 @@ interface User {
   theme: string;
   /** Premium only: keep the "liens.app" footer (always shown on free pages). */
   showBranding?: boolean;
+  /** Legal notice (lib/legal-notice.ts): linked at the bottom once filled in. */
+  legalNotice?: unknown;
   links: Link[];
 }
 
@@ -83,6 +92,14 @@ interface Props {
 }
 
 export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, customTheme, pageStyle = DEFAULT_PAGE_STYLE, demo = false }: Props) {
+  const t = useTranslations("profile");
+  // Button colours of a link: inverted theme colours when it is featured.
+  const btn = (link: Link) =>
+    isFeaturedLink(link) ? `lb-featured ${theme.featured}` : `${theme.button} ${theme.buttonText} ${theme.buttonHover}`;
+  const addressPhone = () => {
+    const address = user.links.find((l) => l.type === "address");
+    return address ? parseAddressData(address.metadata).phone : "";
+  };
   // Server component: only the tracker and interactive blocks ship JS to visitors.
   // Links are real <a> elements; clicks are counted by ProfileTracker (data-track).
   const linkProps = (link: { id: string; url: string | null }) => ({
@@ -156,18 +173,30 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
             ) : link.type === "payment" ? (
               <PaymentBlock key={link.id} linkId={link.id} title={link.title} url={link.url} theme={theme} />
             ) : link.type === "contact" ? (
-              <a
-                key={link.id}
-                href={vcardHref(link)}
-                download={demo ? `${user.username}.vcf` : true}
-                data-track={link.id}
-                className={`lb-btn relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
-              >
-                <svg className="absolute left-4 w-5 h-5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
-                  <path d={CONTACT_ICON_PATH} />
-                </svg>
-                {link.title}
-              </a>
+              (() => {
+                const card = (
+                  <a
+                    key={link.id}
+                    href={vcardHref(link)}
+                    download={demo ? `${user.username}.vcf` : true}
+                    data-track={link.id}
+                    className={`lb-btn relative w-full rounded-xl px-12 py-4 text-sm font-medium flex items-center justify-center text-center transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                  >
+                    <svg className="absolute left-4 w-5 h-5 opacity-70" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                      <path d={CONTACT_ICON_PATH} />
+                    </svg>
+                    {link.title}
+                  </a>
+                );
+                if (!hasQuickActions(link.metadata)) return card;
+                const contact = parseContactData(link.metadata);
+                return (
+                  <div key={link.id} className="space-y-2.5">
+                    <ContactActions phone={contact.phone || addressPhone()} email={contact.email} theme={theme} linkId={demo ? undefined : link.id} />
+                    {card}
+                  </div>
+                );
+              })()
             ) : link.type === "separator" ? (
               <div key={link.id} className={`flex items-center ${link.title ? "gap-3" : ""} py-1 ${theme.subtext} ${customTheme?.bgImage ? "" : "opacity-60"}`}>
                 <div className="flex-1 h-px bg-current opacity-40" />
@@ -263,7 +292,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                     )}
                     <a
                       {...linkProps(link)}
-                      className={`lb-btn relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
+                      className={`lb-btn relative w-full rounded-xl px-5 py-4 text-sm font-medium transition-all flex items-center justify-center ${btn(link)}`}
                     >
                       {favicon ? (
                         <LinkFavicon src={favicon} className="absolute left-4 w-5 h-5 rounded object-contain" />
@@ -359,6 +388,16 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
         </div>
 
         {/* Footer */}
+        {!demo && hasLegalNotice(user.legalNotice) && (
+          <p className="text-center">
+            <a
+              href={legalNoticeUrl(profileUrl)}
+              className={`text-xs ${theme.subtext} opacity-60 hover:opacity-100 hover:underline transition-opacity`}
+            >
+              {t("legalNotice")}
+            </a>
+          </p>
+        )}
         {(!isPremium || user.showBranding) && (
           <a
             href={appUrl}

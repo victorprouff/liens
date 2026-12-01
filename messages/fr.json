@@ -223,7 +223,11 @@
     "scheduleError": "La date de fin doit être après la date de début.",
     "scheduleUpcoming": "Programmé",
     "scheduleLive": "Jusqu'au {date}",
-    "scheduleExpired": "Expiré"
+    "scheduleExpired": "Expiré",
+    "featured": "Mettre en avant",
+    "featuredHint": "Le bouton prend les couleurs inversées de votre thème pour attirer l'œil (prise de rendez-vous, devis, commande…). {max} liens maximum.",
+    "featuredLimit": "{max} liens sont déjà mis en avant. Retirez-en un d'abord.",
+    "featuredBadge": "En avant"
   },
   "separator": {
     "titlePlaceholder": "Titre de la section (optionnel)",
@@ -529,7 +533,12 @@
     },
     "payment": {
       "via": "via {provider}"
-    }
+    },
+    "contact": {
+      "call": "Appeler",
+      "write": "Écrire"
+    },
+    "legalNotice": "Mentions légales"
   },
   "settings": {
     "title": "Paramètres du compte",
@@ -656,7 +665,8 @@
     "apiGuideWithKey": "Votre nouvelle clé est déjà dans la configuration : copiez-la maintenant, elle ne sera plus affichée.",
     "apiGuideNoKey": "Créez une clé ci-dessus : elle sera insérée directement dans la configuration. Sinon, remplacez lk_… par votre clé.",
     "apiGuide_connector": "Dans claude.ai (Paramètres → Connecteurs → Ajouter un connecteur personnalisé) ou ChatGPT (connecteurs, mode développeur), collez cette adresse. Vous vous connecterez à liens.app et choisirez les droits : aucune clé à copier.",
-    "apiOauthBadge": "connecté via OAuth"
+    "apiOauthBadge": "connecté via OAuth",
+    "navLegal": "Mentions légales"
   },
   "feedback": {
     "title": "Retours & suggestions",
@@ -979,7 +989,9 @@
       "phone": "+33 6 12 34 56 78",
       "email": "contact@exemple.fr",
       "website": "https://exemple.fr"
-    }
+    },
+    "quickActions": "Afficher les boutons « Appeler » et « Écrire »",
+    "quickActionsHint": "Vos visiteurs vous appellent ou vous écrivent en un geste, sans enregistrer la fiche. Vos numéro et email deviennent visibles sur la page."
   },
   "onboarding": {
     "title": "Bien démarrer",
@@ -1330,5 +1342,57 @@
     "passwordChangedSubject": "Votre mot de passe a été modifié — liens.app",
     "passwordChangedBody": "Le mot de passe de votre compte liens.app vient d'être modifié avec un lien de réinitialisation.",
     "passwordChangedNote": "Si ce n'est pas vous, demandez tout de suite un nouveau lien depuis la page de connexion (« Mot de passe oublié ? ») et répondez à cet email."
+  },
+  "legalNotice": {
+    "title": "Mentions légales",
+    "back": "Retour à la page de {name}",
+    "publisherTitle": "Éditeur de la page",
+    "hostTitle": "Hébergeur",
+    "hostService": " (service liens.app)",
+    "hostInfra": "Serveurs : {name}",
+    "settingsTitle": "Mentions légales de votre page",
+    "settingsIntro": "Obligatoires pour une activité professionnelle (loi pour la confiance dans l'économie numérique). Remplissez au moins le nom : un lien « Mentions légales » apparaît alors en bas de votre page.",
+    "published": "En ligne",
+    "view": "Voir la page des mentions légales",
+    "hostAuto": "Ajouté automatiquement, rien à remplir.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré, le lien est en bas de votre page.",
+    "removed": "Mentions légales retirées de la page.",
+    "remove": "Retirer de ma page",
+    "error": "L'enregistrement a échoué. Réessayez.",
+    "fields": {
+      "name": "Nom ou raison sociale",
+      "legalForm": "Statut",
+      "address": "Adresse",
+      "registration": "SIRET ou RCS",
+      "vat": "N° de TVA intracommunautaire",
+      "director": "Directeur de la publication",
+      "email": "Email de contact",
+      "phone": "Téléphone",
+      "extra": "Informations complémentaires"
+    },
+    "placeholders": {
+      "name": "Marie Dupont ou Chez Marcel SARL",
+      "legalForm": "Entrepreneur individuel, SASU au capital de 1 000 €…",
+      "address": "12 rue des Lilas, 75011 Paris",
+      "registration": "SIRET 123 456 789 00012",
+      "vat": "FR12 123456789",
+      "director": "Marie Dupont",
+      "email": "contact@exemple.fr",
+      "phone": "01 23 45 67 89",
+      "extra": "Profession réglementée, ordre professionnel, assurance…"
+    },
+    "hints": {
+      "name": "Votre nom si vous êtes à votre compte, sinon le nom de la société.",
+      "legalForm": "Forme juridique, et capital pour une société.",
+      "address": "Adresse du siège ou de l'activité.",
+      "registration": "Numéro d'immatriculation.",
+      "vat": "Si vous en avez un.",
+      "director": "La personne responsable du contenu. Vide : le nom ci-dessus.",
+      "email": "Au moins un moyen de vous joindre.",
+      "phone": "Facultatif si l'email est rempli.",
+      "extra": "Facultatif."
+    }
   }
 }

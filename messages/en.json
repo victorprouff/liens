@@ -223,7 +223,11 @@
     "scheduleError": "The end date must be after the start date.",
     "scheduleUpcoming": "Scheduled",
     "scheduleLive": "Until {date}",
-    "scheduleExpired": "Expired"
+    "scheduleExpired": "Expired",
+    "featured": "Highlight",
+    "featuredHint": "The button uses your theme's colours inverted to catch the eye (booking, quote, order…). {max} links at most.",
+    "featuredLimit": "{max} links are already highlighted. Remove one first.",
+    "featuredBadge": "Highlighted"
   },
   "separator": {
     "titlePlaceholder": "Section title (optional)",
@@ -529,7 +533,12 @@
     },
     "payment": {
       "via": "via {provider}"
-    }
+    },
+    "contact": {
+      "call": "Call",
+      "write": "Email"
+    },
+    "legalNotice": "Legal notice"
   },
   "settings": {
     "title": "Account settings",
@@ -656,7 +665,8 @@
     "apiGuideWithKey": "Your new key is already in the setup: copy it now, it won't be shown again.",
     "apiGuideNoKey": "Create a key above: it will be inserted straight into the setup. Otherwise, replace lk_… with your key.",
     "apiGuide_connector": "In claude.ai (Settings → Connectors → Add custom connector) or ChatGPT (connectors, developer mode), paste this address. You'll sign in to liens.app and pick the rights: no key to copy.",
-    "apiOauthBadge": "connected via OAuth"
+    "apiOauthBadge": "connected via OAuth",
+    "navLegal": "Legal notice"
   },
   "feedback": {
     "title": "Feedback & suggestions",
@@ -979,7 +989,9 @@
       "phone": "+44 7700 900123",
       "email": "hello@example.com",
       "website": "https://example.com"
-    }
+    },
+    "quickActions": "Show \"Call\" and \"Email\" buttons",
+    "quickActionsHint": "Visitors call or email you in one tap, without saving the card. Your phone number and email become visible on the page."
   },
   "onboarding": {
     "title": "Get started",
@@ -1330,5 +1342,57 @@
     "passwordChangedSubject": "Your password was changed — liens.app",
     "passwordChangedBody": "The password of your liens.app account was just changed with a reset link.",
     "passwordChangedNote": "If this wasn't you, request a new link right away from the sign-in page (\"Forgot password?\") and reply to this email."
+  },
+  "legalNotice": {
+    "title": "Legal notice",
+    "back": "Back to {name}'s page",
+    "publisherTitle": "Publisher",
+    "hostTitle": "Host",
+    "hostService": " (liens.app service)",
+    "hostInfra": "Servers: {name}",
+    "settingsTitle": "Legal notice of your page",
+    "settingsIntro": "Required for a business in France (LCEN law) and many other countries. Fill in at least the name: a \"Legal notice\" link then appears at the bottom of your page.",
+    "published": "Live",
+    "view": "View the legal notice page",
+    "hostAuto": "Added automatically, nothing to fill in.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved, the link is at the bottom of your page.",
+    "removed": "Legal notice removed from the page.",
+    "remove": "Remove from my page",
+    "error": "Saving failed. Please try again.",
+    "fields": {
+      "name": "Name or company name",
+      "legalForm": "Legal status",
+      "address": "Address",
+      "registration": "Registration number",
+      "vat": "VAT number",
+      "director": "Publication director",
+      "email": "Contact email",
+      "phone": "Phone",
+      "extra": "Additional information"
+    },
+    "placeholders": {
+      "name": "Marie Dupont or Chez Marcel Ltd",
+      "legalForm": "Sole trader, Ltd with £1,000 capital…",
+      "address": "12 Lilac Street, London",
+      "registration": "SIRET 123 456 789 00012",
+      "vat": "FR12 123456789",
+      "director": "Marie Dupont",
+      "email": "contact@example.com",
+      "phone": "+44 20 1234 5678",
+      "extra": "Regulated profession, professional body, insurance…"
+    },
+    "hints": {
+      "name": "Your own name if self-employed, otherwise the company name.",
+      "legalForm": "Legal form, and share capital for a company.",
+      "address": "Registered office or business address.",
+      "registration": "Company registration number (SIRET, RCS…).",
+      "vat": "If you have one.",
+      "director": "The person responsible for the content. Empty: the name above.",
+      "email": "At least one way to reach you.",
+      "phone": "Optional if the email is filled in.",
+      "extra": "Optional."
+    }
   }
 }

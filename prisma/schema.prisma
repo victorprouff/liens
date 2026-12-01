@@ -104,6 +104,8 @@ model User {
   // (e.g. the shop's wifi). The owner's own visits are skipped when signed in.
   excludedIps  String[]  @default([])
   onboardingDismissed Boolean @default(false) // "Get started" checklist hidden on the Links page
+  // Legal notice of the page (LCEN), shown at /mentions-legales: see lib/legal-notice.ts
+  legalNotice  Json?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

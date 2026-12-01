@@ -19,6 +19,7 @@ export async function GET() {
       avatarPosX: true,
       avatarPosY: true,
       theme: true,
+      legalNotice: true,
       links: {
         orderBy: { position: "asc" },
         select: {
@@ -51,6 +52,7 @@ export async function GET() {
       avatarPosX: user.avatarPosX,
       avatarPosY: user.avatarPosY,
       theme: user.theme,
+      legalNotice: user.legalNotice,
     },
     links: user.links,
   };

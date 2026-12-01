@@ -119,7 +119,7 @@ export async function POST(req: Request) {
         : data.type === "text" ? ({ content: "" } as object)
         : data.type === "address" ? ({ address: DEFAULT_ADDRESS } as object)
         : data.type === "socials" ? ({ socials: {} } as object)
-        : data.type === "contact" ? ({ contact: DEFAULT_CONTACT } as object)
+        : data.type === "contact" ? ({ contact: DEFAULT_CONTACT, quickActions: true } as object)
         : data.type === "announcement" ? ({ message: "", tone: "theme" } as object)
         : data.type === "menu" ? ({ ...DEFAULT_MENU } as object)
         : data.type === "events" ? ({ events: [] } as object)

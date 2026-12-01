@@ -8,6 +8,7 @@ import NextLink from "next/link";
 import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl, DEFAULT_FAVICON } from "@/lib/favicon";
+import { isFeaturedLink, MAX_FEATURED_LINKS } from "@/lib/featured-link";
 import { useTranslations, useFormatter } from "next-intl";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
@@ -54,6 +55,7 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
   const [description, setDescription] = useState(
     () => (link.metadata as { description?: string } | null)?.description ?? ""
   );
+  const [featured, setFeatured] = useState(() => isFeaturedLink(link));
   const [startsAt, setStartsAt] = useState(() => toLocalInput(link.startsAt));
   const [endsAt, setEndsAt] = useState(() => toLocalInput(link.endsAt));
   const [error, setError] = useState<string | null>(null);
@@ -83,6 +85,7 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
     setTitle(link.title);
     setUrl(link.url ?? "");
     setDescription((link.metadata as { description?: string } | null)?.description ?? "");
+    setFeatured(isFeaturedLink(link));
     setStartsAt(toLocalInput(link.startsAt));
     setEndsAt(toLocalInput(link.endsAt));
     setError(null);
@@ -93,6 +96,7 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
     setTitle(link.title);
     setUrl(link.url ?? "");
     setDescription((link.metadata as { description?: string } | null)?.description ?? "");
+    setFeatured(isFeaturedLink(link));
     setStartsAt(toLocalInput(link.startsAt));
     setEndsAt(toLocalInput(link.endsAt));
     setError(null);
@@ -110,7 +114,7 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
     setError(null);
     setSaving(true);
     const desc = description.trim() || undefined;
-    const meta = { ...currentMeta(), description: desc };
+    const meta = { ...currentMeta(), description: desc, featured: featured || undefined };
     // Only premium users can set a schedule; anyone can clear one.
     const schedule = isPremium || (!start && !end) ? { startsAt: start, endsAt: end } : {};
     const res = await fetch(`/api/links/${link.id}`, {
@@ -129,6 +133,8 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
         }),
       });
       setEditing(false);
+    } else if (res.status === 409) {
+      setError(t("featuredLimit", { max: MAX_FEATURED_LINKS }));
     } else if (res.status === 422) {
       setError(t("scheduleError"));
     }
@@ -222,6 +228,18 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
             maxLength={200}
             className={inputCls + " text-xs"}
           />
+          <label className="flex items-start gap-2.5 cursor-pointer rounded-lg px-1 py-1">
+            <input
+              type="checkbox"
+              checked={featured}
+              onChange={(e) => setFeatured(e.target.checked)}
+              className="mt-0.5 h-4 w-4 accent-gray-900 dark:accent-gray-100"
+            />
+            <span>
+              <span className="block text-sm text-gray-800 dark:text-gray-200">{t("featured")}</span>
+              <span className="block text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">{t("featuredHint", { max: MAX_FEATURED_LINKS })}</span>
+            </span>
+          </label>
           <fieldset className="rounded-lg border border-dashed border-gray-200 dark:border-gray-700 px-3 py-2">
             <legend className="px-1 text-xs font-medium text-gray-500 dark:text-gray-400">
               {t("schedule")} <span className="ml-1 rounded-full bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">Premium</span>
@@ -295,6 +313,11 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
                 {link.title}
               </p>
               <p className="text-xs text-gray-400 dark:text-gray-600 truncate">{link.url}</p>
+              {isFeaturedLink(link) && (
+                <span className="mt-1 mr-1 inline-block rounded-full bg-gray-900 dark:bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-white dark:text-gray-900">
+                  ★ {t("featuredBadge")}
+                </span>
+              )}
               {scheduleBadge && (
                 <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${scheduleBadge.cls}`}>
                   {scheduleBadge.label}
