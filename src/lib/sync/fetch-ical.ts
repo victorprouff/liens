@@ -1,4 +1,4 @@
-import { isUrlSafe } from "@/lib/safe-fetch";
+import { isUrlSafe, safeFetch } from "@/lib/safe-fetch";
 import { SyncError, type Fetcher } from "./errors";
 import { isICalendar } from "./ical";
 
@@ -8,7 +8,14 @@ const MAX_BYTES = 3 * 1024 * 1024;
  * Downloads a public calendar. Each redirect target is checked again
  * against private addresses (SSRF), at most 5 hops, 15 s, 3 MB.
  */
-export async function downloadCalendar(url: string, fetcher: Fetcher = fetch, checkUrl: (u: string) => Promise<boolean> = isUrlSafe): Promise<string> {
+/** Default fetcher: safeFetch re-checks the address at connection time (DNS rebinding). */
+const safeFetcher: Fetcher = async (url, init) => {
+  const res = await safeFetch(url, init);
+  if (!res) throw new Error("unsafe or unreachable");
+  return res;
+};
+
+export async function downloadCalendar(url: string, fetcher: Fetcher = safeFetcher, checkUrl: (u: string) => Promise<boolean> = isUrlSafe): Promise<string> {
   let current = url;
   for (let hop = 0; hop < 5; hop++) {
     if (!(await checkUrl(current))) throw new SyncError("invalid", "unsafe url");
