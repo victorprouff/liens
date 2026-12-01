@@ -1,8 +1,10 @@
 import { revalidateProfileOf } from "@/lib/public-profile";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { notifyPageChange } from "@/lib/api/webhooks";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { linkUrlSchema } from "@/lib/url-schema";
 import { DEFAULT_HOURS } from "@/lib/hours";
 import { DEFAULT_ADDRESS } from "@/lib/address";
 import { DEFAULT_CONTACT } from "@/lib/contact";
@@ -14,7 +16,7 @@ const createSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("link"),
     title: z.string().min(1).max(100),
-    url: z.string().url(),
+    url: linkUrlSchema,
   }),
   z.object({
     type: z.literal("separator"),
@@ -130,5 +132,6 @@ export async function POST(req: Request) {
   });
 
   await revalidateProfileOf(session.user.id);
+  notifyPageChange(session.user.id, { action: "block.created", source: { type: "dashboard" }, block: { id: link.id, type: link.type, title: link.title } });
   return NextResponse.json(link, { status: 201 });
 }

@@ -14,7 +14,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/recap/unsubscribe", "/api/contact", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/v1/", "/api/mcp", "/docs/", "/api/recap/unsubscribe", "/api/contact", "/register", "/verify", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 /** A host that is neither liens.app, one of its subdomains, nor a local/IP address. */
@@ -33,6 +33,14 @@ function isForeignHost(hostname: string): boolean {
 function withDomainHsts(res: NextResponse): NextResponse {
   res.headers.set("Strict-Transport-Security", "max-age=63072000");
   return res;
+}
+
+function safeDecode(pathname: string): string {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
 }
 
 export function proxy(req: NextRequest) {
@@ -91,8 +99,12 @@ export function proxy(req: NextRequest) {
 
   // ── Redirect path-based profile URLs to subdomains (SaaS only) ───────────
   // liens.app/username → username.liens.app
-  if (isMultiTenant && hostname === appHostname && /^\/[a-z0-9_-]+$/.test(pathname)) {
-    const username = pathname.slice(1);
+  // The check runs on the decoded path: Next.js decodes "/%64emo" to the
+  // "demo" page, which must not be served on the app's own origin either
+  // (a page's custom CSS would then run next to the dashboard's cookies).
+  const decodedPath = safeDecode(pathname);
+  if (isMultiTenant && hostname === appHostname && /^\/[a-z0-9_-]+$/.test(decodedPath)) {
+    const username = decodedPath.slice(1);
     if (!RESERVED_USERNAMES.has(username)) {
       const url = req.nextUrl.clone();
       url.hostname = `${username}.${appHostname}`;

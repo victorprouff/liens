@@ -9,6 +9,7 @@ import { isStrongPassword } from "@/lib/password";
 import { cancelSubscriptionNow, createPortalUrl, syncCheckoutTransaction } from "@/lib/paddle";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { isSafeLinkUrl, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
 import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
@@ -17,11 +18,11 @@ import { trackServerEvent } from "@/lib/umami";
 const LinkImportSchema = z.object({
   type: z.enum(["link", "separator", "text", "hours", "address", "socials", "contact", "announcement", "booking", "menu", "events", "form", "review", "payment"]),
   title: z.string().max(100),
-  url: z.string().max(2048).nullable().optional(),
+  url: z.string().max(2048).refine((u) => u === "" || isSafeLinkUrl(u)).nullable().optional(),
   position: z.number().int(),
   enabled: z.boolean().default(true),
   showPreview: z.boolean().default(false),
-  metadata: z.unknown().optional(),
+  metadata: z.unknown().optional().refine((m) => m === undefined || JSON.stringify(m).length <= MAX_BLOCK_METADATA_CHARS),
   iconUrl: z.string().max(2048).nullable().optional(),
 });
 
@@ -212,14 +213,14 @@ export async function openBillingPortalAction() {
     where: { id: session.user.id },
     select: { paddleCustomerId: true, paddleSubscriptionId: true },
   });
-  if (!user?.paddleCustomerId) redirect("/dashboard/settings#subscription");
+  if (!user?.paddleCustomerId) redirect("/dashboard/settings/subscription");
 
   let url: string;
   try {
     url = await createPortalUrl(user.paddleCustomerId, user.paddleSubscriptionId);
   } catch (err) {
     console.error("[paddle] portal session failed:", err);
-    redirect("/dashboard/settings?portal=error#subscription");
+    redirect("/dashboard/settings/subscription?portal=error");
   }
   redirect(url);
 }

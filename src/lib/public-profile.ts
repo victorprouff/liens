@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { unstable_cache, revalidateTag } from "next/cache";
+import { safeFetch } from "@/lib/safe-fetch";
 import { db } from "@/lib/db";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
 
@@ -19,19 +20,42 @@ const isMultiTenant = process.env.MULTI_TENANT === "true";
 /** Safety net: even without an explicit invalidation, data is at most 1 h old. */
 const MAX_AGE_SECONDS = 3600;
 
-const SHORT_LINK_PATTERN = /link\.deezer\.com|spotify\.link/;
+const SHORT_LINK_HOSTS = new Set(["link.deezer.com", "spotify.link"]);
+
+function isShortLink(url: string): boolean {
+  try {
+    const { protocol, hostname } = new URL(url);
+    return protocol === "https:" && SHORT_LINK_HOSTS.has(hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
 
 export function profileTag(username: string): string {
   return `profile:${username}`;
 }
 
+/**
+ * Follows a Deezer/Spotify short link to the real album/track URL. Only
+ * these two hosts are ever requested, and each redirect goes through
+ * safeFetch (no request to the server itself or the internal network).
+ */
 async function resolveShortLink(url: string): Promise<string> {
-  try {
-    const res = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(3000) });
-    return res.url !== url ? res.url : url;
-  } catch {
-    return url;
+  let current = url;
+  for (let hop = 0; hop < 5; hop++) {
+    const res = await safeFetch(current, { method: "HEAD", signal: AbortSignal.timeout(3000) });
+    if (!res) return url;
+    const location = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+    if (!location) return current;
+    try {
+      const next = new URL(location, current);
+      if (next.protocol !== "https:") return current;
+      current = next.toString();
+    } catch {
+      return current;
+    }
   }
+  return current;
 }
 
 async function loadProfile(username: string) {
@@ -75,7 +99,7 @@ async function loadProfile(username: string) {
       const base = { ...link, startsAt: startsAt?.getTime() ?? null, endsAt: endsAt?.getTime() ?? null, audioThumb: null as string | null, audioEmbedUrl: null as string | null };
       if (!link.showPreview || !link.url) return base;
 
-      const resolvedUrl = SHORT_LINK_PATTERN.test(link.url) ? await resolveShortLink(link.url) : link.url;
+      const resolvedUrl = isShortLink(link.url) ? await resolveShortLink(link.url) : link.url;
       const audioInfo = getAudioInfo(resolvedUrl);
       if (!audioInfo) return base;
 

@@ -9,9 +9,36 @@ import { DEFAULT_FAVICON } from "@/lib/favicon";
 // onError fallback, so visitors would see a broken-image icon.
 const FALLBACK_SVG = decodeURIComponent(DEFAULT_FAVICON.slice(DEFAULT_FAVICON.indexOf(",") + 1));
 
+// The icon comes from a site chosen by the user and is served from our own
+// origin: opened directly in a tab, an SVG could run scripts as liens.app.
+// This policy forbids any script or sub-resource inside the response.
+const ISOLATION_HEADERS = {
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Disposition": "inline; filename=\"favicon\"",
+};
+
+// Image formats served as they are. Anything else (HTML, SVG with a script
+// inside, unknown types…) gets the default icon.
+const ALLOWED_TYPES = new Set([
+  "image/x-icon",
+  "image/vnd.microsoft.icon",
+  "image/ico",
+  "image/icon",
+  "image/png",
+  "image/jpeg",
+  "image/gif",
+  "image/webp",
+  "image/avif",
+  "image/svg+xml",
+]);
+
+const MAX_ICON_BYTES = 512 * 1024;
+
 function fallbackIcon() {
   return new NextResponse(FALLBACK_SVG, {
     headers: {
+      ...ISOLATION_HEADERS,
       "Content-Type": "image/svg+xml",
       // Short cache: the site may add a favicon later.
       "Cache-Control": "public, max-age=3600",
@@ -60,8 +87,8 @@ async function fetchImage(url: string): Promise<Response | null> {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; liens-app/1.0)" },
   });
   if (!res || !res.ok) return null;
-  const ct = res.headers.get("content-type") ?? "";
-  if (!ct.startsWith("image/")) return null;
+  const ct = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (!ALLOWED_TYPES.has(ct)) return null;
   return res;
 }
 
@@ -154,12 +181,14 @@ export async function GET(req: Request) {
   const res = await fetchImage(faviconUrl);
   if (!res) return fallbackIcon();
 
-  const buffer = await res.arrayBuffer();
-  if (buffer.byteLength === 0) return fallbackIcon();
+  const buffer = await res.arrayBuffer().catch(() => null);
+  if (!buffer || buffer.byteLength === 0 || buffer.byteLength > MAX_ICON_BYTES) return fallbackIcon();
+  const contentType = (res.headers.get("content-type") ?? "image/x-icon").split(";")[0].trim().toLowerCase();
 
   return new NextResponse(buffer, {
     headers: {
-      "Content-Type": res.headers.get("content-type") ?? "image/x-icon",
+      ...ISOLATION_HEADERS,
+      "Content-Type": contentType,
       "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
     },
   });

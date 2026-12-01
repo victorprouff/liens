@@ -165,7 +165,7 @@ export default async function PremiumPage() {
                 {t("cta.alreadyPremium")}
               </p>
             ) : paymentsEnabled ? (
-              <Link href={session ? "/dashboard/settings#subscription" : "/register"} data-umami-event="cta-premium" data-umami-event-location="premium-card" className="mt-8 block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
+              <Link href={session ? "/dashboard/settings/subscription" : "/register"} data-umami-event="cta-premium" data-umami-event-location="premium-card" className="mt-8 block text-center rounded-lg bg-amber-500 hover:bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors">
                 {session ? t("cta.upgrade") : t("cta.registerThenUpgrade")}
               </Link>
             ) : (
