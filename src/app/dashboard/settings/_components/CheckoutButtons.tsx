@@ -33,7 +33,7 @@ interface Props {
 let initialised = false;
 let syncing = false;
 
-const SUCCESS_PATH = "/dashboard/settings?checkout=success#subscription";
+const SUCCESS_PATH = "/dashboard/settings/subscription?checkout=success";
 
 /**
  * On payment, ask the server to read the transaction from Paddle and activate
