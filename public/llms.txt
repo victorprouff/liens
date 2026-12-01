@@ -1,23 +1,34 @@
 # liens.app
 
-> Créez votre page de liens personnalisée. Liens illimités, 6 thèmes, analytics. Gratuit et open source.
+> Page de liens (« lien en bio ») pour les professionnels : restaurants, commerces, artisans, artistes, praticiens de santé. Liens illimités gratuits, horaires, adresse, carte, rendez-vous, QR code. Open source (AGPL), sans publicité, conçu en France.
 
-liens.app est une alternative open source à Linktree. Chaque utilisateur obtient une page publique (username.liens.app) regroupant tous ses liens importants. L'application est disponible en français, anglais, espagnol, allemand et italien.
+liens.app est une alternative française et open source à Linktree. Chaque utilisateur obtient une page publique (username.liens.app, ou son propre nom de domaine avec Premium) qui regroupe ses liens et les informations utiles à ses clients. L'application est disponible en français, anglais, espagnol, allemand et italien.
 
-## Fonctionnalités
+## Fonctionnalités gratuites
 
-- Liens illimités avec drag & drop
-- 6 thèmes visuels (default, dark, sunset, forest, ocean, minimal)
-- Analytics de clics
-- Magic link + authentification par email/mot de passe
-- Open source (licence MIT)
-- Auto-hébergeable
+- Liens illimités, sections, réseaux sociaux, glisser-déposer
+- Blocs horaires (« ouvert maintenant »), adresse et itinéraire, prise de rendez-vous, avis Google, paiement, fiche contact (vCard), vidéo et audio (Spotify, Deezer, Qobuz)
+- QR code de la page, statistiques de clics et de visites
+- Import depuis Linktree
+- Données structurées (LocalBusiness, Restaurant, horaires) pour les moteurs de recherche
+
+## Premium (3 € par mois ou 24 € par an, TTC)
+
+- Bloc carte / tarifs, agenda de réservation intégré, événements, annonces, formulaire de contact
+- Fermetures exceptionnelles, liens programmés, statistiques détaillées
+- Thèmes exclusifs, thème personnalisé, styles de boutons et polices
+- Nom de domaine personnalisé, sans mention liens.app
 
 ## Pages clés
 
 - [Accueil](https://liens.app/)
-- [Créer un compte](https://liens.app/register)
-- [Politique de confidentialité](https://liens.app/privacy)
+- [Premium et tarifs](https://liens.app/premium)
+- [Pour les restaurants](https://liens.app/pour/restaurants)
+- [Pour les artistes et musiciens](https://liens.app/pour/artistes)
+- [Pour les praticiens de santé](https://liens.app/pour/sante)
+- [Pour les commerces et artisans](https://liens.app/pour/commerces)
+- [Alternative à Linktree](https://liens.app/alternative-linktree)
+- [Code source](https://github.com/victorprouff/liens)
 
 ## Restrictions
 
