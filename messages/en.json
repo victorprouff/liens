@@ -585,7 +585,18 @@
     "webhookInvalidUrl": "Invalid or forbidden address.",
     "webhookHttpsOnly": "The address must start with https://.",
     "webhookLimit": "You have reached the maximum number of webhooks (5).",
-    "webhookUnreachable": "address unreachable or forbidden"
+    "webhookUnreachable": "address unreachable or forbidden",
+    "apiRightsTitle": "Key rights",
+    "apiRightsHint": "The key can always read your page. Tick only what it may change: no box ticked makes a read-only key.",
+    "apiRightsFull": "Full access",
+    "apiRightsReadOnly": "Read only",
+    "apiRightsSome": "Read, and change: {parts}",
+    "apiScope_profile": "Profile (name, tagline, bio)",
+    "apiScope_hours": "Opening hours and closures",
+    "apiScope_events": "Events",
+    "apiScope_menu": "Menu / prices",
+    "apiScope_links": "Links",
+    "apiScope_blocks": "Other blocks and order"
   },
   "feedback": {
     "title": "Feedback & suggestions",

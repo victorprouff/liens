@@ -585,7 +585,18 @@
     "webhookInvalidUrl": "Dirección no válida o no autorizada.",
     "webhookHttpsOnly": "La dirección debe empezar por https://.",
     "webhookLimit": "Has alcanzado el número máximo de webhooks (5).",
-    "webhookUnreachable": "dirección inaccesible o no autorizada"
+    "webhookUnreachable": "dirección inaccesible o no autorizada",
+    "apiRightsTitle": "Permisos de la clave",
+    "apiRightsHint": "La clave siempre puede leer tu página. Marca solo lo que puede modificar: sin ninguna casilla, es una clave de solo lectura.",
+    "apiRightsFull": "Acceso completo",
+    "apiRightsReadOnly": "Solo lectura",
+    "apiRightsSome": "Lectura y modificación de: {parts}",
+    "apiScope_profile": "Perfil (nombre, eslogan, bio)",
+    "apiScope_hours": "Horarios y cierres",
+    "apiScope_events": "Eventos",
+    "apiScope_menu": "Carta / tarifas",
+    "apiScope_links": "Enlaces",
+    "apiScope_blocks": "Otros bloques y orden"
   },
   "feedback": {
     "title": "Comentarios y sugerencias",

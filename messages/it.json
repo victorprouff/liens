@@ -585,7 +585,18 @@
     "webhookInvalidUrl": "Indirizzo non valido o non consentito.",
     "webhookHttpsOnly": "L'indirizzo deve iniziare con https://.",
     "webhookLimit": "Hai raggiunto il numero massimo di webhook (5).",
-    "webhookUnreachable": "indirizzo irraggiungibile o non consentito"
+    "webhookUnreachable": "indirizzo irraggiungibile o non consentito",
+    "apiRightsTitle": "Permessi della chiave",
+    "apiRightsHint": "La chiave può sempre leggere la tua pagina. Seleziona solo ciò che può modificare: nessuna casella, è una chiave in sola lettura.",
+    "apiRightsFull": "Accesso completo",
+    "apiRightsReadOnly": "Sola lettura",
+    "apiRightsSome": "Lettura e modifica di: {parts}",
+    "apiScope_profile": "Profilo (nome, slogan, bio)",
+    "apiScope_hours": "Orari e chiusure",
+    "apiScope_events": "Eventi",
+    "apiScope_menu": "Menu / prezzi",
+    "apiScope_links": "Link",
+    "apiScope_blocks": "Altri blocchi e ordine"
   },
   "feedback": {
     "title": "Feedback e suggerimenti",

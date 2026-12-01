@@ -25,6 +25,11 @@ const T = {
     fr: "Chaque requête envoie votre clé dans l'en-tête Authorization. Une clé donne accès en lecture et en écriture à votre page : gardez-la secrète, et révoquez-la depuis les paramètres si elle fuite.",
     en: "Every request sends your key in the Authorization header. A key can read and change your page: keep it secret, and revoke it in the settings if it leaks.",
   },
+  rightsTitle: { fr: "Droits des clés", en: "Key rights" },
+  rights: {
+    fr: "Une clé peut toujours lire la page. À sa création, vous choisissez ce qu'elle peut modifier : profil, horaires et fermetures, événements, carte, liens, autres blocs (et ordre). Sans aucun droit coché, c'est une clé en lecture seule. Une modification non autorisée renvoie 403, et le serveur MCP ne propose que les outils permis. GET /api/v1/me indique les droits de la clé utilisée.",
+    en: "A key can always read the page. When you create it, you choose what it may change: profile, opening hours and closures, events, menu, links, other blocks (and order). With nothing ticked, the key is read-only. A change it is not allowed to make returns 403, and the MCP server only offers the tools it allows. GET /api/v1/me shows the rights of the key in use.",
+  },
   limitsTitle: { fr: "Limites et erreurs", en: "Limits and errors" },
   limits: {
     fr: `${API_RATE_LIMIT} requêtes par minute et par clé (API et MCP confondus). Les réponses sont en JSON ; une erreur renvoie { "error": "…" } avec le code HTTP 400, 401, 403, 404, 422 ou 429.`,
@@ -193,6 +198,12 @@ export default async function ApiDocsPage() {
         <H2 id="auth">{T.authTitle[l]}</H2>
         <p>{T.auth[l]}</p>
         <Pre>{c.auth}</Pre>
+
+        <H2 id="rights">{T.rightsTitle[l]}</H2>
+        <p>{T.rights[l]}</p>
+        <Pre>{`"scopes": ["*"]                  // full access
+"scopes": []                     // read only
+"scopes": ["hours", "events"]    // profile | hours | events | menu | links | blocks`}</Pre>
 
         <H2 id="limits">{T.limitsTitle[l]}</H2>
         <p>{T.limits[l]}</p>

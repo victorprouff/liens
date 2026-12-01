@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { getPremiumStatus } from "@/lib/premium";
 import { generateApiKey, MAX_API_KEYS } from "@/lib/api/keys";
+import { normalizeScopes } from "@/lib/api/scopes";
 import { deliverWebhook, generateWebhookSecret, MAX_WEBHOOKS } from "@/lib/api/webhooks";
 import { isUrlSafe } from "@/lib/safe-fetch";
 
@@ -17,14 +18,17 @@ async function premiumUser(): Promise<string | null> {
   return (await getPremiumStatus(session.user.id)) ? session.user.id : null;
 }
 
-/** Creates an API key. The full key is returned once and never stored. */
-export async function createApiKeyAction(name: string): Promise<Result<{ key: string }>> {
+/**
+ * Creates an API key with the write rights ticked (none = read only).
+ * The full key is returned once and never stored.
+ */
+export async function createApiKeyAction(name: string, scopes: string[]): Promise<Result<{ key: string }>> {
   const userId = await premiumUser();
   if (!userId) return { ok: false, error: "apiPremiumRequired" };
   const clean = name.trim().slice(0, 60) || "API";
   if ((await db.apiKey.count({ where: { userId } })) >= MAX_API_KEYS) return { ok: false, error: "apiKeyLimit" };
   const { key, hash, prefix } = generateApiKey();
-  await db.apiKey.create({ data: { userId, name: clean, keyHash: hash, prefix } });
+  await db.apiKey.create({ data: { userId, name: clean, keyHash: hash, prefix, scopes: normalizeScopes(Array.isArray(scopes) ? scopes : []) } });
   revalidatePath("/dashboard/settings");
   return { ok: true, key };
 }
