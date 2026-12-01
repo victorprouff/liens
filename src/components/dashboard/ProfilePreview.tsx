@@ -308,7 +308,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                         <p className={`text-[9px] text-center px-1 ${theme.subtext} opacity-70 leading-tight`}>{desc}</p>
                       )}
                       <div
-                        className={`lb-btn relative w-full rounded-xl px-4 py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center ${isFeaturedLink(link) ? `lb-featured ${theme.featured}` : `${theme.button} ${theme.buttonText}`}`}
+                        className={`lb-btn relative w-full rounded-xl ${link.iconUrl ? "px-12 min-h-11" : "px-4"} py-3 ${mode === "mobile" ? "text-xs" : "text-sm"} font-medium flex items-center justify-center text-center ${isFeaturedLink(link) ? `lb-featured ${theme.featured}` : `${theme.button} ${theme.buttonText}`}`}
                       >
                         {favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -316,7 +316,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                             src={favicon}
                             alt=""
                             aria-hidden
-                            className="absolute left-3 w-4 h-4 rounded object-contain"
+                            className={link.iconUrl ? "absolute left-1 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg object-cover" : "absolute left-3 w-4 h-4 rounded object-contain"}
                             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                           />
                         ) : null}
@@ -378,7 +378,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
                           </svg>
                         ) : favicon ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={favicon} alt="" aria-hidden className="w-4 h-4 rounded object-contain" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+                          <img src={favicon} alt="" aria-hidden className={link.iconUrl ? "w-9 h-9 rounded-lg object-cover" : "w-4 h-4 rounded object-contain"} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
                         ) : null}
                         <span className="min-w-0 max-w-full">{link.title}</span>
                       </div>
