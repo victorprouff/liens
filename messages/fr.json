@@ -590,8 +590,8 @@
     "apiNeverUsed": "Jamais utilisée",
     "apiRevoke": "Révoquer",
     "apiRevokeConfirm": "Confirmer la révocation",
-    "apiMcpTitle": "Serveur MCP (assistants IA)",
-    "apiMcpHint": "Ajoutez cette adresse comme serveur MCP dans Claude, ChatGPT, Cursor ou n8n, avec l'en-tête Authorization: Bearer suivi de votre clé.",
+    "apiMcpTitle": "Connecter un assistant IA ou un outil",
+    "apiMcpHint": "Choisissez votre outil et copiez la configuration. claude.ai et ChatGPT se connectent avec votre compte (OAuth) ; les autres outils utilisent une clé d'API dans l'en-tête Authorization: Bearer.",
     "webhooksTitle": "Webhooks",
     "webhooksHint": "À chaque modification de votre page, liens.app envoie un POST signé à ces adresses.",
     "webhookAdd": "Ajouter",
@@ -647,7 +647,16 @@
     "passkeyNeverUsed": "jamais utilisée",
     "passkeySynced": "synchronisée",
     "passkeyOnlyOneHint": "Conseil : ajoutez un mot de passe ou une deuxième passkey pour ne pas perdre l'accès si vous changez d'appareil.",
-    "passkeyUnsupported": "Ce navigateur ne gère pas les passkeys."
+    "passkeyUnsupported": "Ce navigateur ne gère pas les passkeys.",
+    "apiGuide_claudeCode": "Dans un terminal :",
+    "apiGuide_cursor": "Dans le fichier ~/.cursor/mcp.json (ou Réglages → MCP → Ajouter) :",
+    "apiGuide_claudeDesktop": "Dans Réglages → Développeur → Modifier la config (nécessite Node.js), puis redémarrez Claude Desktop :",
+    "apiGuide_n8n": "Nœud « MCP Client Tool » relié à un AI Agent, avec une identité « Bearer Auth » :",
+    "apiGuide_curl": "Pour tester l'API ou l'appeler depuis un script :",
+    "apiGuideWithKey": "Votre nouvelle clé est déjà dans la configuration : copiez-la maintenant, elle ne sera plus affichée.",
+    "apiGuideNoKey": "Créez une clé ci-dessus : elle sera insérée directement dans la configuration. Sinon, remplacez lk_… par votre clé.",
+    "apiGuide_connector": "Dans claude.ai (Paramètres → Connecteurs → Ajouter un connecteur personnalisé) ou ChatGPT (connecteurs, mode développeur), collez cette adresse. Vous vous connecterez à liens.app et choisirez les droits : aucune clé à copier.",
+    "apiOauthBadge": "connecté via OAuth"
   },
   "feedback": {
     "title": "Retours & suggestions",
