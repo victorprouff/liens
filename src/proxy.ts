@@ -15,6 +15,8 @@ const appHostname = (() => {
 })();
 
 const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/v1/", "/api/mcp", "/docs/", "/.well-known/", "/api/oauth/", "/oauth/", "/api/recap/unsubscribe", "/api/contact", "/register", "/forgot-password", "/reset-password", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
+// Legal notice of a public page (lib/legal-notice.ts, LEGAL_NOTICE_PATH).
+const LEGAL_NOTICE_PATH = "mentions-legales";
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
 
 /** A host that is neither liens.app, one of its subdomains, nor a local/IP address. */
@@ -88,8 +90,13 @@ export function proxy(req: NextRequest) {
       return withDomainHsts(NextResponse.next());
     }
     const url = req.nextUrl.clone();
+    // The page's legal notice lives next to it.
+    if (pathname === `/${LEGAL_NOTICE_PATH}`) {
+      url.pathname = `/custom-domain/${hostname}/${LEGAL_NOTICE_PATH}`;
+      return withDomainHsts(NextResponse.rewrite(url));
+    }
     if (pathname !== "/") {
-      // Only the page itself lives on the custom domain (no login, dashboard…).
+      // Only the page itself (and its legal notice) lives on the custom domain (no login, dashboard…).
       url.pathname = "/";
       return withDomainHsts(NextResponse.redirect(url));
     }
@@ -119,6 +126,8 @@ export function proxy(req: NextRequest) {
     pathname === "/" ||
     PUBLIC_PATHS.some((p) => pathname.startsWith(p)) ||
     /^\/[a-z0-9_-]+$/.test(pathname) ||
+    // Legal notice of a public page
+    new RegExp(`^/[a-z0-9_-]+/${LEGAL_NOTICE_PATH}$`).test(pathname) ||
     // Link preview image of a public page
     /^\/[a-z0-9_-]+\/opengraph-image$/.test(pathname);
 
