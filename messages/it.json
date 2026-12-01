@@ -1145,5 +1145,60 @@
     "premiumLegend": "Opzione Premium",
     "cta": "Crea la mia pagina",
     "back": "liens.app"
+  },
+  "sync": {
+    "lockedEvents": "Aggiorna le tue date automaticamente dal tuo calendario o da HelloAsso",
+    "lockedHours": "Aggiorna i tuoi orari automaticamente dalla tua scheda Google",
+    "autoEvents": "Aggiorna automaticamente dal mio calendario o biglietteria",
+    "choice": {
+      "ical": "Il mio calendario",
+      "helloasso": "HelloAsso"
+    },
+    "label": {
+      "ical": "Link del tuo calendario",
+      "helloasso": "Link della tua pagina HelloAsso"
+    },
+    "placeholder": {
+      "ical": "https://calendar.google.com/calendar/ical/…",
+      "helloasso": "https://www.helloasso.com/associations/mia-associazione"
+    },
+    "help": {
+      "ical": "Google Calendar: impostazioni del calendario › «Indirizzo pubblico in formato iCal». Apple, Outlook, Bandsintown, Songkick…: copia il link «Iscriviti» o «.ics». Il calendario deve essere pubblico.",
+      "helloasso": "Incolla l'indirizzo della pagina HelloAsso della tua associazione. I tuoi eventi pubblici appariranno qui."
+    },
+    "connect": "Collega",
+    "cancel": "Annulla",
+    "working": "Aggiornamento…",
+    "replaceWarning": "Le date di questo blocco saranno sostituite da quelle del tuo calendario, poi aggiornate da sole più volte al giorno.",
+    "googleIntro": "I tuoi orari e le chiusure straordinarie sono già su Google? Collega la tua scheda: questo blocco si aggiornerà da solo quando li cambi su Google.",
+    "googleConnect": "Collega la mia scheda Google",
+    "connected": {
+      "ical": "Sincronizzato con il tuo calendario ({name})",
+      "helloasso": "Sincronizzato con HelloAsso ({name})",
+      "google": "Sincronizzato con la tua scheda Google {name}"
+    },
+    "updated": "aggiornato {when}",
+    "syncedHintEvents": "Aggiungi o modifica le date nel tuo calendario: la tua pagina si aggiorna da sola, più volte al giorno.",
+    "syncedHintHours": "Modifica i tuoi orari su Google: la tua pagina si aggiorna da sola, più volte al giorno.",
+    "chooseListing": "Quale scheda mostrare su questa pagina?",
+    "loading": "Caricamento…",
+    "refresh": "Aggiorna ora",
+    "reconnect": "Ricollega la mia scheda Google",
+    "disconnect": "Interrompi la sincronizzazione",
+    "lockedField": "Sincronizzato: modificalo nel tuo calendario o su Google.",
+    "badge": "Sincronizzato",
+    "errors": {
+      "unreachable": "Il servizio non risponde al momento. Riproveremo automaticamente.",
+      "invalid": "Questo link non porta a un calendario pubblico. Verifica che sia condiviso pubblicamente.",
+      "not_found": "Non abbiamo trovato nulla a questo indirizzo. Verifica il link.",
+      "auth": "Google non ci dà più accesso alla tua scheda. Ricollegala.",
+      "api_access": "Google non consente ancora questa connessione. Riprova più tardi.",
+      "premium": "Sincronizzazione in pausa: riprenderà con Premium.",
+      "not_configured": "Questo servizio non è disponibile al momento.",
+      "rate_limited": "Troppi tentativi di fila. Attendi un minuto.",
+      "cancelled": "Connessione annullata su Google.",
+      "no_listing": "Nessuna scheda Google è collegata a questo account. Accedi con l'account che gestisce la tua attività.",
+      "error": "La connessione a Google non è riuscita. Riprova."
+    }
   }
 }

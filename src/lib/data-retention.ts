@@ -26,7 +26,7 @@ export async function deleteOldContactMessages(): Promise<number> {
 const DAY_MS = 86_400_000;
 let started = false;
 
-/** Background jobs: retention (daily) and the monthly recap (hourly check). */
+/** Background jobs: retention (daily), the monthly recap (hourly check) and block syncs. */
 export function startRetentionJobs(): void {
   if (started) return;
   started = true;
@@ -49,4 +49,14 @@ export function startRetentionJobs(): void {
   };
   setTimeout(recap, 90_000).unref();
   setInterval(recap, 3_600_000).unref();
+
+  // Synced blocks (calendar, HelloAsso, Google listing): those due are refreshed every 30 min check.
+  const sync = () => {
+    import("@/lib/sync/run")
+      .then(({ syncDueSources }) => syncDueSources())
+      .then((n) => { if (n > 0) console.log(`[sync] ${n} block(s) refreshed`); })
+      .catch((err) => console.error("[sync] failed:", err));
+  };
+  setTimeout(sync, 120_000).unref();
+  setInterval(sync, 30 * 60_000).unref();
 }

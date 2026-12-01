@@ -1145,5 +1145,60 @@
     "premiumLegend": "Option Premium",
     "cta": "Créer ma page",
     "back": "liens.app"
+  },
+  "sync": {
+    "lockedEvents": "Mettre à jour vos dates automatiquement depuis votre agenda ou HelloAsso",
+    "lockedHours": "Mettre à jour vos horaires automatiquement depuis votre fiche Google",
+    "autoEvents": "Mettre à jour automatiquement depuis mon agenda ou ma billetterie",
+    "choice": {
+      "ical": "Mon agenda",
+      "helloasso": "HelloAsso"
+    },
+    "label": {
+      "ical": "Lien de votre agenda",
+      "helloasso": "Lien de votre page HelloAsso"
+    },
+    "placeholder": {
+      "ical": "https://calendar.google.com/calendar/ical/…",
+      "helloasso": "https://www.helloasso.com/associations/mon-asso"
+    },
+    "help": {
+      "ical": "Google Agenda : Paramètres de l'agenda › « Adresse publique au format iCal ». Apple, Outlook, Infomaniak, Bandsintown, Songkick… : copiez le lien « S'abonner » ou « .ics ». L'agenda doit être public.",
+      "helloasso": "Collez l'adresse de la page de votre association sur HelloAsso. Vos événements publics apparaîtront ici."
+    },
+    "connect": "Connecter",
+    "cancel": "Annuler",
+    "working": "Mise à jour…",
+    "replaceWarning": "Les dates de ce bloc seront remplacées par celles de votre agenda, puis mises à jour toutes seules plusieurs fois par jour.",
+    "googleIntro": "Vos horaires et fermetures exceptionnelles sont déjà sur Google ? Connectez votre fiche : ce bloc se mettra à jour tout seul quand vous les changez sur Google.",
+    "googleConnect": "Connecter ma fiche Google",
+    "connected": {
+      "ical": "Synchronisé avec votre agenda ({name})",
+      "helloasso": "Synchronisé avec HelloAsso ({name})",
+      "google": "Synchronisé avec votre fiche Google {name}"
+    },
+    "updated": "mis à jour {when}",
+    "syncedHintEvents": "Ajoutez ou modifiez vos dates dans votre agenda : votre page suit toute seule, plusieurs fois par jour.",
+    "syncedHintHours": "Modifiez vos horaires sur Google : votre page suit toute seule, plusieurs fois par jour.",
+    "chooseListing": "Quelle fiche afficher sur cette page ?",
+    "loading": "Chargement…",
+    "refresh": "Mettre à jour maintenant",
+    "reconnect": "Reconnecter ma fiche Google",
+    "disconnect": "Arrêter la synchronisation",
+    "lockedField": "Synchronisé : à modifier dans votre agenda ou sur Google.",
+    "badge": "Synchronisé",
+    "errors": {
+      "unreachable": "Le service ne répond pas pour le moment. Nous réessaierons automatiquement.",
+      "invalid": "Ce lien ne mène pas à un agenda public. Vérifiez qu'il est bien partagé publiquement.",
+      "not_found": "Nous n'avons rien trouvé à cette adresse. Vérifiez le lien.",
+      "auth": "Google ne nous donne plus accès à votre fiche. Reconnectez-la.",
+      "api_access": "Google n'autorise pas encore cette connexion. Réessayez plus tard.",
+      "premium": "Synchronisation en pause : elle reprendra avec Premium.",
+      "not_configured": "Ce service n'est pas disponible pour le moment.",
+      "rate_limited": "Trop d'essais d'affilée. Patientez une minute.",
+      "cancelled": "Connexion annulée sur Google.",
+      "no_listing": "Aucune fiche Google n'est rattachée à ce compte. Connectez-vous avec le compte qui gère votre établissement.",
+      "error": "La connexion à Google a échoué. Réessayez."
+    }
   }
 }

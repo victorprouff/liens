@@ -1,5 +1,7 @@
 "use server";
 
+import { withoutSync } from "@/lib/sync/marker";
+
 import { revalidateProfile, revalidateProfileOf } from "@/lib/public-profile";
 import bcrypt from "bcryptjs";
 import { removeUserDomainRoute } from "@/lib/custom-domain";
@@ -155,7 +157,8 @@ export async function importDataAction(
             enabled: link.enabled,
             showPreview: link.showPreview,
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            metadata: (link.metadata as any) ?? null,
+            // A sync isn't carried over by an import: the block becomes a normal one.
+            metadata: (withoutSync(link.metadata) as any) ?? null,
             iconUrl: link.iconUrl ?? null,
           })),
         });
