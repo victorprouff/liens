@@ -293,13 +293,13 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                     )}
                     <a
                       {...linkProps(link)}
-                      className={`lb-btn relative w-full rounded-xl ${link.iconUrl ? "px-16 min-h-14" : "px-5"} py-4 text-sm font-medium transition-all flex items-center justify-center text-center ${btn(link)}`}
+                      className={`lb-btn relative w-full rounded-xl ${link.iconUrl || isPdfUrl(link.url) ? "px-16 min-h-14" : "px-5"} py-4 text-sm font-medium transition-all flex items-center justify-center text-center ${btn(link)}`}
                     >
                       {link.iconUrl ? (
                         /* Thumbnail chosen for the link (e.g. imported from Linktree): shown large. */
                         <LinkFavicon src={link.iconUrl} className="absolute left-1.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-lg object-cover" />
                       ) : isPdfUrl(link.url) ? (
-                        <PdfIcon className="absolute left-3.5 w-7 h-7 opacity-80" />
+                        <PdfIcon className="absolute left-1.5 top-1/2 -translate-y-1/2 w-11 h-11" />
                       ) : favicon ? (
                         <LinkFavicon src={favicon} className="absolute left-4 w-5 h-5 rounded object-contain" />
                       ) : null}
@@ -381,7 +381,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
                       title={desc || undefined}
                       className={`lb-btn h-full rounded-xl ${row.columns === 3 ? "px-1.5 text-[13px] sm:text-sm" : "px-3 text-sm"} py-3.5 font-medium transition-all flex flex-col items-center justify-center gap-1.5 text-center break-words hyphens-auto ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
                     >
-                      {!link.iconUrl && isPdfUrl(link.url) ? <PdfIcon className="w-7 h-7 opacity-80" /> : favicon ? <LinkFavicon src={favicon} className={link.iconUrl ? "w-12 h-12 rounded-lg object-cover" : "w-6 h-6 rounded object-contain"} /> : null}
+                      {!link.iconUrl && isPdfUrl(link.url) ? <PdfIcon className="w-12 h-12" /> : favicon ? <LinkFavicon src={favicon} className={link.iconUrl ? "w-12 h-12 rounded-lg object-cover" : "w-6 h-6 rounded object-contain"} /> : null}
                       <span className="min-w-0 max-w-full">{link.title}</span>
                     </a>
                   );

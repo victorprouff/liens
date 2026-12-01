@@ -297,7 +297,7 @@ export function SortableLink({ link, isPremium = false, onDelete, onToggle, onUp
 
           <div className="flex-1 min-w-0 flex items-center gap-2">
             {(() => {
-              if (!link.iconUrl && isPdfUrl(link.url)) return <PdfIcon className="w-5 h-5 shrink-0 text-gray-500" />;
+              if (!link.iconUrl && isPdfUrl(link.url)) return <PdfIcon className="w-6 h-6 shrink-0" />;
               const favicon = link.iconUrl || getFaviconUrl(link.url);
               return favicon ? (
                 // eslint-disable-next-line @next/next/no-img-element
