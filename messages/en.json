@@ -118,6 +118,7 @@
       "errorPasswordMismatch": "Passwords do not match.",
       "errorPasswordTooShort": "Password must be at least 10 characters long and contain at least one letter and one digit.",
       "errorRegistrationClosed": "Registrations are closed on this instance.",
+      "errorRateLimited": "Too many sign-ups from your network. Please try again in an hour.",
       "errorGeneric": "An error occurred. Please try again.",
       "username": "Username",
       "errorUsernameTaken": "This username is already taken.",

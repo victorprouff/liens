@@ -118,6 +118,7 @@
       "errorPasswordMismatch": "Les mots de passe ne correspondent pas.",
       "errorPasswordTooShort": "Le mot de passe doit contenir au moins 10 caractères, dont au moins une lettre et un chiffre.",
       "errorRegistrationClosed": "Les inscriptions sont fermées sur cette instance.",
+      "errorRateLimited": "Trop d'inscriptions depuis votre réseau. Réessayez dans une heure.",
       "errorGeneric": "Une erreur est survenue. Veuillez réessayer.",
       "username": "Nom d'utilisateur",
       "errorUsernameTaken": "Ce nom d'utilisateur est déjà pris.",

@@ -2,7 +2,8 @@
 
 import { revalidateProfile } from "@/lib/public-profile";
 import bcrypt from "bcryptjs";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
@@ -24,6 +25,11 @@ export async function registerAction(
   const password = formData.get("password") as string;
   const confirm = formData.get("confirmPassword") as string;
   const rawUsername = ((formData.get("username") as string) ?? "").trim().toLowerCase();
+
+  // Against mass account creation: a few sign-ups per network per hour.
+  if (!rateLimit(`register:${clientIpKey(await headers())}`, 5, 60 * 60_000).allowed) {
+    return { error: "errorRateLimited" };
+  }
 
   if (!isStrongPassword(password)) return { error: "errorPasswordTooShort" };
   if (password !== confirm) return { error: "errorPasswordMismatch" };

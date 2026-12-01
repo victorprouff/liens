@@ -118,6 +118,7 @@
       "errorPasswordMismatch": "Die Passwörter stimmen nicht überein.",
       "errorPasswordTooShort": "Das Passwort muss mindestens 10 Zeichen lang sein und mindestens einen Buchstaben und eine Ziffer enthalten.",
       "errorRegistrationClosed": "Registrierungen sind auf dieser Instanz geschlossen.",
+      "errorRateLimited": "Zu viele Registrierungen aus Ihrem Netzwerk. Bitte versuchen Sie es in einer Stunde erneut.",
       "errorGeneric": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
       "username": "Benutzername",
       "errorUsernameTaken": "Dieser Benutzername ist bereits vergeben.",
