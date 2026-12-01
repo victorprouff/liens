@@ -1199,10 +1199,9 @@
   },
   "linktreeImport": {
     "title": "Aus Linktree importieren",
-    "description": "Übernimm mit einem Klick die Links, Abschnittstitel und Social-Media-Icons deiner öffentlichen Linktree-Seite. Von deiner aktuellen Seite wird nichts gelöscht.",
-    "inputLabel": "Adresse oder Name deiner Linktree-Seite",
+    "description": "Übernehmen Sie Links, Abschnittstitel und Social-Media-Icons Ihrer Linktree-Seite. Von Ihrer aktuellen Seite wird nichts gelöscht.",
+    "inputLabel": "Quellcode Ihrer Linktree-Seite",
     "analyse": "Analysieren",
-    "analysing": "Analyse…",
     "import": "{count, plural, =0 {Importieren} one {# Element importieren} other {# Elemente importieren}}",
     "importing": "Import…",
     "socials": "Social-Media-Icons: {list}",
@@ -1210,12 +1209,13 @@
     "appendNote": "Die Elemente werden am Ende deiner Links hinzugefügt.",
     "done": "{count, plural, one {# Element importiert.} other {# Elemente importiert.}}",
     "seeLinks": "Meine Links ansehen",
-    "error_invalidUsername": "Gib eine gültige linktr.ee-Adresse oder einen Seitennamen ein.",
-    "error_rate": "Zu viele Versuche, versuche es in ein paar Minuten erneut.",
-    "error_notFound": "Keine öffentliche Linktree-Seite mit diesem Namen.",
-    "error_unreachable": "Linktree antwortet gerade nicht, versuche es später erneut.",
-    "error_unreadable": "Diese Linktree-Seite konnte nicht gelesen werden.",
-    "error_invalid": "Der Import ist fehlgeschlagen, bitte erneut versuchen."
+    "error_unreadable": "Dieser Text sieht nicht wie der Quellcode einer Linktree-Seite aus. Kopieren Sie den gesamten Quellcode.",
+    "error_invalid": "Der Import ist fehlgeschlagen, bitte erneut versuchen.",
+    "step1": "Öffnen Sie Ihre Linktree-Seite auf einem Computer im Browser.",
+    "step2": "Zeigen Sie den Quellcode an (Rechtsklick, dann „Seitenquelltext anzeigen“, oder Strg+U / Cmd+Option+U) und kopieren Sie alles (Strg+A, dann Strg+C).",
+    "step3": "Fügen Sie ihn unten ein und klicken Sie auf Analysieren.",
+    "placeholder": "<!DOCTYPE html><html…",
+    "error_url": "Fügen Sie den Quellcode der Seite ein, nicht ihre Adresse: Folgen Sie den Schritten oben."
   },
   "review": {
     "defaultTitle": "Bewerte uns",
