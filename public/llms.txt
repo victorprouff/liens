@@ -18,6 +18,7 @@ liens.app est une alternative française et open source à Linktree. Chaque util
 - Fermetures exceptionnelles, liens programmés, statistiques détaillées
 - Thèmes exclusifs, thème personnalisé, styles de boutons et polices
 - Nom de domaine personnalisé, sans mention liens.app
+- API REST, webhooks et serveur MCP pour mettre sa page à jour depuis n8n, Zapier ou un assistant IA
 
 ## Pages clés
 
@@ -28,6 +29,7 @@ liens.app est une alternative française et open source à Linktree. Chaque util
 - [Pour les praticiens de santé](https://liens.app/pour/sante)
 - [Pour les commerces et artisans](https://liens.app/pour/commerces)
 - [Alternative à Linktree](https://liens.app/alternative-linktree)
+- [Documentation API et MCP](https://liens.app/docs/api)
 - [Code source](https://github.com/victorprouff/liens)
 
 ## Restrictions
