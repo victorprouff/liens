@@ -1199,10 +1199,9 @@
   },
   "linktreeImport": {
     "title": "Importer depuis Linktree",
-    "description": "Récupérez en un clic les liens, titres de section et réseaux sociaux de votre page Linktree publique. Rien n'est supprimé de votre page actuelle.",
-    "inputLabel": "Adresse ou nom de votre page Linktree",
+    "description": "Récupérez les liens, titres de section et réseaux sociaux de votre page Linktree. Rien n'est supprimé de votre page actuelle.",
+    "inputLabel": "Code source de votre page Linktree",
     "analyse": "Analyser",
-    "analysing": "Analyse…",
     "import": "Importer {count, plural, =0 {} one {# élément} other {# éléments}}",
     "importing": "Import…",
     "socials": "Icônes réseaux sociaux : {list}",
@@ -1210,12 +1209,13 @@
     "appendNote": "Les éléments sont ajoutés à la fin de vos liens.",
     "done": "{count, plural, one {# élément importé.} other {# éléments importés.}}",
     "seeLinks": "Voir mes liens",
-    "error_invalidUsername": "Indiquez une adresse linktr.ee ou un nom de page valide.",
-    "error_rate": "Trop d'essais, réessayez dans quelques minutes.",
-    "error_notFound": "Aucune page Linktree publique à ce nom.",
-    "error_unreachable": "Linktree ne répond pas pour le moment, réessayez plus tard.",
-    "error_unreadable": "Impossible de lire cette page Linktree.",
-    "error_invalid": "L'import a échoué, réessayez."
+    "error_unreadable": "Ce texte ne ressemble pas au code source d'une page Linktree. Copiez bien la totalité du code source.",
+    "error_invalid": "L'import a échoué, réessayez.",
+    "step1": "Sur un ordinateur, ouvrez votre page Linktree dans le navigateur.",
+    "step2": "Affichez son code source (clic droit puis « Afficher le code source », ou Ctrl+U / Cmd+Option+U), puis copiez tout (Ctrl+A puis Ctrl+C).",
+    "step3": "Collez-le ci-dessous et cliquez sur Analyser.",
+    "placeholder": "<!DOCTYPE html><html…",
+    "error_url": "Collez le code source de la page, pas son adresse : suivez les étapes ci-dessus."
   },
   "review": {
     "defaultTitle": "Laissez-nous un avis",

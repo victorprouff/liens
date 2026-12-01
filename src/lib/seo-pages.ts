@@ -54,7 +54,7 @@ const commonFaq: SeoFaq[] = [
   },
   {
     q: "J'ai déjà une page Linktree, je dois tout refaire ?",
-    a: "Non. Depuis Paramètres, l'import Linktree récupère vos liens, titres de section et réseaux sociaux à partir de votre page publique.",
+    a: "Non. Depuis Paramètres, l'import Linktree récupère vos liens, titres de section et réseaux sociaux : il suffit de copier-coller le code source de votre page.",
   },
 ];
 
@@ -214,7 +214,7 @@ export const LINKTREE_PAGE: SeoPage = {
   navLabel: "Alternative à Linktree",
   metaTitle: "Alternative française et open source à Linktree",
   metaDescription:
-    "liens.app est une alternative française et open source à Linktree : liens illimités gratuits, horaires, carte, rendez-vous et QR code pour les pros, sans publicité. Import Linktree en un clic.",
+    "liens.app est une alternative française et open source à Linktree : liens illimités gratuits, horaires, carte, rendez-vous et QR code pour les pros, sans publicité. Import de votre page Linktree.",
   h1: "Une alternative française et open source à Linktree",
   intro:
     "liens.app fait ce qu'on attend d'une page « lien en bio » : tous vos liens sur une page, à partager partout. Il est en plus conçu pour les professionnels (restaurants, commerces, artistes, praticiens), développé en France et entièrement open source.",
@@ -226,12 +226,12 @@ export const LINKTREE_PAGE: SeoPage = {
     { title: "Open source", desc: "Le code est public sous licence AGPL. Vous pouvez le lire, et même héberger votre propre instance." },
     { title: "Sans publicité", desc: "Pas de publicité, pas de revente de données. Le projet est financé par l'offre Premium." },
     { title: `Premium à ${PRICING.monthly} € par mois`, desc: `Ou ${PRICING.yearly} € par an, TTC, sans engagement, avec facture pour votre entreprise.` },
-    { title: "Import Linktree", desc: "Récupérez vos liens, sections et réseaux depuis votre page Linktree publique, en un clic." },
+    { title: "Import Linktree", desc: "Récupérez vos liens, sections et réseaux depuis votre page Linktree, par simple copier-coller." },
   ],
   stepsTitle: "Passer de Linktree à liens.app",
   steps: [
     "Créez votre compte liens.app.",
-    "Dans Paramètres, collez l'adresse de votre page Linktree : vos liens sont importés.",
+    "Dans Paramètres, collez le code source de votre page Linktree : vos liens sont importés.",
     "Remplacez le lien de votre bio par celui de liens.app.",
   ],
   faq: [
@@ -246,7 +246,7 @@ export const LINKTREE_PAGE: SeoPage = {
     ...commonFaq.filter((f) => !f.q.startsWith("J'ai déjà une page Linktree")),
   ],
   ctaTitle: "Essayez liens.app",
-  ctaText: "Gratuit, sans carte bancaire. Importez votre page Linktree en un clic.",
+  ctaText: "Gratuit, sans carte bancaire. Importez votre page Linktree en quelques secondes.",
 };
 
 export const SEO_PAGES: SeoPage[] = [...PRO_PAGES, LINKTREE_PAGE];

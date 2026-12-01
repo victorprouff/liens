@@ -3,23 +3,9 @@
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { rateLimit } from "@/lib/rate-limit";
 import { revalidateProfileOf } from "@/lib/public-profile";
 import { parseSocialsData, SOCIAL_NETWORKS } from "@/lib/socials";
-import { fetchLinktree, parseLinktreeUsername, IMPORT_MAX_ITEMS, type LinktreePreview } from "@/lib/linktree-import";
-
-export type LinktreePreviewResult = { preview: LinktreePreview } | { error: "invalidUsername" | "rate" | "notFound" | "unreachable" | "unreadable" };
-
-/** Reads a public Linktree page and returns what can be imported. Nothing is saved. */
-export async function previewLinktreeAction(input: string): Promise<LinktreePreviewResult> {
-  const session = await auth();
-  if (!session) return { error: "unreachable" };
-  const username = parseLinktreeUsername(String(input ?? ""));
-  if (!username) return { error: "invalidUsername" };
-  if (!rateLimit(`linktree:${session.user.id}`, 10, 10 * 60_000).allowed) return { error: "rate" };
-  const res = await fetchLinktree(username);
-  return res.ok ? { preview: res.preview } : { error: res.error };
-}
+import { IMPORT_MAX_ITEMS } from "@/lib/linktree-import";
 
 const httpUrl = z.string().max(2000).regex(/^https?:\/\/\S+$/i);
 const importSchema = z.object({

@@ -1199,10 +1199,9 @@
   },
   "linktreeImport": {
     "title": "Importa da Linktree",
-    "description": "Recupera con un clic i link, i titoli di sezione e i social della tua pagina Linktree pubblica. Niente viene rimosso dalla tua pagina attuale.",
-    "inputLabel": "Indirizzo o nome della tua pagina Linktree",
+    "description": "Recupera i link, i titoli di sezione e i social della tua pagina Linktree. Nulla viene rimosso dalla tua pagina attuale.",
+    "inputLabel": "Codice sorgente della tua pagina Linktree",
     "analyse": "Analizza",
-    "analysing": "Analisi…",
     "import": "Importa {count, plural, =0 {} one {# elemento} other {# elementi}}",
     "importing": "Importazione…",
     "socials": "Icone social: {list}",
@@ -1210,12 +1209,13 @@
     "appendNote": "Gli elementi vengono aggiunti in fondo ai tuoi link.",
     "done": "{count, plural, one {# elemento importato.} other {# elementi importati.}}",
     "seeLinks": "Vedi i miei link",
-    "error_invalidUsername": "Inserisci un indirizzo linktr.ee o un nome di pagina valido.",
-    "error_rate": "Troppi tentativi, riprova tra qualche minuto.",
-    "error_notFound": "Nessuna pagina Linktree pubblica con questo nome.",
-    "error_unreachable": "Linktree non risponde al momento, riprova più tardi.",
-    "error_unreadable": "Impossibile leggere questa pagina Linktree.",
-    "error_invalid": "L'importazione non è riuscita, riprova."
+    "error_unreadable": "Questo testo non sembra il codice sorgente di una pagina Linktree. Copia tutto il codice sorgente.",
+    "error_invalid": "L'importazione non è riuscita, riprova.",
+    "step1": "Da un computer, apri la tua pagina Linktree nel browser.",
+    "step2": "Visualizza il codice sorgente (clic destro e «Visualizza sorgente pagina», o Ctrl+U / Cmd+Opzione+U), poi copia tutto (Ctrl+A e Ctrl+C).",
+    "step3": "Incollalo qui sotto e clicca su Analizza.",
+    "placeholder": "<!DOCTYPE html><html…",
+    "error_url": "Incolla il codice sorgente della pagina, non il suo indirizzo: segui i passaggi qui sopra."
   },
   "review": {
     "defaultTitle": "Lasciaci una recensione",
