@@ -128,16 +128,27 @@ function hostLabel(url: string): string {
 
 export type FetchLinktreeResult = { ok: true; preview: LinktreePreview } | { ok: false; error: "notFound" | "unreachable" | "unreadable" };
 
+// Linktree sits behind Cloudflare, which rejects (403) requests whose
+// User-Agent looks like a bot. Send the headers of a regular browser.
+const BROWSER_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
+};
+
 /** Downloads a public Linktree page. Only linktr.ee is ever requested. */
 export async function fetchLinktree(username: string): Promise<FetchLinktreeResult> {
   let url = `https://linktr.ee/${encodeURIComponent(username)}`;
   let res: Response | null = null;
   for (let hop = 0; hop < 3; hop++) {
     res = await safeFetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; liens.app-import/1.0)", Accept: "text/html" },
+      headers: BROWSER_HEADERS,
       signal: AbortSignal.timeout(8000),
     });
-    if (!res) return { ok: false, error: "unreachable" };
+    if (!res) {
+      console.warn(`[linktree-import] ${url}: network error or timeout`);
+      return { ok: false, error: "unreachable" };
+    }
     if (res.status < 300 || res.status >= 400) break;
     const next = res.headers.get("location");
     if (!next) break;
@@ -147,7 +158,10 @@ export async function fetchLinktree(username: string): Promise<FetchLinktreeResu
     url = target.toString();
   }
   if (!res || res.status === 404) return { ok: false, error: "notFound" };
-  if (!res.ok) return { ok: false, error: "unreachable" };
+  if (!res.ok) {
+    console.warn(`[linktree-import] ${url}: HTTP ${res.status}`);
+    return { ok: false, error: "unreachable" };
+  }
   const html = await res.text().catch(() => "");
   if (!html || html.length > MAX_HTML) return { ok: false, error: "unreadable" };
   const preview = extractLinktree(html, username);
