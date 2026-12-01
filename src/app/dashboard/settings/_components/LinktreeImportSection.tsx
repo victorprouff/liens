@@ -114,9 +114,16 @@ export function LinktreeImportSection() {
                     {it.type === "separator" ? (
                       <span className="text-xs font-medium uppercase tracking-wider text-gray-500">— {it.title} —</span>
                     ) : (
-                      <span className="min-w-0">
-                        <span className="font-medium">{it.title}</span>
-                        <span className="block truncate text-xs text-gray-400">{it.url}</span>
+                      <span className="min-w-0 flex items-start gap-2">
+                        {it.iconUrl && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={it.iconUrl} alt="" className="w-8 h-8 shrink-0 rounded object-cover" />
+                        )}
+                        <span className="min-w-0">
+                          <span className="font-medium">{it.title}</span>
+                          {it.isDocument && <span className="ml-1.5 rounded bg-gray-100 dark:bg-gray-800 px-1 text-[10px] font-medium text-gray-500">PDF</span>}
+                          <span className="block truncate text-xs text-gray-400">{it.url}</span>
+                        </span>
                       </span>
                     )}
                   </label>

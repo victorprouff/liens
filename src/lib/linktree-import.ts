@@ -5,6 +5,17 @@ export interface ImportedItem {
   type: "link" | "separator";
   title: string;
   url: string | null;
+  /** Thumbnail shown in the button (hosted by Linktree). */
+  iconUrl?: string | null;
+  /** Short text shown above the button (e.g. a PDF's description). */
+  description?: string | null;
+  /** The link opens a PDF document. */
+  isDocument?: boolean;
+}
+
+/** Linktree's image CDN: the only host we accept for imported thumbnails. */
+export function isLinktreeImageUrl(u: unknown): u is string {
+  return typeof u === "string" && u.length <= 2000 && /^https:\/\/ugc\.production\.linktr\.ee\/[^\s"'<>]+$/i.test(u);
 }
 
 export interface LinktreePreview {
@@ -74,9 +85,20 @@ export function extractLinktree(source: string): LinktreePreview | null {
     if (!l || typeof l !== "object" || l.locked === true) continue;
     const title = str(l.title, 100);
     const type = String(l.type ?? "").toUpperCase();
-    if (isHttpUrl(l.url) && !/^https?:\/\/(www\.)?linktr\.ee\//i.test(l.url)) {
-      items.push({ type: "link", title: title || hostLabel(l.url), url: l.url });
-    } else if (title && (type === "HEADER" || !l.url)) {
+    const modifiers = (l.modifiers ?? {}) as Raw;
+    const thumb = [l.thumbnail, modifiers.thumbnailUrl].find(isLinktreeImageUrl) ?? null;
+    const doc = documentOf(l);
+    const url = doc?.url ?? l.url;
+    if (isHttpUrl(url) && !/^https?:\/\/(www\.)?linktr\.ee\//i.test(url)) {
+      items.push({
+        type: "link",
+        title: title || hostLabel(url),
+        url,
+        iconUrl: thumb,
+        description: doc?.description || null,
+        isDocument: !!doc,
+      });
+    } else if (title && type === "HEADER") {
       items.push({ type: "separator", title, url: null });
     }
     if (items.length >= IMPORT_MAX_ITEMS) break;
@@ -96,6 +118,16 @@ export function extractLinktree(source: string): LinktreePreview | null {
   const bio = str(account.description, 500) || null;
   if (items.length === 0 && Object.keys(socials).length === 0 && !displayName) return null;
   return { username, displayName, bio, items, socials };
+}
+
+/** Linktree "document" blocks (PDF): the file URL and description live in context.data (a JSON string). */
+function documentOf(l: Raw): { url: string; description: string } | null {
+  const ctx = (l.context ?? {}) as Raw;
+  if (ctx.linkTypeId !== "document") return null;
+  let d: Raw = {};
+  try { d = typeof ctx.data === "string" ? JSON.parse(ctx.data) : ((ctx.data ?? {}) as Raw); } catch { /* ignore */ }
+  const url = isHttpUrl(d.documentUrl) ? d.documentUrl : isHttpUrl(l.url) ? l.url : null;
+  return url ? { url, description: str(d.description, 300) } : null;
 }
 
 /** Fallback when the page layout changes: any {title, url} objects in the page data. */

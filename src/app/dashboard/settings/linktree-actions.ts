@@ -5,12 +5,18 @@ import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { revalidateProfileOf } from "@/lib/public-profile";
 import { parseSocialsData, SOCIAL_NETWORKS } from "@/lib/socials";
-import { IMPORT_MAX_ITEMS } from "@/lib/linktree-import";
+import { IMPORT_MAX_ITEMS, isLinktreeImageUrl } from "@/lib/linktree-import";
 
 const httpUrl = z.string().max(2000).regex(/^https?:\/\/\S+$/i);
 const importSchema = z.object({
   items: z.array(z.discriminatedUnion("type", [
-    z.object({ type: z.literal("link"), title: z.string().trim().min(1).max(100), url: httpUrl }),
+    z.object({
+      type: z.literal("link"),
+      title: z.string().trim().min(1).max(100),
+      url: httpUrl,
+      iconUrl: z.string().refine(isLinktreeImageUrl).nullable().optional(),
+      description: z.string().trim().max(300).nullable().optional(),
+    }),
     z.object({ type: z.literal("separator"), title: z.string().trim().max(100), url: z.null() }),
   ])).max(IMPORT_MAX_ITEMS),
   socials: z.record(z.string(), httpUrl).default({}),
@@ -36,7 +42,15 @@ export async function importLinktreeAction(input: unknown): Promise<{ imported: 
 
     if (items.length) {
       await tx.link.createMany({
-        data: items.map((it) => ({ userId, type: it.type, title: it.title, url: it.url, position: position++ })),
+        data: items.map((it) => ({
+          userId,
+          type: it.type,
+          title: it.title,
+          url: it.url,
+          ...(it.type === "link" && it.iconUrl ? { iconUrl: it.iconUrl } : {}),
+          ...(it.type === "link" && it.description ? { metadata: { description: it.description } } : {}),
+          position: position++,
+        })),
       });
       imported += items.length;
     }
