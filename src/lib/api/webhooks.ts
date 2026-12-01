@@ -66,6 +66,8 @@ export async function deliverWebhook(hook: WebhookTarget, event: string, data: o
     body,
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  // The answer body is not needed: drop it so the socket is released.
+  await res?.body?.cancel().catch(() => {});
   const ok = !!res && res.status >= 200 && res.status < 300;
   const status = res?.status ?? null;
   const error = ok ? null : res ? `HTTP ${res.status}` : "Unreachable or forbidden address";
