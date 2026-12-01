@@ -82,26 +82,15 @@
   "auth": {
     "loginSubtitle": "Accedi al tuo account",
     "errorAccessDenied": "Le registrazioni sono chiuse su questa istanza.",
-    "errorVerification": "Questo link di accesso è scaduto o è già stato utilizzato.",
     "errorDefault": "Si è verificato un errore. Riprova.",
     "or": "oppure",
     "noAccount": "Non hai un account?",
     "registerLink": "Crea un account",
-    "magicLink": {
-      "emailPlaceholder": "tu@esempio.it",
-      "sending": "Invio…",
-      "submit": "Ricevi link magico"
-    },
     "credentials": {
       "password": "Password",
       "invalidError": "Email o password errata.",
       "loading": "Accesso…",
       "submit": "Accedi"
-    },
-    "verify": {
-      "title": "Controlla la tua email",
-      "description": "Ti è stato inviato un link di accesso. Clicca su di esso per accedere al tuo account.",
-      "back": "Torna all'accesso"
     },
     "signOut": "Disconnetti",
     "register": {
@@ -125,6 +114,40 @@
       "errorUsernameInvalid": "Il nome utente deve avere tra 3 e 30 caratteri (minuscole, numeri, _).",
       "consentAnd": "e le",
       "termsLink": "condizioni generali"
+    },
+    "magicLinkRemoved": "Accedevi con un link ricevuto via email? Questo metodo è stato rimosso.",
+    "magicLinkRemovedCta": "Scegli una password",
+    "forgotLink": "Password dimenticata?",
+    "backToLogin": "Torna all'accesso",
+    "passkey": {
+      "submit": "Accedi con una passkey",
+      "hint": "Face ID, impronta, Windows Hello, Bitwarden…",
+      "invalidError": "Impossibile verificare questa passkey. Riprova o usa la tua password.",
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto."
+    },
+    "forgot": {
+      "title": "Password dimenticata",
+      "intro": "Inserisci l'email del tuo account: ti invieremo un link per scegliere una nuova password.",
+      "submit": "Ricevi il link",
+      "sending": "Invio…",
+      "sent": "Se esiste un account con questo indirizzo, ti abbiamo appena inviato un'email. Il link è valido 1 ora. Controlla anche lo spam.",
+      "invalidEmail": "Indirizzo email non valido.",
+      "rateLimited": "Troppe richieste dalla tua rete. Riprova tra un'ora."
+    },
+    "reset": {
+      "title": "Nuova password",
+      "password": "Nuova password",
+      "confirmPassword": "Conferma password",
+      "hint": "Almeno 10 caratteri, con una lettera e una cifra. Potrai poi aggiungere una passkey nelle Impostazioni.",
+      "submit": "Salva",
+      "saving": "Salvataggio…",
+      "done": "La tua password è stata salvata. Ora puoi accedere.",
+      "goToLogin": "Accedi",
+      "invalidToken": "Questo link è scaduto o è già stato usato.",
+      "askAgain": "Richiedi un nuovo link",
+      "passwordTooShort": "La password deve contenere almeno 10 caratteri, con almeno una lettera e una cifra.",
+      "passwordMismatch": "Le password non corrispondono.",
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto."
     }
   },
   "nav": {
@@ -137,7 +160,9 @@
     "darkMode": "Modalità scura",
     "lightMode": "Modalità chiara",
     "share": "Condividi",
-    "messages": "Messaggi"
+    "messages": "Messaggi",
+    "signInMethodBanner": "L'accesso tramite link email è stato rimosso. Aggiungi una passkey o una password per poter accedere di nuovo.",
+    "signInMethodBannerCta": "Proteggi il mio account"
   },
   "links": {
     "pageTitle": "I miei link",
@@ -514,7 +539,7 @@
     "passwordConfirm": "Conferma con la tua password",
     "emailSubmit": "Aggiorna email",
     "passwordTitle": "Password",
-    "passwordNoPasswordHint": "Hai effettuato l'accesso tramite magic link. Puoi impostare una password per accedere senza email.",
+    "passwordNoPasswordHint": "Il tuo account non ha ancora una password. Scegline una o aggiungi una passkey qui sopra.",
     "currentPassword": "Password attuale",
     "newPassword": "Nuova password",
     "confirmNewPassword": "Conferma nuova password",
@@ -600,7 +625,29 @@
     "apiScope_events": "Eventi",
     "apiScope_menu": "Menu / prezzi",
     "apiScope_links": "Link",
-    "apiScope_blocks": "Altri blocchi e ordine"
+    "apiScope_blocks": "Altri blocchi e ordine",
+    "passkeysTitle": "Passkey",
+    "passkeysDescription": "Accedi senza password con Face ID, la tua impronta, Windows Hello o il tuo gestore di password (Bitwarden, 1Password…). Più veloce e a prova di phishing.",
+    "passkeyAdd": "Aggiungi una passkey",
+    "passkeyAdding": "In attesa del tuo dispositivo…",
+    "passkeyAdded": "Passkey aggiunta. Potrai usarla al prossimo accesso.",
+    "passkeyError": "Impossibile salvare la passkey. Riprova.",
+    "passkeyRateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+    "passkeyTooMany": "Hai raggiunto il numero massimo di passkey. Eliminane prima una.",
+    "passkeyAlreadyRegistered": "Questo dispositivo o gestore ha già una passkey per il tuo account.",
+    "passkeyNameRequired": "Dai un nome a questa passkey.",
+    "passkeyLastMethod": "È il tuo unico metodo di accesso: aggiungi una password o un'altra passkey prima di eliminarla.",
+    "passkeyDeleteConfirm": "Eliminare la passkey «{name}»? Non permetterà più di accedere.",
+    "passkeyRename": "Rinomina",
+    "passkeyDelete": "Elimina",
+    "passkeySave": "Salva",
+    "passkeyCancel": "Annulla",
+    "passkeyCreated": "Aggiunta il {date}",
+    "passkeyLastUsed": "usata il {date}",
+    "passkeyNeverUsed": "mai usata",
+    "passkeySynced": "sincronizzata",
+    "passkeyOnlyOneHint": "Consiglio: aggiungi una password o una seconda passkey per non perdere l'accesso se cambi dispositivo.",
+    "passkeyUnsupported": "Questo browser non supporta le passkey."
   },
   "feedback": {
     "title": "Feedback e suggerimenti",
@@ -622,11 +669,11 @@
     "login": "Accesso",
     "settings": "Impostazioni",
     "register": "Crea un account",
-    "verify": "Controlla la tua email",
     "links": "I miei link",
     "appearance": "Aspetto",
     "analytics": "Analytics",
-    "notFound": "Pagina non trovata"
+    "notFound": "Pagina non trovata",
+    "forgotPassword": "Password dimenticata"
   },
   "privacy": {
     "title": "Informativa sulla privacy",
@@ -1253,5 +1300,20 @@
       "no_listing": "Nessuna scheda Google è collegata a questo account. Accedi con l'account che gestisce la tua attività.",
       "error": "La connessione a Google non è riuscita. Riprova."
     }
+  },
+  "securityEmail": {
+    "greeting": "Ciao,",
+    "footer": "Questa email è stata inviata da liens.app",
+    "resetSubject": "Scegli una nuova password — liens.app",
+    "resetBody": "Hai chiesto di scegliere una nuova password per il tuo account liens.app. Questo link è valido 1 ora e funziona una sola volta.",
+    "resetButton": "Scegli la mia password",
+    "resetIgnore": "Se non l'hai richiesto tu, ignora questa email: il tuo account resta invariato.",
+    "passkeyAddedSubject": "Nuova passkey sul tuo account — liens.app",
+    "passkeyAddedBody": "Una passkey («{name}») è stata appena aggiunta al tuo account liens.app. Permette di accedere senza password.",
+    "passkeyAddedButton": "Vedi le mie passkey",
+    "passkeyAddedNote": "Se non sei stato tu, eliminala subito nelle Impostazioni e cambia la tua password.",
+    "passwordChangedSubject": "La tua password è stata modificata — liens.app",
+    "passwordChangedBody": "La password del tuo account liens.app è stata appena modificata con un link di reimpostazione.",
+    "passwordChangedNote": "Se non sei stato tu, richiedi subito un nuovo link dalla pagina di accesso («Password dimenticata?») e rispondi a questa email."
   }
 }

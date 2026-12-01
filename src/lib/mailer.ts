@@ -13,12 +13,14 @@ export async function sendMail({
   to,
   subject,
   text,
+  html,
   headers,
   replyTo,
 }: {
   to: string;
   subject: string;
   text: string;
+  html?: string;
   headers?: Record<string, string>;
   replyTo?: string;
 }) {
@@ -27,6 +29,7 @@ export async function sendMail({
     to,
     subject,
     text,
+    ...(html ? { html } : {}),
     ...(headers ? { headers } : {}),
     ...(replyTo ? { replyTo } : {}),
   });

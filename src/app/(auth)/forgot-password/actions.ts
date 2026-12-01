@@ -1,0 +1,67 @@
+"use server";
+
+import bcrypt from "bcryptjs";
+import { headers } from "next/headers";
+import { db } from "@/lib/db";
+import { clientIpKey, rateLimit } from "@/lib/rate-limit";
+import { getAppUrl } from "@/lib/app-url";
+import { isStrongPassword } from "@/lib/password";
+import { consumePasswordResetToken, createPasswordResetToken } from "@/lib/password-reset";
+import { sendPasswordChangedEmail, sendPasswordResetEmail } from "@/lib/security-email";
+
+export type ForgotState = { sent: true } | { error: string } | null;
+
+/**
+ * Sends a link to choose a new password. The answer is the same whether the
+ * address has an account or not, so nobody can find out who is registered.
+ */
+export async function requestPasswordResetAction(_prev: ForgotState, formData: FormData): Promise<ForgotState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email.includes("@") || email.length > 254) return { error: "invalidEmail" };
+
+  const byIp = rateLimit(`reset:ip:${clientIpKey(await headers())}`, 5, 60 * 60_000);
+  const byEmail = rateLimit(`reset:email:${email}`, 3, 60 * 60_000);
+  if (!byIp.allowed) return { error: "rateLimited" };
+  if (!byEmail.allowed) return { sent: true };
+
+  const user = await db.user.findUnique({ where: { email }, select: { id: true, email: true, language: true, isActive: true } });
+  if (user?.isActive) {
+    try {
+      const token = await createPasswordResetToken(user.id);
+      await sendPasswordResetEmail({
+        email: user.email,
+        language: user.language,
+        url: `${getAppUrl()}/reset-password?token=${encodeURIComponent(token)}`,
+      });
+    } catch (err) {
+      console.error("[password-reset] email failed:", err);
+    }
+  }
+  return { sent: true };
+}
+
+export type ResetState = { success: true } | { error: string } | null;
+
+export async function resetPasswordAction(_prev: ResetState, formData: FormData): Promise<ResetState> {
+  const token = String(formData.get("token") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  if (!rateLimit(`reset:submit:${clientIpKey(await headers())}`, 10, 10 * 60_000).allowed) return { error: "rateLimited" };
+  if (!isStrongPassword(password)) return { error: "passwordTooShort" };
+  if (password !== confirm) return { error: "passwordMismatch" };
+
+  const userId = await consumePasswordResetToken(token);
+  if (!userId) return { error: "invalidToken" };
+
+  const passwordHash = await bcrypt.hash(password, 10);
+  // Opening the link proves the address belongs to the account.
+  const user = await db.user.update({
+    where: { id: userId },
+    data: { passwordHash },
+    select: { email: true, language: true, emailVerified: true },
+  });
+  if (!user.emailVerified) await db.user.update({ where: { id: userId }, data: { emailVerified: new Date() } });
+  sendPasswordChangedEmail({ email: user.email, language: user.language });
+  return { success: true };
+}
