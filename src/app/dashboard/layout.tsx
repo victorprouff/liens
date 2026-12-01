@@ -25,7 +25,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const [user, t, onboardingSteps, unreadMessages, hasForm] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
-      select: { username: true, isAdmin: true, isPremium: true },
+      select: { username: true, isAdmin: true, isPremium: true, passwordHash: true, _count: { select: { passkeys: true } } },
     }),
     getTranslations("nav"),
     getOnboardingSteps(session.user.id),
@@ -36,6 +36,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!user) redirect("/login");
 
   const showPremiumBanner = isMultiTenant && !user.isPremium;
+  // Accounts created with a magic link (removed): no way to sign in again yet.
+  const needsSignInMethod = !user.passwordHash && user._count.passkeys === 0;
 
   const navItems = [
     { href: "/dashboard/links", label: t("links") },
@@ -71,6 +73,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <DashboardNav items={navItems} className="max-w-6xl mx-auto px-2 py-1.5" />
         </div>
       </header>
+      {needsSignInMethod && (
+        <div className="bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-900">
+          <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-amber-900 dark:text-amber-200">
+            <p className="flex-1 min-w-[16rem]">{t("signInMethodBanner")}</p>
+            <Link href="/dashboard/settings" className="font-medium underline">{t("signInMethodBannerCta")}</Link>
+          </div>
+        </div>
+      )}
       {showPremiumBanner && <PremiumBanner />}
       <main className="max-w-6xl mx-auto px-4 py-8">
         {/* Follows the user on every tab until done or hidden */}

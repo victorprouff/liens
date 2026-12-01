@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { isRegistrationOpen } from "@/lib/registration";
-import { MagicLinkForm } from "@/components/auth/MagicLinkForm";
 import { CredentialsForm } from "@/components/auth/CredentialsForm";
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -17,7 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
 function errorKey(error?: string): string | null {
   if (!error) return null;
   if (error === "AccessDenied") return "auth.errorAccessDenied";
-  if (error === "Verification") return "auth.errorVerification";
   return "auth.errorDefault";
 }
 
@@ -51,17 +49,13 @@ export default async function LoginPage({
 
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8 space-y-6">
           <CredentialsForm />
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200 dark:border-gray-700" />
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="bg-white dark:bg-gray-900 px-3 text-gray-400 dark:text-gray-500">{t("auth.or")}</span>
-            </div>
-          </div>
-
-          <MagicLinkForm />
+          {/* Sign-in links by email were removed (2026-12): those accounts set a password. */}
+          <p className="text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800 pt-4">
+            {t("auth.magicLinkRemoved")}{" "}
+            <Link href="/forgot-password" className="underline hover:text-gray-900 dark:hover:text-gray-100">
+              {t("auth.magicLinkRemovedCta")}
+            </Link>
+          </p>
         </div>
 
         <div className="flex items-center justify-between">

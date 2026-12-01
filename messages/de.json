@@ -82,26 +82,15 @@
   "auth": {
     "loginSubtitle": "Melde dich bei deinem Konto an",
     "errorAccessDenied": "Registrierungen sind auf dieser Instanz geschlossen.",
-    "errorVerification": "Dieser Anmelde-Link ist abgelaufen oder wurde bereits verwendet.",
     "errorDefault": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
     "or": "oder",
     "noAccount": "Noch kein Konto?",
     "registerLink": "Konto erstellen",
-    "magicLink": {
-      "emailPlaceholder": "du@beispiel.de",
-      "sending": "Senden…",
-      "submit": "Magic Link erhalten"
-    },
     "credentials": {
       "password": "Passwort",
       "invalidError": "Falsche E-Mail oder falsches Passwort.",
       "loading": "Anmelden…",
       "submit": "Anmelden"
-    },
-    "verify": {
-      "title": "Überprüfe deine E-Mail",
-      "description": "Ein Anmelde-Link wurde dir zugeschickt. Klicke darauf, um auf dein Konto zuzugreifen.",
-      "back": "Zurück zur Anmeldung"
     },
     "signOut": "Abmelden",
     "register": {
@@ -125,6 +114,40 @@
       "errorUsernameInvalid": "Benutzername muss 3–30 Zeichen lang sein (Kleinbuchstaben, Zahlen, _).",
       "consentAnd": "und die",
       "termsLink": "AGB"
+    },
+    "magicLinkRemoved": "Du hast dich bisher mit einem Link per E-Mail angemeldet? Diese Methode wurde entfernt.",
+    "magicLinkRemovedCta": "Passwort festlegen",
+    "forgotLink": "Passwort vergessen?",
+    "backToLogin": "Zurück zur Anmeldung",
+    "passkey": {
+      "submit": "Mit Passkey anmelden",
+      "hint": "Face ID, Fingerabdruck, Windows Hello, Bitwarden…",
+      "invalidError": "Dieser Passkey konnte nicht geprüft werden. Versuche es erneut oder nutze dein Passwort.",
+      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
+    },
+    "forgot": {
+      "title": "Passwort vergessen",
+      "intro": "Gib die E-Mail-Adresse deines Kontos ein: Wir schicken dir einen Link, um ein neues Passwort festzulegen.",
+      "submit": "Link erhalten",
+      "sending": "Wird gesendet…",
+      "sent": "Falls ein Konto mit dieser Adresse existiert, ist eine E-Mail unterwegs. Der Link ist 1 Stunde gültig. Schau auch im Spam-Ordner nach.",
+      "invalidEmail": "Ungültige E-Mail-Adresse.",
+      "rateLimited": "Zu viele Anfragen aus deinem Netzwerk. Versuche es in einer Stunde erneut."
+    },
+    "reset": {
+      "title": "Neues Passwort",
+      "password": "Neues Passwort",
+      "confirmPassword": "Passwort bestätigen",
+      "hint": "Mindestens 10 Zeichen, mit einem Buchstaben und einer Ziffer. Danach kannst du in den Einstellungen einen Passkey hinzufügen.",
+      "submit": "Speichern",
+      "saving": "Wird gespeichert…",
+      "done": "Dein Passwort ist gespeichert. Du kannst dich jetzt anmelden.",
+      "goToLogin": "Anmelden",
+      "invalidToken": "Dieser Link ist abgelaufen oder wurde bereits verwendet.",
+      "askAgain": "Neuen Link anfordern",
+      "passwordTooShort": "Das Passwort muss mindestens 10 Zeichen lang sein und mindestens einen Buchstaben und eine Ziffer enthalten.",
+      "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
     }
   },
   "nav": {
@@ -137,7 +160,9 @@
     "darkMode": "Dunkelmodus",
     "lightMode": "Hellmodus",
     "share": "Teilen",
-    "messages": "Nachrichten"
+    "messages": "Nachrichten",
+    "signInMethodBanner": "Die Anmeldung per E-Mail-Link wurde entfernt. Füge einen Passkey oder ein Passwort hinzu, damit du dich wieder anmelden kannst.",
+    "signInMethodBannerCta": "Konto absichern"
   },
   "links": {
     "pageTitle": "Meine Links",
@@ -514,7 +539,7 @@
     "passwordConfirm": "Mit Passwort bestätigen",
     "emailSubmit": "E-Mail aktualisieren",
     "passwordTitle": "Passwort",
-    "passwordNoPasswordHint": "Du hast dich per Magic Link angemeldet. Du kannst ein Passwort festlegen, um dich ohne E-Mail anzumelden.",
+    "passwordNoPasswordHint": "Dein Konto hat noch kein Passwort. Lege eines fest oder füge oben einen Passkey hinzu.",
     "currentPassword": "Aktuelles Passwort",
     "newPassword": "Neues Passwort",
     "confirmNewPassword": "Neues Passwort bestätigen",
@@ -600,7 +625,29 @@
     "apiScope_events": "Veranstaltungen",
     "apiScope_menu": "Speisekarte / Preise",
     "apiScope_links": "Links",
-    "apiScope_blocks": "Andere Blöcke und Reihenfolge"
+    "apiScope_blocks": "Andere Blöcke und Reihenfolge",
+    "passkeysTitle": "Passkeys",
+    "passkeysDescription": "Melde dich ohne Passwort an – mit Face ID, Fingerabdruck, Windows Hello oder deinem Passwort-Manager (Bitwarden, 1Password…). Schneller und sicher vor Phishing.",
+    "passkeyAdd": "Passkey hinzufügen",
+    "passkeyAdding": "Warte auf dein Gerät…",
+    "passkeyAdded": "Passkey hinzugefügt. Du kannst ihn bei der nächsten Anmeldung verwenden.",
+    "passkeyError": "Der Passkey konnte nicht gespeichert werden. Versuche es erneut.",
+    "passkeyRateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
+    "passkeyTooMany": "Du hast die maximale Anzahl an Passkeys erreicht. Entferne zuerst einen.",
+    "passkeyAlreadyRegistered": "Dieses Gerät oder dieser Passwort-Manager hat bereits einen Passkey für dein Konto.",
+    "passkeyNameRequired": "Gib diesem Passkey einen Namen.",
+    "passkeyLastMethod": "Das ist deine einzige Anmeldemöglichkeit: Füge ein Passwort oder einen weiteren Passkey hinzu, bevor du ihn entfernst.",
+    "passkeyDeleteConfirm": "Passkey „{name}“ entfernen? Damit ist keine Anmeldung mehr möglich.",
+    "passkeyRename": "Umbenennen",
+    "passkeyDelete": "Entfernen",
+    "passkeySave": "Speichern",
+    "passkeyCancel": "Abbrechen",
+    "passkeyCreated": "Hinzugefügt am {date}",
+    "passkeyLastUsed": "verwendet am {date}",
+    "passkeyNeverUsed": "nie verwendet",
+    "passkeySynced": "synchronisiert",
+    "passkeyOnlyOneHint": "Tipp: Füge ein Passwort oder einen zweiten Passkey hinzu, damit du beim Gerätewechsel den Zugang nicht verlierst.",
+    "passkeyUnsupported": "Dieser Browser unterstützt keine Passkeys."
   },
   "feedback": {
     "title": "Feedback & Vorschläge",
@@ -622,11 +669,11 @@
     "login": "Anmelden",
     "settings": "Einstellungen",
     "register": "Konto erstellen",
-    "verify": "E-Mail überprüfen",
     "links": "Meine Links",
     "appearance": "Aussehen",
     "analytics": "Analytics",
-    "notFound": "Seite nicht gefunden"
+    "notFound": "Seite nicht gefunden",
+    "forgotPassword": "Passwort vergessen"
   },
   "privacy": {
     "title": "Datenschutzrichtlinie",
@@ -1253,5 +1300,20 @@
       "no_listing": "Mit diesem Konto ist kein Google-Profil verknüpft. Melden Sie sich mit dem Konto an, das Ihr Unternehmen verwaltet.",
       "error": "Die Verbindung zu Google ist fehlgeschlagen. Bitte erneut versuchen."
     }
+  },
+  "securityEmail": {
+    "greeting": "Hallo,",
+    "footer": "Diese E-Mail wurde von liens.app gesendet",
+    "resetSubject": "Neues Passwort festlegen — liens.app",
+    "resetBody": "Du möchtest ein neues Passwort für dein liens.app-Konto festlegen. Dieser Link ist 1 Stunde gültig und funktioniert nur einmal.",
+    "resetButton": "Passwort festlegen",
+    "resetIgnore": "Wenn du das nicht angefordert hast, ignoriere diese E-Mail: Dein Konto bleibt unverändert.",
+    "passkeyAddedSubject": "Neuer Passkey in deinem Konto — liens.app",
+    "passkeyAddedBody": "Ein Passkey („{name}“) wurde gerade zu deinem liens.app-Konto hinzugefügt. Damit ist eine Anmeldung ohne Passwort möglich.",
+    "passkeyAddedButton": "Meine Passkeys ansehen",
+    "passkeyAddedNote": "Wenn du das nicht warst, entferne ihn sofort in den Einstellungen und ändere dein Passwort.",
+    "passwordChangedSubject": "Dein Passwort wurde geändert — liens.app",
+    "passwordChangedBody": "Das Passwort deines liens.app-Kontos wurde gerade über einen Zurücksetzungslink geändert.",
+    "passwordChangedNote": "Wenn du das nicht warst, fordere sofort auf der Anmeldeseite einen neuen Link an („Passwort vergessen?“) und antworte auf diese E-Mail."
   }
 }

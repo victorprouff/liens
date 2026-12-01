@@ -5,15 +5,22 @@ import { ChangeEmailForm } from "./_components/ChangeEmailForm";
 import { ChangePasswordForm } from "./_components/ChangePasswordForm";
 import { DeleteAccountSection } from "./_components/DeleteAccountSection";
 import { RecapSection } from "./_components/RecapSection";
+import { PasskeysSection } from "./_components/PasskeysSection";
 
-/** Account: email, password, monthly recap email, account deletion. */
+/** Account: email, passkeys, password, monthly recap email, account deletion. */
 export default async function AccountSettingsPage({ searchParams }: { searchParams: Promise<{ recap?: string }> }) {
   const session = await auth();
   if (!session) redirect("/login");
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { email: true, passwordHash: true, isPremium: true, monthlyRecap: true },
+    select: {
+      email: true,
+      passwordHash: true,
+      isPremium: true,
+      monthlyRecap: true,
+      passkeys: { select: { id: true, name: true, backedUp: true, createdAt: true, lastUsedAt: true }, orderBy: { createdAt: "asc" } },
+    },
   });
   if (!user) redirect("/login");
 
@@ -24,6 +31,16 @@ export default async function AccountSettingsPage({ searchParams }: { searchPara
   return (
     <>
       <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} />
+      <PasskeysSection
+        hasPassword={hasPassword}
+        passkeys={user.passkeys.map((p) => ({
+          id: p.id,
+          name: p.name,
+          backedUp: p.backedUp,
+          createdAt: p.createdAt.toISOString(),
+          lastUsedAt: p.lastUsedAt?.toISOString() ?? null,
+        }))}
+      />
       <ChangePasswordForm hasPassword={hasPassword} />
       {isMultiTenant && (user.isPremium || recap === "off") && (
         <RecapSection enabled={user.monthlyRecap} justUnsubscribed={recap === "off"} />

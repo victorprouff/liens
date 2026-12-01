@@ -82,26 +82,15 @@
   "auth": {
     "loginSubtitle": "Connectez-vous à votre compte",
     "errorAccessDenied": "Les inscriptions sont fermées sur cette instance.",
-    "errorVerification": "Ce lien de connexion a expiré ou a déjà été utilisé.",
     "errorDefault": "Une erreur est survenue. Veuillez réessayer.",
     "or": "ou",
     "noAccount": "Pas encore de compte ?",
     "registerLink": "Créer un compte",
-    "magicLink": {
-      "emailPlaceholder": "vous@exemple.fr",
-      "sending": "Envoi…",
-      "submit": "Recevoir un lien magique"
-    },
     "credentials": {
       "password": "Mot de passe",
       "invalidError": "Email ou mot de passe incorrect.",
       "loading": "Connexion…",
       "submit": "Se connecter"
-    },
-    "verify": {
-      "title": "Vérifiez votre email",
-      "description": "Un lien de connexion vous a été envoyé. Cliquez dessus pour accéder à votre compte.",
-      "back": "Retour à la connexion"
     },
     "signOut": "Déconnexion",
     "register": {
@@ -125,6 +114,40 @@
       "errorUsernameInvalid": "Le nom d'utilisateur doit contenir entre 3 et 30 caractères (lettres minuscules, chiffres, _).",
       "consentAnd": "et les",
       "termsLink": "conditions générales"
+    },
+    "magicLinkRemoved": "Vous vous connectiez avec un lien reçu par email ? Cette méthode a été retirée.",
+    "magicLinkRemovedCta": "Choisissez un mot de passe",
+    "forgotLink": "Mot de passe oublié ?",
+    "backToLogin": "Retour à la connexion",
+    "passkey": {
+      "submit": "Se connecter avec une passkey",
+      "hint": "Face ID, empreinte, Windows Hello, Bitwarden…",
+      "invalidError": "Cette passkey n'a pas pu être vérifiée. Réessayez ou utilisez votre mot de passe.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes."
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "intro": "Indiquez l'adresse email de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+      "submit": "Recevoir le lien",
+      "sending": "Envoi…",
+      "sent": "Si un compte existe avec cette adresse, un email vient de partir. Le lien est valable 1 heure. Pensez à regarder dans vos spams.",
+      "invalidEmail": "Adresse email invalide.",
+      "rateLimited": "Trop de demandes depuis votre réseau. Réessayez dans une heure."
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "password": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "hint": "Au moins 10 caractères, dont une lettre et un chiffre. Vous pourrez ensuite ajouter une passkey dans Paramètres.",
+      "submit": "Enregistrer",
+      "saving": "Enregistrement…",
+      "done": "Votre mot de passe est enregistré. Vous pouvez vous connecter.",
+      "goToLogin": "Se connecter",
+      "invalidToken": "Ce lien a expiré ou a déjà servi.",
+      "askAgain": "Demander un nouveau lien",
+      "passwordTooShort": "Le mot de passe doit contenir au moins 10 caractères, dont au moins une lettre et un chiffre.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes."
     }
   },
   "nav": {
@@ -137,7 +160,9 @@
     "darkMode": "Mode sombre",
     "lightMode": "Mode clair",
     "share": "Partager",
-    "messages": "Messages"
+    "messages": "Messages",
+    "signInMethodBanner": "La connexion par lien email a été retirée. Ajoutez une passkey ou un mot de passe pour pouvoir vous reconnecter.",
+    "signInMethodBannerCta": "Sécuriser mon compte"
   },
   "links": {
     "pageTitle": "Mes liens",
@@ -514,7 +539,7 @@
     "passwordConfirm": "Confirmer avec votre mot de passe",
     "emailSubmit": "Mettre à jour l'email",
     "passwordTitle": "Mot de passe",
-    "passwordNoPasswordHint": "Vous vous êtes connecté via magic link. Vous pouvez définir un mot de passe pour vous connecter sans email.",
+    "passwordNoPasswordHint": "Votre compte n'a pas encore de mot de passe. Choisissez-en un, ou ajoutez une passkey ci-dessus.",
     "currentPassword": "Mot de passe actuel",
     "newPassword": "Nouveau mot de passe",
     "confirmNewPassword": "Confirmer le nouveau mot de passe",
@@ -600,7 +625,29 @@
     "apiScope_events": "Événements",
     "apiScope_menu": "Carte / tarifs",
     "apiScope_links": "Liens",
-    "apiScope_blocks": "Autres blocs et ordre"
+    "apiScope_blocks": "Autres blocs et ordre",
+    "passkeysTitle": "Passkeys",
+    "passkeysDescription": "Connectez-vous sans mot de passe avec Face ID, votre empreinte, Windows Hello ou votre gestionnaire de mots de passe (Bitwarden, 1Password…). Plus rapide, et impossible à voler par hameçonnage.",
+    "passkeyAdd": "Ajouter une passkey",
+    "passkeyAdding": "En attente de votre appareil…",
+    "passkeyAdded": "Passkey ajoutée. Vous pourrez l'utiliser à votre prochaine connexion.",
+    "passkeyError": "La passkey n'a pas pu être enregistrée. Réessayez.",
+    "passkeyRateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "passkeyTooMany": "Vous avez atteint le nombre maximal de passkeys. Supprimez-en une d'abord.",
+    "passkeyAlreadyRegistered": "Cet appareil ou ce gestionnaire a déjà une passkey pour votre compte.",
+    "passkeyNameRequired": "Donnez un nom à cette passkey.",
+    "passkeyLastMethod": "C'est votre seul moyen de connexion : ajoutez un mot de passe ou une autre passkey avant de la supprimer.",
+    "passkeyDeleteConfirm": "Supprimer la passkey « {name} » ? Elle ne permettra plus de se connecter.",
+    "passkeyRename": "Renommer",
+    "passkeyDelete": "Supprimer",
+    "passkeySave": "Enregistrer",
+    "passkeyCancel": "Annuler",
+    "passkeyCreated": "Ajoutée le {date}",
+    "passkeyLastUsed": "utilisée le {date}",
+    "passkeyNeverUsed": "jamais utilisée",
+    "passkeySynced": "synchronisée",
+    "passkeyOnlyOneHint": "Conseil : ajoutez un mot de passe ou une deuxième passkey pour ne pas perdre l'accès si vous changez d'appareil.",
+    "passkeyUnsupported": "Ce navigateur ne gère pas les passkeys."
   },
   "feedback": {
     "title": "Retours & suggestions",
@@ -622,11 +669,11 @@
     "login": "Connexion",
     "settings": "Paramètres",
     "register": "Créer un compte",
-    "verify": "Vérifiez votre email",
     "links": "Mes liens",
     "appearance": "Apparence",
     "analytics": "Analytics",
-    "notFound": "Page introuvable"
+    "notFound": "Page introuvable",
+    "forgotPassword": "Mot de passe oublié"
   },
   "privacy": {
     "title": "Politique de confidentialité",
@@ -1253,5 +1300,20 @@
       "no_listing": "Aucune fiche Google n'est rattachée à ce compte. Connectez-vous avec le compte qui gère votre établissement.",
       "error": "La connexion à Google a échoué. Réessayez."
     }
+  },
+  "securityEmail": {
+    "greeting": "Bonjour,",
+    "footer": "Cet email a été envoyé par liens.app",
+    "resetSubject": "Choisir un nouveau mot de passe — liens.app",
+    "resetBody": "Vous avez demandé à choisir un nouveau mot de passe pour votre compte liens.app. Ce lien est valable 1 heure et ne sert qu'une fois.",
+    "resetButton": "Choisir mon mot de passe",
+    "resetIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : votre compte reste inchangé.",
+    "passkeyAddedSubject": "Nouvelle passkey sur votre compte — liens.app",
+    "passkeyAddedBody": "Une passkey (« {name} ») vient d'être ajoutée à votre compte liens.app. Elle permet de se connecter sans mot de passe.",
+    "passkeyAddedButton": "Voir mes passkeys",
+    "passkeyAddedNote": "Si ce n'est pas vous, supprimez-la tout de suite dans Paramètres et changez votre mot de passe.",
+    "passwordChangedSubject": "Votre mot de passe a été modifié — liens.app",
+    "passwordChangedBody": "Le mot de passe de votre compte liens.app vient d'être modifié avec un lien de réinitialisation.",
+    "passwordChangedNote": "Si ce n'est pas vous, demandez tout de suite un nouveau lien depuis la page de connexion (« Mot de passe oublié ? ») et répondez à cet email."
   }
 }

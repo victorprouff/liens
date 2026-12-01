@@ -11,6 +11,10 @@ datasource db {
 
 // ─── Auth.js required models ──────────────────────────────────────────────────
 
+// Account, Session and VerificationToken come from Auth.js. Since magic links
+// were removed, Account and Session are no longer written; they stay so that
+// `prisma db push` at start-up never has to drop a table. VerificationToken
+// now holds password reset tokens (lib/password-reset.ts).
 model Account {
   id                String  @id @default(cuid())
   userId            String
@@ -115,6 +119,7 @@ model User {
   syncSources      SyncSource[]
   apiKeys          ApiKey[]
   webhooks         Webhook[]
+  passkeys         Passkey[]
 
   @@index([username])
   // Plain indexes, not @unique: adding a unique constraint makes the
@@ -327,4 +332,41 @@ model Webhook {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+// Passkey (WebAuthn credential) of a user: sign-in with Face ID, Touch ID,
+// fingerprint, Windows Hello or a password manager (Bitwarden, 1Password…).
+// Only the public key is stored. See lib/webauthn.ts.
+model Passkey {
+  id           String    @id @default(cuid())
+  userId       String
+  // Base64url credential ID, sent back by the browser at sign-in.
+  credentialId String    @unique
+  publicKey    Bytes
+  counter      Int       @default(0)
+  transports   String[]  @default([])
+  // Authenticator model (identifies the password manager / platform).
+  aaguid       String?
+  // Synced passkey (iCloud Keychain, Google, Bitwarden…) vs. device-bound.
+  backedUp     Boolean   @default(false)
+  name         String
+  lastUsedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Single-use WebAuthn challenge, valid a few minutes. A registration challenge
+// is bound to the signed-in user; a sign-in challenge to nobody (discoverable
+// passkeys: the browser tells which account).
+model WebAuthnChallenge {
+  challenge String   @id
+  type      String   // registration | authentication
+  userId    String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
 }
