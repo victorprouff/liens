@@ -7,28 +7,49 @@
     },
     "hero": {
       "title": "Tous vos liens, une page.",
-      "subtitle": "Créez une page personnalisée avec vos liens importants. Simple, rapide et open source.",
+      "subtitle": "Créez votre page en 30 secondes. Gratuite, sans publicité et sans pistage, pensée pour les restaurants, les artistes et les commerces.",
       "cta": "Commencer gratuitement",
       "usernamePlaceholder": "votre-pseudo",
-      "usernameSubmit": "Créer ma page"
+      "usernameSubmit": "Créer ma page",
+      "trust": [
+        "Gratuit, sans carte bancaire",
+        "Sans publicité",
+        "Sans pistage",
+        "Open source"
+      ]
     },
-    "features": {
-      "links": {
-        "title": "Liens illimités",
-        "desc": "Ajoutez, réorganisez et personnalisez vos liens en quelques secondes."
+    "why": {
+      "title": "Pourquoi liens.app plutôt que Linktree ?",
+      "subtitle": "Parce qu'une page de liens ne devrait ni surveiller vos visiteurs, ni garder l'essentiel derrière un abonnement.",
+      "items": {
+        "tracking": {
+          "title": "On ne vous piste pas",
+          "desc": "Aucun traceur publicitaire ni cookie de pistage sur votre page. Vos visiteurs restent anonymes : vous voyez vos statistiques, personne d'autre."
+        },
+        "resale": {
+          "title": "On ne revend rien",
+          "desc": "Pas de publicité, pas de revente de données. Le projet vit uniquement d'une petite offre Premium, facultative."
+        },
+        "opensource": {
+          "title": "Open source",
+          "desc": "Tout le code est public sous licence AGPL-3. Chacun peut le lire, vérifier ce qu'il fait et l'améliorer."
+        },
+        "selfhost": {
+          "title": "Votre propre instance, si vous voulez",
+          "desc": "Vous préférez héberger liens.app vous-même ? Allez-y : une image Docker suffit, et toutes les fonctionnalités sont incluses."
+        },
+        "pros": {
+          "title": "L'essentiel des pros, gratuit",
+          "desc": "Horaires avec « ouvert maintenant », adresse, prise de rendez-vous, avis Google, fiche contact, QR code et statistiques : tout est inclus sans payer."
+        },
+        "simple": {
+          "title": "Simple et en français",
+          "desc": "Une interface claire, sans jargon, pensée pour ceux qui n'ont pas le temps. Développé et hébergé en France."
+        }
       },
-      "themes": {
-        "title": "14 thèmes",
-        "desc": "9 thèmes gratuits pour mettre en valeur votre contenu, et 5 thèmes exclusifs en Premium."
-      },
-      "analytics": {
-        "title": "Analytics",
-        "desc": "Suivez les clics sur vos liens avec des statistiques claires."
-      },
-      "opensource": {
-        "title": "Open source",
-        "desc": "Code disponible publiquement. Auto-hébergeable sur votre propre serveur."
-      }
+      "selfhostLink": "Voir le code et le guide d'installation",
+      "premiumNote": "Tout ce qui précède est gratuit, sans limite de durée. S'il vous manque un jour une option, Premium coûte {price} € par mois.",
+      "premiumLink": "Voir Premium"
     },
     "themesSection": {
       "title": "Un thème pour chaque style",
@@ -36,7 +57,7 @@
     },
     "usecases": {
       "title": "Des pages prêtes à l'emploi",
-      "subtitle": "Restaurants, artistes, professionnels de santé, commerçants : cliquez sur un exemple pour le tester en vrai.",
+      "subtitle": "Les deux premiers exemples n'utilisent que des fonctionnalités gratuites. Cliquez sur une page pour la tester en vrai.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Artiste",
@@ -58,11 +79,11 @@
         },
         {
           "q": "C'est vraiment gratuit ?",
-          "a": "Oui. Liens illimités, tous les types de blocs, 9 thèmes et les statistiques de clics sont gratuits et le resteront. Une offre Premium à petit prix débloque des thèmes exclusifs, la personnalisation complète et le bloc Fichier/Menu : c'est elle qui finance le projet."
+          "a": "Oui. Liens illimités, horaires, adresse, prise de rendez-vous, fiche contact, QR code, 9 thèmes et les statistiques sont gratuits et le resteront, sans limite de durée. Une offre Premium à petit prix ajoute des options (carte du restaurant, agenda, thèmes exclusifs, domaine personnalisé) : c'est elle qui finance le projet."
         },
         {
           "q": "Quelle est la différence avec Linktree ?",
-          "a": "liens.app est open source et sans publicité. Vous pouvez l'auto-héberger sur votre propre serveur et garder le contrôle total de vos données."
+          "a": "liens.app ne piste pas vos visiteurs et ne revend aucune donnée : pas de publicité, pas de traceur tiers. Le code est open source et vous pouvez héberger votre propre instance. Et les blocs utiles aux pros (horaires, adresse, rendez-vous, avis) sont gratuits."
         },
         {
           "q": "Combien de liens puis-je ajouter ?",
@@ -70,7 +91,7 @@
         },
         {
           "q": "Puis-je utiliser mon propre domaine ?",
-          "a": "Chaque profil est accessible sur username.liens.app. Le domaine personnalisé est prévu dans la future offre premium."
+          "a": "Chaque page est accessible sur votre-nom.liens.app. Avec Premium, vous pouvez la relier à votre propre nom de domaine en quelques clics."
         },
         {
           "q": "Comment auto-héberger liens.app ?",
@@ -1268,10 +1289,13 @@
     "try": "Tester la page",
     "close": "Fermer",
     "newTab": "Ouvrir dans un nouvel onglet",
-    "hint": "Une vraie page liens.app : faites défiler, ouvrez la carte, envoyez le formulaire…",
+    "hint": "Une vraie page liens.app : faites défiler, cliquez, essayez.",
     "premiumLegend": "Option Premium",
     "cta": "Créer ma page",
-    "back": "liens.app"
+    "back": "liens.app",
+    "freeLegend": "Tout ce que vous voyez est gratuit",
+    "freeBadge": "Gratuit",
+    "premiumBadge": "Avec Premium"
   },
   "sync": {
     "lockedEvents": "Mettre à jour vos dates automatiquement depuis votre agenda ou HelloAsso",

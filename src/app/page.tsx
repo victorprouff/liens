@@ -10,19 +10,20 @@ import { THEMES } from "@/lib/themes";
 import { HeroUsernameForm } from "@/components/HeroUsernameForm";
 import { DemoGallery } from "@/components/DemoGallery";
 import { getDemoProfiles } from "@/lib/demo-profiles";
+import { PRICING } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "liens.app – Votre page de liens personnalisée",
-  description: "Créez votre page de liens en 30 secondes. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
+  description: "Créez votre page de liens en 30 secondes. Gratuite, sans publicité et sans pistage, open source. Pensée pour les restaurants, artistes et commerces.",
   openGraph: {
     title: "liens.app – Votre page de liens personnalisée",
-    description: "Créez votre page de liens en 30 secondes. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
+    description: "Créez votre page de liens en 30 secondes. Gratuite, sans publicité et sans pistage, open source. Pensée pour les restaurants, artistes et commerces.",
     url: "https://liens.app",
   },
   twitter: {
     card: "summary_large_image",
     title: "liens.app – Votre page de liens personnalisée",
-    description: "Créez votre page de liens en 30 secondes. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
+    description: "Créez votre page de liens en 30 secondes. Gratuite, sans publicité et sans pistage, open source. Pensée pour les restaurants, artistes et commerces.",
   },
 };
 
@@ -38,17 +39,14 @@ export default async function HomePage() {
   const t = await getTranslations("home");
   const tFooter = await getTranslations("footer");
 
-  const features = [
-    { key: "links",      title: t("features.links.title"),      desc: t("features.links.desc") },
-    { key: "themes",     title: t("features.themes.title"),     desc: t("features.themes.desc") },
-    { key: "analytics",  title: t("features.analytics.title"),  desc: t("features.analytics.desc") },
-    { key: "opensource", title: t("features.opensource.title"), desc: t("features.opensource.desc") },
-  ];
+  const whyKeys = ["tracking", "resale", "opensource", "selfhost", "pros", "simple"] as const;
+  const trust = [0, 1, 2, 3].map((i) => t(`hero.trust.${i}`));
 
   const demos = getDemoProfiles().map((p) => ({
     slug: p.slug,
     name: p.displayName,
     label: t(`usecases.labels.${p.label}`),
+    premium: p.premium,
   }));
 
   const faqItems = [0, 1, 2, 3, 4, 5].map((i) => ({
@@ -64,7 +62,7 @@ export default async function HomePage() {
       applicationCategory: "SocialNetworkingApplication",
       operatingSystem: "Web",
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-      description: "Créez votre page de liens personnalisée. Liens illimités, 9 thèmes gratuits, analytics. Gratuit et open source.",
+      description: "Créez votre page de liens en 30 secondes. Gratuite, sans publicité et sans pistage, open source. Pensée pour les restaurants, artistes et commerces.",
       url: "https://liens.app",
     },
     {
@@ -103,6 +101,50 @@ export default async function HomePage() {
           {t("hero.subtitle")}
         </p>
         <HeroUsernameForm />
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-500 dark:text-gray-400">
+          {trust.map((item) => (
+            <li key={item} className="flex items-center gap-1.5">
+              <svg className="h-3.5 w-3.5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden>
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Why liens.app */}
+      <section className="border-t border-gray-100 dark:border-gray-800">
+        <div className="max-w-5xl mx-auto px-6 py-20">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{t("why.title")}</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-12 max-w-2xl">{t("why.subtitle")}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+            {whyKeys.map((key, i) => (
+              <div key={key} className="space-y-2">
+                <span className="text-xs font-mono text-gray-300 dark:text-gray-600">0{i + 1}</span>
+                <h3 className="font-semibold text-gray-900 dark:text-gray-100">{t(`why.items.${key}.title`)}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{t(`why.items.${key}.desc`)}</p>
+                {key === "selfhost" && (
+                  <a
+                    href={SOURCE_CODE_URL}
+                    rel="noopener"
+                    data-umami-event="source-code"
+                    data-umami-event-location="home-why"
+                    className="inline-block text-sm font-medium text-gray-900 dark:text-gray-100 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900 dark:decoration-gray-600 dark:hover:decoration-gray-100"
+                  >
+                    {t("why.selfhostLink")} →
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="mt-14 text-sm text-gray-500 dark:text-gray-400">
+            {t("why.premiumNote", { price: PRICING.monthly })}{" "}
+            <Link href="/premium" className="text-gray-700 dark:text-gray-300 underline underline-offset-4 hover:text-gray-900 dark:hover:text-gray-100">
+              {t("why.premiumLink")}
+            </Link>
+          </p>
+        </div>
       </section>
 
       {/* Use cases */}
@@ -112,22 +154,6 @@ export default async function HomePage() {
           <p className="text-sm text-gray-500 dark:text-gray-400">{t("usecases.subtitle")}</p>
         </div>
         <DemoGallery demos={demos} />
-      </section>
-
-      {/* Features */}
-
-      <section className="border-t border-gray-100 dark:border-gray-800">
-        <div className="max-w-5xl mx-auto px-6 py-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            {features.map((f, i) => (
-              <div key={f.key} className="space-y-2">
-                <span className="text-xs font-mono text-gray-300 dark:text-gray-600">0{i + 1}</span>
-                <h3 className="font-semibold text-gray-900 dark:text-gray-100">{f.title}</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Themes */}

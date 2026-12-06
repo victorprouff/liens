@@ -46,11 +46,11 @@ export default async function DemoPage({ params }: Props) {
 
   return (
     <>
-      <DemoBanner />
+      <DemoBanner premium={profile.premium} />
       <ProfilePage
         user={user}
         theme={getTheme(profile.theme)}
-        isPremium
+        isPremium={profile.premium}
         appUrl={appUrl}
         profileUrl={`${appUrl}/exemples/${profile.slug}`}
         pageStyle={profile.pageStyle}
