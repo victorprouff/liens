@@ -8,6 +8,8 @@ export interface DemoCard {
   slug: string;
   name: string;
   label: string;
+  /** false: the example uses only free features. */
+  premium: boolean;
 }
 
 /** Size of the page inside the phone frame (a common phone viewport). */
@@ -78,14 +80,22 @@ export function DemoGallery({ demos }: { demos: DemoCard[] }) {
                   {t("try")}
                 </span>
               </div>
-              <span className="text-xs text-gray-500 dark:text-gray-400">{demo.label}</span>
+              <span className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                {demo.label}
+                {demo.premium ? (
+                  <span className="rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+                    <span aria-hidden>★</span> {t("premiumBadge")}
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+                    {t("freeBadge")}
+                  </span>
+                )}
+              </span>
             </a>
           ))}
         </div>
       </div>
-      <p className="px-6 -mt-4 pb-10 text-center text-xs text-gray-400 dark:text-gray-500">
-        <span className="text-amber-400" aria-hidden>★</span> {t("premiumLegend")}
-      </p>
 
       {open && (
         <div
@@ -110,7 +120,11 @@ export function DemoGallery({ demos }: { demos: DemoCard[] }) {
               <p className="text-lg font-semibold">{open.name}</p>
               <p className="text-sm text-white/70">{t("hint")}</p>
               <p className="text-sm text-white/70">
-                <span className="text-amber-400" aria-hidden>★</span> {t("premiumLegend")}
+                {open.premium ? (
+                  <><span className="text-amber-400" aria-hidden>★</span> {t("premiumLegend")}</>
+                ) : (
+                  t("freeLegend")
+                )}
               </p>
               <Link
                 href="/register"

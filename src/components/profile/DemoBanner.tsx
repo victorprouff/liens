@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
  * Bar at the top of an example page opened on its own (phones). Hidden when
  * the page is shown inside the landing's phone frame, which has its own.
  */
-export function DemoBanner() {
+export function DemoBanner({ premium }: { premium: boolean }) {
   const t = useTranslations("demo");
   const [show, setShow] = useState(false);
 
@@ -26,7 +26,11 @@ export function DemoBanner() {
         {t("back")}
       </Link>
       <span className="hidden min-[400px]:inline opacity-80">
-        <span className="text-amber-400" aria-hidden>★</span> {t("premiumLegend")}
+        {premium ? (
+          <><span className="text-amber-400" aria-hidden>★</span> {t("premiumLegend")}</>
+        ) : (
+          t("freeLegend")
+        )}
       </span>
       <Link href="/register" data-umami-event="cta-register" data-umami-event-location="demo-page" className="rounded-full bg-white px-3 py-1 font-medium text-gray-900 hover:bg-gray-100">
         {t("cta")}

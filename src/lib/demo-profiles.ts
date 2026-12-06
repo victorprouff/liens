@@ -4,11 +4,13 @@
  * They are rendered by the real ProfilePage from static data, so they never
  * depend on the database and always show the blocks as they look today. Dates
  * (concerts, closures) are computed from the current day so they stay upcoming.
+ * The first two use only free features: the landing shows what the free plan
+ * does before any Premium option.
  */
 
 import { parseClosures } from "@/lib/hours";
 import { parseBookingData } from "@/lib/booking";
-import type { PageStyle } from "@/lib/page-style";
+import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
 
 export interface DemoLink {
   id: string;
@@ -24,6 +26,8 @@ export interface DemoProfile {
   slug: string;
   /** Key of the landing label (home.usecases.labels.<key>). */
   label: "restaurant" | "artist" | "health" | "shop";
+  /** false: the page uses only free features (no Premium block, theme or style). */
+  premium: boolean;
   displayName: string;
   tagline: string;
   bio: string;
@@ -56,35 +60,17 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
     restaurant: {
       slug: "restaurant",
       label: "restaurant",
+      premium: false,
       displayName: "La Belle Assiette",
       tagline: "Bistrot de saison · Paris 11e",
       bio: "Cuisine du marché, vins nature et terrasse au soleil.\n\n**Menu du midi à 19 €** du mardi au vendredi.",
       avatarUrl: "/images/exemples/restaurant.svg",
       avatarSize: 112,
       theme: "sunset",
-      pageStyle: { buttonShape: "pill", buttonShadow: "soft", fontFamily: "serif" },
+      pageStyle: DEFAULT_PAGE_STYLE,
       links: [
-        link("r-announce", "announcement", "", null, { message: "🍂 Nouvelle carte d'automne : venez goûter notre pithiviers de canard !", tone: "theme" }),
         link("r-booking", "booking", "Réserver une table", "https://www.thefork.fr/", { display: "button" }),
-        link("r-menu", "menu", "Notre carte", null, {
-          note: "Prix nets, service compris. Pain et café de torréfacteurs parisiens.",
-          sections: [
-            { title: "Entrées", items: [
-              { name: "Velouté de potimarron", description: "Noisettes torréfiées, crème crue", price: "8", photo: "/images/exemples/plats/veloute.svg", tags: ["vegetarian", "glutenFree"] },
-              { name: "Œuf parfait", description: "Champignons des bois, émulsion au lard", price: "11", tags: [] },
-              { name: "Terrine de campagne maison", description: "Pickles d'oignons rouges", price: "9", tags: ["homemade"] },
-            ] },
-            { title: "Plats", items: [
-              { name: "Pithiviers de canard", description: "Jus corsé, purée de céleri", price: "24", photo: "/images/exemples/plats/pithiviers.svg", tags: ["homemade"] },
-              { name: "Dos de cabillaud", description: "Beurre blanc, poireaux fondants", price: "22", tags: ["glutenFree"] },
-              { name: "Risotto d'épeautre", description: "Courge rôtie, sauge, parmesan", price: "18", tags: ["vegetarian"] },
-            ] },
-            { title: "Desserts", items: [
-              { name: "Tarte fine aux pommes", description: "Glace caramel beurre salé", price: "9", tags: ["homemade"] },
-              { name: "Mousse au chocolat noir", description: "Fleur de sel, huile d'olive", price: "8", photo: "/images/exemples/plats/mousse.svg", tags: ["vegan"] },
-            ] },
-          ],
-        }),
+        link("r-menu", "link", "Notre carte du moment", "https://www.example.com/"),
         link("r-hours", "hours", "Nos horaires", null, {
           timezone: "Europe/Paris",
           hours: [
@@ -96,7 +82,6 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
             { day: "Sam", closed: false, slots: slots(["12:00", "15:00"], ["19:00", "23:00"]) },
             { day: "Dim", ...closed },
           ],
-          closures: [{ from: d(18), to: d(21), label: "Congés de l'équipe" }],
         }),
         link("r-address", "address", "Nous trouver", null, {
           address: { line1: "15 rue de la Roquette", line2: "", postalCode: "75011", city: "Paris", country: "France", phone: "01 23 45 67 89" },
@@ -114,13 +99,14 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
     artiste: {
       slug: "artiste",
       label: "artist",
+      premium: false,
       displayName: "Sofia Moreau",
       tagline: "Autrice-compositrice · Folk électro",
       bio: "Entre folk et électro, je compose des paysages sonores depuis Lyon. Mon nouvel EP **« Éclipse »** est disponible partout.",
       avatarUrl: "/images/exemples/sofia_moreau_avatar.svg",
       avatarSize: 112,
-      theme: "nuit",
-      pageStyle: { buttonShape: "pill", buttonShadow: "none", fontFamily: "modern" },
+      theme: "dark",
+      pageStyle: DEFAULT_PAGE_STYLE,
       links: [
         link("a-sep-listen", "separator", "Écouter « Éclipse »", null, { columns: 3 }),
         link("a-spotify", "link", "Spotify", "https://open.spotify.com/"),
@@ -128,16 +114,9 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
         link("a-apple", "link", "Apple Music", "https://music.apple.com/"),
         link("a-sep", "separator", "", null),
         link("a-clip", "link", "Le clip « Éclipse »", "https://www.youtube.com/"),
-        link("a-events", "events", "Prochains concerts", null, {
-          events: [
-            { date: d(9), time: "20:30", title: "Release party « Éclipse »", place: "Le Marché Gare, Lyon", url: "https://www.example.com/", soldOut: true },
-            { date: d(23), time: "21:00", title: "Tournée « Éclipse »", place: "La Maroquinerie, Paris", url: "https://www.example.com/", soldOut: false },
-            { date: d(37), time: "20:00", title: "Tournée « Éclipse »", place: "Le Rocher de Palmer, Bordeaux", url: "https://www.example.com/", soldOut: false },
-            { date: d(52), time: "19:30", title: "Festival Hiver Électrique", place: "Grenoble", url: "https://www.example.com/", soldOut: false },
-          ],
-        }),
+        link("a-tour", "link", "Tournée « Éclipse » : billetterie", "https://www.example.com/"),
         link("a-tip", "payment", "Soutenir mon travail", "https://ko-fi.com/"),
-        link("a-form", "form", "Booking & presse", null, { intro: "Programmateurs, festivals, médias : écrivez-moi, je réponds sous 48 h.", askPhone: false, notify: true }),
+        link("a-press", "link", "Booking & presse", "mailto:booking@sofiamoreau.example"),
         link("a-socials", "socials", "", null, { socials: { instagram: "https://www.instagram.com/", youtube: "https://www.youtube.com/", tiktok: "https://www.tiktok.com/" } }),
       ],
     },
@@ -145,6 +124,7 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
     kine: {
       slug: "kine",
       label: "health",
+      premium: true,
       displayName: "Claire Martin",
       tagline: "Masseur-kinésithérapeute · Nantes",
       bio: "Rééducation du sport, post-opératoire et périnéale.\n\nConventionnée secteur 1, carte Vitale acceptée.",
@@ -186,6 +166,7 @@ function buildProfiles(now: Date): Record<(typeof DEMO_SLUGS)[number], DemoProfi
     fleuriste: {
       slug: "fleuriste",
       label: "shop",
+      premium: true,
       displayName: "Atelier Pivoine",
       tagline: "Fleuriste artisan · Bordeaux",
       bio: "Fleurs de saison, cultivées en France autant que possible. Bouquets, mariages et abonnements pour les pros.",
