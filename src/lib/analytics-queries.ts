@@ -50,6 +50,18 @@ export async function viewSources(userId: string, since: Date) {
   return rows.map((r) => ({ source: r.source, refererHost: r.refererHost, count: r._count._all }));
 }
 
+/** Visits per country (ISO code) since a date; visits without a country are left out. */
+export async function viewCountries(userId: string, since: Date): Promise<{ country: string; count: number }[]> {
+  const rows = await db.pageView.groupBy({
+    by: ["country"],
+    where: { userId, viewedAt: { gte: since }, country: { not: null } },
+    _count: { _all: true },
+  });
+  return rows
+    .map((r) => ({ country: r.country as string, count: r._count._all }))
+    .sort((a, b) => b.count - a.count);
+}
+
 /** Human clicks (bots excluded) per device type since a date. */
 export async function clickDevices(userId: string, since: Date): Promise<Record<Device, number>> {
   const rows = await db.$queryRaw<{ device: Device; count: bigint }[]>`

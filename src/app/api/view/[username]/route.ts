@@ -6,6 +6,7 @@ import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { deviceOf, isBot } from "@/lib/click-stats";
 import { classifyVisit } from "@/lib/visit-source";
 import { isExcludedFromStats } from "@/lib/stats-exclusion";
+import { requestCountry } from "@/lib/geo";
 
 /** A visitor who reloads or comes back within this window counts once. */
 const DEDUP_WINDOW_MS = 30 * 60_000;
@@ -13,7 +14,8 @@ const DEDUP_WINDOW_MS = 30 * 60_000;
 /**
  * Counts one visit of a public page. Called by the page itself once loaded,
  * so the page stays static. Nothing identifying is stored: the IP and
- * user-agent are only hashed in memory to ignore reloads, then dropped.
+ * user-agent are only hashed in memory to ignore reloads, then dropped
+ * (the IP also gives the country, the only part kept).
  */
 export async function POST(req: Request, { params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
@@ -49,8 +51,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ usernam
     ownHost: h.get("host")?.split(":")[0] ?? null,
   });
 
+  const country = await requestCountry(h);
   await db.pageView
-    .create({ data: { userId: user.id, source, refererHost, device: deviceOf(userAgent) } })
+    .create({ data: { userId: user.id, source, refererHost, device: deviceOf(userAgent), country } })
     .catch(() => {});
 
   return new NextResponse(null, { status: 204 });

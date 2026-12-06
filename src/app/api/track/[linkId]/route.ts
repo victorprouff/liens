@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { isExcludedFromStats } from "@/lib/stats-exclusion";
+import { requestCountry } from "@/lib/geo";
 
 function anonymizeIp(ip: string | null): string | null {
   if (!ip) return null;
@@ -45,10 +46,11 @@ export async function POST(
   const ip = anonymizeIp(rawIp);
   const userAgent = headersList.get("user-agent") ?? null;
   const referer = headersList.get("referer") ?? null;
+  const country = await requestCountry(headersList);
 
   // Fire-and-forget — don't block the redirect
   db.click.create({
-    data: { linkId: link.id, userId: link.userId, ip, userAgent, referer },
+    data: { linkId: link.id, userId: link.userId, ip, userAgent, referer, country },
   }).catch(() => {});
 
   return NextResponse.json({ url: link.url });

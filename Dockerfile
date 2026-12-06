@@ -42,6 +42,9 @@ COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+# Country database read from disk by lib/geo.ts: copied explicitly in case
+# Next's file tracing stops picking it up.
+COPY --from=builder /app/node_modules/@ip-location-db/dbip-country-mmdb/dbip-country.mmdb ./node_modules/@ip-location-db/dbip-country-mmdb/dbip-country.mmdb
 COPY --from=prisma-cli /prisma-cli/node_modules /prisma-cli/node_modules
 COPY entrypoint.sh ./entrypoint.sh
 

@@ -281,24 +281,27 @@ Webhooks keep `User.isPremium` in sync: `active`, `trialing` and `past_due` give
 - [x] **Custom CSS** — free-form CSS injection for full control
 - [x] **Background image** — URL-based background image with automatic frosted-glass header overlay
 
-### Phase 2 — Content & blocks
+### Phase 2 — Content & blocks ✅ Complete
 - [x] **File / Menu block** — attach a PDF or image (restaurant menus, price lists, …). Images open in a full-screen lightbox; PDFs open in a new tab. Non-premium users see the block grayed out in their dashboard and it is hidden on the public page.
-- [ ] **Event block** — list events (concerts, shows) with date, venue, description and ticket link
-- [ ] **Scheduled links** — set a start and/or end date for any link (promotions, launches, …)
+- [x] **Event block** — list events (concerts, shows) with date, venue, description and ticket link, optionally synced from an iCal feed or HelloAsso
+- [x] **Scheduled links** — set a start and/or end date for any link (promotions, launches, …)
 
-### Phase 3 — Growth & analytics
-- [ ] **Advanced analytics** — referrer, device breakdown, geo, click time series
-- [ ] **Remove branding** — no "Made with liens.app" footer (already gated, UI toggle needed)
-- [ ] **Custom domain** — use `links.yourdomain.com` instead of `liens.app/username`
+### Phase 3 — Growth & analytics ✅ Complete
+- [x] **Advanced analytics** — visit sources (QR scans, social apps, sites), device breakdown, visitors' country, click time series, weekday × hour grid, CSV export
+- [x] **Remove branding** — the "liens.app" footer is hidden by default on Premium pages, with a toggle in Appearance to keep it
+- [x] **Custom domain** — use `links.yourdomain.com` instead of `liens.app/username`
 
-### Phase 4 — Future
-- [ ] Built-in email collection
-- [ ] Static generation of public pages
+### Phase 4 — Later
+- [x] **Contact form** — visitors send a message from the page, read in the dashboard (CSV export)
+- [x] **Fast public pages** — public pages are cached and refreshed as soon as the owner changes something (replaces the planned static generation)
+
+Dropped: a newsletter-style email collection (consent, unsubscribe and export to a mailing tool are too much to manage for a non-technical audience; the contact form covers the main need).
 
 ## Roadmap (free / self-hosted)
 
-- [ ] Static generation of public pages (performance)
-- [ ] More block types (based on community feedback)
+- More block types, based on community feedback
+
+Visitors' country comes from the [DB-IP](https://db-ip.com) "IP to Country Lite" database (CC BY 4.0), read locally: no outside request, and the IP address is never stored.
 
 ## Licence
 
