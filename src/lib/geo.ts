@@ -10,6 +10,7 @@ import { readFile } from "node:fs/promises";
  * ("IP Geolocation by DB-IP") where the data is shown: see the Stats page.
  *
  * GEOIP_DB_PATH can point to another MaxMind-format (.mmdb) country file.
+ * GEOIP_COUNTRY_HEADER: see requestCountry.
  */
 const DEFAULT_DB = path.join(
   process.cwd(),
@@ -47,9 +48,16 @@ export async function countryOf(ip: string | null): Promise<string | null> {
   }
 }
 
-/** Country of the request: a CDN header when present, else the IP lookup. */
+/**
+ * Country of the request. A country header set by a CDN (e.g. Cloudflare's
+ * cf-ipcountry) is only read when GEOIP_COUNTRY_HEADER names it: otherwise any
+ * visitor could send it and skew the stats. Default: IP lookup only.
+ */
 export async function requestCountry(h: Headers): Promise<string | null> {
-  const cdn = h.get("cf-ipcountry")?.trim().toUpperCase();
-  if (cdn && /^[A-Z]{2}$/.test(cdn) && cdn !== "XX" && cdn !== "T1") return cdn;
+  const headerName = process.env.GEOIP_COUNTRY_HEADER?.trim();
+  if (headerName) {
+    const cdn = h.get(headerName)?.trim().toUpperCase();
+    if (cdn && /^[A-Z]{2}$/.test(cdn) && cdn !== "XX" && cdn !== "T1") return cdn;
+  }
   return countryOf(clientIp(h));
 }
