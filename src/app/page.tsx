@@ -126,7 +126,7 @@ export default async function HomePage() {
                 <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{t(`why.items.${key}.desc`)}</p>
                 {key === "selfhost" && (
                   <a
-                    href={SOURCE_CODE_URL}
+                    href={`${SOURCE_CODE_URL}#quick-start-self-hosted`}
                     rel="noopener"
                     data-umami-event="source-code"
                     data-umami-event-location="home-why"
