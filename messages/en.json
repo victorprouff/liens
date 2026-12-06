@@ -6,29 +6,50 @@
       "premium": "Premium"
     },
     "hero": {
-      "title": "All your links, one page.",
-      "subtitle": "Create a personalised page with your most important links. Simple, fast, and open source.",
+      "title": "All your links on a single page.",
+      "subtitle": "Create your page in 30 seconds. Free, ad-free and tracking-free, designed for restaurants, artists and small businesses.",
       "cta": "Get started for free",
       "usernamePlaceholder": "your-username",
-      "usernameSubmit": "Create my page"
+      "usernameSubmit": "Create my page",
+      "trust": [
+        "Free, no credit card",
+        "No ads",
+        "No tracking",
+        "Open source"
+      ]
     },
-    "features": {
-      "links": {
-        "title": "Unlimited links",
-        "desc": "Add, reorder and customise your links in seconds."
+    "why": {
+      "title": "Why liens.app rather than Linktree?",
+      "subtitle": "Because a link page shouldn't watch your visitors, or lock the essentials behind a subscription.",
+      "items": {
+        "tracking": {
+          "title": "We don't track you",
+          "desc": "No ad trackers or tracking cookies on your page. Your visitors stay anonymous: you see your stats, nobody else does."
+        },
+        "resale": {
+          "title": "We sell nothing",
+          "desc": "No ads, no data resale. The project is funded only by a small, optional Premium plan."
+        },
+        "opensource": {
+          "title": "Open source",
+          "desc": "All the code is public under the AGPL-3 licence. Anyone can read it, check what it does and improve it."
+        },
+        "selfhost": {
+          "title": "Your own instance, if you like",
+          "desc": "Prefer to host liens.app yourself? Go ahead: one Docker image is enough, and every feature is included."
+        },
+        "pros": {
+          "title": "Business essentials, free",
+          "desc": "Opening hours with \"open now\", address, booking, Google reviews, contact card, QR code and stats: all included without paying."
+        },
+        "simple": {
+          "title": "Simple to use",
+          "desc": "A simple interface, built for people who are short on time. Developed and hosted in France."
+        }
       },
-      "themes": {
-        "title": "14 themes",
-        "desc": "9 free themes to showcase your content, plus 5 exclusive Premium themes."
-      },
-      "analytics": {
-        "title": "Analytics",
-        "desc": "Track clicks on your links with clear, visual stats."
-      },
-      "opensource": {
-        "title": "Open source",
-        "desc": "Publicly available code. Self-hostable on your own server."
-      }
+      "selfhostLink": "See the code and the setup guide",
+      "premiumNote": "Everything above is free, with no time limit. If you ever miss an option, Premium costs €{price} a month.",
+      "premiumLink": "See Premium"
     },
     "themesSection": {
       "title": "A theme for every style",
@@ -36,7 +57,7 @@
     },
     "usecases": {
       "title": "Pages ready to go",
-      "subtitle": "Restaurants, artists, healthcare professionals, shops: click an example to try it for real.",
+      "subtitle": "The first two examples use free features only. Click a page to try it for real.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Artist",
@@ -58,11 +79,11 @@
         },
         {
           "q": "Is it really free?",
-          "a": "Yes. Unlimited links, every block type, 9 themes and click statistics are free and will stay free. A low-cost Premium plan unlocks exclusive themes, full customisation and the File/Menu block: that's what funds the project."
+          "a": "Yes. Unlimited links, opening hours, address, booking, contact card, QR code, 9 themes and stats are free and will stay free, with no time limit. A low-cost Premium plan adds options (restaurant menu, calendar, exclusive themes, custom domain): it funds the project."
         },
         {
           "q": "What makes it different from Linktree?",
-          "a": "liens.app is open source and ad-free. You can self-host it on your own server and keep full control over your data."
+          "a": "liens.app doesn't track your visitors and sells no data: no ads, no third-party trackers. The code is open source and you can host your own instance. And the blocks businesses need (hours, address, booking, reviews) are free."
         },
         {
           "q": "How many links can I add?",
@@ -70,7 +91,7 @@
         },
         {
           "q": "Can I use my own domain?",
-          "a": "Every profile is available at username.liens.app. Custom domain support is planned as part of the upcoming premium offer."
+          "a": "Every page is available at your-name.liens.app. With Premium, you can connect it to your own domain name in a few clicks."
         },
         {
           "q": "How do I self-host liens.app?",
@@ -458,6 +479,10 @@
     "legendClicks": "Clicks",
     "tooltipVisits": "{count, plural, one {# visit} other {# visits}}",
     "tooltipClicks": "{count, plural, one {# click} other {# clicks}}",
+    "countriesTitle": "Visitors' countries",
+    "otherCountries": "Other countries",
+    "countriesHint": "Worked out from the IP address at the time of the visit. The address is not kept, only the country. Visits before December 2026 have no country.",
+    "countriesCredit": "IP Geolocation by DB-IP",
     "sourcesTitle": "Where your visitors come from",
     "noVisits": "No visits in this period",
     "sourcesHint": "QR code scans are recognised if you use the code from the Share page (download it again if you printed it before December 2026). \"Direct\" covers typed links, bookmarks and apps that don't say where the visitor came from.",
@@ -708,7 +733,7 @@
     "s2AuthLabel": "Authentication:",
     "s2AuthText": "password hash (bcrypt, non-reversible), session tokens (httpOnly cookie).",
     "s2AnalyticsLabel": "Analytics:",
-    "s2AnalyticsText": "anonymised IP address (last octet masked), browser user-agent, referrer URL, click timestamps on links. For visits of public pages, only the origin (referring site or app, QR code scan), the device type and the date are recorded, without IP address or user-agent.",
+    "s2AnalyticsText": "anonymised IP address (last octet masked), browser user-agent, referrer URL, click timestamps on links and the visitor's country. For visits of public pages, only the origin (referring site or app, QR code scan), the device type, the country and the date are recorded, without IP address or user-agent. The country is worked out from the IP address with a local database, without any outside service, then the address is discarded.",
     "s2Footer": "No browsing data is shared with third parties. No external fonts or advertising trackers are loaded.",
     "s3Title": "3. Purposes and Legal Bases",
     "s3Col1": "Purpose",
@@ -1268,10 +1293,13 @@
     "try": "Try the page",
     "close": "Close",
     "newTab": "Open in a new tab",
-    "hint": "A real liens.app page: scroll, open the menu, send the form…",
+    "hint": "A real liens.app page: scroll, click, try it out.",
     "premiumLegend": "Premium option",
     "cta": "Create my page",
-    "back": "liens.app"
+    "back": "liens.app",
+    "freeLegend": "Everything you see is free",
+    "freeBadge": "Free",
+    "premiumBadge": "With Premium"
   },
   "sync": {
     "lockedEvents": "Update your dates automatically from your calendar or HelloAsso",

@@ -6,29 +6,50 @@
       "premium": "Premium"
     },
     "hero": {
-      "title": "Alle Links, eine Seite.",
-      "subtitle": "Erstelle eine personalisierte Seite mit deinen wichtigsten Links. Einfach, schnell und open source.",
+      "title": "Alle deine Links auf einer einzigen Seite.",
+      "subtitle": "Erstelle deine Seite in 30 Sekunden. Kostenlos, werbefrei und ohne Tracking, gemacht für Restaurants, Künstler und Geschäfte.",
       "cta": "Kostenlos starten",
       "usernamePlaceholder": "dein-pseudonym",
-      "usernameSubmit": "Meine Seite erstellen"
+      "usernameSubmit": "Meine Seite erstellen",
+      "trust": [
+        "Kostenlos, ohne Kreditkarte",
+        "Keine Werbung",
+        "Kein Tracking",
+        "Open Source"
+      ]
     },
-    "features": {
-      "links": {
-        "title": "Unbegrenzte Links",
-        "desc": "Füge Links in Sekunden hinzu, sortiere und passe sie an."
+    "why": {
+      "title": "Warum liens.app statt Linktree?",
+      "subtitle": "Weil eine Linkseite deine Besucher nicht überwachen und das Wesentliche nicht hinter einem Abo verstecken sollte.",
+      "items": {
+        "tracking": {
+          "title": "Wir tracken dich nicht",
+          "desc": "Keine Werbetracker und keine Tracking-Cookies auf deiner Seite. Deine Besucher bleiben anonym: Du siehst deine Statistiken, sonst niemand."
+        },
+        "resale": {
+          "title": "Wir verkaufen nichts",
+          "desc": "Keine Werbung, kein Datenverkauf. Das Projekt finanziert sich nur über ein kleines, freiwilliges Premium-Angebot."
+        },
+        "opensource": {
+          "title": "Open Source",
+          "desc": "Der gesamte Code ist öffentlich unter der AGPL-3-Lizenz. Jeder kann ihn lesen, prüfen und verbessern."
+        },
+        "selfhost": {
+          "title": "Deine eigene Instanz, wenn du willst",
+          "desc": "Du möchtest liens.app selbst hosten? Nur zu: Ein Docker-Image genügt, alle Funktionen sind enthalten."
+        },
+        "pros": {
+          "title": "Das Wichtigste für Profis, kostenlos",
+          "desc": "Öffnungszeiten mit „jetzt geöffnet“, Adresse, Terminbuchung, Google-Bewertungen, Kontaktkarte, QR-Code und Statistiken: alles ohne Bezahlung."
+        },
+        "simple": {
+          "title": "Einfach",
+          "desc": "Eine einfache Oberfläche für alle, die wenig Zeit haben. Entwickelt und gehostet in Frankreich."
+        }
       },
-      "themes": {
-        "title": "14 Themes",
-        "desc": "9 kostenlose Themes für deine Inhalte, dazu 5 exklusive Premium-Themes."
-      },
-      "analytics": {
-        "title": "Statistiken",
-        "desc": "Verfolge Klicks auf deine Links mit klaren, visuellen Daten."
-      },
-      "opensource": {
-        "title": "Open Source",
-        "desc": "Öffentlich verfügbarer Code. Auf deinem eigenen Server betreibbar."
-      }
+      "selfhostLink": "Code und Installationsanleitung ansehen",
+      "premiumNote": "Alles oben ist kostenlos und zeitlich unbegrenzt. Wenn dir eines Tages eine Option fehlt, kostet Premium {price} € im Monat.",
+      "premiumLink": "Premium ansehen"
     },
     "themesSection": {
       "title": "Ein Theme für jeden Stil",
@@ -36,7 +57,7 @@
     },
     "usecases": {
       "title": "Seiten, sofort einsatzbereit",
-      "subtitle": "Restaurants, Künstler, Gesundheitsberufe, Geschäfte: Klicken Sie auf ein Beispiel und testen Sie es live.",
+      "subtitle": "Die ersten beiden Beispiele nutzen nur kostenlose Funktionen. Klicke auf eine Seite, um sie live auszuprobieren.",
       "labels": {
         "restaurant": "Restaurant",
         "artist": "Künstler·in",
@@ -58,11 +79,11 @@
         },
         {
           "q": "Ist es wirklich kostenlos?",
-          "a": "Ja. Unbegrenzte Links, alle Blocktypen, 9 Themes und Klickstatistiken sind kostenlos und bleiben es. Ein günstiger Premium-Tarif schaltet exklusive Themes, die vollständige Anpassung und den Datei/Menü-Block frei: Damit wird das Projekt finanziert."
+          "a": "Ja. Unbegrenzte Links, Öffnungszeiten, Adresse, Terminbuchung, Kontaktkarte, QR-Code, 9 Themes und Statistiken sind kostenlos und bleiben es, ohne Zeitlimit. Ein günstiges Premium-Angebot bietet zusätzliche Optionen (Speisekarte, Kalender, exklusive Themes, eigene Domain) und finanziert das Projekt."
         },
         {
           "q": "Was unterscheidet es von Linktree?",
-          "a": "liens.app ist Open Source und werbefrei. Du kannst es auf deinem eigenen Server selbst hosten und behältst die volle Kontrolle über deine Daten."
+          "a": "liens.app trackt deine Besucher nicht und verkauft keine Daten: keine Werbung, keine Drittanbieter-Tracker. Der Code ist Open Source und du kannst deine eigene Instanz hosten. Und die Blöcke, die Profis brauchen (Öffnungszeiten, Adresse, Termine, Bewertungen), sind kostenlos."
         },
         {
           "q": "Wie viele Links kann ich hinzufügen?",
@@ -70,7 +91,7 @@
         },
         {
           "q": "Kann ich meine eigene Domain verwenden?",
-          "a": "Jedes Profil ist unter username.liens.app erreichbar. Unterstützung für eigene Domains ist im zukünftigen Premium-Angebot geplant."
+          "a": "Jede Seite ist unter dein-name.liens.app erreichbar. Mit Premium kannst du sie mit wenigen Klicks mit deiner eigenen Domain verbinden."
         },
         {
           "q": "Wie hoste ich liens.app selbst?",
@@ -458,6 +479,10 @@
     "legendClicks": "Klicks",
     "tooltipVisits": "{count, plural, one {# Besuch} other {# Besuche}}",
     "tooltipClicks": "{count, plural, one {# Klick} other {# Klicks}}",
+    "countriesTitle": "Länder der Besucher",
+    "otherCountries": "Andere Länder",
+    "countriesHint": "Aus der IP-Adresse zum Zeitpunkt des Besuchs ermittelt. Die Adresse wird nicht gespeichert, nur das Land. Besuche vor Dezember 2026 haben kein Land.",
+    "countriesCredit": "IP-Geolokalisierung von DB-IP",
     "sourcesTitle": "Woher Ihre Besucher kommen",
     "noVisits": "Keine Besuche in diesem Zeitraum",
     "sourcesHint": "QR-Code-Scans werden erkannt, wenn Sie den Code von der Seite Teilen verwenden (laden Sie ihn erneut herunter, wenn Sie ihn vor Dezember 2026 gedruckt haben). „Direkt“ umfasst eingetippte Links, Lesezeichen und Apps, die nicht angeben, woher der Besucher kommt.",
@@ -708,7 +733,7 @@
     "s2AuthLabel": "Authentifizierung:",
     "s2AuthText": "Passwort-Hash (bcrypt, nicht umkehrbar), Sitzungstoken (httpOnly-Cookie).",
     "s2AnalyticsLabel": "Analytik:",
-    "s2AnalyticsText": "anonymisierte IP-Adresse (letztes Oktett maskiert), Browser-User-Agent, Referrer-URL, Klick-Zeitstempel auf Links. Bei Besuchen öffentlicher Seiten werden nur die Herkunft (verweisende Website oder App, QR-Code-Scan), der Gerätetyp und das Datum gespeichert, ohne IP-Adresse und User-Agent.",
+    "s2AnalyticsText": "anonymisierte IP-Adresse (letztes Oktett maskiert), Browser-User-Agent, Referrer-URL, Klick-Zeitstempel auf Links und Land des Besuchers. Bei Besuchen öffentlicher Seiten werden nur die Herkunft (verweisende Website oder App, QR-Code-Scan), der Gerätetyp, das Land und das Datum gespeichert, ohne IP-Adresse und User-Agent. Das Land wird mit einer lokalen Datenbank ohne externen Dienst aus der IP-Adresse ermittelt, danach wird die Adresse verworfen.",
     "s2Footer": "Keine Browserdaten werden an Dritte weitergegeben. Es werden keine externen Schriften oder Werbe-Tracker geladen.",
     "s3Title": "3. Zwecke und Rechtsgrundlagen",
     "s3Col1": "Zweck",
@@ -1268,10 +1293,13 @@
     "try": "Seite testen",
     "close": "Schließen",
     "newTab": "In neuem Tab öffnen",
-    "hint": "Eine echte liens.app-Seite: scrollen, Speisekarte öffnen, Formular absenden…",
+    "hint": "Eine echte liens.app-Seite: scrollen, klicken, ausprobieren.",
     "premiumLegend": "Premium-Option",
     "cta": "Meine Seite erstellen",
-    "back": "liens.app"
+    "back": "liens.app",
+    "freeLegend": "Alles, was du siehst, ist kostenlos",
+    "freeBadge": "Kostenlos",
+    "premiumBadge": "Mit Premium"
   },
   "sync": {
     "lockedEvents": "Termine automatisch aus Ihrem Kalender oder HelloAsso aktualisieren",

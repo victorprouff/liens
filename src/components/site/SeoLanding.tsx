@@ -5,6 +5,7 @@ import { getAppUrl } from "@/lib/app-url";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { DemoGallery } from "@/components/DemoGallery";
+import { getDemoProfile } from "@/lib/demo-profiles";
 import { SEO_PAGES, type SeoPage } from "@/lib/seo-pages";
 
 /** These pages sell the hosted service: self-hosted instances don't show them. */
@@ -90,7 +91,7 @@ export function SeoLanding({ page }: { page: SeoPage }) {
               Une page d&apos;exemple, avec de vrais blocs. Cliquez dessus pour l&apos;essayer.
             </p>
           </div>
-          <DemoGallery demos={[page.demo]} />
+          <DemoGallery demos={[{ ...page.demo, premium: getDemoProfile(page.demo.slug)?.premium ?? false }]} />
         </section>
       )}
 

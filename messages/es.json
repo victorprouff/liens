@@ -6,29 +6,50 @@
       "premium": "Premium"
     },
     "hero": {
-      "title": "Todos tus enlaces, una página.",
-      "subtitle": "Crea una página personalizada con tus enlaces más importantes. Simple, rápido y open source.",
+      "title": "Todos tus enlaces en una sola página.",
+      "subtitle": "Crea tu página en 30 segundos. Gratis, sin publicidad y sin rastreo, pensada para restaurantes, artistas y comercios.",
       "cta": "Empezar gratis",
       "usernamePlaceholder": "tu-usuario",
-      "usernameSubmit": "Crear mi página"
+      "usernameSubmit": "Crear mi página",
+      "trust": [
+        "Gratis, sin tarjeta",
+        "Sin publicidad",
+        "Sin rastreo",
+        "Código abierto"
+      ]
     },
-    "features": {
-      "links": {
-        "title": "Enlaces ilimitados",
-        "desc": "Añade, reordena y personaliza tus enlaces en segundos."
+    "why": {
+      "title": "¿Por qué liens.app en lugar de Linktree?",
+      "subtitle": "Porque una página de enlaces no debería vigilar a tus visitantes ni guardar lo esencial tras una suscripción.",
+      "items": {
+        "tracking": {
+          "title": "No te rastreamos",
+          "desc": "Ningún rastreador publicitario ni cookie de seguimiento en tu página. Tus visitantes siguen siendo anónimos: tú ves tus estadísticas, nadie más."
+        },
+        "resale": {
+          "title": "No vendemos nada",
+          "desc": "Sin publicidad ni reventa de datos. El proyecto vive solo de una pequeña oferta Premium opcional."
+        },
+        "opensource": {
+          "title": "Código abierto",
+          "desc": "Todo el código es público bajo licencia AGPL-3. Cualquiera puede leerlo, comprobar lo que hace y mejorarlo."
+        },
+        "selfhost": {
+          "title": "Tu propia instancia, si quieres",
+          "desc": "¿Prefieres alojar liens.app tú mismo? Adelante: basta una imagen Docker, con todas las funciones incluidas."
+        },
+        "pros": {
+          "title": "Lo esencial para profesionales, gratis",
+          "desc": "Horarios con «abierto ahora», dirección, reservas, reseñas de Google, ficha de contacto, código QR y estadísticas: todo incluido sin pagar."
+        },
+        "simple": {
+          "title": "Sencillo",
+          "desc": "Una interfaz sencilla, pensada para quien no tiene tiempo. Desarrollado y alojado en Francia."
+        }
       },
-      "themes": {
-        "title": "14 temas",
-        "desc": "9 temas gratuitos para destacar tu contenido y 5 temas exclusivos en Premium."
-      },
-      "analytics": {
-        "title": "Analíticas",
-        "desc": "Sigue los clics en tus enlaces con estadísticas claras y visuales."
-      },
-      "opensource": {
-        "title": "Open source",
-        "desc": "Código disponible públicamente. Alójalo en tu propio servidor."
-      }
+      "selfhostLink": "Ver el código y la guía de instalación",
+      "premiumNote": "Todo lo anterior es gratis y sin límite de tiempo. Si algún día te falta una opción, Premium cuesta {price} € al mes.",
+      "premiumLink": "Ver Premium"
     },
     "themesSection": {
       "title": "Un tema para cada estilo",
@@ -36,7 +57,7 @@
     },
     "usecases": {
       "title": "Páginas listas para usar",
-      "subtitle": "Restaurantes, artistas, profesionales de la salud, comercios: haz clic en un ejemplo para probarlo de verdad.",
+      "subtitle": "Los dos primeros ejemplos solo usan funciones gratuitas. Haz clic en una página para probarla de verdad.",
       "labels": {
         "restaurant": "Restaurante",
         "artist": "Artista",
@@ -58,11 +79,11 @@
         },
         {
           "q": "¿Es realmente gratis?",
-          "a": "Sí. Los enlaces ilimitados, todos los tipos de bloques, 9 temas y las estadísticas de clics son gratuitos y lo seguirán siendo. Un plan Premium a bajo precio desbloquea temas exclusivos, la personalización completa y el bloque Archivo/Menú: es lo que financia el proyecto."
+          "a": "Sí. Enlaces ilimitados, horarios, dirección, reservas, ficha de contacto, código QR, 9 temas y estadísticas son gratis y lo seguirán siendo, sin límite de tiempo. Una oferta Premium a bajo precio añade opciones (carta del restaurante, agenda, temas exclusivos, dominio propio): es la que financia el proyecto."
         },
         {
           "q": "¿En qué se diferencia de Linktree?",
-          "a": "liens.app es de código abierto y sin publicidad. Puedes alojarlo en tu propio servidor y mantener el control total sobre tus datos."
+          "a": "liens.app no rastrea a tus visitantes ni vende datos: sin publicidad ni rastreadores de terceros. El código es abierto y puedes alojar tu propia instancia. Y los bloques útiles para profesionales (horarios, dirección, reservas, reseñas) son gratis."
         },
         {
           "q": "¿Cuántos enlaces puedo añadir?",
@@ -70,7 +91,7 @@
         },
         {
           "q": "¿Puedo usar mi propio dominio?",
-          "a": "Cada perfil está disponible en username.liens.app. El dominio personalizado está previsto en la futura oferta premium."
+          "a": "Cada página está disponible en tu-nombre.liens.app. Con Premium, puedes vincularla a tu propio dominio en pocos clics."
         },
         {
           "q": "¿Cómo puedo autoalojar liens.app?",
@@ -458,6 +479,10 @@
     "legendClicks": "Clics",
     "tooltipVisits": "{count, plural, one {# visita} other {# visitas}}",
     "tooltipClicks": "{count, plural, one {# clic} other {# clics}}",
+    "countriesTitle": "Países de los visitantes",
+    "otherCountries": "Otros países",
+    "countriesHint": "Deducido de la dirección IP en el momento de la visita. La dirección no se guarda, solo el país. Las visitas anteriores a diciembre de 2026 no tienen país.",
+    "countriesCredit": "Geolocalización IP por DB-IP",
     "sourcesTitle": "De dónde vienen tus visitantes",
     "noVisits": "Ninguna visita en este periodo",
     "sourcesHint": "Los escaneos de tu código QR se reconocen si usas el de la página Compartir (descárgalo de nuevo si lo imprimiste antes de diciembre de 2026). «Acceso directo» agrupa los enlaces escritos, los favoritos y las apps que no indican de dónde viene el visitante.",
@@ -708,7 +733,7 @@
     "s2AuthLabel": "Autenticación:",
     "s2AuthText": "hash de contraseña (bcrypt, no reversible), tokens de sesión (cookie httpOnly).",
     "s2AnalyticsLabel": "Analítica:",
-    "s2AnalyticsText": "dirección IP anonimizada (último octeto oculto), user-agent del navegador, URL de procedencia (referer), fecha y hora de los clics en los enlaces. Para las visitas de las páginas públicas solo se registran la procedencia (sitio o app de origen, escaneo del código QR), el tipo de dispositivo y la fecha, sin dirección IP ni user-agent.",
+    "s2AnalyticsText": "dirección IP anonimizada (último octeto oculto), user-agent del navegador, URL de procedencia (referer), fecha y hora de los clics en los enlaces y país del visitante. Para las visitas de las páginas públicas solo se registran la procedencia (sitio o app de origen, escaneo del código QR), el tipo de dispositivo, el país y la fecha, sin dirección IP ni user-agent. El país se deduce de la dirección IP con una base local, sin servicio externo, y luego la dirección se descarta.",
     "s2Footer": "Ningún dato de navegación se comparte con terceros. No se carga ninguna fuente externa ni rastreador publicitario.",
     "s3Title": "3. Finalidades y bases legales",
     "s3Col1": "Finalidad",
@@ -1268,10 +1293,13 @@
     "try": "Probar la página",
     "close": "Cerrar",
     "newTab": "Abrir en una pestaña nueva",
-    "hint": "Una página liens.app real: desplázate, abre la carta, envía el formulario…",
+    "hint": "Una página real de liens.app: desplázate, haz clic, pruébala.",
     "premiumLegend": "Opción Premium",
     "cta": "Crear mi página",
-    "back": "liens.app"
+    "back": "liens.app",
+    "freeLegend": "Todo lo que ves es gratis",
+    "freeBadge": "Gratis",
+    "premiumBadge": "Con Premium"
   },
   "sync": {
     "lockedEvents": "Actualiza tus fechas automáticamente desde tu calendario o HelloAsso",
