@@ -16,9 +16,17 @@ test("countryOf returns null for private, missing or invalid addresses", async (
   assert.equal(await countryOf("not-an-ip"), null);
 });
 
-test("requestCountry prefers a CDN country header, then the proxy IP", async () => {
-  assert.equal(await requestCountry(new Headers({ "cf-ipcountry": "be", "x-real-ip": "90.0.0.1" })), "BE");
-  assert.equal(await requestCountry(new Headers({ "cf-ipcountry": "XX", "x-real-ip": "90.0.0.1" })), "FR");
+test("requestCountry ignores a country header unless GEOIP_COUNTRY_HEADER names it", async () => {
+  delete process.env.GEOIP_COUNTRY_HEADER;
+  assert.equal(await requestCountry(new Headers({ "cf-ipcountry": "BE", "x-real-ip": "90.0.0.1" })), "FR");
   assert.equal(await requestCountry(new Headers({ "x-forwarded-for": "8.8.8.8, 90.0.0.1" })), "FR");
   assert.equal(await requestCountry(new Headers()), null);
+
+  process.env.GEOIP_COUNTRY_HEADER = "cf-ipcountry";
+  try {
+    assert.equal(await requestCountry(new Headers({ "cf-ipcountry": "be", "x-real-ip": "90.0.0.1" })), "BE");
+    assert.equal(await requestCountry(new Headers({ "cf-ipcountry": "XX", "x-real-ip": "90.0.0.1" })), "FR");
+  } finally {
+    delete process.env.GEOIP_COUNTRY_HEADER;
+  }
 });
