@@ -8,7 +8,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AnalyticsLinkTable } from "@/components/dashboard/AnalyticsLinkTable";
 import { getPremiumStatus } from "@/lib/premium";
 import type { Device } from "@/lib/click-stats";
-import { clickBuckets, clickDevices, clickWeekHourGrid, viewBuckets, viewSources, windowCounts } from "@/lib/analytics-queries";
+import { clickBuckets, clickDevices, clickWeekHourGrid, viewBuckets, viewCountries, viewSources, windowCounts } from "@/lib/analytics-queries";
 import type { VisitSource } from "@/lib/visit-source";
 import { headers } from "next/headers";
 import { clientIp, MAX_EXCLUDED_IPS } from "@/lib/excluded-ips";
@@ -58,7 +58,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
     headers().then(clientIp),
   ]);
 
-  const [links, dailyClicks, hourlyClicks, allTimeTotal, dailyViews, hourlyViews, firstView, t, sourceRows, devices, grid] = await Promise.all([
+  const [links, dailyClicks, hourlyClicks, allTimeTotal, dailyViews, hourlyViews, firstView, t, sourceRows, devices, grid, countryRows] = await Promise.all([
     db.link.findMany({
       where: { userId, type: { in: ["link", "booking", "contact", "events", "review", "payment"] } },
       orderBy: { position: "asc" },
@@ -78,6 +78,7 @@ export default async function AnalyticsPage({ searchParams }: Props) {
     isPremium ? viewSources(userId, periodStart) : Promise.resolve([]),
     isPremium ? clickDevices(userId, periodStart) : Promise.resolve({ mobile: 0, tablet: 0, desktop: 0 } as Record<Device, number>),
     isPremium ? clickWeekHourGrid(userId, periodStart, ANALYTICS_TZ) : Promise.resolve(Array.from({ length: 7 }, () => new Array<number>(24).fill(0))),
+    isPremium ? viewCountries(userId, periodStart) : Promise.resolve([]),
   ]);
 
   // Validate selectedIds against real link IDs
@@ -121,6 +122,20 @@ export default async function AnalyticsPage({ searchParams }: Props) {
   }
   const sources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1]);
   const topOtherHosts = [...otherHosts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+  // ── Premium: visitors' countries (from the IP, which is not stored) ──
+  const countryTotal = countryRows.reduce((n, r) => n + r.count, 0);
+  const countryNames = new Intl.DisplayNames([locale], { type: "region" });
+  const countryName = (code: string) => {
+    try {
+      return countryNames.of(code) ?? code;
+    } catch {
+      return code;
+    }
+  };
+  const flag = (code: string) => String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+  const topCountries = countryRows.slice(0, 8);
+  const otherCountriesCount = countryRows.slice(8).reduce((n, r) => n + r.count, 0);
 
   // ── Premium breakdowns (bots excluded) ───────────────────────────
   const humanClickCount = devices.mobile + devices.tablet + devices.desktop;
@@ -335,6 +350,48 @@ export default async function AnalyticsPage({ searchParams }: Props) {
                     </ul>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-4">
+          <h2 className="text-sm font-medium text-gray-700 dark:text-gray-300">{t("countriesTitle")}</h2>
+          {countryTotal === 0 ? (
+            <p className="text-sm text-gray-400 dark:text-gray-600">{t("noVisits")}</p>
+          ) : (
+            <div className="grid gap-6 md:grid-cols-2">
+              <ul className="space-y-3">
+                {topCountries.map(({ country, count }) => {
+                  const pct = Math.round((count / countryTotal) * 100);
+                  return (
+                    <li key={country}>
+                      <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
+                        <span>
+                          <span aria-hidden="true" className="mr-1.5">{flag(country)}</span>
+                          {countryName(country)}
+                        </span>
+                        <span className="tabular-nums">{pct} % · {count}</span>
+                      </div>
+                      <div className="mt-1 h-2 rounded-full bg-gray-100 dark:bg-gray-800">
+                        <div className="h-2 rounded-full bg-gray-800 dark:bg-gray-200" style={{ width: `${pct}%` }} />
+                      </div>
+                    </li>
+                  );
+                })}
+                {otherCountriesCount > 0 && (
+                  <li className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+                    <span>{t("otherCountries")}</span>
+                    <span className="tabular-nums">{Math.round((otherCountriesCount / countryTotal) * 100)} % · {otherCountriesCount}</span>
+                  </li>
+                )}
+              </ul>
+              <div className="space-y-2 text-xs text-gray-500 dark:text-gray-400">
+                <p>{t("countriesHint")}</p>
+                <p>
+                  <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700 dark:hover:text-gray-200">
+                    {t("countriesCredit")}
+                  </a>
+                </p>
               </div>
             </div>
           )}

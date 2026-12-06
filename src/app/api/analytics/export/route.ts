@@ -6,7 +6,7 @@ import { csvField, deviceOf, isBot } from "@/lib/click-stats";
 
 const PERIOD_DAYS: Record<string, number> = { "24h": 1, "3d": 3, "7d": 7, "30d": 30, "90d": 90, "365d": 365 };
 
-/** CSV of the user's clicks (Premium). No IP or raw user agent: date, link and device only. */
+/** CSV of the user's clicks (Premium). No IP or raw user agent: date, link, device and country only. */
 export async function GET(req: Request) {
   const session = await auth();
   if (!session) return new NextResponse("Unauthorized", { status: 401 });
@@ -19,13 +19,13 @@ export async function GET(req: Request) {
   const clicks = await db.click.findMany({
     where: { userId: session.user.id, clickedAt: { gte: since } },
     orderBy: { clickedAt: "asc" },
-    select: { clickedAt: true, userAgent: true, link: { select: { title: true, url: true } } },
+    select: { clickedAt: true, userAgent: true, country: true, link: { select: { title: true, url: true } } },
   });
 
-  const lines = ["date,link,url,device"];
+  const lines = ["date,link,url,device,country"];
   for (const c of clicks) {
     if (isBot(c.userAgent)) continue;
-    lines.push([c.clickedAt.toISOString(), c.link.title, c.link.url, deviceOf(c.userAgent)].map(csvField).join(","));
+    lines.push([c.clickedAt.toISOString(), c.link.title, c.link.url, deviceOf(c.userAgent), c.country ?? ""].map(csvField).join(","));
   }
 
   return new NextResponse("﻿" + lines.join("\r\n") + "\r\n", {

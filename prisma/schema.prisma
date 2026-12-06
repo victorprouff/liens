@@ -220,6 +220,7 @@ model PageView {
   source      String   // qr | instagram | facebook | tiktok | x | linkedin | youtube | google | search | email | direct | other
   refererHost String?  // only for source "other"
   device      String?  // mobile | tablet | desktop
+  country     String?  // ISO 3166-1 alpha-2, from the IP (lib/geo.ts); the IP is not stored
   viewedAt    DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
