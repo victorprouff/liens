@@ -44,7 +44,7 @@
         },
         "simple": {
           "title": "Simple et en français",
-          "desc": "Une interface claire, sans jargon, pensée pour ceux qui n'ont pas le temps. Développé et hébergé en France."
+          "desc": "Une interface simple, pensée pour ceux qui n'ont pas le temps. Développé et hébergé en France."
         }
       },
       "selfhostLink": "Voir le code et le guide d'installation",
