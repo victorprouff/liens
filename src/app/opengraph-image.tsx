@@ -42,7 +42,7 @@ export default function Image() {
           </span>
         </div>
         <p style={{ fontSize: 28, color: "#94a3b8", margin: 0 }}>
-          Tous vos liens, une page.
+          Tous vos liens sur une seule page.
         </p>
       </div>
     ),
