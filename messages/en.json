@@ -694,20 +694,53 @@
     "navLegal": "Legal notice"
   },
   "feedback": {
-    "title": "Feedback & suggestions",
-    "formTitle": "Submit feedback",
-    "typeLabel": "Type",
-    "typeBug": "🐛 Bug",
-    "typeFeature": "✨ Improvement",
-    "titleLabel": "Title",
-    "titlePlaceholder": "Describe the issue or feature in a few words",
-    "descriptionLabel": "Description",
-    "descriptionPlaceholder": "Give as much detail as possible…",
+    "metaTitle": "Your feedback",
+    "title": "What's missing for you?",
+    "introHello": "Hi, I'm Victor 👋",
+    "intro": "I build liens.app. I read every message myself, and your feedback is what makes the tool better.",
+    "introHelloGeneric": "Your opinion matters",
+    "introGeneric": "Every message is read, and your feedback is what makes the tool better.",
+    "introHint": "No need to be technical or to write well: one sentence is enough.",
+    "signature": "Thanks in advance, Victor",
+    "typeQuestion": "It's more like…",
+    "types": {
+      "missing": {
+        "label": "I'm missing…",
+        "placeholder": "Something you looked for and couldn't find, or that would save you time…"
+      },
+      "feature": {
+        "label": "I have an idea",
+        "placeholder": "Tell me your idea, even roughly."
+      },
+      "bug": {
+        "label": "Something's broken",
+        "placeholder": "What happened? On which page?"
+      }
+    },
+    "messageLabel": "Your message",
     "submit": "Send",
+    "submitPersonal": "Send to Victor",
     "sending": "Sending…",
-    "success": "Feedback sent, thank you!",
-    "error": "Invalid form. Please check the fields.",
-    "historyTitle": "My feedback"
+    "replyByEmail": "I'll reply by email if needed.",
+    "thanksTitle": "Thank you, it's arrived 🙏",
+    "thanks": "I'll read your message very soon and reply by email if needed. It really helps me make liens.app more useful.",
+    "thanksGeneric": "Your message will be read very soon, with a reply by email if needed. Thanks for helping improve the tool.",
+    "sendAnother": "Write something else",
+    "error": "The message looks empty. Write a few words and try again.",
+    "historyTitle": "Your messages",
+    "status": {
+      "open": "Received",
+      "in_progress": "In progress",
+      "done": "Done",
+      "closed": "Closed"
+    },
+    "you": "You",
+    "support": "liens.app support",
+    "reply": "Reply",
+    "replyPlaceholder": "Add details or reply…",
+    "typeMissing": "🧩 Missing",
+    "typeFeature": "💡 Idea",
+    "typeBug": "🐛 Problem"
   },
   "meta": {
     "login": "Sign in",
@@ -1422,5 +1455,20 @@
       "phone": "Optional if the email is filled in.",
       "extra": "Optional."
     }
+  },
+  "feedbackPrompt": {
+    "question": "What's missing for you?",
+    "text": "Tell me in one sentence, I read every message. Victor",
+    "answer": "Answer",
+    "later": "Later"
+  },
+  "feedbackEmail": {
+    "subject": "A quick question about liens.app",
+    "hello": "Hello,",
+    "helloName": "Hello {name},",
+    "body": "It's Victor, I build liens.app. You created your page a week ago, and it's still waiting for its first links:\n{pageUrl}\n\nI was simply wondering: what was missing? A feature, something unclear, no time, or something else?\n\nJust reply to this email, even with one line. I read everything myself, and your answer really helps me improve the tool. If you prefer, you can also write here:\n{feedbackUrl}\n\nThanks,\nVictor",
+    "why": "You're getting this one-off message because you created a liens.app account on {date}. There will be no follow-up.",
+    "unsubscribe": "Stop receiving this kind of message: {url}",
+    "unsubscribed": "Done: you won't receive this kind of message from liens.app anymore. Account emails (password, security) are still sent."
   }
 }

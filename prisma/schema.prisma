@@ -104,6 +104,11 @@ model User {
   // (e.g. the shop's wifi). The owner's own visits are skipped when signed in.
   excludedIps  String[]  @default([])
   onboardingDismissed Boolean @default(false) // "Get started" checklist hidden on the Links page
+  // "What's missing?" card in the dashboard: hidden until this date ("Later"; far future = never again).
+  feedbackPromptUntil DateTime?
+  // One-off "what did you miss?" email ~7 days after signup (lib/feedback-email.ts): sent marker and opt-out.
+  feedbackEmailAt     DateTime?
+  noProductEmails     Boolean   @default(false)
   // Legal notice of the page (LCEN), shown at /mentions-legales: see lib/legal-notice.ts
   legalNotice  Json?
   createdAt    DateTime @default(now())
@@ -159,7 +164,7 @@ model Link {
 model Feedback {
   id          String   @id @default(cuid())
   userId      String
-  type        String   // "bug" | "feature"
+  type        String   // "missing" | "feature" | "bug"
   title       String
   description String   @db.Text
   status      String   @default("open") // "open" | "in_progress" | "done" | "closed"

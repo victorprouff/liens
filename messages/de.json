@@ -694,20 +694,53 @@
     "navLegal": "Impressum"
   },
   "feedback": {
-    "title": "Feedback & Vorschläge",
-    "formTitle": "Feedback einreichen",
-    "typeLabel": "Typ",
-    "typeBug": "🐛 Fehler",
-    "typeFeature": "✨ Verbesserung",
-    "titleLabel": "Titel",
-    "titlePlaceholder": "Beschreibe das Problem oder die Funktion kurz",
-    "descriptionLabel": "Beschreibung",
-    "descriptionPlaceholder": "Gib so viele Details wie möglich an…",
+    "metaTitle": "Dein Feedback",
+    "title": "Was fehlt dir?",
+    "introHello": "Hallo, ich bin Victor 👋",
+    "intro": "Ich entwickle liens.app. Ich lese jede Nachricht selbst, und dank deines Feedbacks wird das Tool besser.",
+    "introHelloGeneric": "Deine Meinung zählt",
+    "introGeneric": "Jede Nachricht wird gelesen, und dank deines Feedbacks wird das Tool besser.",
+    "introHint": "Du musst weder technisch versiert sein noch schön formulieren: Ein Satz reicht.",
+    "signature": "Vielen Dank, Victor",
+    "typeQuestion": "Es geht eher um…",
+    "types": {
+      "missing": {
+        "label": "Mir fehlt…",
+        "placeholder": "Etwas, das du gesucht und nicht gefunden hast, oder das dir Zeit sparen würde…"
+      },
+      "feature": {
+        "label": "Ich habe eine Idee",
+        "placeholder": "Erzähl mir deine Idee, auch gern stichpunktartig."
+      },
+      "bug": {
+        "label": "Etwas funktioniert nicht",
+        "placeholder": "Was ist passiert? Auf welcher Seite?"
+      }
+    },
+    "messageLabel": "Deine Nachricht",
     "submit": "Senden",
+    "submitPersonal": "An Victor senden",
     "sending": "Senden…",
-    "success": "Feedback gesendet, danke!",
-    "error": "Ungültiges Formular. Bitte prüfe die Felder.",
-    "historyTitle": "Mein Feedback"
+    "replyByEmail": "Ich antworte dir bei Bedarf per E-Mail.",
+    "thanksTitle": "Danke, ist angekommen 🙏",
+    "thanks": "Ich lese deine Nachricht sehr bald und antworte dir bei Bedarf per E-Mail. Das hilft mir wirklich, liens.app nützlicher zu machen.",
+    "thanksGeneric": "Deine Nachricht wird sehr bald gelesen, bei Bedarf mit einer Antwort per E-Mail. Danke, dass du hilfst, das Tool zu verbessern.",
+    "sendAnother": "Noch etwas schreiben",
+    "error": "Die Nachricht scheint leer zu sein. Schreib ein paar Worte und versuch es erneut.",
+    "historyTitle": "Deine Nachrichten",
+    "status": {
+      "open": "Erhalten",
+      "in_progress": "In Arbeit",
+      "done": "Erledigt",
+      "closed": "Geschlossen"
+    },
+    "you": "Du",
+    "support": "liens.app-Support",
+    "reply": "Antworten",
+    "replyPlaceholder": "Details ergänzen oder antworten…",
+    "typeMissing": "🧩 Fehlt",
+    "typeFeature": "💡 Idee",
+    "typeBug": "🐛 Problem"
   },
   "meta": {
     "login": "Anmelden",
@@ -1422,5 +1455,20 @@
       "phone": "Optional, wenn die E-Mail ausgefüllt ist.",
       "extra": "Optional."
     }
+  },
+  "feedbackPrompt": {
+    "question": "Was fehlt dir?",
+    "text": "Sag es mir in einem Satz, ich lese jede Nachricht. Victor",
+    "answer": "Antworten",
+    "later": "Später"
+  },
+  "feedbackEmail": {
+    "subject": "Eine kurze Frage zu liens.app",
+    "hello": "Hallo,",
+    "helloName": "Hallo {name},",
+    "body": "hier ist Victor, ich entwickle liens.app. Du hast deine Seite vor einer Woche erstellt, und sie wartet noch auf ihre ersten Links:\n{pageUrl}\n\nIch habe mich einfach gefragt: Was hat dir gefehlt? Eine Funktion, etwas Unklares, keine Zeit oder etwas anderes?\n\nAntworte einfach direkt auf diese E-Mail, gern mit nur einer Zeile. Ich lese alles selbst, und deine Antwort hilft mir wirklich, das Tool zu verbessern. Wenn du lieber möchtest, kannst du auch hier schreiben:\n{feedbackUrl}\n\nDanke,\nVictor",
+    "why": "Du erhältst diese einmalige Nachricht, weil du am {date} ein Konto bei liens.app erstellt hast. Es folgt keine Erinnerung.",
+    "unsubscribe": "Solche Nachrichten nicht mehr erhalten: {url}",
+    "unsubscribed": "Erledigt: Du erhältst solche Nachrichten von liens.app nicht mehr. E-Mails zu deinem Konto (Passwort, Sicherheit) werden weiterhin gesendet."
   }
 }

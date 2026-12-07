@@ -694,20 +694,53 @@
     "navLegal": "Mentions légales"
   },
   "feedback": {
-    "title": "Retours & suggestions",
-    "formTitle": "Soumettre un retour",
-    "typeLabel": "Type",
-    "typeBug": "🐛 Bug",
-    "typeFeature": "✨ Amélioration",
-    "titleLabel": "Titre",
-    "titlePlaceholder": "Décrivez le problème ou la fonctionnalité en quelques mots",
-    "descriptionLabel": "Description",
-    "descriptionPlaceholder": "Donnez le plus de détails possible…",
+    "metaTitle": "Vos retours",
+    "title": "Qu'est-ce qui vous manque ?",
+    "introHello": "Bonjour, moi c'est Victor 👋",
+    "intro": "Je fabrique liens.app. Je lis chaque message moi-même, et c'est grâce à vos retours que l'outil s'améliore.",
+    "introHelloGeneric": "Votre avis compte",
+    "introGeneric": "Chaque message est lu, et c'est grâce à vos retours que l'outil s'améliore.",
+    "introHint": "Pas besoin d'être technique ni de bien rédiger : une phrase suffit.",
+    "signature": "Merci d'avance, Victor",
+    "typeQuestion": "C'est plutôt…",
+    "types": {
+      "missing": {
+        "label": "Il me manque…",
+        "placeholder": "Ce que vous cherchiez sans le trouver, ou ce qui vous ferait gagner du temps…"
+      },
+      "feature": {
+        "label": "J'ai une idée",
+        "placeholder": "Racontez votre idée, même en vrac."
+      },
+      "bug": {
+        "label": "Ça ne marche pas",
+        "placeholder": "Qu'est-ce qui s'est passé ? Sur quelle page ?"
+      }
+    },
+    "messageLabel": "Votre message",
     "submit": "Envoyer",
+    "submitPersonal": "Envoyer à Victor",
     "sending": "Envoi…",
-    "success": "Retour envoyé, merci !",
-    "error": "Formulaire invalide. Vérifiez les champs.",
-    "historyTitle": "Mes retours"
+    "replyByEmail": "Je vous réponds par email si besoin.",
+    "thanksTitle": "Merci, c'est bien arrivé 🙏",
+    "thanks": "Je lis votre message très vite et je vous réponds par email si besoin. Ça m'aide vraiment à rendre liens.app plus utile.",
+    "thanksGeneric": "Votre message sera lu très vite, avec une réponse par email si besoin. Merci de nous aider à améliorer l'outil.",
+    "sendAnother": "Écrire autre chose",
+    "error": "Le message semble vide. Écrivez quelques mots puis réessayez.",
+    "historyTitle": "Vos messages",
+    "status": {
+      "open": "Bien reçu",
+      "in_progress": "En cours",
+      "done": "Fait",
+      "closed": "Fermé"
+    },
+    "you": "Vous",
+    "support": "Support liens.app",
+    "reply": "Répondre",
+    "replyPlaceholder": "Ajouter des détails ou répondre…",
+    "typeMissing": "🧩 Il me manque",
+    "typeFeature": "💡 Idée",
+    "typeBug": "🐛 Problème"
   },
   "meta": {
     "login": "Connexion",
@@ -1422,5 +1455,20 @@
       "phone": "Facultatif si l'email est rempli.",
       "extra": "Facultatif."
     }
+  },
+  "feedbackPrompt": {
+    "question": "Qu'est-ce qui vous manque ?",
+    "text": "Dites-le-moi en une phrase, je lis chaque message. Victor",
+    "answer": "Répondre",
+    "later": "Plus tard"
+  },
+  "feedbackEmail": {
+    "subject": "Une petite question sur liens.app",
+    "hello": "Bonjour,",
+    "helloName": "Bonjour {name},",
+    "body": "C'est Victor, je fabrique liens.app. Vous avez créé votre page il y a une semaine, et elle attend encore ses premiers liens :\n{pageUrl}\n\nJe me demandais simplement : qu'est-ce qui vous a manqué ? Une fonction absente, quelque chose de pas clair, pas le temps, ou autre chose ?\n\nRépondez directement à cet email, même en une ligne. Je lis tout moi-même, et votre réponse m'aide vraiment à améliorer l'outil. Si vous préférez, vous pouvez aussi écrire ici :\n{feedbackUrl}\n\nMerci,\nVictor",
+    "why": "Vous recevez ce message unique parce que vous avez créé un compte sur liens.app le {date}. Il n'y aura pas de relance.",
+    "unsubscribe": "Ne plus recevoir ce type de message : {url}",
+    "unsubscribed": "C'est noté : vous ne recevrez plus ce type de message de liens.app. Les emails liés à votre compte (mot de passe, sécurité) restent envoyés."
   }
 }
