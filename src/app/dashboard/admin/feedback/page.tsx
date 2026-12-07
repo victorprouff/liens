@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { OlderAccountsCampaign } from "./_components/OlderAccountsCampaign";
+import { olderAccountsStats } from "@/lib/feedback-email";
 import { AdminFeedbackTable } from "./_components/AdminFeedbackTable";
 
 export const metadata: Metadata = { title: "Retours — Administration" };
 
 const STATUS_OPTIONS = ["", "open", "in_progress", "done", "closed"] as const;
-const TYPE_OPTIONS   = ["", "bug", "feature"] as const;
+const TYPE_OPTIONS   = ["", "missing", "feature", "bug"] as const;
 
 const STATUS_LABELS: Record<string, string> = {
   "": "Tous les statuts", open: "Ouvert", in_progress: "En cours", done: "Résolu", closed: "Fermé",
 };
 const TYPE_LABELS: Record<string, string> = {
-  "": "Tous les types", bug: "🐛 Bug", feature: "✨ Amélioration",
+  "": "Tous les types", missing: "🧩 Il me manque", feature: "💡 Idée", bug: "🐛 Problème",
 };
 
 export default async function AdminFeedbackPage({
@@ -40,6 +42,7 @@ export default async function AdminFeedbackPage({
     by: ["status"],
     _count: { status: true },
   });
+  const olderStats = await olderAccountsStats();
   const openCount = counts.find((c) => c.status === "open")?._count.status ?? 0;
 
   return (
@@ -94,6 +97,8 @@ export default async function AdminFeedbackPage({
       </div>
 
       <p className="text-sm text-gray-400 dark:text-gray-500">{rows.length} résultat{rows.length !== 1 ? "s" : ""}</p>
+
+      <OlderAccountsCampaign {...olderStats} />
 
       <AdminFeedbackTable rows={rows} />
     </div>

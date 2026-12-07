@@ -694,20 +694,53 @@
     "navLegal": "Note legali"
   },
   "feedback": {
-    "title": "Feedback e suggerimenti",
-    "formTitle": "Invia feedback",
-    "typeLabel": "Tipo",
-    "typeBug": "🐛 Bug",
-    "typeFeature": "✨ Miglioramento",
-    "titleLabel": "Titolo",
-    "titlePlaceholder": "Descrivi il problema o la funzionalità in poche parole",
-    "descriptionLabel": "Descrizione",
-    "descriptionPlaceholder": "Fornisci quanti più dettagli possibile…",
+    "metaTitle": "Il tuo parere",
+    "title": "Cosa ti manca?",
+    "introHello": "Ciao, sono Victor 👋",
+    "intro": "Creo liens.app. Leggo personalmente ogni messaggio, ed è grazie ai tuoi pareri che lo strumento migliora.",
+    "introHelloGeneric": "Il tuo parere conta",
+    "introGeneric": "Ogni messaggio viene letto, ed è grazie ai tuoi pareri che lo strumento migliora.",
+    "introHint": "Non serve essere esperti né scrivere bene: basta una frase.",
+    "signature": "Grazie in anticipo, Victor",
+    "typeQuestion": "Si tratta piuttosto di…",
+    "types": {
+      "missing": {
+        "label": "Mi manca…",
+        "placeholder": "Qualcosa che cercavi senza trovarlo, o che ti farebbe risparmiare tempo…"
+      },
+      "feature": {
+        "label": "Ho un'idea",
+        "placeholder": "Raccontami la tua idea, anche a grandi linee."
+      },
+      "bug": {
+        "label": "Qualcosa non funziona",
+        "placeholder": "Cosa è successo? Su quale pagina?"
+      }
+    },
+    "messageLabel": "Il tuo messaggio",
     "submit": "Invia",
+    "submitPersonal": "Invia a Victor",
     "sending": "Invio…",
-    "success": "Feedback inviato, grazie!",
-    "error": "Modulo non valido. Controlla i campi.",
-    "historyTitle": "I miei feedback"
+    "replyByEmail": "Ti rispondo via email se serve.",
+    "thanksTitle": "Grazie, è arrivato 🙏",
+    "thanks": "Leggerò il tuo messaggio molto presto e ti risponderò via email se serve. Mi aiuta davvero a rendere liens.app più utile.",
+    "thanksGeneric": "Il tuo messaggio verrà letto molto presto, con una risposta via email se serve. Grazie per aiutare a migliorare lo strumento.",
+    "sendAnother": "Scrivere altro",
+    "error": "Il messaggio sembra vuoto. Scrivi qualche parola e riprova.",
+    "historyTitle": "I tuoi messaggi",
+    "status": {
+      "open": "Ricevuto",
+      "in_progress": "In corso",
+      "done": "Fatto",
+      "closed": "Chiuso"
+    },
+    "you": "Tu",
+    "support": "Supporto liens.app",
+    "reply": "Rispondi",
+    "replyPlaceholder": "Aggiungi dettagli o rispondi…",
+    "typeMissing": "🧩 Mi manca",
+    "typeFeature": "💡 Idea",
+    "typeBug": "🐛 Problema"
   },
   "meta": {
     "login": "Accesso",
@@ -1422,5 +1455,22 @@
       "phone": "Facoltativo se l'email è compilata.",
       "extra": "Facoltativo."
     }
+  },
+  "feedbackPrompt": {
+    "question": "Cosa ti manca?",
+    "text": "Dimmelo in una frase, leggo ogni messaggio. Victor",
+    "answer": "Rispondi",
+    "later": "Più tardi"
+  },
+  "feedbackEmail": {
+    "subject": "Una domanda veloce su liens.app",
+    "hello": "Ciao,",
+    "helloName": "Ciao {name},",
+    "body": "sono Victor, creo liens.app. Hai creato la tua pagina una settimana fa e aspetta ancora i suoi primi link:\n{pageUrl}\n\nMi chiedevo semplicemente: cosa ti è mancato? Una funzione, qualcosa di poco chiaro, il tempo o altro?\n\nRispondi direttamente a questa email, anche con una riga. Leggo tutto personalmente e la tua risposta mi aiuta davvero a migliorare lo strumento. Se preferisci, puoi anche scrivere qui:\n{feedbackUrl}\n\nGrazie,\nVictor",
+    "bodyOlder": "sono Victor, creo liens.app. Hai creato la tua pagina il {date}:\n{pageUrl}\n\nCerco di rendere lo strumento davvero utile e ho una sola domanda: cosa ti manca? Una funzione, qualcosa di poco chiaro, un motivo per cui sei passato ad altro?\n\nRispondi direttamente a questa email, anche con una riga. Leggo tutto personalmente e la tua risposta mi aiuta davvero a migliorare lo strumento. Se preferisci, puoi anche scrivere qui:\n{feedbackUrl}\n\nGrazie,\nVictor",
+    "why": "Ricevi questo messaggio unico perché hai creato un account su liens.app il {date}. Non ci saranno solleciti.",
+    "whyOlder": "Ricevi questo messaggio unico perché hai un account su liens.app. Non ci saranno solleciti.",
+    "unsubscribe": "Non ricevere più questo tipo di messaggi: {url}",
+    "unsubscribed": "Fatto: non riceverai più questo tipo di messaggi da liens.app. Le email relative al tuo account (password, sicurezza) continuano a essere inviate."
   }
 }

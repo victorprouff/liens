@@ -68,7 +68,7 @@ function AdminReplyForm({ feedbackId }: { feedbackId: string }) {
 
 export function AdminFeedbackTable({ rows }: { rows: FeedbackRow[] }) {
   const t = useTranslations("feedback");
-  const typeLabels: Record<string, string> = { bug: t("typeBug"), feature: t("typeFeature") };
+  const typeLabels: Record<string, string> = { missing: t("typeMissing"), bug: t("typeBug"), feature: t("typeFeature") };
 
   if (rows.length === 0) {
     return <p className="text-sm text-gray-400 dark:text-gray-500 py-8 text-center">{"Aucun retour pour l'instant."}</p>;
