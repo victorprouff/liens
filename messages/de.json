@@ -1467,7 +1467,9 @@
     "hello": "Hallo,",
     "helloName": "Hallo {name},",
     "body": "hier ist Victor, ich entwickle liens.app. Du hast deine Seite vor einer Woche erstellt, und sie wartet noch auf ihre ersten Links:\n{pageUrl}\n\nIch habe mich einfach gefragt: Was hat dir gefehlt? Eine Funktion, etwas Unklares, keine Zeit oder etwas anderes?\n\nAntworte einfach direkt auf diese E-Mail, gern mit nur einer Zeile. Ich lese alles selbst, und deine Antwort hilft mir wirklich, das Tool zu verbessern. Wenn du lieber möchtest, kannst du auch hier schreiben:\n{feedbackUrl}\n\nDanke,\nVictor",
+    "bodyOlder": "hier ist Victor, ich entwickle liens.app. Du hast deine Seite am {date} erstellt:\n{pageUrl}\n\nIch möchte das Tool wirklich nützlich machen und habe nur eine Frage: Was fehlt dir? Eine Funktion, etwas Unklares, ein Grund, warum du weitergezogen bist?\n\nAntworte einfach direkt auf diese E-Mail, gern mit nur einer Zeile. Ich lese alles selbst, und deine Antwort hilft mir wirklich, das Tool zu verbessern. Wenn du lieber möchtest, kannst du auch hier schreiben:\n{feedbackUrl}\n\nDanke,\nVictor",
     "why": "Du erhältst diese einmalige Nachricht, weil du am {date} ein Konto bei liens.app erstellt hast. Es folgt keine Erinnerung.",
+    "whyOlder": "Du erhältst diese einmalige Nachricht, weil du ein Konto bei liens.app hast. Es folgt keine Erinnerung.",
     "unsubscribe": "Solche Nachrichten nicht mehr erhalten: {url}",
     "unsubscribed": "Erledigt: Du erhältst solche Nachrichten von liens.app nicht mehr. E-Mails zu deinem Konto (Passwort, Sicherheit) werden weiterhin gesendet."
   }

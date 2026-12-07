@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin";
 import { sendMail } from "@/lib/mailer";
 import { getAppUrl } from "@/lib/app-url";
+import { sendOlderBatch, sendOlderPreview } from "@/lib/feedback-email";
 
 const VALID_STATUSES = ["open", "in_progress", "done", "closed"] as const;
 const appUrl = getAppUrl();
@@ -50,4 +51,23 @@ export async function deleteFeedback(id: string) {
   await requireAdmin();
   await db.feedback.delete({ where: { id } });
   revalidatePath("/dashboard/admin/feedback");
+}
+
+export type OlderCampaignState = { kind: "preview"; to: string } | { kind: "batch"; sent: number; failed: number } | { kind: "error" } | null;
+
+/** One-off question to accounts created before the J+7 email: preview to yourself, then batches. */
+export async function olderCampaignAction(_prev: OlderCampaignState, formData: FormData): Promise<OlderCampaignState> {
+  const { userId } = await requireAdmin();
+  try {
+    if (formData.get("intent") === "preview") {
+      const to = await sendOlderPreview(userId);
+      return to ? { kind: "preview", to } : { kind: "error" };
+    }
+    const r = await sendOlderBatch();
+    revalidatePath("/dashboard/admin/feedback");
+    return { kind: "batch", ...r };
+  } catch (err) {
+    console.error("[feedback-email] older campaign failed:", err);
+    return { kind: "error" };
+  }
 }
