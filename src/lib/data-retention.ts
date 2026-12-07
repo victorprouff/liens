@@ -50,6 +50,15 @@ export function startRetentionJobs(): void {
   setTimeout(recap, 90_000).unref();
   setInterval(recap, 3_600_000).unref();
 
+  // One-off "what did you miss?" email, ~7 days after signup (off unless FEEDBACK_EMAIL_ENABLED="true").
+  const feedbackEmail = () => {
+    import("@/lib/feedback-email")
+      .then(({ sendFeedbackEmails }) => sendFeedbackEmails())
+      .catch((err) => console.error("[feedback-email] failed:", err));
+  };
+  setTimeout(feedbackEmail, 100_000).unref();
+  setInterval(feedbackEmail, 3_600_000).unref();
+
   // Synced blocks (calendar, HelloAsso, Google listing): those due are refreshed every 30 min check.
   const sync = () => {
     import("@/lib/sync/run")

@@ -7,13 +7,13 @@ import { AdminFeedbackTable } from "./_components/AdminFeedbackTable";
 export const metadata: Metadata = { title: "Retours — Administration" };
 
 const STATUS_OPTIONS = ["", "open", "in_progress", "done", "closed"] as const;
-const TYPE_OPTIONS   = ["", "bug", "feature"] as const;
+const TYPE_OPTIONS   = ["", "missing", "feature", "bug"] as const;
 
 const STATUS_LABELS: Record<string, string> = {
   "": "Tous les statuts", open: "Ouvert", in_progress: "En cours", done: "Résolu", closed: "Fermé",
 };
 const TYPE_LABELS: Record<string, string> = {
-  "": "Tous les types", bug: "🐛 Bug", feature: "✨ Amélioration",
+  "": "Tous les types", missing: "🧩 Il me manque", feature: "💡 Idée", bug: "🐛 Problème",
 };
 
 export default async function AdminFeedbackPage({

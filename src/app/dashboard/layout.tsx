@@ -8,6 +8,7 @@ import { DarkModeToggle } from "@/components/dashboard/DarkModeToggle";
 import { PremiumBanner } from "@/components/dashboard/PremiumBanner";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
 import { OnboardingChecklist } from "@/components/dashboard/OnboardingChecklist";
+import { FeedbackPrompt } from "@/components/dashboard/FeedbackPrompt";
 import { getOnboardingSteps } from "@/lib/onboarding";
 import { db } from "@/lib/db";
 import { getTranslations } from "next-intl/server";
@@ -25,7 +26,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const [user, t, onboardingSteps, unreadMessages, hasForm] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
-      select: { username: true, isAdmin: true, isPremium: true, passwordHash: true, _count: { select: { passkeys: true } } },
+      select: { username: true, isAdmin: true, isPremium: true, passwordHash: true, createdAt: true, feedbackPromptUntil: true, _count: { select: { passkeys: true, feedbacks: true } } },
     }),
     getTranslations("nav"),
     getOnboardingSteps(session.user.id),
@@ -37,6 +38,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const showPremiumBanner = isMultiTenant && !user.isPremium;
   // Accounts created with a magic link (removed): no way to sign in again yet.
+  // "What's missing?" card: liens.app only, from 3 days after signup, until the user answers or hides it.
+  const now = new Date();
+  const showFeedbackPrompt =
+    isMultiTenant &&
+    user._count.feedbacks === 0 &&
+    user.createdAt.getTime() <= now.getTime() - 3 * 86_400_000 &&
+    (!user.feedbackPromptUntil || user.feedbackPromptUntil <= now);
   const needsSignInMethod = !user.passwordHash && user._count.passkeys === 0;
 
   const navItems = [
@@ -85,6 +93,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       <main className="max-w-6xl mx-auto px-4 py-8">
         {/* Follows the user on every tab until done or hidden */}
         {onboardingSteps && <OnboardingChecklist initialSteps={onboardingSteps} />}
+        {showFeedbackPrompt && <FeedbackPrompt />}
         {children}
       </main>
     </div>
