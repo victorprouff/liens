@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { OlderAccountsCampaign } from "./_components/OlderAccountsCampaign";
+import { olderAccountsStats } from "@/lib/feedback-email";
 import { AdminFeedbackTable } from "./_components/AdminFeedbackTable";
 
 export const metadata: Metadata = { title: "Retours — Administration" };
@@ -40,6 +42,7 @@ export default async function AdminFeedbackPage({
     by: ["status"],
     _count: { status: true },
   });
+  const olderStats = await olderAccountsStats();
   const openCount = counts.find((c) => c.status === "open")?._count.status ?? 0;
 
   return (
@@ -94,6 +97,8 @@ export default async function AdminFeedbackPage({
       </div>
 
       <p className="text-sm text-gray-400 dark:text-gray-500">{rows.length} résultat{rows.length !== 1 ? "s" : ""}</p>
+
+      <OlderAccountsCampaign {...olderStats} />
 
       <AdminFeedbackTable rows={rows} />
     </div>

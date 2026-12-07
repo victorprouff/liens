@@ -1467,7 +1467,9 @@
     "hello": "Hello,",
     "helloName": "Hello {name},",
     "body": "It's Victor, I build liens.app. You created your page a week ago, and it's still waiting for its first links:\n{pageUrl}\n\nI was simply wondering: what was missing? A feature, something unclear, no time, or something else?\n\nJust reply to this email, even with one line. I read everything myself, and your answer really helps me improve the tool. If you prefer, you can also write here:\n{feedbackUrl}\n\nThanks,\nVictor",
+    "bodyOlder": "It's Victor, I build liens.app. You created your page on {date}:\n{pageUrl}\n\nI'm trying to make the tool truly useful, and I have just one question: what's missing for you? A feature, something unclear, a reason you moved on?\n\nJust reply to this email, even with one line. I read everything myself, and your answer really helps me improve the tool. If you prefer, you can also write here:\n{feedbackUrl}\n\nThanks,\nVictor",
     "why": "You're getting this one-off message because you created a liens.app account on {date}. There will be no follow-up.",
+    "whyOlder": "You're getting this one-off message because you have a liens.app account. There will be no follow-up.",
     "unsubscribe": "Stop receiving this kind of message: {url}",
     "unsubscribed": "Done: you won't receive this kind of message from liens.app anymore. Account emails (password, security) are still sent."
   }

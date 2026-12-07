@@ -1467,7 +1467,9 @@
     "hello": "Bonjour,",
     "helloName": "Bonjour {name},",
     "body": "C'est Victor, je fabrique liens.app. Vous avez créé votre page il y a une semaine, et elle attend encore ses premiers liens :\n{pageUrl}\n\nJe me demandais simplement : qu'est-ce qui vous a manqué ? Une fonction absente, quelque chose de pas clair, pas le temps, ou autre chose ?\n\nRépondez directement à cet email, même en une ligne. Je lis tout moi-même, et votre réponse m'aide vraiment à améliorer l'outil. Si vous préférez, vous pouvez aussi écrire ici :\n{feedbackUrl}\n\nMerci,\nVictor",
+    "bodyOlder": "C'est Victor, je fabrique liens.app. Vous avez créé votre page le {date} :\n{pageUrl}\n\nJ'essaie de rendre l'outil vraiment utile, et j'ai une seule question : qu'est-ce qui vous manque ? Une fonction absente, quelque chose de pas clair, une raison qui vous a fait passer à autre chose ?\n\nRépondez directement à cet email, même en une ligne. Je lis tout moi-même, et votre réponse m'aide vraiment à améliorer l'outil. Si vous préférez, vous pouvez aussi écrire ici :\n{feedbackUrl}\n\nMerci,\nVictor",
     "why": "Vous recevez ce message unique parce que vous avez créé un compte sur liens.app le {date}. Il n'y aura pas de relance.",
+    "whyOlder": "Vous recevez ce message unique parce que vous avez un compte sur liens.app. Il n'y aura pas de relance.",
     "unsubscribe": "Ne plus recevoir ce type de message : {url}",
     "unsubscribed": "C'est noté : vous ne recevrez plus ce type de message de liens.app. Les emails liés à votre compte (mot de passe, sécurité) restent envoyés."
   }
