@@ -6,6 +6,7 @@ import { getLocale, getMessages } from "next-intl/server";
 import { cookies } from "next/headers";
 import "./globals.css";
 import { getAppUrl } from "@/lib/app-url";
+import { PUBLIC_CLIENT_NAMESPACES, pickMessages } from "@/lib/client-messages";
 
 const appUrl = getAppUrl();
 
@@ -43,7 +44,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}${isDark ? " dark" : ""}`}>
       <body className="antialiased">
-        <NextIntlClientProvider messages={messages}>
+        {/* Only what client components outside the dashboard need (see lib/client-messages.ts). */}
+        <NextIntlClientProvider messages={pickMessages(messages, PUBLIC_CLIENT_NAMESPACES)}>
           {children}
         </NextIntlClientProvider>
       </body>
