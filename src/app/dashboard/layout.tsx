@@ -11,7 +11,8 @@ import { OnboardingChecklist } from "@/components/dashboard/OnboardingChecklist"
 import { FeedbackPrompt } from "@/components/dashboard/FeedbackPrompt";
 import { getOnboardingSteps } from "@/lib/onboarding";
 import { db } from "@/lib/db";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
 import { getPublicProfileUrl } from "@/lib/custom-domain";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
@@ -23,7 +24,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const cookieStore = await cookies();
   const isDark = cookieStore.get("ADMIN_DARK")?.value === "1";
 
-  const [user, t, onboardingSteps, unreadMessages, hasForm] = await Promise.all([
+  const [user, t, onboardingSteps, unreadMessages, hasForm, messages] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
       select: { username: true, isAdmin: true, isPremium: true, passwordHash: true, createdAt: true, feedbackPromptUntil: true, _count: { select: { passkeys: true, feedbacks: true } } },
@@ -32,6 +33,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     getOnboardingSteps(session.user.id),
     db.contactMessage.count({ where: { userId: session.user.id, readAt: null } }),
     db.link.count({ where: { userId: session.user.id, type: "form" } }),
+    getMessages(),
   ]);
 
   if (!user) redirect("/login");
@@ -62,6 +64,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   ];
 
   return (
+    // The root layout only sends the public pages' translations: the dashboard
+    // gets the full set here, once per full load (layouts aren't re-rendered
+    // when moving between tabs).
+    <NextIntlClientProvider messages={messages}>
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-4">
@@ -97,5 +103,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
         {children}
       </main>
     </div>
+    </NextIntlClientProvider>
   );
 }
