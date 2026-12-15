@@ -6,7 +6,10 @@ import { db } from "@/lib/db";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { consumeChallenge, relyingParty } from "@/lib/webauthn";
 
-/** How often a session re-checks that its account is still active. */
+/**
+ * How often a session re-checks that its account is still active and that the
+ * password hasn't changed since sign-in.
+ */
 const SESSION_RECHECK_MS = 5 * 60_000;
 
 /**
@@ -108,16 +111,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (user) {
         token.id = user.id;
         token.username = (user as { username?: string }).username ?? "";
+        token.sv = (user as { sessionVersion?: number }).sessionVersion ?? 0;
         token.checkedAt = Date.now();
         return token;
       }
       // Sessions are stateless (JWT): every few minutes, make sure the account
       // still exists and is active, so a deleted or deactivated account loses
-      // access without waiting for the cookie to expire.
+      // access without waiting for the cookie to expire. A password change or
+      // reset bumps sessionVersion, which signs out every older session.
       const checkedAt = typeof token.checkedAt === "number" ? token.checkedAt : 0;
       if (token.id && Date.now() - checkedAt > SESSION_RECHECK_MS) {
-        const current = await db.user.findUnique({ where: { id: token.id as string }, select: { isActive: true } });
+        const current = await db.user.findUnique({
+          where: { id: token.id as string },
+          select: { isActive: true, sessionVersion: true },
+        });
         if (!current?.isActive) return null;
+        // Sessions opened before this field existed carry no version: same as 0.
+        const version = typeof token.sv === "number" ? token.sv : 0;
+        if (version !== current.sessionVersion) return null;
         token.checkedAt = Date.now();
       }
       return token;
