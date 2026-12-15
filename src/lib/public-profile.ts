@@ -3,6 +3,7 @@ import { unstable_cache, revalidateTag } from "next/cache";
 import { safeFetch } from "@/lib/safe-fetch";
 import { db } from "@/lib/db";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
+import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
 
 /**
  * Data of a public page, cached between visits.
@@ -113,7 +114,11 @@ async function loadProfile(username: string) {
   );
 
   // Self-hosted instances have every feature (same rule as getPremiumStatus).
-  return { ...user, isPremium: !isMultiTenant || user.isPremium, links };
+  const isPremium = !isMultiTenant || user.isPremium;
+  // A Premium theme (custom colours and CSS included) only shows on a Premium page,
+  // however it was stored (lapsed subscription, imported backup…).
+  const theme = isPremium || !PREMIUM_THEME_IDS.has(user.theme as ThemeId) ? user.theme : "default";
+  return { ...user, theme, isPremium, links };
 }
 
 export type PublicProfileData = NonNullable<Awaited<ReturnType<typeof loadProfile>>>;

@@ -43,11 +43,11 @@ const dayHours = {
 };
 const blockFields = {
   title: str("Title shown on the page"),
-  url: str("Target URL (link blocks only)"),
+  url: str("Target URL (link, booking, review and payment blocks only)"),
   enabled: { type: "boolean", description: "false hides the block" },
   startsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block shows from then (null to clear)" },
   endsAt: { type: ["string", "null"], description: "ISO 8601 date-time: the block hides after then (null to clear)" },
-  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; link: {description, featured} (featured: true = highlighted button in inverted theme colours, 2 per page max); contact: {contact:{name, organization, jobTitle, phone, email, website}, quickActions} (quickActions: true shows 'Call' and 'Write' buttons); booking: {display: button|embed, mobile: same|link} (mobile 'link' opens the booking page directly on phones instead of the inline agenda); others: as returned by get_block." },
+  data: { type: "object", description: "Block content, merged into the current one. hours: {hours[7], timezone, closures[]}; events: {events[]}; menu: {sections[], note}; text: {content}; link: {description, featured} (featured: true = highlighted button in inverted theme colours, 2 per page max); contact: {contact:{name, organization, jobTitle, phone, email, website}, quickActions} (quickActions: true shows 'Call' and 'Write' buttons); booking: {display: button|embed, mobile: same|link} (mobile 'link' opens the booking page directly on phones instead of the inline agenda); socials: {socials: {instagram: url, …}, monochrome}; address: {address:{line1, line2, postalCode, city, country, phone}}; separator: {columns: 1|2|3}; others: as returned by get_block. Keys a block type doesn't use are ignored; a media file can only be sent from the dashboard." },
 };
 
 const TOOLS = [
