@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
+import { pendingEmailChange } from "@/lib/email-change";
 import { ChangeEmailForm } from "./_components/ChangeEmailForm";
 import { ChangePasswordForm } from "./_components/ChangePasswordForm";
 import { DeleteAccountSection } from "./_components/DeleteAccountSection";
@@ -23,6 +24,7 @@ export default async function AccountSettingsPage({ searchParams }: { searchPara
     },
   });
   if (!user) redirect("/login");
+  const pendingEmail = await pendingEmailChange(session.user.id);
 
   const hasPassword = !!user.passwordHash;
   const { recap } = await searchParams;
@@ -30,7 +32,7 @@ export default async function AccountSettingsPage({ searchParams }: { searchPara
 
   return (
     <>
-      <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} />
+      <ChangeEmailForm currentEmail={user.email} hasPassword={hasPassword} pendingEmail={pendingEmail} />
       <PasskeysSection
         hasPassword={hasPassword}
         passkeys={user.passkeys.map((p) => ({

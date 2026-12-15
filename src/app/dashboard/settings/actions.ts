@@ -14,6 +14,13 @@ import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
+import { revalidatePath } from "next/cache";
+import type { PublicKeyCredentialRequestOptionsJSON } from "@simplewebauthn/server";
+import { rateLimit } from "@/lib/rate-limit";
+import { getAppUrl } from "@/lib/app-url";
+import { cancelEmailChange, createEmailChangeToken } from "@/lib/email-change";
+import { passkeyReauthOptions, verifyPasskeyReauth } from "@/lib/passkey-reauth";
+import { sendEmailChangeConfirmEmail } from "@/lib/security-email";
 import { parseLegalNotice, toStoredLegalNotice } from "@/lib/legal-notice";
 
 const LinkImportSchema = z.object({
@@ -46,6 +53,19 @@ const ImportSchema = z.object({
 
 export type SettingsState = { error: string } | { success: string } | null;
 
+/** Options for the passkey prompt that confirms an email change (accounts without a password). */
+export async function emailChangePasskeyOptionsAction(): Promise<PublicKeyCredentialRequestOptionsJSON | null> {
+  const session = await auth();
+  if (!session) return null;
+  if (!rateLimit(`email-change:options:${session.user.id}`, 10, 10 * 60_000).allowed) return null;
+  return passkeyReauthOptions(session.user.id);
+}
+
+/**
+ * Asks to change the account's email. The person proves it is them again
+ * (password, or a passkey when the account has no password), then a link is
+ * sent to the new address: the current one stays until that link is opened.
+ */
 export async function changeEmailAction(
   _prev: SettingsState,
   formData: FormData
@@ -53,27 +73,50 @@ export async function changeEmailAction(
   const session = await auth();
   if (!session) redirect("/login");
 
-  const email = (formData.get("email") as string).trim().toLowerCase();
-  const password = formData.get("password") as string;
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!z.email().max(254).safeParse(email).success) return { error: "invalidEmail" };
 
-  if (!email.includes("@")) return { error: "invalidEmail" };
+  if (!rateLimit(`email-change:${session.user.id}`, 5, 60 * 60_000).allowed) return { error: "emailChangeRateLimited" };
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { passwordHash: true },
+    select: { email: true, passwordHash: true, language: true },
   });
   if (!user) redirect("/login");
+  if (email === user.email) return { error: "emailSame" };
 
   if (user.passwordHash) {
-    const valid = await bcrypt.compare(password, user.passwordHash);
-    if (!valid) return { error: "invalidPassword" };
+    const password = String(formData.get("password") ?? "");
+    if (!password || !(await bcrypt.compare(password, user.passwordHash))) return { error: "invalidPassword" };
+  } else if (!(await verifyPasskeyReauth(formData.get("passkeyResponse"), session.user.id))) {
+    return { error: "emailPasskeyFailed" };
   }
 
-  const taken = await db.user.findUnique({ where: { email } });
-  if (taken && taken.id !== session.user.id) return { error: "emailTaken" };
+  const taken = await db.user.findUnique({ where: { email }, select: { id: true } });
+  if (taken) return { error: "emailTaken" };
 
-  await db.user.update({ where: { id: session.user.id }, data: { email } });
-  return { success: "emailUpdated" };
+  try {
+    const token = await createEmailChangeToken(session.user.id, email);
+    await sendEmailChangeConfirmEmail({
+      email,
+      language: user.language,
+      url: `${getAppUrl()}/confirm-email?token=${encodeURIComponent(token)}`,
+    });
+  } catch (err) {
+    console.error("[email-change] email failed:", err);
+    await cancelEmailChange(session.user.id);
+    return { error: "emailSendFailed" };
+  }
+
+  revalidatePath("/dashboard/settings");
+  return { success: "emailChangeSent" };
+}
+
+export async function cancelEmailChangeAction(): Promise<void> {
+  const session = await auth();
+  if (!session) redirect("/login");
+  await cancelEmailChange(session.user.id);
+  revalidatePath("/dashboard/settings");
 }
 
 export async function changePasswordAction(

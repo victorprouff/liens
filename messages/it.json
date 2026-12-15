@@ -169,6 +169,17 @@
       "passwordTooShort": "La password deve contenere almeno 10 caratteri, con almeno una lettera e una cifra.",
       "passwordMismatch": "Le password non corrispondono.",
       "rateLimited": "Troppi tentativi. Riprova tra qualche minuto."
+    },
+    "confirmEmail": {
+      "title": "Conferma il nuovo indirizzo",
+      "intro": "Usare {email} come indirizzo del tuo account liens.app?",
+      "submit": "Conferma",
+      "saving": "Conferma in corso…",
+      "done": "Fatto: il tuo account ora usa {email}.",
+      "goToSettings": "Vai alle impostazioni",
+      "invalidToken": "Questo link è scaduto o è già stato usato. Richiedilo di nuovo dalle Impostazioni.",
+      "emailTaken": "Questo indirizzo è già usato da un altro account.",
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto."
     }
   },
   "nav": {
@@ -580,7 +591,6 @@
     "passwordSubmit": "Aggiorna password",
     "passwordSetSubmit": "Imposta password",
     "saving": "Salvataggio…",
-    "emailUpdated": "Email aggiornata.",
     "passwordUpdated": "Password aggiornata.",
     "invalidEmail": "Indirizzo email non valido.",
     "emailTaken": "Questo indirizzo email è già in uso.",
@@ -691,7 +701,16 @@
     "apiGuideNoKey": "Crea una chiave qui sopra: verrà inserita direttamente nella configurazione. Altrimenti sostituisci lk_… con la tua chiave.",
     "apiGuide_connector": "In claude.ai (Impostazioni → Connettori → Aggiungi connettore personalizzato) o ChatGPT (connettori, modalità sviluppatore), incolla questo indirizzo. Accederai a liens.app e sceglierai i permessi: nessuna chiave da copiare.",
     "apiOauthBadge": "collegato via OAuth",
-    "navLegal": "Note legali"
+    "navLegal": "Note legali",
+    "emailChangeSent": "Quasi fatto: apri il link inviato al nuovo indirizzo per confermare. Fino ad allora, il tuo indirizzo attuale resta attivo.",
+    "emailSame": "È già il tuo indirizzo attuale.",
+    "emailChangeRateLimited": "Troppe richieste. Riprova tra un'ora.",
+    "emailPasskeyFailed": "La verifica con la tua passkey non è riuscita. Riprova.",
+    "emailSendFailed": "Non è stato possibile inviare l'email di conferma. Controlla l'indirizzo e riprova.",
+    "emailPending": "In attesa di conferma: {email}. Il link inviato a questo indirizzo è valido 24 ore.",
+    "emailPendingCancel": "Annulla questa modifica",
+    "emailPasskeyHint": "Il tuo account non ha una password: ti verrà chiesta la passkey per confermare.",
+    "emailChangeHint": "Un link di conferma verrà inviato al nuovo indirizzo. La modifica avviene solo dopo aver aperto quel link."
   },
   "feedback": {
     "metaTitle": "Il tuo parere",
@@ -1402,7 +1421,14 @@
     "passkeyAddedNote": "Se non sei stato tu, eliminala subito nelle Impostazioni e cambia la tua password.",
     "passwordChangedSubject": "La tua password è stata modificata — liens.app",
     "passwordChangedBody": "La password del tuo account liens.app è stata appena modificata con un link di reimpostazione.",
-    "passwordChangedNote": "Se non sei stato tu, richiedi subito un nuovo link dalla pagina di accesso («Password dimenticata?») e rispondi a questa email."
+    "passwordChangedNote": "Se non sei stato tu, richiedi subito un nuovo link dalla pagina di accesso («Password dimenticata?») e rispondi a questa email.",
+    "emailChangeSubject": "Conferma il tuo nuovo indirizzo — liens.app",
+    "emailChangeBody": "Hai chiesto di usare {email} per il tuo account liens.app. Conferma con il pulsante qui sotto. Questo link è valido 24 ore e funziona una sola volta.",
+    "emailChangeButton": "Conferma questo indirizzo",
+    "emailChangeIgnore": "Se non hai fatto tu questa richiesta, ignora questa email: nessun account verrà modificato.",
+    "emailChangedSubject": "L'indirizzo del tuo account è stato modificato — liens.app",
+    "emailChangedBody": "L'indirizzo email del tuo account liens.app ora è {email}. Questo indirizzo non riceve più le email dell'account.",
+    "emailChangedNote": "Se non sei stato tu, rispondi subito a questa email così possiamo bloccare l'account."
   },
   "legalNotice": {
     "title": "Note legali",
