@@ -59,8 +59,10 @@ export function SortableSocials({ link, onDelete, onToggle, onUpdate }: Props) {
       body: JSON.stringify({ metadata: { socials: cleaned, monochrome } }),
     });
     if (res.ok) {
-      onUpdate(link.id, { metadata: { socials: cleaned, monochrome } });
-      setSocials(cleaned);
+      // The server completes the addresses (https://…) and drops the unusable ones.
+      const saved = (await res.json()) as { metadata: unknown };
+      onUpdate(link.id, { metadata: saved.metadata });
+      setSocials(parseSocialsData(saved.metadata));
       setEditing(false);
     }
     setSaving(false);
