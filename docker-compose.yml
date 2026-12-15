@@ -21,6 +21,9 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    # The entrypoint only drops privileges (root → liens): nothing may regain them.
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
 
   db:
