@@ -169,6 +169,17 @@
       "passwordTooShort": "Le mot de passe doit contenir au moins 10 caractères, dont au moins une lettre et un chiffre.",
       "passwordMismatch": "Les mots de passe ne correspondent pas.",
       "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes."
+    },
+    "confirmEmail": {
+      "title": "Confirmer la nouvelle adresse",
+      "intro": "Utiliser {email} comme adresse de votre compte liens.app ?",
+      "submit": "Confirmer",
+      "saving": "Confirmation…",
+      "done": "C'est fait : votre compte utilise maintenant {email}.",
+      "goToSettings": "Aller aux paramètres",
+      "invalidToken": "Ce lien a expiré ou a déjà servi. Refaites la demande depuis Paramètres.",
+      "emailTaken": "Cette adresse est déjà utilisée par un autre compte.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes."
     }
   },
   "nav": {
@@ -580,7 +591,6 @@
     "passwordSubmit": "Mettre à jour le mot de passe",
     "passwordSetSubmit": "Définir un mot de passe",
     "saving": "Enregistrement…",
-    "emailUpdated": "Email mis à jour.",
     "passwordUpdated": "Mot de passe mis à jour.",
     "invalidEmail": "Adresse email invalide.",
     "emailTaken": "Cette adresse email est déjà utilisée.",
@@ -691,7 +701,16 @@
     "apiGuideNoKey": "Créez une clé ci-dessus : elle sera insérée directement dans la configuration. Sinon, remplacez lk_… par votre clé.",
     "apiGuide_connector": "Dans claude.ai (Paramètres → Connecteurs → Ajouter un connecteur personnalisé) ou ChatGPT (connecteurs, mode développeur), collez cette adresse. Vous vous connecterez à liens.app et choisirez les droits : aucune clé à copier.",
     "apiOauthBadge": "connecté via OAuth",
-    "navLegal": "Mentions légales"
+    "navLegal": "Mentions légales",
+    "emailChangeSent": "Presque fini : ouvrez le lien envoyé à la nouvelle adresse pour confirmer. D'ici là, votre adresse actuelle reste active.",
+    "emailSame": "C'est déjà votre adresse actuelle.",
+    "emailChangeRateLimited": "Trop de demandes. Réessayez dans une heure.",
+    "emailPasskeyFailed": "La vérification avec votre passkey a échoué. Réessayez.",
+    "emailSendFailed": "L'email de confirmation n'a pas pu être envoyé. Vérifiez l'adresse et réessayez.",
+    "emailPending": "En attente de confirmation : {email}. Le lien envoyé à cette adresse est valable 24 heures.",
+    "emailPendingCancel": "Annuler ce changement",
+    "emailPasskeyHint": "Votre compte n'a pas de mot de passe : votre passkey vous sera demandée pour confirmer.",
+    "emailChangeHint": "Un lien de confirmation sera envoyé à la nouvelle adresse. Le changement ne se fait qu'une fois ce lien ouvert."
   },
   "feedback": {
     "metaTitle": "Vos retours",
@@ -1402,7 +1421,14 @@
     "passkeyAddedNote": "Si ce n'est pas vous, supprimez-la tout de suite dans Paramètres et changez votre mot de passe.",
     "passwordChangedSubject": "Votre mot de passe a été modifié — liens.app",
     "passwordChangedBody": "Le mot de passe de votre compte liens.app vient d'être modifié avec un lien de réinitialisation.",
-    "passwordChangedNote": "Si ce n'est pas vous, demandez tout de suite un nouveau lien depuis la page de connexion (« Mot de passe oublié ? ») et répondez à cet email."
+    "passwordChangedNote": "Si ce n'est pas vous, demandez tout de suite un nouveau lien depuis la page de connexion (« Mot de passe oublié ? ») et répondez à cet email.",
+    "emailChangeSubject": "Confirmez votre nouvelle adresse — liens.app",
+    "emailChangeBody": "Vous avez demandé à utiliser {email} pour votre compte liens.app. Confirmez avec le bouton ci-dessous. Ce lien est valable 24 heures et ne sert qu'une fois.",
+    "emailChangeButton": "Confirmer cette adresse",
+    "emailChangeIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : aucun compte ne sera modifié.",
+    "emailChangedSubject": "L'adresse de votre compte a été modifiée — liens.app",
+    "emailChangedBody": "L'adresse email de votre compte liens.app est maintenant {email}. Cette adresse-ci ne reçoit plus les emails du compte.",
+    "emailChangedNote": "Si ce n'est pas vous, répondez tout de suite à cet email pour que nous puissions bloquer le compte."
   },
   "legalNotice": {
     "title": "Mentions légales",
