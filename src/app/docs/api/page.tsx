@@ -44,8 +44,8 @@ const T = {
   examplesTitle: { fr: "Exemples", en: "Examples" },
   webhooksTitle: { fr: "Webhooks", en: "Webhooks" },
   webhooks: {
-    fr: "Ajoutez une adresse dans les paramètres : à chaque modification de la page (depuis le tableau de bord ou l'API), liens.app y envoie un POST JSON. Vérifiez la signature avec le secret affiché à la création. Le champ source permet d'ignorer vos propres modifications faites par l'API, pour éviter les boucles.",
-    en: "Add an address in the settings: each time the page changes (from the dashboard or the API), liens.app POSTs JSON to it. Check the signature with the secret shown at creation. The source field lets you ignore your own API changes, to avoid loops.",
+    fr: "Ajoutez une adresse dans les paramètres : à chaque modification de la page (depuis le tableau de bord ou l'API), liens.app y envoie un POST JSON. Vérifiez la signature avec le secret affiché à la création, puis refusez les envois dont createdAt date de plus de 5 minutes ou dont l'id a déjà été reçu (rejeu). Le champ source permet d'ignorer vos propres modifications faites par l'API, pour éviter les boucles.",
+    en: "Add an address in the settings: each time the page changes (from the dashboard or the API), liens.app POSTs JSON to it. Check the signature with the secret shown at creation, then refuse deliveries whose createdAt is more than 5 minutes old or whose id was already received (replay). The source field lets you ignore your own API changes, to avoid loops.",
   },
   mcpTitle: { fr: "Serveur MCP (assistants IA)", en: "MCP server (AI assistants)" },
   mcp: {
@@ -150,7 +150,14 @@ X-Liens-Signature: sha256=<HMAC-SHA256(secret, raw body), hex>
     verify: `// Node.js
 import { createHmac, timingSafeEqual } from "crypto";
 const expected = "sha256=" + createHmac("sha256", process.env.LIENS_WEBHOOK_SECRET).update(rawBody).digest("hex");
-const ok = timingSafeEqual(Buffer.from(expected), Buffer.from(req.headers["x-liens-signature"]));`,
+const received = Buffer.from(req.headers["x-liens-signature"] ?? "");
+const ok = received.length === expected.length && timingSafeEqual(Buffer.from(expected), received);
+
+// Against replays: createdAt is inside the signed body, so it can't be changed.
+// Refuse deliveries older than 5 minutes, and the ids already seen.
+const { id, createdAt } = JSON.parse(rawBody);
+const fresh = Math.abs(Date.now() - Date.parse(createdAt)) < 5 * 60 * 1000;
+const firstTime = !alreadySeen(id);`,
     mcp: `# claude.ai / ChatGPT: add a custom connector with ${base}/api/mcp
 #   → sign in to liens.app and pick the rights (OAuth), no key needed.
 

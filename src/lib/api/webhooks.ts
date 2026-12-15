@@ -12,6 +12,10 @@ import { safeFetch } from "@/lib/safe-fetch";
  *   X-Liens-Delivery: unique id of the delivery
  *   X-Liens-Signature: sha256=<hex HMAC-SHA256 of the raw body with the secret>
  *
+ * The body carries `id` and `createdAt`, so the signature covers the delivery
+ * time: a receiver blocks replays by refusing old createdAt values and ids it
+ * has already seen (see /docs/api). No separate timestamp header is needed.
+ *
  * Delivery is best effort: one attempt, 5 s timeout, no retry. A webhook that
  * keeps failing is switched off so it stops costing requests.
  */
