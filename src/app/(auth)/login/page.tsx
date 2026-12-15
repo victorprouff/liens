@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { isRegistrationOpen } from "@/lib/registration";
+import { safeNext } from "@/lib/safe-next";
 import { CredentialsForm } from "@/components/auth/CredentialsForm";
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -13,10 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("login"), robots: { index: false, follow: false } };
 }
 
-/** Where to go after signing in: only a path of this site (no open redirect). */
-function safeNext(next?: string): string | null {
-  return next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : null;
-}
 
 function errorKey(error?: string): string | null {
   if (!error) return null;
