@@ -20,7 +20,7 @@ export function SocialsBlock({ metadata, theme }: Props) {
           key={n.id}
           href={data[n.id]}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener noreferrer nofollow ugc"
           title={n.name}
           className={
             mono

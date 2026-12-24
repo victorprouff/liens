@@ -15,6 +15,9 @@ const appHostname = (() => {
   }
 })();
 
+// Pages on a subdomain report their visits to the app (lib/track-click.ts).
+const appOrigin = isMultiTenant ? new URL(getAppUrl("http://localhost:3000")).origin : undefined;
+
 const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/v1/", "/api/mcp", "/docs/", "/.well-known/", "/api/oauth/", "/oauth/", "/api/recap/unsubscribe", "/api/emails/unsubscribe", "/api/contact", "/register", "/forgot-password", "/reset-password", "/confirm-email", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
 // Legal notice of a public page (lib/legal-notice.ts, LEGAL_NOTICE_PATH).
 const LEGAL_NOTICE_PATH = "mentions-legales";
@@ -153,7 +156,7 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const csp = hasStaticCsp(pathname)
     ? null
-    : buildCsp({ nonce: createNonce(), frameable: pathname.startsWith("/exemples/") });
+    : buildCsp({ nonce: createNonce(), frameable: pathname.startsWith("/exemples/"), appOrigin });
   const requestHeaders = new Headers(req.headers);
   if (csp) requestHeaders.set("Content-Security-Policy", csp);
   const res = route(req, requestHeaders);

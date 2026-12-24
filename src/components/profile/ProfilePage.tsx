@@ -24,6 +24,7 @@ import { getVideoInfo } from "@/lib/video";
 import { getAudioInfo } from "@/lib/audio";
 import { getFaviconUrl } from "@/lib/favicon";
 import { ProfileTracker } from "./ProfileTracker";
+import { getAppUrl } from "@/lib/app-url";
 import { LinkFavicon } from "./LinkFavicon";
 import { PdfIcon, isPdfUrl } from "./PdfIcon";
 import { DEFAULT_PAGE_STYLE, type PageStyle } from "@/lib/page-style";
@@ -106,7 +107,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
   const linkProps = (link: { id: string; url: string | null }) => ({
     href: link.url ?? undefined,
     target: "_blank",
-    rel: "noopener noreferrer",
+    rel: "noopener noreferrer nofollow ugc",
     "data-track": link.id,
   });
 
@@ -318,7 +319,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
       data-btn-shadow={pageStyle.buttonShadow}
       style={customTheme ? buildCustomThemeVars(customTheme) as React.CSSProperties : undefined}
     >
-      {!demo && <ProfileTracker username={user.username} />}
+      {!demo && <ProfileTracker username={user.username} appUrl={getAppUrl()} />}
       <ShareButton profileUrl={profileUrl} name={user.displayName ?? user.username} theme={theme} />
       <div className="w-full max-w-xl md:max-w-2xl mx-auto space-y-8">
         {/* Header */}

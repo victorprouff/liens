@@ -3,6 +3,8 @@ import { unstable_cache, revalidateTag } from "next/cache";
 import { safeFetch } from "@/lib/safe-fetch";
 import { db } from "@/lib/db";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
+import { isHiddenFromVisitors } from "@/lib/example-blocks";
 import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
 
 /**
@@ -61,7 +63,7 @@ async function resolveShortLink(url: string): Promise<string> {
 
 async function loadProfile(username: string) {
   const user = await db.user.findUnique({
-    where: { username, isActive: true },
+    where: { username, ...ONLINE_ACCOUNT },
     select: {
       id: true,
       username: true,
@@ -96,7 +98,7 @@ async function loadProfile(username: string) {
   if (!user) return null;
 
   const links = await Promise.all(
-    user.links.map(async ({ startsAt, endsAt, ...link }) => {
+    user.links.filter((l) => !isHiddenFromVisitors(l)).map(async ({ startsAt, endsAt, ...link }) => {
       // Dates are kept as timestamps: the cache stores JSON.
       const base = { ...link, startsAt: startsAt?.getTime() ?? null, endsAt: endsAt?.getTime() ?? null, audioThumb: null as string | null, audioEmbedUrl: null as string | null };
       if (!link.showPreview || !link.url) return base;

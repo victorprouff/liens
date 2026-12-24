@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { db } from "@/lib/db";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { deviceOf, isBot } from "@/lib/click-stats";
 import { classifyVisit } from "@/lib/visit-source";
@@ -10,6 +11,15 @@ import { requestCountry } from "@/lib/geo";
 
 /** A visitor who reloads or comes back within this window counts once. */
 const DEDUP_WINDOW_MS = 30 * 60_000;
+
+/** Hostname of the page itself, which may report to another address (lib/track-click.ts). */
+function pageHost(h: Headers): string | null {
+  try {
+    return new URL(h.get("origin") ?? "").hostname;
+  } catch {
+    return h.get("host")?.split(":")[0] ?? null;
+  }
+}
 
 /**
  * Counts one visit of a public page. Called by the page itself once loaded,
@@ -34,7 +44,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ usernam
     return new NextResponse(null, { status: 204 });
   }
 
-  const user = await db.user.findUnique({ where: { username, isActive: true }, select: { id: true, excludedIps: true } });
+  const user = await db.user.findUnique({ where: { username, ...ONLINE_ACCOUNT }, select: { id: true, excludedIps: true } });
   if (!user) return new NextResponse(null, { status: 404 });
   // The owner's own visits (signed in, or from an excluded IP) are not counted.
   if (await isExcludedFromStats(h, user)) return new NextResponse(null, { status: 204 });
@@ -43,12 +53,14 @@ export async function POST(req: Request, { params }: { params: Promise<{ usernam
   try {
     body = await req.json();
   } catch {}
+  // Opened from the admin's list of users: a check, not a visit.
+  if (body.src === "admin") return new NextResponse(null, { status: 204 });
 
   const { source, refererHost } = classifyVisit({
     src: typeof body.src === "string" ? body.src : null,
     referrer: typeof body.referrer === "string" ? body.referrer.slice(0, 500) : null,
     userAgent,
-    ownHost: h.get("host")?.split(":")[0] ?? null,
+    ownHost: pageHost(h),
   });
 
   const country = await requestCountry(h);

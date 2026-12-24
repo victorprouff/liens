@@ -6,8 +6,9 @@ import { clientIp, isExcludedIp } from "@/lib/excluded-ips";
  * statistics: the owner is signed in (any device), or the visitor's IP is in
  * the owner's exclusion list. Nothing about the visitor is stored.
  *
- * The sign-in check only works on liens.app itself: on a custom domain the
- * session cookie is not sent, which the IP list covers.
+ * The sign-in check works on liens.app and its subdomains, whose pages report
+ * to liens.app (lib/track-click.ts). On a custom domain the session cookie is
+ * not sent, which the IP list covers.
  */
 export async function isExcludedFromStats(
   headers: Headers,

@@ -37,7 +37,7 @@ function EventRow({ event, theme, locale, linkId, soldOutLabel, ticketsLabel }: 
           <a
             href={event.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow ugc"
             data-track={linkId}
             className={`mt-1.5 inline-block rounded-full border border-current px-3 py-0.5 text-xs font-medium ${theme.text} opacity-80 hover:opacity-100`}
           >

@@ -136,3 +136,21 @@ export async function sendEmailChangedNotice({ email, newEmail, language }: { em
     console.error("[security-email] email change notice failed:", err);
   }
 }
+
+/** Sign-up on liens.app: the page goes online once this link is used. */
+export async function sendSignupConfirmEmail({ email, language, url }: { email: string; language: string | null; url: string }) {
+  const { locale, t } = await emailTranslator(language, "securityEmail");
+  const content = {
+    greeting: t("greeting"),
+    body: t("signupBody"),
+    button: t("signupButton"),
+    note: t("signupIgnore"),
+    footer: t("footer"),
+  };
+  await sendMail({
+    to: email,
+    subject: t("signupSubject"),
+    text: `${content.greeting}\n\n${content.body}\n\n${url}\n\n${content.note}`,
+    html: buildHtml({ lang: locale, ...content, url }),
+  });
+}

@@ -9,6 +9,8 @@ import { PremiumBanner } from "@/components/dashboard/PremiumBanner";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
 import { OnboardingChecklist } from "@/components/dashboard/OnboardingChecklist";
 import { FeedbackPrompt } from "@/components/dashboard/FeedbackPrompt";
+import { EmailCheckNotice } from "@/components/dashboard/EmailCheckNotice";
+import { awaitsEmailCheck } from "@/lib/email-check";
 import { getOnboardingSteps } from "@/lib/onboarding";
 import { db } from "@/lib/db";
 import { getMessages, getTranslations } from "next-intl/server";
@@ -27,7 +29,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const [user, t, onboardingSteps, unreadMessages, hasForm, messages] = await Promise.all([
     db.user.findUnique({
       where: { id: session.user.id },
-      select: { username: true, isAdmin: true, isPremium: true, passwordHash: true, createdAt: true, feedbackPromptUntil: true, _count: { select: { passkeys: true, feedbacks: true } } },
+      select: { username: true, email: true, emailVerified: true, emailCheckRequired: true, isAdmin: true, isPremium: true, passwordHash: true, createdAt: true, feedbackPromptUntil: true, _count: { select: { passkeys: true, feedbacks: true } } },
     }),
     getTranslations("nav"),
     getOnboardingSteps(session.user.id),
@@ -97,6 +99,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       )}
       {showPremiumBanner && <PremiumBanner />}
       <main className="max-w-6xl mx-auto px-4 py-8">
+        {awaitsEmailCheck(user) && <div className="mb-6"><EmailCheckNotice email={user.email} /></div>}
         {/* Follows the user on every tab until done or hidden */}
         {onboardingSteps && <OnboardingChecklist initialSteps={onboardingSteps} />}
         {showFeedbackPrompt && <FeedbackPrompt />}

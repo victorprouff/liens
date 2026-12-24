@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { cropFromUser } from "@/lib/avatar-crop";
 import { LinkList } from "./LinkList";
 import { ProfilePreview } from "./ProfilePreview";
@@ -8,7 +8,8 @@ import { parsePageStyle, DEFAULT_PAGE_STYLE } from "@/lib/page-style";
 import { getTheme, type CustomThemeData } from "@/lib/themes";
 import { useTranslations } from "next-intl";
 import type { Link } from "@prisma/client";
-import { dismissExampleLinksAction } from "@/app/dashboard/links/actions";
+import { isExampleBlock, isHiddenFromVisitors } from "@/lib/example-blocks";
+import { deleteExampleBlocksAction } from "@/app/dashboard/links/actions";
 
 type LinkWithClicks = Link & { _count: { clicks: number } };
 
@@ -46,23 +47,34 @@ export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExample
   const t = useTranslations("links");
   const [hasExampleLinks, setHasExampleLinks] = useState(initialHasExampleLinks);
   const [previewLinks, setPreviewLinks] = useState(
-    initialLinks.map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
+    initialLinks.filter((l) => !isHiddenFromVisitors(l)).map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
       id, type, title, url, enabled, showPreview, metadata,
     }))
   );
+  // The list keeps its own state: it is restarted (new key) once the examples are gone.
+  const currentLinks = useRef(initialLinks);
+  const [list, setList] = useState({ key: 0, links: initialLinks });
+  const [deleting, setDeleting] = useState(false);
 
   const handleLinksChange = useCallback((links: LinkWithClicks[]) => {
+    currentLinks.current = links;
     setPreviewLinks(
-      links.map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
+      links.filter((l) => !isHiddenFromVisitors(l)).map(({ id, type, title, url, enabled, showPreview, metadata }) => ({
         id, type, title, url, enabled, showPreview, metadata,
       }))
     );
-    if (!links.some((l) => l.isExample)) setHasExampleLinks(false);
+    if (!links.some(isExampleBlock)) setHasExampleLinks(false);
   }, []);
 
-  async function handleDismiss() {
-    setHasExampleLinks(false);
-    await dismissExampleLinksAction();
+  async function handleDeleteExamples() {
+    setDeleting(true);
+    try {
+      const removed = new Set(await deleteExampleBlocksAction());
+      const links = currentLinks.current.filter((l) => !removed.has(l.id));
+      setList((prev) => ({ key: prev.key + 1, links }));
+    } finally {
+      setDeleting(false);
+    }
   }
 
   return (
@@ -72,15 +84,18 @@ export function LinksWithPreview({ initialLinks, user, appUrl, initialHasExample
           <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-4 py-3">
             <p className="text-sm text-amber-800 dark:text-amber-300">{t("exampleBanner")}</p>
             <button
-              onClick={handleDismiss}
+              type="button"
+              disabled={deleting}
+              onClick={handleDeleteExamples}
               className="shrink-0 text-xs font-medium text-amber-700 dark:text-amber-400 hover:text-amber-900 dark:hover:text-amber-200 transition-colors"
             >
-              {t("exampleBannerDismiss")}
+              {t("exampleBannerDelete")}
             </button>
           </div>
         )}
         <LinkList
-          initialLinks={initialLinks}
+          key={list.key}
+          initialLinks={list.links}
           userId={user.username}
           isPremium={isPremium}
           onLinksChange={handleLinksChange}

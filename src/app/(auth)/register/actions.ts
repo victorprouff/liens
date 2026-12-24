@@ -8,9 +8,10 @@ import { db } from "@/lib/db";
 import { uniqueUsername } from "@/lib/username";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { sendMail, adminEmail } from "@/lib/mailer";
-import { DEFAULT_HOURS } from "@/lib/hours";
 import { isStrongPassword } from "@/lib/password";
 import { sendWelcomeEmail } from "@/lib/welcome-email";
+import { emailCheckAtSignup, sendSignupCheck } from "@/lib/email-check";
+import { looksAutomated } from "@/lib/form-guard";
 import { trackServerEvent } from "@/lib/umami";
 
 export type RegisterState = { error: string } | { success: true } | null;
@@ -30,6 +31,8 @@ export async function registerAction(
   if (!rateLimit(`register:${clientIpKey(await headers())}`, 5, 60 * 60_000).allowed) {
     return { error: "errorRateLimited" };
   }
+
+  if (looksAutomated(formData)) return { error: "errorGeneric" };
 
   if (!isStrongPassword(password)) return { error: "errorPasswordTooShort" };
   if (password !== confirm) return { error: "errorPasswordMismatch" };
@@ -57,21 +60,18 @@ export async function registerAction(
     bcrypt.hash(password, 10),
   ]);
 
-  const user = await db.user.create({ data: { email, username, passwordHash, language } });
+  // The page starts empty: the guided start (/dashboard/start) fills it.
+  const emailCheck = emailCheckAtSignup();
+  const user = await db.user.create({ data: { email, username, passwordHash, language, emailCheckRequired: emailCheck } });
   // The address may have been visited before (cached "not found" page).
   revalidateProfile(username);
 
-  await db.link.createMany({
-    data: [
-      { userId: user.id, type: "link",    title: "Mon site web",   url: "",                               position: 0, isExample: true, enabled: true },
-      { userId: user.id, type: "link",    title: "Instagram",      url: "https://instagram.com/username", position: 1, isExample: true, enabled: true },
-      { userId: user.id, type: "link",    title: "Me contacter",   url: "",                               position: 2, isExample: true, enabled: true },
-      { userId: user.id, type: "hours",   title: "Nos horaires",   url: null,                             position: 3, isExample: true, enabled: true, metadata: { hours: DEFAULT_HOURS } as object },
-      { userId: user.id, type: "address", title: "Notre adresse",  url: null,                             position: 4, isExample: true, enabled: true, metadata: { address: { line1: "12 rue de la Paix", line2: "", postalCode: "75001", city: "Paris", country: "France", phone: "" } } as object },
-    ],
-  });
-
-  sendWelcomeEmail({ email, username, language });
+  if (emailCheck) {
+    // Not awaited: a slow mail server must not hold the sign-up. The dashboard can send it again.
+    sendSignupCheck(user.id).catch((err) => console.error("[email-check] not sent:", err));
+  } else {
+    sendWelcomeEmail({ email, username, language });
+  }
   await trackServerEvent("signup", "/register", { method: "password" });
 
   if (adminEmail) {

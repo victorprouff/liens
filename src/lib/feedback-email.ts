@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { db } from "@/lib/db";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { getAppUrl } from "@/lib/app-url";
 import { getProfileUrl } from "@/lib/utils";
@@ -101,7 +102,7 @@ export async function sendFeedbackEmails(now = new Date()): Promise<number> {
     for (;;) {
       const users = await db.user.findMany({
         where: {
-          isActive: true,
+          ...ONLINE_ACCOUNT, // never to an address nobody confirmed
           noProductEmails: false,
           feedbackEmailAt: null,
           createdAt: { gte: new Date(now.getTime() - MAX_AGE_DAYS * DAY_MS), lte: new Date(now.getTime() - MIN_AGE_DAYS * DAY_MS) },
@@ -139,7 +140,7 @@ const OLDER_DELAY_MS = 1_000; // gentle on the SMTP server
 /** Accounts older than the J+7 window that never got the question nor gave feedback. */
 function olderAccountsWhere(now: Date) {
   return {
-    isActive: true,
+    ...ONLINE_ACCOUNT, // never to an address nobody confirmed
     isAdmin: false,
     noProductEmails: false,
     feedbackEmailAt: null,
