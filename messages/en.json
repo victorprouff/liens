@@ -169,6 +169,17 @@
       "passwordTooShort": "The password must be at least 10 characters long, with at least one letter and one digit.",
       "passwordMismatch": "Passwords don't match.",
       "rateLimited": "Too many attempts. Try again in a few minutes."
+    },
+    "confirmEmail": {
+      "title": "Confirm the new address",
+      "intro": "Use {email} as the address of your liens.app account?",
+      "submit": "Confirm",
+      "saving": "Confirming…",
+      "done": "Done: your account now uses {email}.",
+      "goToSettings": "Go to settings",
+      "invalidToken": "This link has expired or was already used. Ask again from Settings.",
+      "emailTaken": "This address is already used by another account.",
+      "rateLimited": "Too many attempts. Try again in a few minutes."
     }
   },
   "nav": {
@@ -580,7 +591,6 @@
     "passwordSubmit": "Update password",
     "passwordSetSubmit": "Set a password",
     "saving": "Saving…",
-    "emailUpdated": "Email updated.",
     "passwordUpdated": "Password updated.",
     "invalidEmail": "Invalid email address.",
     "emailTaken": "This email address is already in use.",
@@ -691,7 +701,16 @@
     "apiGuideNoKey": "Create a key above: it will be inserted straight into the setup. Otherwise, replace lk_… with your key.",
     "apiGuide_connector": "In claude.ai (Settings → Connectors → Add custom connector) or ChatGPT (connectors, developer mode), paste this address. You'll sign in to liens.app and pick the rights: no key to copy.",
     "apiOauthBadge": "connected via OAuth",
-    "navLegal": "Legal notice"
+    "navLegal": "Legal notice",
+    "emailChangeSent": "Almost done: open the link sent to the new address to confirm. Until then, your current address stays active.",
+    "emailSame": "This is already your current address.",
+    "emailChangeRateLimited": "Too many requests. Try again in an hour.",
+    "emailPasskeyFailed": "Passkey verification failed. Please try again.",
+    "emailSendFailed": "The confirmation email could not be sent. Check the address and try again.",
+    "emailPending": "Waiting for confirmation: {email}. The link sent to this address is valid for 24 hours.",
+    "emailPendingCancel": "Cancel this change",
+    "emailPasskeyHint": "Your account has no password: you will be asked for your passkey to confirm.",
+    "emailChangeHint": "A confirmation link will be sent to the new address. The change only happens once that link is opened."
   },
   "feedback": {
     "metaTitle": "Your feedback",
@@ -1402,7 +1421,14 @@
     "passkeyAddedNote": "If this wasn't you, remove it right away in Settings and change your password.",
     "passwordChangedSubject": "Your password was changed — liens.app",
     "passwordChangedBody": "The password of your liens.app account was just changed with a reset link.",
-    "passwordChangedNote": "If this wasn't you, request a new link right away from the sign-in page (\"Forgot password?\") and reply to this email."
+    "passwordChangedNote": "If this wasn't you, request a new link right away from the sign-in page (\"Forgot password?\") and reply to this email.",
+    "emailChangeSubject": "Confirm your new address — liens.app",
+    "emailChangeBody": "You asked to use {email} for your liens.app account. Confirm with the button below. This link is valid for 24 hours and works only once.",
+    "emailChangeButton": "Confirm this address",
+    "emailChangeIgnore": "If you didn't ask for this, ignore this email: no account will be changed.",
+    "emailChangedSubject": "Your account address was changed — liens.app",
+    "emailChangedBody": "The email address of your liens.app account is now {email}. This address no longer receives the account's emails.",
+    "emailChangedNote": "If this wasn't you, reply to this email right away so we can lock the account."
   },
   "legalNotice": {
     "title": "Legal notice",

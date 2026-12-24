@@ -97,3 +97,42 @@ export async function sendPasswordChangedEmail({ email, language }: { email: str
     console.error("[security-email] password notice failed:", err);
   }
 }
+
+/** Link sent to the NEW address: the change only happens once it is opened. */
+export async function sendEmailChangeConfirmEmail({ email, language, url }: { email: string; language: string | null; url: string }) {
+  const { locale, t } = await emailTranslator(language, "securityEmail");
+  const content = {
+    greeting: t("greeting"),
+    body: t("emailChangeBody", { email }),
+    button: t("emailChangeButton"),
+    note: t("emailChangeIgnore"),
+    footer: t("footer"),
+  };
+  await sendMail({
+    to: email,
+    subject: t("emailChangeSubject"),
+    text: `${content.greeting}\n\n${content.body}\n\n${url}\n\n${content.note}`,
+    html: buildHtml({ lang: locale, ...content, url }),
+  });
+}
+
+/** Security notice to the OLD address once the change is confirmed. Never throws. */
+export async function sendEmailChangedNotice({ email, newEmail, language }: { email: string; newEmail: string; language: string | null }) {
+  try {
+    const { locale, t } = await emailTranslator(language, "securityEmail");
+    const content = {
+      greeting: t("greeting"),
+      body: t("emailChangedBody", { email: newEmail }),
+      note: t("emailChangedNote"),
+      footer: t("footer"),
+    };
+    await sendMail({
+      to: email,
+      subject: t("emailChangedSubject"),
+      text: `${content.greeting}\n\n${content.body}\n\n${content.note}`,
+      html: buildHtml({ lang: locale, ...content }),
+    });
+  } catch (err) {
+    console.error("[security-email] email change notice failed:", err);
+  }
+}

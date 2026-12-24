@@ -169,6 +169,17 @@
       "passwordTooShort": "Das Passwort muss mindestens 10 Zeichen lang sein und mindestens einen Buchstaben und eine Ziffer enthalten.",
       "passwordMismatch": "Die Passwörter stimmen nicht überein.",
       "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
+    },
+    "confirmEmail": {
+      "title": "Neue Adresse bestätigen",
+      "intro": "{email} als Adresse deines liens.app-Kontos verwenden?",
+      "submit": "Bestätigen",
+      "saving": "Wird bestätigt…",
+      "done": "Erledigt: Dein Konto verwendet jetzt {email}.",
+      "goToSettings": "Zu den Einstellungen",
+      "invalidToken": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordere ihn in den Einstellungen erneut an.",
+      "emailTaken": "Diese Adresse wird bereits von einem anderen Konto verwendet.",
+      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
     }
   },
   "nav": {
@@ -580,7 +591,6 @@
     "passwordSubmit": "Passwort aktualisieren",
     "passwordSetSubmit": "Passwort festlegen",
     "saving": "Speichern…",
-    "emailUpdated": "E-Mail aktualisiert.",
     "passwordUpdated": "Passwort aktualisiert.",
     "invalidEmail": "Ungültige E-Mail-Adresse.",
     "emailTaken": "Diese E-Mail-Adresse wird bereits verwendet.",
@@ -691,7 +701,16 @@
     "apiGuideNoKey": "Erstelle oben einen Schlüssel: Er wird direkt in die Konfiguration eingefügt. Sonst ersetze lk_… durch deinen Schlüssel.",
     "apiGuide_connector": "In claude.ai (Einstellungen → Connectoren → Eigenen Connector hinzufügen) oder ChatGPT (Connectoren, Entwicklermodus) diese Adresse einfügen. Du meldest dich bei liens.app an und wählst die Rechte: kein Schlüssel zum Kopieren.",
     "apiOauthBadge": "über OAuth verbunden",
-    "navLegal": "Impressum"
+    "navLegal": "Impressum",
+    "emailChangeSent": "Fast geschafft: Öffne den Link, der an die neue Adresse gesendet wurde, um zu bestätigen. Bis dahin bleibt deine aktuelle Adresse aktiv.",
+    "emailSame": "Das ist bereits deine aktuelle Adresse.",
+    "emailChangeRateLimited": "Zu viele Anfragen. Versuche es in einer Stunde erneut.",
+    "emailPasskeyFailed": "Die Überprüfung mit deinem Passkey ist fehlgeschlagen. Bitte versuche es erneut.",
+    "emailSendFailed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Prüfe die Adresse und versuche es erneut.",
+    "emailPending": "Wartet auf Bestätigung: {email}. Der an diese Adresse gesendete Link ist 24 Stunden gültig.",
+    "emailPendingCancel": "Diese Änderung abbrechen",
+    "emailPasskeyHint": "Dein Konto hat kein Passwort: Zur Bestätigung wirst du nach deinem Passkey gefragt.",
+    "emailChangeHint": "An die neue Adresse wird ein Bestätigungslink gesendet. Die Änderung erfolgt erst, wenn dieser Link geöffnet wird."
   },
   "feedback": {
     "metaTitle": "Dein Feedback",
@@ -1402,7 +1421,14 @@
     "passkeyAddedNote": "Wenn du das nicht warst, entferne ihn sofort in den Einstellungen und ändere dein Passwort.",
     "passwordChangedSubject": "Dein Passwort wurde geändert — liens.app",
     "passwordChangedBody": "Das Passwort deines liens.app-Kontos wurde gerade über einen Zurücksetzungslink geändert.",
-    "passwordChangedNote": "Wenn du das nicht warst, fordere sofort auf der Anmeldeseite einen neuen Link an („Passwort vergessen?“) und antworte auf diese E-Mail."
+    "passwordChangedNote": "Wenn du das nicht warst, fordere sofort auf der Anmeldeseite einen neuen Link an („Passwort vergessen?“) und antworte auf diese E-Mail.",
+    "emailChangeSubject": "Bestätige deine neue Adresse — liens.app",
+    "emailChangeBody": "Du möchtest {email} für dein liens.app-Konto verwenden. Bestätige mit dem Button unten. Dieser Link ist 24 Stunden gültig und funktioniert nur einmal.",
+    "emailChangeButton": "Diese Adresse bestätigen",
+    "emailChangeIgnore": "Wenn du das nicht angefordert hast, ignoriere diese E-Mail: Es wird kein Konto geändert.",
+    "emailChangedSubject": "Die Adresse deines Kontos wurde geändert — liens.app",
+    "emailChangedBody": "Die E-Mail-Adresse deines liens.app-Kontos ist jetzt {email}. Diese Adresse erhält keine E-Mails des Kontos mehr.",
+    "emailChangedNote": "Wenn du das nicht warst, antworte sofort auf diese E-Mail, damit wir das Konto sperren können."
   },
   "legalNotice": {
     "title": "Impressum",
