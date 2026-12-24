@@ -63,6 +63,8 @@ interface Props {
   isMultiTenant?: boolean;
   customTheme?: CustomThemeData;
   pageStyle?: PageStyle;
+  /** Phone frame only, without the phone / computer switch. */
+  phoneOnly?: boolean;
 }
 
 function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolean) {
@@ -73,7 +75,7 @@ function buildProfileUrl(appUrl: string, username: string, isMultiTenant: boolea
   return `${appUrl}/${username}`;
 }
 
-export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, avatarCrop, theme, links, appUrl, isMultiTenant = false, customTheme, pageStyle = DEFAULT_PAGE_STYLE }: Props) {
+export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl, avatarSize, avatarCrop, theme, links, appUrl, isMultiTenant = false, customTheme, pageStyle = DEFAULT_PAGE_STYLE, phoneOnly = false }: Props) {
   const [mode, setMode] = useState<ViewMode>("mobile");
   const name = displayName || username || "Votre nom";
 
@@ -409,7 +411,7 @@ export function ProfilePreview({ username, displayName, tagline, bio, avatarUrl,
   return (
     <div className="flex flex-col items-center gap-3">
       {/* Toggle mobile / desktop */}
-      <div className="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+      <div className={`${phoneOnly ? "hidden" : "flex"} items-center gap-1 bg-gray-100 rounded-lg p-1`}>
         <button
           type="button"
           onClick={() => setMode("mobile")}

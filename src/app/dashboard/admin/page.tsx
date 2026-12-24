@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { awaitsEmailCheck } from "@/lib/email-check";
+import { getProfileUrl } from "@/lib/utils";
 import { AdminUsersTable } from "./_components/AdminUsersTable";
 import { AdminFilters } from "./_components/AdminFilters";
 
@@ -50,6 +52,8 @@ export default async function AdminPage({
         isActive: true,
         isPremium: true,
         isAdmin: true,
+        emailVerified: true,
+        emailCheckRequired: true,
         _count: { select: { links: true, clicks: true } },
       },
     }),
@@ -134,7 +138,7 @@ export default async function AdminPage({
             {users.length} résultat{users.length !== 1 ? "s" : ""}
           </p>
         </div>
-        <AdminUsersTable users={users} currentUserId={userId} />
+        <AdminUsersTable users={users.map((u) => ({ ...u, pageUrl: `${getProfileUrl(u.username)}?src=admin`, awaitsEmail: awaitsEmailCheck(u) }))} currentUserId={userId} />
       </div>
     </div>
   );

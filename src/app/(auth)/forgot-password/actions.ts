@@ -2,7 +2,9 @@
 
 import bcrypt from "bcryptjs";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { db } from "@/lib/db";
+import { revalidateProfileOf } from "@/lib/public-profile";
 import { clientIpKey, rateLimit } from "@/lib/rate-limit";
 import { getAppUrl } from "@/lib/app-url";
 import { isStrongPassword } from "@/lib/password";
@@ -62,7 +64,12 @@ export async function resetPasswordAction(_prev: ResetState, formData: FormData)
     data: { passwordHash, sessionVersion: { increment: 1 } },
     select: { email: true, language: true, emailVerified: true },
   });
-  if (!user.emailVerified) await db.user.update({ where: { id: userId }, data: { emailVerified: new Date() } });
+  if (!user.emailVerified) {
+    await db.user.update({ where: { id: userId }, data: { emailVerified: new Date() } });
+    // A page waiting for this confirmation goes online. After the response:
+    // doing it now would reload this screen, whose link is already used up.
+    after(() => revalidateProfileOf(userId));
+  }
   sendPasswordChangedEmail({ email: user.email, language: user.language });
   return { success: true };
 }

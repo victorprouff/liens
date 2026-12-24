@@ -55,7 +55,7 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
         <a
           href={page.toString()}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener noreferrer nofollow ugc"
           role="button"
           aria-expanded={open}
           onClick={(e) => {
@@ -87,7 +87,7 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
             <a
               href={page.toString()}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow ugc"
               className="block border-t border-gray-100 py-2.5 text-center text-xs text-gray-500 hover:text-gray-900 transition-colors"
             >
               {t("openNewTab")} ↗
@@ -99,7 +99,7 @@ export function BookingBlock({ linkId, title, url, metadata, theme, isPremium, p
   }
 
   return (
-    <a href={page.toString()} target="_blank" rel="noopener noreferrer" onClick={track} className={buttonCls}>
+    <a href={page.toString()} target="_blank" rel="noopener noreferrer nofollow ugc" onClick={track} className={buttonCls}>
       {icon}
       {title}
     </a>

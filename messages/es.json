@@ -177,9 +177,13 @@
       "saving": "Confirmando…",
       "done": "Hecho: tu cuenta usa ahora {email}.",
       "goToSettings": "Ir a los ajustes",
-      "invalidToken": "Este enlace ha caducado o ya se ha usado. Vuelve a pedirlo desde Ajustes.",
+      "invalidToken": "Este enlace ha caducado o ya se ha usado. Pide uno nuevo desde tu panel.",
       "emailTaken": "Esta dirección ya la usa otra cuenta.",
-      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos."
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+      "signupTitle": "Confirmar tu dirección",
+      "signupIntro": "¿{email} es tu dirección?",
+      "signupDone": "Dirección confirmada, tu página está en línea.",
+      "signupNext": "Ver la dirección de mi página"
     }
   },
   "nav": {
@@ -198,9 +202,8 @@
   },
   "links": {
     "pageTitle": "Mis enlaces",
-    "empty": "Sin enlaces por ahora. ¡Añade uno!",
-    "exampleBanner": "Estos son enlaces de ejemplo — ¡edítalos para empezar!",
-    "exampleBannerDismiss": "Ignorar",
+    "empty": "Tu página está vacía.",
+    "exampleBanner": "Los bloques de ejemplo no aparecen en tu página pública. Edítalos o elimínalos.",
     "addLink": "+ Enlace",
     "addSeparator": "+ Separador",
     "addText": "+ Texto",
@@ -229,7 +232,9 @@
     "defaultFormTitle": "Contáctame",
     "addReview": "+ Reseña Google",
     "addPayment": "+ Propina / Pago",
-    "insertHere": "Insertar un bloque aquí"
+    "insertHere": "Insertar un bloque aquí",
+    "emptyStart": "Responder a 3 preguntas",
+    "exampleBannerDelete": "Eliminar los ejemplos"
   },
   "link": {
     "reorder": "Reorganizar",
@@ -851,8 +856,8 @@
     "cta": "Descubrir Premium"
   },
   "welcomeEmail": {
-    "subject": "Bienvenido a liens.app 👋",
-    "body": "Hola:\n\n¡Gracias por crear tu cuenta en liens.app! Tu página ya está en línea:\n{pageUrl}\n\nPara personalizarla, ve a tu panel:\n{dashboardUrl}\n\nAlgunas ideas para empezar:\n• Sustituye los enlaces de ejemplo por los tuyos\n• Añade tus redes sociales, tu horario o tu dirección\n• Elige un tema y añade una foto de perfil\n• Comparte la dirección de tu página en tu bio de Instagram, TikTok o LinkedIn\n\n¿Una idea, un error, un logo que falta? Cuéntanoslo aquí, lo leemos todo:\n{feedbackUrl}\n\nHasta pronto,\nEl equipo de liens.app"
+    "subject": "Tu cuenta de liens.app está creada",
+    "body": "Hola:\n\nTu cuenta de liens.app está creada. Esta es la dirección de tu página:\n{pageUrl}\n\nPara añadir tus enlaces o editarla:\n{dashboardUrl}\n\nCuando la página esté lista, añade su dirección a tu perfil de Instagram, TikTok o LinkedIn.\n\n¿Una pregunta o un problema? Escríbenos aquí:\n{feedbackUrl}\n\nEl equipo de liens.app"
   },
   "premium": {
     "meta": {
@@ -1087,7 +1092,7 @@
       },
       "links": {
         "title": "Añade tus enlaces",
-        "desc": "Al menos dos enlaces tuyos en lugar de los ejemplos. ¿Vienes de Linktree? Importa tus enlaces desde Ajustes."
+        "desc": "Al menos dos enlaces. ¿Vienes de Linktree? Importa tus enlaces desde Ajustes."
       },
       "infos": {
         "title": "Añade tu información práctica",
@@ -1428,7 +1433,11 @@
     "emailChangeIgnore": "Si no has hecho esta solicitud, ignora este email: no se modificará ninguna cuenta.",
     "emailChangedSubject": "Se ha cambiado la dirección de tu cuenta — liens.app",
     "emailChangedBody": "La dirección de email de tu cuenta de liens.app es ahora {email}. Esta dirección ya no recibe los emails de la cuenta.",
-    "emailChangedNote": "Si no has sido tú, responde enseguida a este email para que podamos bloquear la cuenta."
+    "emailChangedNote": "Si no has sido tú, responde enseguida a este email para que podamos bloquear la cuenta.",
+    "signupSubject": "Confirma tu dirección de email — liens.app",
+    "signupBody": "Tu cuenta de liens.app está creada. Confirma tu dirección con el botón de abajo para poner tu página en línea. Este enlace es válido durante 24 horas.",
+    "signupButton": "Confirmar mi dirección",
+    "signupIgnore": "¿No has creado una cuenta? Ignora este email, no se publicará ninguna página."
   },
   "legalNotice": {
     "title": "Aviso legal",
@@ -1498,5 +1507,110 @@
     "whyOlder": "Recibes este mensaje único porque tienes una cuenta en liens.app. No habrá recordatorios.",
     "unsubscribe": "No recibir más este tipo de mensajes: {url}",
     "unsubscribed": "Hecho: ya no recibirás este tipo de mensajes de liens.app. Los emails de tu cuenta (contraseña, seguridad) se siguen enviando."
+  },
+  "start": {
+    "metaTitle": "Crear mi página",
+    "step": "Paso {step} de 3",
+    "skip": "Omitir",
+    "back": "Atrás",
+    "next": "Continuar",
+    "purpose": {
+      "title": "¿Para quién es esta página?",
+      "personal": {
+        "label": "Para mí",
+        "desc": "Mis redes y mis enlaces"
+      },
+      "creator": {
+        "label": "Para mis creaciones",
+        "desc": "Música, vídeo, fotos, textos…"
+      },
+      "business": {
+        "label": "Para mi negocio",
+        "desc": "Tienda, restaurante, autónomo…"
+      },
+      "association": {
+        "label": "Para una asociación",
+        "desc": "Club, colectivo, escuela…"
+      }
+    },
+    "links": {
+      "title": "¿Qué enlaces quieres mostrar?",
+      "hint": "Marca tus redes y escribe tu usuario o pega el enlace.",
+      "networks": "Redes",
+      "more": "Otras redes",
+      "handle": "Usuario o enlace",
+      "website": "Sitio web",
+      "websitePlaceholder": "misitio.es",
+      "phone": "Teléfono",
+      "email": "Email",
+      "public": "Visible para todos en tu página.",
+      "linktree": "¿Ya tienes un Linktree?",
+      "linktreeCta": "Importar mis enlaces",
+      "errorNetwork": "Escribe tu usuario sin espacios o pega el enlace.",
+      "errorWhatsapp": "Añade el prefijo del país, por ejemplo +34 612 34 56 78.",
+      "errorMastodon": "Escribe el usuario completo, por ejemplo @marie@mastodon.social.",
+      "errorWebsite": "Esta dirección no funciona. Ejemplo: misitio.es",
+      "errorPhone": "Este número es demasiado corto.",
+      "errorEmail": "Esta dirección de email está incompleta."
+    },
+    "look": {
+      "title": "¿Cómo es tu página?",
+      "hint": "Podrás cambiarlo todo más tarde.",
+      "addPhoto": "Añadir una foto",
+      "changePhoto": "Cambiar la foto",
+      "uploading": "Enviando…",
+      "errorPhoto": "Foto no aceptada. Prueba con un archivo JPG o PNG de menos de 10 MB.",
+      "name": "Nombre visible",
+      "namePlaceholder": {
+        "personal": "Lucía García",
+        "creator": "Lucía García",
+        "business": "La Taberna de Ana",
+        "association": "Amigos de la bici"
+      },
+      "tagline": "Una frase para presentarte",
+      "taglinePlaceholder": {
+        "personal": "Valencia, correr y hacer fotos",
+        "creator": "Ilustradora en Valencia",
+        "business": "Cocina casera en Valencia, de martes a sábado",
+        "association": "Salidas en bici todos los domingos"
+      },
+      "theme": "Colores",
+      "preview": "Vista previa de tu página",
+      "finish": "Crear mi página",
+      "saving": "Creando…",
+      "error": "No se ha podido crear la página. Inténtalo de nuevo."
+    },
+    "done": {
+      "title": "Tu página está en línea",
+      "intro": "Copia su dirección y añádela a tus perfiles.",
+      "address": "Dirección de tu página",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "putOn": "Añadirla en {network}",
+      "instagram": [
+        "Abre tu perfil y pulsa «Editar perfil».",
+        "Pulsa «Enlaces» y luego «Añadir enlace externo».",
+        "Pega la dirección y confirma."
+      ],
+      "tiktok": [
+        "Abre tu perfil y pulsa «Editar perfil».",
+        "Pulsa «Sitio web» o «Enlaces».",
+        "Pega la dirección y guarda."
+      ],
+      "tiktokNote": "¿No ves este campo? TikTok solo lo ofrece a algunas cuentas, según los seguidores y el país. También puedes escribir la dirección en tu bio.",
+      "view": "Ver mi página",
+      "edit": "Editar mi página",
+      "titleWaiting": "Tu página está lista",
+      "introWaiting": "Solo falta confirmar tu dirección de email para ponerla en línea."
+    }
+  },
+  "emailCheck": {
+    "title": "Confirma tu dirección de email",
+    "text": "Tu página estará en línea en cuanto abras el enlace enviado a {email}. Mira también en el correo no deseado.",
+    "resend": "Volver a enviar el email",
+    "sending": "Enviando…",
+    "sent": "Email enviado.",
+    "rateLimited": "Demasiados envíos. Inténtalo dentro de una hora.",
+    "failed": "No se ha podido enviar el email. Inténtalo más tarde."
   }
 }

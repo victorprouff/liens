@@ -33,6 +33,7 @@ import { SortableReview } from "./SortableReview";
 import { SortablePayment } from "./SortablePayment";
 import { SortableText } from "./SortableText";
 import { LinkForm } from "./LinkForm";
+import NextLink from "next/link";
 import type { Link } from "@prisma/client";
 import { useTranslations } from "next-intl";
 
@@ -163,12 +164,12 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
   }
 
   function handleToggle(id: string, enabled: boolean) {
-    update((prev) => prev.map((l) => (l.id === id ? { ...l, enabled } : l)));
+    update((prev) => prev.map((l) => (l.id === id ? { ...l, enabled, isExample: false } : l)));
   }
 
   function handleUpdate(id: string, data: { title?: string; url?: string; showPreview?: boolean; metadata?: unknown; startsAt?: Date | null; endsAt?: Date | null }) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    update((prev) => prev.map((l) => (l.id === id ? { ...l, ...(data as any) } : l)));
+    update((prev) => prev.map((l) => (l.id === id ? { ...l, ...(data as any), isExample: false } : l)));
   }
 
   const paletteButton =
@@ -296,9 +297,15 @@ export function LinkList({ initialLinks, isPremium, onLinksChange }: Props) {
       </DndContext>
 
       {links.length === 0 && !showForm && (
-        <p className="text-center text-gray-400 dark:text-gray-600 py-12 text-sm">
-          {t("empty")}
-        </p>
+        <div className="py-10 text-center space-y-4">
+          <p className="text-sm text-gray-500 dark:text-gray-400">{t("empty")}</p>
+          <NextLink
+            href="/dashboard/start"
+            className="inline-flex min-h-11 items-center rounded-lg bg-gray-900 dark:bg-white px-4 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 transition-colors"
+          >
+            {t("emptyStart")}
+          </NextLink>
+        </div>
       )}
 
       {showForm ? (

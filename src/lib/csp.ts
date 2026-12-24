@@ -19,7 +19,7 @@ export function createNonce(): string {
   return btoa(String.fromCharCode(...bytes));
 }
 
-export function buildCsp({ nonce, frameable = false }: { nonce?: string; frameable?: boolean }): string {
+export function buildCsp({ nonce, frameable = false, appOrigin }: { nonce?: string; frameable?: boolean; appOrigin?: string }): string {
   const isDev = process.env.NODE_ENV === "development";
   const scriptSrc = nonce
     ? // 'self' and the Paddle host are ignored by browsers that understand
@@ -35,8 +35,8 @@ export function buildCsp({ nonce, frameable = false }: { nonce?: string; frameab
     "img-src 'self' data: https:",
     // Embeds: Spotify, YouTube, Vimeo, Deezer, Qobuz players, booking calendars (Calendly, Cal.com — see lib/booking.ts), Paddle checkout
     "frame-src 'self' https://open.spotify.com https://www.youtube.com https://player.vimeo.com https://widget.deezer.com https://play.qobuz.com https://calendly.com https://cal.com https://app.cal.com https://cal.eu https://app.cal.eu https://buy.paddle.com https://sandbox-buy.paddle.com",
-    // Fetch / XHR — Deezer/Spotify APIs, Paddle checkout service
-    "connect-src 'self' https://api.deezer.com https://open.spotify.com https://*.paddle.com",
+    // Fetch / XHR — the app itself (visits of a page on a subdomain), Deezer/Spotify APIs, Paddle checkout service
+    `connect-src 'self'${appOrigin ? ` ${appOrigin}` : ""} https://api.deezer.com https://open.spotify.com https://*.paddle.com`,
     "font-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

@@ -39,7 +39,7 @@ export function MarkdownBio({ content, textClass, subtextClass, allowLinks = fal
           ),
           a: ({ href, children }) =>
             href && /^(https?:|mailto:|tel:)/i.test(href) ? (
-              <a href={href} target="_blank" rel="noopener noreferrer nofollow" className={`underline underline-offset-2 ${textClass}`}>{children}</a>
+              <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc" className={`underline underline-offset-2 ${textClass}`}>{children}</a>
             ) : (
               <>{children}</>
             ),

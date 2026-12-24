@@ -177,9 +177,13 @@
       "saving": "Confirmation…",
       "done": "C'est fait : votre compte utilise maintenant {email}.",
       "goToSettings": "Aller aux paramètres",
-      "invalidToken": "Ce lien a expiré ou a déjà servi. Refaites la demande depuis Paramètres.",
+      "invalidToken": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau depuis votre tableau de bord.",
       "emailTaken": "Cette adresse est déjà utilisée par un autre compte.",
-      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes."
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "signupTitle": "Confirmer votre adresse",
+      "signupIntro": "{email} est bien votre adresse ?",
+      "signupDone": "Adresse confirmée, votre page est en ligne.",
+      "signupNext": "Voir l'adresse de ma page"
     }
   },
   "nav": {
@@ -198,9 +202,8 @@
   },
   "links": {
     "pageTitle": "Mes liens",
-    "empty": "Aucun lien pour l'instant. Ajoutez-en un !",
-    "exampleBanner": "Ce sont des liens d'exemple — modifiez-les pour commencer !",
-    "exampleBannerDismiss": "Ignorer",
+    "empty": "Votre page est vide.",
+    "exampleBanner": "Les blocs d'exemple n'apparaissent pas sur votre page publique. Modifiez-les ou supprimez-les.",
     "addLink": "+ Lien",
     "addSeparator": "+ Séparateur",
     "addText": "+ Texte",
@@ -229,7 +232,9 @@
     "defaultFormTitle": "Me contacter",
     "addReview": "+ Avis Google",
     "addPayment": "+ Pourboire / Paiement",
-    "insertHere": "Insérer un bloc ici"
+    "insertHere": "Insérer un bloc ici",
+    "emptyStart": "Répondre à 3 questions",
+    "exampleBannerDelete": "Supprimer les exemples"
   },
   "link": {
     "reorder": "Réorganiser",
@@ -851,8 +856,8 @@
     "cta": "Découvrir Premium"
   },
   "welcomeEmail": {
-    "subject": "Bienvenue sur liens.app 👋",
-    "body": "Bonjour,\n\nMerci d'avoir créé votre compte sur liens.app ! Votre page est déjà en ligne :\n{pageUrl}\n\nPour la personnaliser, rendez-vous sur votre tableau de bord :\n{dashboardUrl}\n\nQuelques idées pour bien démarrer :\n• Remplacez les liens d'exemple par les vôtres\n• Ajoutez vos réseaux sociaux, vos horaires ou votre adresse\n• Choisissez un thème et ajoutez une photo de profil\n• Partagez l'adresse de votre page dans votre bio Instagram, TikTok ou LinkedIn\n\nUne idée, un bug, un logo manquant ? Dites-le-nous ici, on lit tout :\n{feedbackUrl}\n\nÀ bientôt,\nL'équipe liens.app"
+    "subject": "Votre compte liens.app est créé",
+    "body": "Bonjour,\n\nVotre compte liens.app est créé. Voici l'adresse de votre page :\n{pageUrl}\n\nPour y mettre vos liens ou la modifier :\n{dashboardUrl}\n\nUne fois la page remplie, ajoutez son adresse à votre profil Instagram, TikTok ou LinkedIn.\n\nUne question ou un problème ? Écrivez-nous ici :\n{feedbackUrl}\n\nL'équipe liens.app"
   },
   "premium": {
     "meta": {
@@ -1087,7 +1092,7 @@
       },
       "links": {
         "title": "Ajoutez vos liens",
-        "desc": "Au moins deux liens à vous, à la place des exemples. Vous venez de Linktree ? Importez vos liens depuis Paramètres."
+        "desc": "Au moins deux liens. Vous venez de Linktree ? Importez vos liens depuis Paramètres."
       },
       "infos": {
         "title": "Ajoutez vos infos pratiques",
@@ -1428,7 +1433,11 @@
     "emailChangeIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : aucun compte ne sera modifié.",
     "emailChangedSubject": "L'adresse de votre compte a été modifiée — liens.app",
     "emailChangedBody": "L'adresse email de votre compte liens.app est maintenant {email}. Cette adresse-ci ne reçoit plus les emails du compte.",
-    "emailChangedNote": "Si ce n'est pas vous, répondez tout de suite à cet email pour que nous puissions bloquer le compte."
+    "emailChangedNote": "Si ce n'est pas vous, répondez tout de suite à cet email pour que nous puissions bloquer le compte.",
+    "signupSubject": "Confirmez votre adresse email — liens.app",
+    "signupBody": "Votre compte liens.app est créé. Confirmez votre adresse avec le bouton ci-dessous pour mettre votre page en ligne. Ce lien est valable 24 heures.",
+    "signupButton": "Confirmer mon adresse",
+    "signupIgnore": "Vous n'avez pas créé de compte ? Ignorez cet email, aucune page ne sera publiée."
   },
   "legalNotice": {
     "title": "Mentions légales",
@@ -1498,5 +1507,110 @@
     "whyOlder": "Vous recevez ce message unique parce que vous avez un compte sur liens.app. Il n'y aura pas de relance.",
     "unsubscribe": "Ne plus recevoir ce type de message : {url}",
     "unsubscribed": "C'est noté : vous ne recevrez plus ce type de message de liens.app. Les emails liés à votre compte (mot de passe, sécurité) restent envoyés."
+  },
+  "start": {
+    "metaTitle": "Créer ma page",
+    "step": "Étape {step} sur 3",
+    "skip": "Passer",
+    "back": "Retour",
+    "next": "Continuer",
+    "purpose": {
+      "title": "Pour qui est cette page ?",
+      "personal": {
+        "label": "Pour moi",
+        "desc": "Mes réseaux et mes liens"
+      },
+      "creator": {
+        "label": "Pour mes créations",
+        "desc": "Musique, vidéo, photo, écriture…"
+      },
+      "business": {
+        "label": "Pour mon activité",
+        "desc": "Commerce, restaurant, indépendant…"
+      },
+      "association": {
+        "label": "Pour une association",
+        "desc": "Club, collectif, école…"
+      }
+    },
+    "links": {
+      "title": "Quels liens voulez-vous afficher ?",
+      "hint": "Cochez vos réseaux, puis écrivez votre pseudo ou collez le lien.",
+      "networks": "Réseaux",
+      "more": "Autres réseaux",
+      "handle": "Pseudo ou lien",
+      "website": "Site web",
+      "websitePlaceholder": "monsite.fr",
+      "phone": "Téléphone",
+      "email": "Email",
+      "public": "Visible par tous sur votre page.",
+      "linktree": "Vous avez déjà un Linktree ?",
+      "linktreeCta": "Importer mes liens",
+      "errorNetwork": "Écrivez votre pseudo sans espace, ou collez le lien.",
+      "errorWhatsapp": "Ajoutez l'indicatif du pays, par exemple +33 6 12 34 56 78.",
+      "errorMastodon": "Écrivez le pseudo complet, par exemple @marie@mastodon.social.",
+      "errorWebsite": "Cette adresse ne marche pas. Exemple : monsite.fr",
+      "errorPhone": "Ce numéro est trop court.",
+      "errorEmail": "Cette adresse email est incomplète."
+    },
+    "look": {
+      "title": "À quoi ressemble votre page ?",
+      "hint": "Tout se change plus tard.",
+      "addPhoto": "Ajouter une photo",
+      "changePhoto": "Changer la photo",
+      "uploading": "Envoi…",
+      "errorPhoto": "Photo refusée. Essayez un fichier JPG ou PNG de moins de 10 Mo.",
+      "name": "Nom affiché",
+      "namePlaceholder": {
+        "personal": "Marie Dupont",
+        "creator": "Marie Dupont",
+        "business": "Le Petit Bistrot",
+        "association": "Les Amis du vélo"
+      },
+      "tagline": "Une phrase pour vous présenter",
+      "taglinePlaceholder": {
+        "personal": "Lyon, course à pied et photo",
+        "creator": "Illustratrice à Lyon",
+        "business": "Cuisine maison à Lyon, du mardi au samedi",
+        "association": "Sorties à vélo tous les dimanches"
+      },
+      "theme": "Couleurs",
+      "preview": "Aperçu de votre page",
+      "finish": "Créer ma page",
+      "saving": "Création…",
+      "error": "La page n'a pas pu être créée. Réessayez."
+    },
+    "done": {
+      "title": "Votre page est en ligne",
+      "intro": "Copiez son adresse, puis ajoutez-la à vos profils.",
+      "address": "Adresse de votre page",
+      "copy": "Copier",
+      "copied": "Copié",
+      "putOn": "L'ajouter sur {network}",
+      "instagram": [
+        "Ouvrez votre profil, puis « Modifier le profil ».",
+        "Touchez « Liens », puis « Ajouter un lien externe ».",
+        "Collez l'adresse et validez."
+      ],
+      "tiktok": [
+        "Ouvrez votre profil, puis « Modifier le profil ».",
+        "Touchez « Site web » ou « Liens ».",
+        "Collez l'adresse et enregistrez."
+      ],
+      "tiktokNote": "Vous ne voyez pas ce champ ? TikTok le réserve à certains comptes, selon le nombre d'abonnés et le pays. Vous pouvez quand même écrire l'adresse dans votre bio.",
+      "view": "Voir ma page",
+      "edit": "Modifier ma page",
+      "titleWaiting": "Votre page est prête",
+      "introWaiting": "Il reste à confirmer votre adresse email pour la mettre en ligne."
+    }
+  },
+  "emailCheck": {
+    "title": "Confirmez votre adresse email",
+    "text": "Votre page sera en ligne dès que vous aurez ouvert le lien envoyé à {email}. Pensez à regarder dans les indésirables.",
+    "resend": "Renvoyer l'email",
+    "sending": "Envoi…",
+    "sent": "Email envoyé.",
+    "rateLimited": "Trop d'envois. Réessayez dans une heure.",
+    "failed": "L'email n'est pas parti. Réessayez plus tard."
   }
 }

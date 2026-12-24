@@ -11,6 +11,9 @@ type User = {
   isActive: boolean;
   isPremium: boolean;
   isAdmin: boolean;
+  pageUrl: string;
+  /** Signed up but never confirmed the address: the page is not online. */
+  awaitsEmail: boolean;
   _count: { links: number; clicks: number };
 };
 
@@ -59,10 +62,23 @@ export function AdminUsersTable({ users, currentUserId }: { users: User[]; curre
                   <Badge active={user.isPremium} label="Premium" />
                   <Badge active={user.isAdmin} label="Admin" />
                   {!user.isActive && <Badge active={false} label="Inactif" />}
+                  {user.awaitsEmail && <Badge active={false} label="Email non confirmé" />}
                 </div>
               </td>
               <td className="px-4 py-3">
                 <div className="flex items-center justify-end gap-2">
+                  {/* No public page for a suspended or unconfirmed account. */}
+                  {user.isActive && !user.awaitsEmail && (
+                    <a
+                      href={user.pageUrl}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Voir la page de @${user.username} (nouvel onglet)`}
+                      className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      Voir la page ↗
+                    </a>
+                  )}
                   <form action={() => togglePremium(user.id)}>
                     <button
                       type="submit"

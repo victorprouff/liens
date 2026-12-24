@@ -51,7 +51,7 @@ export function AddressBlock({ title, metadata, theme }: Props) {
           <a
             href={mapUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow ugc"
             className={`flex items-center justify-center gap-2 w-full rounded-lg px-4 py-2.5 text-sm font-medium transition-all ${theme.button} ${theme.buttonText} ${theme.buttonHover}`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

@@ -2,6 +2,7 @@ import path from "path";
 import { readFile } from "fs/promises";
 import { ImageResponse } from "next/og";
 import { db } from "@/lib/db";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
 import { ogColorsFor } from "@/lib/og-colors";
 import { getPublicProfileUrl } from "@/lib/custom-domain";
 import { cropFromUser, type AvatarCrop } from "@/lib/avatar-crop";
@@ -38,7 +39,7 @@ async function avatarDataUri(avatarUrl: string | null, crop: AvatarCrop): Promis
 export default async function Image({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
   const user = await db.user.findUnique({
-    where: { username, isActive: true },
+    where: { username, ...ONLINE_ACCOUNT },
     select: {
       id: true,
       username: true,

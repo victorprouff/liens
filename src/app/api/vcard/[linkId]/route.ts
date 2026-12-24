@@ -2,6 +2,7 @@ import path from "path";
 import { readFile } from "fs/promises";
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { awaitsEmailCheck } from "@/lib/email-check";
 import { parseAddressData } from "@/lib/address";
 import { buildVCard, parseContactData } from "@/lib/contact";
 import { getPublicProfileUrl } from "@/lib/custom-domain";
@@ -45,12 +46,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ linkId:
           avatarPosX: true,
           avatarPosY: true,
           isActive: true,
+          emailVerified: true,
+          emailCheckRequired: true,
           links: { where: { type: "address", enabled: true }, orderBy: { position: "asc" }, take: 1, select: { metadata: true } },
         },
       },
     },
   });
-  if (!link || link.type !== "contact" || !link.enabled || !link.user.isActive) {
+  if (!link || link.type !== "contact" || !link.enabled || !link.user.isActive || awaitsEmailCheck(link.user)) {
     return new NextResponse(null, { status: 404 });
   }
 

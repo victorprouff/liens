@@ -5,6 +5,7 @@ import { LinksWithPreview } from "@/components/dashboard/LinksWithPreview";
 import { getPremiumStatus } from "@/lib/premium";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { isExampleBlock } from "@/lib/example-blocks";
 import { getAppUrl } from "@/lib/app-url";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +33,7 @@ export default async function LinksPage() {
 
   if (!user) redirect("/login");
 
-  const hasExampleLinks = links.some((l) => l.isExample);
+  const hasExampleLinks = links.some(isExampleBlock);
   const appUrl = getAppUrl("http://localhost:3000");
 
   return (
