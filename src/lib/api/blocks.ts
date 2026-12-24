@@ -17,6 +17,7 @@ import { hasScope, scopeForBlockType, type ApiScope } from "@/lib/api/scopes";
 import { MOBILE_BEHAVIORS } from "@/lib/mobile-display";
 import { notifyPageChange, type PageChange } from "@/lib/api/webhooks";
 import { featuredLinksWhere, isFeaturedLink, MAX_FEATURED_LINKS } from "@/lib/featured-link";
+import { BlockMetadataError, cleanBlockMetadata, MAX_BLOCKS_PER_PAGE } from "@/lib/block-metadata";
 import { legalNoticeSchema, parseLegalNotice, toStoredLegalNotice, legalNoticeUrl, hasLegalNotice } from "@/lib/legal-notice";
 
 /**
@@ -43,6 +44,9 @@ export const BLOCK_TYPES = [
   "form", "events", "menu", "payment", "review", "booking", "media",
 ] as const;
 export type BlockType = (typeof BLOCK_TYPES)[number];
+
+/** Types that open an address (`url`). */
+const URL_TYPES = new Set(["link", "booking", "review", "payment"]);
 
 /** Types whose title may be empty. */
 const OPTIONAL_TITLE_TYPES = new Set(["separator", "text", "socials", "address", "hours", "contact"]);
@@ -167,6 +171,18 @@ function mergeBlockData(type: string, current: unknown, data: Record<string, unk
   const merged = { ...base, ...data };
   if (JSON.stringify(merged).length > 50_000) throw new ApiError(422, "data is too large");
   return merged;
+}
+
+/** Merged then cleaned like a dashboard change (only the keys of the type, safe URLs, sizes). */
+function nextBlockData(type: string, current: unknown, data: Record<string, unknown>, linkId?: string): object {
+  const merged = mergeBlockData(type, current, data);
+  try {
+    // Callers are Premium (checked in lib/api/http.ts).
+    return cleanBlockMetadata(type, merged, { linkId, premium: true, stored: current });
+  } catch (e) {
+    if (e instanceof BlockMetadataError) throw new ApiError(422, `data: ${e.message}`);
+    throw e;
+  }
 }
 
 // ─── Serialisation ───────────────────────────────────────────────────────────
@@ -317,16 +333,17 @@ export async function createBlock(actor: ApiActor, input: unknown) {
   const { type, title, url, enabled, startsAt, endsAt, data } = parsed.data;
   requireScope(actor, scopeForBlockType(type));
   if (type === "link" && !url) throw new ApiError(422, "url is required for a link block");
+  if (url && !URL_TYPES.has(type)) throw new ApiError(422, "url can only be set on a link, booking, review or payment block");
   if (!title.trim() && !OPTIONAL_TITLE_TYPES.has(type)) throw new ApiError(422, "title is required for this block type");
   const start = startsAt ? new Date(startsAt) : null;
   const end = endsAt ? new Date(endsAt) : null;
   checkSchedule(start, end);
 
   const count = await db.link.count({ where: { userId: actor.userId } });
-  if (count >= 200) throw new ApiError(422, "Too many blocks on this page (200 max)");
+  if (count >= MAX_BLOCKS_PER_PAGE) throw new ApiError(422, `Too many blocks on this page (${MAX_BLOCKS_PER_PAGE} max)`);
   const max = await db.link.aggregate({ where: { userId: actor.userId }, _max: { position: true } });
   const defaults = defaultBlockMetadata(type);
-  const metadata = data ? mergeBlockData(type, defaults, data) : defaults;
+  const metadata = data ? nextBlockData(type, defaults, data) : defaults;
   await checkFeatured(actor, type, metadata);
 
   const link = await db.link.create({
@@ -355,7 +372,7 @@ export async function updateBlock(actor: ApiActor, id: string, input: unknown) {
   if (rest.title !== undefined && !rest.title.trim() && !OPTIONAL_TITLE_TYPES.has(existing.type)) {
     throw new ApiError(422, "title is required for this block type");
   }
-  if (rest.url !== undefined && existing.type !== "link") throw new ApiError(422, "url can only be set on a link block");
+  if (rest.url !== undefined && !URL_TYPES.has(existing.type)) throw new ApiError(422, "url can only be set on a link, booking, review or payment block");
 
   const schedule: { startsAt?: Date | null; endsAt?: Date | null } = {};
   if (startsAt !== undefined) schedule.startsAt = startsAt ? new Date(startsAt) : null;
@@ -369,7 +386,7 @@ export async function updateBlock(actor: ApiActor, id: string, input: unknown) {
   if (data && parseSyncMarker(existing.metadata) && (SYNCED_FIELDS[existing.type] ?? []).some((f) => f in data)) {
     throw new ApiError(409, "This block is synced with an outside service (calendar, HelloAsso or Google listing): change it there, or stop the sync in the dashboard");
   }
-  const metadata = data ? mergeBlockData(existing.type, existing.metadata, data) : undefined;
+  const metadata = data ? nextBlockData(existing.type, existing.metadata, data, id) : undefined;
   if (metadata && !isFeaturedLink(existing)) await checkFeatured(actor, existing.type, metadata, id);
   const link = await db.link.update({
     where: { id },

@@ -56,9 +56,10 @@ export async function resetPasswordAction(_prev: ResetState, formData: FormData)
 
   const passwordHash = await bcrypt.hash(password, 10);
   // Opening the link proves the address belongs to the account.
+  // New session version: every device signed in with the old password is signed out.
   const user = await db.user.update({
     where: { id: userId },
-    data: { passwordHash },
+    data: { passwordHash, sessionVersion: { increment: 1 } },
     select: { email: true, language: true, emailVerified: true },
   });
   if (!user.emailVerified) await db.user.update({ where: { id: userId }, data: { emailVerified: new Date() } });

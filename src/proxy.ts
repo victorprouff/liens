@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { getAppUrl } from "@/lib/app-url";
+import { buildCsp, createNonce, hasStaticCsp } from "@/lib/csp";
 
 const isMultiTenant = process.env.MULTI_TENANT === "true";
 
@@ -14,7 +15,7 @@ const appHostname = (() => {
   }
 })();
 
-const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/v1/", "/api/mcp", "/docs/", "/.well-known/", "/api/oauth/", "/oauth/", "/api/recap/unsubscribe", "/api/emails/unsubscribe", "/api/contact", "/register", "/forgot-password", "/reset-password", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
+const PUBLIC_PATHS = ["/login", "/api/paddle/webhook", "/api/v1/", "/api/mcp", "/docs/", "/.well-known/", "/api/oauth/", "/oauth/", "/api/recap/unsubscribe", "/api/emails/unsubscribe", "/api/contact", "/register", "/forgot-password", "/reset-password", "/confirm-email", "/api/auth", "/api/track", "/api/view", "/api/vcard", "/api/stats", "/api/domain-check", "/api/file/avatars", "/api/file/bg", "/api/file/media", "/api/file/menu", "/api/favicon", "/images", "/exemples/", "/pour/", "/alternative-linktree"];
 // Legal notice of a public page (lib/legal-notice.ts, LEGAL_NOTICE_PATH).
 const LEGAL_NOTICE_PATH = "mentions-legales";
 const VALID_LOCALES = ["fr", "en", "es", "de", "it"];
@@ -45,7 +46,9 @@ function safeDecode(pathname: string): string {
   }
 }
 
-export function proxy(req: NextRequest) {
+function route(req: NextRequest, requestHeaders: Headers): NextResponse {
+  const next = () => NextResponse.next({ request: { headers: requestHeaders } });
+  const rewrite = (url: URL) => NextResponse.rewrite(url, { request: { headers: requestHeaders } });
   const { pathname } = req.nextUrl;
   const host = req.headers.get("host") ?? "";
   const hostname = host.split(":")[0]; // strip port
@@ -76,7 +79,7 @@ export function proxy(req: NextRequest) {
     const username = hostname.slice(0, -(appHostname.length + 1));
     const url = req.nextUrl.clone();
     url.pathname = `/${username}${pathname === "/" ? "" : pathname}`;
-    return NextResponse.rewrite(url);
+    return rewrite(url);
   }
 
   // ── Custom domains (SaaS only) ─────────────────────────────────────────────
@@ -87,13 +90,13 @@ export function proxy(req: NextRequest) {
       if (pathname.startsWith("/api/") && !PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
         return withDomainHsts(new NextResponse(null, { status: 404 }));
       }
-      return withDomainHsts(NextResponse.next());
+      return withDomainHsts(next());
     }
     const url = req.nextUrl.clone();
     // The page's legal notice lives next to it.
     if (pathname === `/${LEGAL_NOTICE_PATH}`) {
       url.pathname = `/custom-domain/${hostname}/${LEGAL_NOTICE_PATH}`;
-      return withDomainHsts(NextResponse.rewrite(url));
+      return withDomainHsts(rewrite(url));
     }
     if (pathname !== "/") {
       // Only the page itself (and its legal notice) lives on the custom domain (no login, dashboard…).
@@ -101,7 +104,7 @@ export function proxy(req: NextRequest) {
       return withDomainHsts(NextResponse.redirect(url));
     }
     url.pathname = `/custom-domain/${hostname}`;
-    return withDomainHsts(NextResponse.rewrite(url));
+    return withDomainHsts(rewrite(url));
   }
 
   // ── Redirect path-based profile URLs to subdomains (SaaS only) ───────────
@@ -131,7 +134,7 @@ export function proxy(req: NextRequest) {
     // Link preview image of a public page
     /^\/[a-z0-9_-]+\/opengraph-image$/.test(pathname);
 
-  if (isPublic) return NextResponse.next();
+  if (isPublic) return next();
 
   const session =
     req.cookies.get("authjs.session-token") ??
@@ -141,7 +144,21 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
-  return NextResponse.next();
+  return next();
+}
+
+export function proxy(req: NextRequest) {
+  // A fresh nonce per request: Next.js reads it from the request's CSP header
+  // and puts it on its scripts; the same policy goes on the response.
+  const { pathname } = req.nextUrl;
+  const csp = hasStaticCsp(pathname)
+    ? null
+    : buildCsp({ nonce: createNonce(), frameable: pathname.startsWith("/exemples/") });
+  const requestHeaders = new Headers(req.headers);
+  if (csp) requestHeaders.set("Content-Security-Policy", csp);
+  const res = route(req, requestHeaders);
+  if (csp) res.headers.set("Content-Security-Policy", csp);
+  return res;
 }
 
 export const config = {

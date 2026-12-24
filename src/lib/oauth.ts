@@ -215,7 +215,11 @@ export async function exchangeCode(headers: Headers, params: URLSearchParams) {
   if (!row || row.clientId !== client.id || row.expiresAt < new Date()) {
     throw new OAuthError("invalid_grant", "Invalid or expired authorization code");
   }
-  if (params.get("redirect_uri") && params.get("redirect_uri") !== row.redirectUri) {
+  // Required (RFC 6749 §4.1.3): /oauth/authorize always takes a redirect_uri,
+  // so the token request must repeat it, byte for byte.
+  const redirectUri = params.get("redirect_uri");
+  if (!redirectUri) throw new OAuthError("invalid_request", "redirect_uri is required");
+  if (redirectUri !== row.redirectUri) {
     throw new OAuthError("invalid_grant", "redirect_uri does not match");
   }
   const challenge = createHash("sha256").update(verifier).digest("base64url");

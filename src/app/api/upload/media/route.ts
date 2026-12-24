@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { getPremiumStatus } from "@/lib/premium";
 import { rateLimit } from "@/lib/rate-limit";
 import sharp from "sharp";
+import { looksLikePdf } from "@/lib/pdf";
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads");
 const MAX_IMAGE_MB = 10;
@@ -54,25 +55,33 @@ export async function POST(req: Request) {
       { status: 400 }
     );
 
+  let filename: string;
+  let buffer: Buffer;
+  const fileType: "image" | "pdf" = isPdf ? "pdf" : "image";
+
+  // The type sent by the browser is only a claim: check the real content
+  // before anything is replaced on disk.
+  if (isPdf) {
+    filename = `${linkId}.pdf`;
+    buffer = Buffer.from(await file.arrayBuffer());
+    if (!looksLikePdf(buffer))
+      return NextResponse.json({ error: "Ce fichier n'est pas un PDF valide." }, { status: 400 });
+  } else {
+    filename = `${linkId}.webp`;
+    try {
+      buffer = await sharp(Buffer.from(await file.arrayBuffer()))
+        .webp({ quality: 85 })
+        .toBuffer();
+    } catch {
+      return NextResponse.json({ error: "Cette image est illisible." }, { status: 400 });
+    }
+  }
+
   const mediaDir = path.join(UPLOAD_DIR, "media");
   await mkdir(mediaDir, { recursive: true });
 
   for (const ext of ALL_EXTENSIONS) {
     await unlink(path.join(mediaDir, `${linkId}.${ext}`)).catch(() => {});
-  }
-
-  let filename: string;
-  let buffer: Buffer;
-  const fileType: "image" | "pdf" = isPdf ? "pdf" : "image";
-
-  if (isPdf) {
-    filename = `${linkId}.pdf`;
-    buffer = Buffer.from(await file.arrayBuffer());
-  } else {
-    filename = `${linkId}.webp`;
-    buffer = await sharp(Buffer.from(await file.arrayBuffer()))
-      .webp({ quality: 85 })
-      .toBuffer();
   }
 
   await writeFile(path.join(mediaDir, filename), buffer);

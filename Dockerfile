@@ -28,15 +28,19 @@ RUN npm install --no-save --no-package-lock --no-audit --no-fund \
 
 # ── 4. Runtime ───────────────────────────────────────────────────────────────
 FROM node:22-alpine AS runner
-RUN apk add --no-cache libc6-compat
+# su-exec: drops root after the permission fixes of entrypoint.sh.
+# acl: setfacl, to let the app write into the Traefik folder shared with Dokploy.
+RUN apk add --no-cache libc6-compat su-exec acl
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME="0.0.0.0"
 
-# Runs as root on purpose: existing volumes (uploads, Traefik routes) are
-# owned by root, a non-root user could no longer write to them.
+# The app runs as "liens" (uid/gid 10001, unlikely to match a host account).
+# The container starts as root only to fix the permissions of the volumes
+# (see entrypoint.sh), then the Prisma CLI and Node run as "liens".
+RUN addgroup -S -g 10001 liens && adduser -S -D -u 10001 -G liens -h /home/liens liens
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
@@ -47,6 +51,10 @@ COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
 COPY --from=builder /app/node_modules/@ip-location-db/dbip-country-mmdb/dbip-country.mmdb ./node_modules/@ip-location-db/dbip-country-mmdb/dbip-country.mmdb
 COPY --from=prisma-cli /prisma-cli/node_modules /prisma-cli/node_modules
 COPY entrypoint.sh ./entrypoint.sh
+# Code stays owned by root (read-only for the app); only the Next cache and
+# the uploads folder are writable. A fresh "uploads" volume inherits this owner.
+RUN mkdir -p /app/.next/cache /app/uploads \
+ && chown liens:liens /app/.next/cache /app/uploads
 
 EXPOSE 3000
 CMD ["sh", "./entrypoint.sh"]

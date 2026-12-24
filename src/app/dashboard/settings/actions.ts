@@ -10,11 +10,23 @@ import { cancelSubscriptionNow, createPortalUrl, syncCheckoutTransaction } from 
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isSafeLinkUrl, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
-import { auth, signOut } from "@/lib/auth";
+import { auth, signIn, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
+import { revalidatePath } from "next/cache";
+import type { PublicKeyCredentialRequestOptionsJSON } from "@simplewebauthn/server";
+import { rateLimit } from "@/lib/rate-limit";
+import { getAppUrl } from "@/lib/app-url";
+import { cancelEmailChange, createEmailChangeToken } from "@/lib/email-change";
+import { passkeyReauthOptions, verifyPasskeyReauth } from "@/lib/passkey-reauth";
+import { sendEmailChangeConfirmEmail } from "@/lib/security-email";
 import { parseLegalNotice, toStoredLegalNotice } from "@/lib/legal-notice";
+import { BlockMetadataError, cleanBlockMetadata, MAX_BLOCKS_PER_PAGE } from "@/lib/block-metadata";
+import { defaultBlockMetadata } from "@/lib/api/blocks";
+import { getPremiumStatus } from "@/lib/premium";
+import { THEMES, PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
+import { isLinktreeImageUrl } from "@/lib/linktree-import";
 
 const LinkImportSchema = z.object({
   type: z.enum(["link", "separator", "text", "hours", "address", "socials", "contact", "announcement", "booking", "menu", "events", "form", "review", "payment"]),
@@ -30,22 +42,46 @@ const LinkImportSchema = z.object({
 const ImportSchema = z.object({
   version: z.string(),
   profile: z.object({
-    displayName: z.string().nullable().optional(),
-    tagline: z.string().nullable().optional(),
-    bio: z.string().nullable().optional(),
+    displayName: z.string().max(60).nullable().optional(),
+    tagline: z.string().max(100).nullable().optional(),
+    bio: z.string().max(Number(process.env.BIO_MAX_LENGTH ?? 600)).nullable().optional(),
     theme: z.string().optional(),
     legalNotice: z.unknown().optional(),
-    avatarSize: z.number().int().optional(),
+    avatarSize: z.number().int().min(40).max(256).optional(),
     avatarZoom: z.number().min(1).max(3).optional(),
     avatarPosX: z.number().min(0).max(100).optional(),
     avatarPosY: z.number().min(0).max(100).optional(),
-    avatarUrl: z.string().nullable().optional(),
+    avatarUrl: z.string().max(2048).nullable().optional(),
   }).optional(),
-  links: z.array(LinkImportSchema).optional(),
+  links: z.array(LinkImportSchema).max(MAX_BLOCKS_PER_PAGE).optional(),
 });
+
+/** Settings of an imported block, cleaned; the type's defaults when they can't be kept. */
+function importedMetadata(type: string, metadata: unknown, premium: boolean): object | undefined {
+  if (metadata === undefined || metadata === null) return defaultBlockMetadata(type);
+  try {
+    return cleanBlockMetadata(type, withoutSync(metadata), { premium });
+  } catch (e) {
+    if (e instanceof BlockMetadataError) return defaultBlockMetadata(type);
+    throw e;
+  }
+}
 
 export type SettingsState = { error: string } | { success: string } | null;
 
+/** Options for the passkey prompt that confirms an email change (accounts without a password). */
+export async function emailChangePasskeyOptionsAction(): Promise<PublicKeyCredentialRequestOptionsJSON | null> {
+  const session = await auth();
+  if (!session) return null;
+  if (!rateLimit(`email-change:options:${session.user.id}`, 10, 10 * 60_000).allowed) return null;
+  return passkeyReauthOptions(session.user.id);
+}
+
+/**
+ * Asks to change the account's email. The person proves it is them again
+ * (password, or a passkey when the account has no password), then a link is
+ * sent to the new address: the current one stays until that link is opened.
+ */
 export async function changeEmailAction(
   _prev: SettingsState,
   formData: FormData
@@ -53,27 +89,50 @@ export async function changeEmailAction(
   const session = await auth();
   if (!session) redirect("/login");
 
-  const email = (formData.get("email") as string).trim().toLowerCase();
-  const password = formData.get("password") as string;
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!z.email().max(254).safeParse(email).success) return { error: "invalidEmail" };
 
-  if (!email.includes("@")) return { error: "invalidEmail" };
+  if (!rateLimit(`email-change:${session.user.id}`, 5, 60 * 60_000).allowed) return { error: "emailChangeRateLimited" };
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { passwordHash: true },
+    select: { email: true, passwordHash: true, language: true },
   });
   if (!user) redirect("/login");
+  if (email === user.email) return { error: "emailSame" };
 
   if (user.passwordHash) {
-    const valid = await bcrypt.compare(password, user.passwordHash);
-    if (!valid) return { error: "invalidPassword" };
+    const password = String(formData.get("password") ?? "");
+    if (!password || !(await bcrypt.compare(password, user.passwordHash))) return { error: "invalidPassword" };
+  } else if (!(await verifyPasskeyReauth(formData.get("passkeyResponse"), session.user.id))) {
+    return { error: "emailPasskeyFailed" };
   }
 
-  const taken = await db.user.findUnique({ where: { email } });
-  if (taken && taken.id !== session.user.id) return { error: "emailTaken" };
+  const taken = await db.user.findUnique({ where: { email }, select: { id: true } });
+  if (taken) return { error: "emailTaken" };
 
-  await db.user.update({ where: { id: session.user.id }, data: { email } });
-  return { success: "emailUpdated" };
+  try {
+    const token = await createEmailChangeToken(session.user.id, email);
+    await sendEmailChangeConfirmEmail({
+      email,
+      language: user.language,
+      url: `${getAppUrl()}/confirm-email?token=${encodeURIComponent(token)}`,
+    });
+  } catch (err) {
+    console.error("[email-change] email failed:", err);
+    await cancelEmailChange(session.user.id);
+    return { error: "emailSendFailed" };
+  }
+
+  revalidatePath("/dashboard/settings");
+  return { success: "emailChangeSent" };
+}
+
+export async function cancelEmailChangeAction(): Promise<void> {
+  const session = await auth();
+  if (!session) redirect("/login");
+  await cancelEmailChange(session.user.id);
+  revalidatePath("/dashboard/settings");
 }
 
 export async function changePasswordAction(
@@ -92,7 +151,7 @@ export async function changePasswordAction(
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { passwordHash: true },
+    select: { passwordHash: true, email: true },
   });
   if (!user) redirect("/login");
 
@@ -102,7 +161,19 @@ export async function changePasswordAction(
   }
 
   const passwordHash = await bcrypt.hash(newPassword, 10);
-  await db.user.update({ where: { id: session.user.id }, data: { passwordHash } });
+  // New session version: every other device is signed out.
+  await db.user.update({
+    where: { id: session.user.id },
+    data: { passwordHash, sessionVersion: { increment: 1 } },
+  });
+  // This browser stays signed in: a fresh sign-in with the new password
+  // replaces its session cookie with one carrying the new version.
+  try {
+    await signIn("credentials", { email: user.email, password: newPassword, redirect: false });
+  } catch (err) {
+    // Worst case, this session ends at its next check and the user signs in again.
+    console.warn("[auth] re-sign-in after password change failed:", (err as Error).message);
+  }
   return { success: "passwordUpdated" };
 }
 
@@ -128,6 +199,11 @@ export async function importDataAction(
   if (!result.success) return { error: "importInvalidFormat" };
 
   const { profile, links } = result.data;
+  const premium = await getPremiumStatus(session.user.id);
+  // A theme of the list, and a Premium one only on a Premium account.
+  const theme = profile?.theme !== undefined && profile.theme in THEMES && (premium || !PREMIUM_THEME_IDS.has(profile.theme as ThemeId))
+    ? profile.theme
+    : undefined;
 
   await db.$transaction(async (tx) => {
     if (profile) {
@@ -137,7 +213,7 @@ export async function importDataAction(
           ...(profile.displayName !== undefined && { displayName: profile.displayName }),
           ...(profile.tagline !== undefined && { tagline: profile.tagline }),
           ...(profile.bio !== undefined && { bio: profile.bio }),
-          ...(profile.theme !== undefined && { theme: profile.theme }),
+          ...(theme !== undefined && { theme }),
           ...(profile.avatarSize !== undefined && { avatarSize: profile.avatarSize }),
           ...(profile.avatarUrl !== undefined && { avatarUrl: profile.avatarUrl }),
           ...(profile.avatarZoom !== undefined && { avatarZoom: profile.avatarZoom }),
@@ -160,10 +236,10 @@ export async function importDataAction(
             position: link.position ?? i,
             enabled: link.enabled,
             showPreview: link.showPreview,
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            // A sync isn't carried over by an import: the block becomes a normal one.
-            metadata: (withoutSync(link.metadata) as any) ?? null,
-            iconUrl: link.iconUrl ?? null,
+            // Cleaned like a dashboard change; a sync isn't carried over by an import.
+            metadata: importedMetadata(link.type, link.metadata, premium),
+            // Only the Linktree images an import from Linktree stores.
+            iconUrl: isLinktreeImageUrl(link.iconUrl) ? link.iconUrl : null,
           })),
         });
       }
