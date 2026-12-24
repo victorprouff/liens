@@ -107,6 +107,9 @@ model User {
   // (e.g. the shop's wifi). The owner's own visits are skipped when signed in.
   excludedIps  String[]  @default([])
   onboardingDismissed Boolean @default(false) // "Get started" checklist hidden on the Links page
+  // Guided start (/dashboard/start): when it was finished or skipped, and who the page is for (lib/guided-start.ts).
+  guidedStartAt       DateTime?
+  pagePurpose         String?
   // "What's missing?" card in the dashboard: hidden until this date ("Later"; far future = never again).
   feedbackPromptUntil DateTime?
   // One-off "what did you miss?" email ~7 days after signup (lib/feedback-email.ts): sent marker and opt-out.

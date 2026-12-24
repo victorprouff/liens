@@ -9,7 +9,7 @@ An open source, privacy-respecting alternative to Linktree. A simple, fast, self
 - **Authentication** with passkeys (Face ID, Touch ID, fingerprint, Windows Hello, Bitwarden / 1Password…, including browser autofill) or email / password, with a "forgot password" email; classic sign-up at `/register` with username pre-selection
 - **Account settings**: change email, change/set password, export data (JSON), import data, delete account (GDPR right to erasure + portability)
 - **Feedback system**: users submit bug reports and feature requests with threaded conversation — admin replies from the interface, emails sent both ways
-- **Onboarding**: 3 example links created on registration (dismissible banner, auto-cleared when edited)
+- **Guided start**: 3 questions after sign-up (who the page is for, links, look) create the page, then show where to share it
 - **Dashboard**: 7 block types, drag & drop, live mobile/desktop preview
 - **Customisation**: display name, tagline, Markdown bio, avatar (upload JPG/PNG/WebP/GIF/SVG, auto-compressed to WebP ≤512px, or URL), 9 visual themes (default: Sunset)
 - **Rich blocks**: links, separators, opening hours, address, social networks, video and audio previews

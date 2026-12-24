@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const isMultiTenant = process.env.MULTI_TENANT === "true";
 
   const users = await db.user.findMany({
-    where: { isActive: true, links: { some: {} } },
+    where: { isActive: true, links: { some: { isExample: false } } },
     select: { username: true, updatedAt: true },
   });
 

@@ -198,9 +198,8 @@
   },
   "links": {
     "pageTitle": "My links",
-    "empty": "No links yet. Add one!",
-    "exampleBanner": "These are example links — edit them to get started!",
-    "exampleBannerDismiss": "Dismiss",
+    "empty": "Your page is empty.",
+    "exampleBanner": "The example blocks don't appear on your public page. Edit or delete them.",
     "addLink": "+ Link",
     "addSeparator": "+ Separator",
     "addText": "+ Text",
@@ -229,7 +228,9 @@
     "defaultFormTitle": "Contact me",
     "addReview": "+ Google review",
     "addPayment": "+ Tip / Payment",
-    "insertHere": "Insert a block here"
+    "insertHere": "Insert a block here",
+    "emptyStart": "Answer 3 questions",
+    "exampleBannerDelete": "Delete the examples"
   },
   "link": {
     "reorder": "Reorder",
@@ -851,8 +852,8 @@
     "cta": "Discover Premium"
   },
   "welcomeEmail": {
-    "subject": "Welcome to liens.app 👋",
-    "body": "Hi,\n\nThanks for creating your liens.app account! Your page is already online:\n{pageUrl}\n\nTo customise it, head to your dashboard:\n{dashboardUrl}\n\nA few ideas to get started:\n• Replace the example links with your own\n• Add your social networks, opening hours or address\n• Pick a theme and add a profile picture\n• Share your page address in your Instagram, TikTok or LinkedIn bio\n\nAn idea, a bug, a missing logo? Tell us here, we read everything:\n{feedbackUrl}\n\nSee you soon,\nThe liens.app team"
+    "subject": "Your liens.app account is ready",
+    "body": "Hi,\n\nYour liens.app account is ready. This is the address of your page:\n{pageUrl}\n\nTo add your links or edit it:\n{dashboardUrl}\n\nOnce the page is filled in, add its address to your Instagram, TikTok or LinkedIn profile.\n\nA question or a problem? Write to us here:\n{feedbackUrl}\n\nThe liens.app team"
   },
   "premium": {
     "meta": {
@@ -1087,7 +1088,7 @@
       },
       "links": {
         "title": "Add your links",
-        "desc": "At least two links of your own instead of the examples. Coming from Linktree? Import your links from Settings."
+        "desc": "At least two links. Coming from Linktree? Import your links from Settings."
       },
       "infos": {
         "title": "Add practical info",
@@ -1498,5 +1499,99 @@
     "whyOlder": "You're getting this one-off message because you have a liens.app account. There will be no follow-up.",
     "unsubscribe": "Stop receiving this kind of message: {url}",
     "unsubscribed": "Done: you won't receive this kind of message from liens.app anymore. Account emails (password, security) are still sent."
+  },
+  "start": {
+    "metaTitle": "Create my page",
+    "step": "Step {step} of 3",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Continue",
+    "purpose": {
+      "title": "Who is this page for?",
+      "personal": {
+        "label": "For me",
+        "desc": "My social networks and links"
+      },
+      "creator": {
+        "label": "For my creative work",
+        "desc": "Music, video, photos, writing…"
+      },
+      "business": {
+        "label": "For my business",
+        "desc": "Shop, restaurant, freelance…"
+      },
+      "association": {
+        "label": "For a non-profit or a club",
+        "desc": "Sports club, collective, school…"
+      }
+    },
+    "links": {
+      "title": "Which links do you want to show?",
+      "hint": "Tick your networks, then type your username or paste the link.",
+      "networks": "Networks",
+      "more": "Other networks",
+      "handle": "Username or link",
+      "website": "Website",
+      "websitePlaceholder": "mysite.com",
+      "phone": "Phone",
+      "email": "Email",
+      "public": "Everyone can see it on your page.",
+      "linktree": "Already have a Linktree?",
+      "linktreeCta": "Import my links",
+      "errorNetwork": "Type your username without spaces, or paste the link.",
+      "errorWhatsapp": "Add the country code, for example +44 7911 123456.",
+      "errorMastodon": "Type the full username, for example @marie@mastodon.social.",
+      "errorWebsite": "This address doesn't work. Example: mysite.com",
+      "errorPhone": "This number is too short.",
+      "errorEmail": "This email address is incomplete."
+    },
+    "look": {
+      "title": "What does your page look like?",
+      "hint": "You can change all of this later.",
+      "addPhoto": "Add a photo",
+      "changePhoto": "Change photo",
+      "uploading": "Uploading…",
+      "errorPhoto": "Photo not accepted. Try a JPG or PNG file under 10 MB.",
+      "name": "Display name",
+      "namePlaceholder": {
+        "personal": "Emma Clarke",
+        "creator": "Emma Clarke",
+        "business": "The Corner Bistro",
+        "association": "Friends of Cycling"
+      },
+      "tagline": "One line about you",
+      "taglinePlaceholder": {
+        "personal": "Leeds, running and photography",
+        "creator": "Illustrator in Leeds",
+        "business": "Home cooking in Leeds, Tuesday to Saturday",
+        "association": "Bike rides every Sunday"
+      },
+      "theme": "Colours",
+      "preview": "Preview of your page",
+      "finish": "Create my page",
+      "saving": "Creating…",
+      "error": "The page couldn't be created. Please try again."
+    },
+    "done": {
+      "title": "Your page is online",
+      "intro": "Copy its address, then add it to your profiles.",
+      "address": "Your page address",
+      "copy": "Copy",
+      "copied": "Copied",
+      "putOn": "Add it to {network}",
+      "instagram": [
+        "Open your profile, then “Edit profile”.",
+        "Tap “Links”, then “Add external link”.",
+        "Paste the address and confirm."
+      ],
+      "tiktok": [
+        "Open your profile, then “Edit profile”.",
+        "Tap “Website” or “Links”.",
+        "Paste the address and save."
+      ],
+      "tiktokNote": "Can't see this field? TikTok only offers it to some accounts, depending on followers and country. You can still write the address in your bio.",
+      "view": "See my page",
+      "edit": "Edit my page"
+    }
   }
 }

@@ -198,9 +198,8 @@
   },
   "links": {
     "pageTitle": "I miei link",
-    "empty": "Nessun link per ora. Aggiungine uno!",
-    "exampleBanner": "Questi sono link di esempio — modificali per iniziare!",
-    "exampleBannerDismiss": "Ignora",
+    "empty": "La tua pagina è vuota.",
+    "exampleBanner": "I blocchi di esempio non compaiono sulla tua pagina pubblica. Modificali o eliminali.",
     "addLink": "+ Link",
     "addSeparator": "+ Separatore",
     "addText": "+ Testo",
@@ -229,7 +228,9 @@
     "defaultFormTitle": "Contattami",
     "addReview": "+ Recensione Google",
     "addPayment": "+ Mancia / Pagamento",
-    "insertHere": "Inserisci un blocco qui"
+    "insertHere": "Inserisci un blocco qui",
+    "emptyStart": "Rispondi a 3 domande",
+    "exampleBannerDelete": "Elimina gli esempi"
   },
   "link": {
     "reorder": "Riorganizza",
@@ -851,8 +852,8 @@
     "cta": "Scopri Premium"
   },
   "welcomeEmail": {
-    "subject": "Benvenuto su liens.app 👋",
-    "body": "Ciao,\n\ngrazie per aver creato il tuo account su liens.app! La tua pagina è già online:\n{pageUrl}\n\nPer personalizzarla, vai alla tua dashboard:\n{dashboardUrl}\n\nQualche idea per iniziare:\n• Sostituisci i link di esempio con i tuoi\n• Aggiungi i tuoi social, gli orari o l'indirizzo\n• Scegli un tema e aggiungi una foto profilo\n• Condividi l'indirizzo della tua pagina nella bio di Instagram, TikTok o LinkedIn\n\nUn'idea, un bug, un logo mancante? Scrivicelo qui, leggiamo tutto:\n{feedbackUrl}\n\nA presto,\nIl team di liens.app"
+    "subject": "Il tuo account liens.app è stato creato",
+    "body": "Ciao,\n\nil tuo account liens.app è stato creato. Questo è l'indirizzo della tua pagina:\n{pageUrl}\n\nPer aggiungere i tuoi link o modificarla:\n{dashboardUrl}\n\nQuando la pagina è pronta, aggiungi l'indirizzo al tuo profilo Instagram, TikTok o LinkedIn.\n\nUna domanda o un problema? Scrivici qui:\n{feedbackUrl}\n\nIl team di liens.app"
   },
   "premium": {
     "meta": {
@@ -1087,7 +1088,7 @@
       },
       "links": {
         "title": "Aggiungi i tuoi link",
-        "desc": "Almeno due link tuoi al posto degli esempi. Arrivi da Linktree? Importa i tuoi link dalle Impostazioni."
+        "desc": "Almeno due link. Arrivi da Linktree? Importa i tuoi link dalle Impostazioni."
       },
       "infos": {
         "title": "Aggiungi le info pratiche",
@@ -1498,5 +1499,99 @@
     "whyOlder": "Ricevi questo messaggio unico perché hai un account su liens.app. Non ci saranno solleciti.",
     "unsubscribe": "Non ricevere più questo tipo di messaggi: {url}",
     "unsubscribed": "Fatto: non riceverai più questo tipo di messaggi da liens.app. Le email relative al tuo account (password, sicurezza) continuano a essere inviate."
+  },
+  "start": {
+    "metaTitle": "Crea la mia pagina",
+    "step": "Passo {step} di 3",
+    "skip": "Salta",
+    "back": "Indietro",
+    "next": "Continua",
+    "purpose": {
+      "title": "Per chi è questa pagina?",
+      "personal": {
+        "label": "Per me",
+        "desc": "I miei social e i miei link"
+      },
+      "creator": {
+        "label": "Per le mie creazioni",
+        "desc": "Musica, video, foto, scrittura…"
+      },
+      "business": {
+        "label": "Per la mia attività",
+        "desc": "Negozio, ristorante, freelance…"
+      },
+      "association": {
+        "label": "Per un'associazione",
+        "desc": "Club, collettivo, scuola…"
+      }
+    },
+    "links": {
+      "title": "Quali link vuoi mostrare?",
+      "hint": "Seleziona i tuoi social, poi scrivi il nome utente o incolla il link.",
+      "networks": "Social",
+      "more": "Altri social",
+      "handle": "Nome utente o link",
+      "website": "Sito web",
+      "websitePlaceholder": "miosito.it",
+      "phone": "Telefono",
+      "email": "Email",
+      "public": "Visibile a tutti sulla tua pagina.",
+      "linktree": "Hai già un Linktree?",
+      "linktreeCta": "Importa i miei link",
+      "errorNetwork": "Scrivi il nome utente senza spazi o incolla il link.",
+      "errorWhatsapp": "Aggiungi il prefisso del paese, ad esempio +39 312 345 6789.",
+      "errorMastodon": "Scrivi il nome completo, ad esempio @marie@mastodon.social.",
+      "errorWebsite": "Questo indirizzo non funziona. Esempio: miosito.it",
+      "errorPhone": "Questo numero è troppo corto.",
+      "errorEmail": "Questo indirizzo email è incompleto."
+    },
+    "look": {
+      "title": "Che aspetto ha la tua pagina?",
+      "hint": "Potrai cambiare tutto più tardi.",
+      "addPhoto": "Aggiungi una foto",
+      "changePhoto": "Cambia la foto",
+      "uploading": "Invio…",
+      "errorPhoto": "Foto non accettata. Prova con un file JPG o PNG sotto i 10 MB.",
+      "name": "Nome visualizzato",
+      "namePlaceholder": {
+        "personal": "Giulia Rossi",
+        "creator": "Giulia Rossi",
+        "business": "Trattoria da Anna",
+        "association": "Amici della bici"
+      },
+      "tagline": "Una frase per presentarti",
+      "taglinePlaceholder": {
+        "personal": "Torino, corsa e fotografia",
+        "creator": "Illustratrice a Torino",
+        "business": "Cucina casalinga a Torino, dal martedì al sabato",
+        "association": "Uscite in bici ogni domenica"
+      },
+      "theme": "Colori",
+      "preview": "Anteprima della tua pagina",
+      "finish": "Crea la mia pagina",
+      "saving": "Creazione…",
+      "error": "Non è stato possibile creare la pagina. Riprova."
+    },
+    "done": {
+      "title": "La tua pagina è online",
+      "intro": "Copia l'indirizzo e aggiungilo ai tuoi profili.",
+      "address": "Indirizzo della tua pagina",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "putOn": "Aggiungila su {network}",
+      "instagram": [
+        "Apri il tuo profilo, poi «Modifica profilo».",
+        "Tocca «Link», poi «Aggiungi link esterno».",
+        "Incolla l'indirizzo e conferma."
+      ],
+      "tiktok": [
+        "Apri il tuo profilo, poi «Modifica profilo».",
+        "Tocca «Sito web» o «Link».",
+        "Incolla l'indirizzo e salva."
+      ],
+      "tiktokNote": "Non vedi questo campo? TikTok lo offre solo ad alcuni account, in base ai follower e al paese. Puoi comunque scrivere l'indirizzo nella bio.",
+      "view": "Vedi la mia pagina",
+      "edit": "Modifica la mia pagina"
+    }
   }
 }
