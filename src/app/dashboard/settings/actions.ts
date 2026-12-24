@@ -22,6 +22,11 @@ import { cancelEmailChange, createEmailChangeToken } from "@/lib/email-change";
 import { passkeyReauthOptions, verifyPasskeyReauth } from "@/lib/passkey-reauth";
 import { sendEmailChangeConfirmEmail } from "@/lib/security-email";
 import { parseLegalNotice, toStoredLegalNotice } from "@/lib/legal-notice";
+import { BlockMetadataError, cleanBlockMetadata, MAX_BLOCKS_PER_PAGE } from "@/lib/block-metadata";
+import { defaultBlockMetadata } from "@/lib/api/blocks";
+import { getPremiumStatus } from "@/lib/premium";
+import { THEMES, PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
+import { isLinktreeImageUrl } from "@/lib/linktree-import";
 
 const LinkImportSchema = z.object({
   type: z.enum(["link", "separator", "text", "hours", "address", "socials", "contact", "announcement", "booking", "menu", "events", "form", "review", "payment"]),
@@ -37,19 +42,30 @@ const LinkImportSchema = z.object({
 const ImportSchema = z.object({
   version: z.string(),
   profile: z.object({
-    displayName: z.string().nullable().optional(),
-    tagline: z.string().nullable().optional(),
-    bio: z.string().nullable().optional(),
+    displayName: z.string().max(60).nullable().optional(),
+    tagline: z.string().max(100).nullable().optional(),
+    bio: z.string().max(Number(process.env.BIO_MAX_LENGTH ?? 600)).nullable().optional(),
     theme: z.string().optional(),
     legalNotice: z.unknown().optional(),
-    avatarSize: z.number().int().optional(),
+    avatarSize: z.number().int().min(40).max(256).optional(),
     avatarZoom: z.number().min(1).max(3).optional(),
     avatarPosX: z.number().min(0).max(100).optional(),
     avatarPosY: z.number().min(0).max(100).optional(),
-    avatarUrl: z.string().nullable().optional(),
+    avatarUrl: z.string().max(2048).nullable().optional(),
   }).optional(),
-  links: z.array(LinkImportSchema).optional(),
+  links: z.array(LinkImportSchema).max(MAX_BLOCKS_PER_PAGE).optional(),
 });
+
+/** Settings of an imported block, cleaned; the type's defaults when they can't be kept. */
+function importedMetadata(type: string, metadata: unknown, premium: boolean): object | undefined {
+  if (metadata === undefined || metadata === null) return defaultBlockMetadata(type);
+  try {
+    return cleanBlockMetadata(type, withoutSync(metadata), { premium });
+  } catch (e) {
+    if (e instanceof BlockMetadataError) return defaultBlockMetadata(type);
+    throw e;
+  }
+}
 
 export type SettingsState = { error: string } | { success: string } | null;
 
@@ -183,6 +199,11 @@ export async function importDataAction(
   if (!result.success) return { error: "importInvalidFormat" };
 
   const { profile, links } = result.data;
+  const premium = await getPremiumStatus(session.user.id);
+  // A theme of the list, and a Premium one only on a Premium account.
+  const theme = profile?.theme !== undefined && profile.theme in THEMES && (premium || !PREMIUM_THEME_IDS.has(profile.theme as ThemeId))
+    ? profile.theme
+    : undefined;
 
   await db.$transaction(async (tx) => {
     if (profile) {
@@ -192,7 +213,7 @@ export async function importDataAction(
           ...(profile.displayName !== undefined && { displayName: profile.displayName }),
           ...(profile.tagline !== undefined && { tagline: profile.tagline }),
           ...(profile.bio !== undefined && { bio: profile.bio }),
-          ...(profile.theme !== undefined && { theme: profile.theme }),
+          ...(theme !== undefined && { theme }),
           ...(profile.avatarSize !== undefined && { avatarSize: profile.avatarSize }),
           ...(profile.avatarUrl !== undefined && { avatarUrl: profile.avatarUrl }),
           ...(profile.avatarZoom !== undefined && { avatarZoom: profile.avatarZoom }),
@@ -215,10 +236,10 @@ export async function importDataAction(
             position: link.position ?? i,
             enabled: link.enabled,
             showPreview: link.showPreview,
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            // A sync isn't carried over by an import: the block becomes a normal one.
-            metadata: (withoutSync(link.metadata) as any) ?? null,
-            iconUrl: link.iconUrl ?? null,
+            // Cleaned like a dashboard change; a sync isn't carried over by an import.
+            metadata: importedMetadata(link.type, link.metadata, premium),
+            // Only the Linktree images an import from Linktree stores.
+            iconUrl: isLinktreeImageUrl(link.iconUrl) ? link.iconUrl : null,
           })),
         });
       }

@@ -9,6 +9,7 @@ import { DEFAULT_HOURS } from "@/lib/hours";
 import { DEFAULT_ADDRESS } from "@/lib/address";
 import { DEFAULT_CONTACT } from "@/lib/contact";
 import { getPremiumStatus } from "@/lib/premium";
+import { MAX_BLOCKS_PER_PAGE, PREMIUM_BLOCK_TYPES } from "@/lib/block-metadata";
 import { DEFAULT_MENU } from "@/lib/menu";
 import { DEFAULT_CONTACT_FORM } from "@/lib/contact-form";
 
@@ -99,13 +100,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Données invalides." }, { status: 422 });
   }
 
+  if ((await db.link.count({ where: { userId: session.user.id } })) >= MAX_BLOCKS_PER_PAGE) {
+    return NextResponse.json({ error: `Too many blocks on this page (${MAX_BLOCKS_PER_PAGE} max)` }, { status: 422 });
+  }
+
   const maxPosition = await db.link.aggregate({
     where: { userId: session.user.id },
     _max: { position: true },
   });
 
   const data = parsed.data;
-  if ((data.type === "announcement" || data.type === "menu" || data.type === "events" || data.type === "form") && !(await getPremiumStatus(session.user.id))) {
+  if (PREMIUM_BLOCK_TYPES.has(data.type) && !(await getPremiumStatus(session.user.id))) {
     return NextResponse.json({ error: "Premium required" }, { status: 403 });
   }
   const link = await db.link.create({
