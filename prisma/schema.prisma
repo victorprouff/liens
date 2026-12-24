@@ -83,6 +83,9 @@ model User {
   buttonShadow          String   @default("none")
   fontFamily            String   @default("default")
   isActive     Boolean  @default(true)
+  // Bumped when the password changes or is reset: sessions signed in with an
+  // older value are signed out (see jwt callback in lib/auth.ts).
+  sessionVersion Int    @default(0)
   isAdmin      Boolean  @default(false)
   isPremium    Boolean  @default(false)
   // Premium pages hide the "liens.app" footer unless the owner keeps it.

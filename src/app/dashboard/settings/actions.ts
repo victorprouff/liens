@@ -10,7 +10,7 @@ import { cancelSubscriptionNow, createPortalUrl, syncCheckoutTransaction } from 
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isSafeLinkUrl, MAX_BLOCK_METADATA_CHARS } from "@/lib/url-schema";
-import { auth, signOut } from "@/lib/auth";
+import { auth, signIn, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { trackServerEvent } from "@/lib/umami";
@@ -135,7 +135,7 @@ export async function changePasswordAction(
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { passwordHash: true },
+    select: { passwordHash: true, email: true },
   });
   if (!user) redirect("/login");
 
@@ -145,7 +145,19 @@ export async function changePasswordAction(
   }
 
   const passwordHash = await bcrypt.hash(newPassword, 10);
-  await db.user.update({ where: { id: session.user.id }, data: { passwordHash } });
+  // New session version: every other device is signed out.
+  await db.user.update({
+    where: { id: session.user.id },
+    data: { passwordHash, sessionVersion: { increment: 1 } },
+  });
+  // This browser stays signed in: a fresh sign-in with the new password
+  // replaces its session cookie with one carrying the new version.
+  try {
+    await signIn("credentials", { email: user.email, password: newPassword, redirect: false });
+  } catch (err) {
+    // Worst case, this session ends at its next check and the user signs in again.
+    console.warn("[auth] re-sign-in after password change failed:", (err as Error).message);
+  }
   return { success: "passwordUpdated" };
 }
 
