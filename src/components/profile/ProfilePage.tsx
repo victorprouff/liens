@@ -106,7 +106,7 @@ export function ProfilePage({ user, theme, isPremium, appUrl, profileUrl, custom
   const linkProps = (link: { id: string; url: string | null }) => ({
     href: link.url ?? undefined,
     target: "_blank",
-    rel: "noopener noreferrer",
+    rel: "noopener noreferrer nofollow ugc",
     "data-track": link.id,
   });
 

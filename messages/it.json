@@ -177,9 +177,13 @@
       "saving": "Conferma in corso…",
       "done": "Fatto: il tuo account ora usa {email}.",
       "goToSettings": "Vai alle impostazioni",
-      "invalidToken": "Questo link è scaduto o è già stato usato. Richiedilo di nuovo dalle Impostazioni.",
+      "invalidToken": "Questo link è scaduto o è già stato usato. Richiedine uno nuovo dalla tua dashboard.",
       "emailTaken": "Questo indirizzo è già usato da un altro account.",
-      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto."
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+      "signupTitle": "Conferma il tuo indirizzo",
+      "signupIntro": "{email} è il tuo indirizzo?",
+      "signupDone": "Indirizzo confermato, la tua pagina è online.",
+      "signupNext": "Vedi l'indirizzo della mia pagina"
     }
   },
   "nav": {
@@ -1429,7 +1433,11 @@
     "emailChangeIgnore": "Se non hai fatto tu questa richiesta, ignora questa email: nessun account verrà modificato.",
     "emailChangedSubject": "L'indirizzo del tuo account è stato modificato — liens.app",
     "emailChangedBody": "L'indirizzo email del tuo account liens.app ora è {email}. Questo indirizzo non riceve più le email dell'account.",
-    "emailChangedNote": "Se non sei stato tu, rispondi subito a questa email così possiamo bloccare l'account."
+    "emailChangedNote": "Se non sei stato tu, rispondi subito a questa email così possiamo bloccare l'account.",
+    "signupSubject": "Conferma il tuo indirizzo email — liens.app",
+    "signupBody": "Il tuo account liens.app è stato creato. Conferma il tuo indirizzo con il pulsante qui sotto per mettere online la tua pagina. Il link è valido per 24 ore.",
+    "signupButton": "Conferma il mio indirizzo",
+    "signupIgnore": "Non hai creato un account? Ignora questa email, nessuna pagina verrà pubblicata."
   },
   "legalNotice": {
     "title": "Note legali",
@@ -1591,7 +1599,18 @@
       ],
       "tiktokNote": "Non vedi questo campo? TikTok lo offre solo ad alcuni account, in base ai follower e al paese. Puoi comunque scrivere l'indirizzo nella bio.",
       "view": "Vedi la mia pagina",
-      "edit": "Modifica la mia pagina"
+      "edit": "Modifica la mia pagina",
+      "titleWaiting": "La tua pagina è pronta",
+      "introWaiting": "Conferma il tuo indirizzo email per metterla online."
     }
+  },
+  "emailCheck": {
+    "title": "Conferma il tuo indirizzo email",
+    "text": "La tua pagina sarà online appena apri il link inviato a {email}. Controlla anche nello spam.",
+    "resend": "Invia di nuovo l'email",
+    "sending": "Invio…",
+    "sent": "Email inviata.",
+    "rateLimited": "Troppi invii. Riprova tra un'ora.",
+    "failed": "Non è stato possibile inviare l'email. Riprova più tardi."
   }
 }

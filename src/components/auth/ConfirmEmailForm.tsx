@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { confirmEmailChangeAction } from "@/app/(auth)/confirm-email/actions";
 import { authPrimaryButtonClass } from "./styles";
 
-export function ConfirmEmailForm({ token, email }: { token: string; email: string }) {
+export function ConfirmEmailForm({ token, email, signup }: { token: string; email: string; signup: boolean }) {
   const t = useTranslations("auth.confirmEmail");
   const [state, action, isPending] = useActionState(confirmEmailChangeAction, null);
 
@@ -23,7 +23,7 @@ export function ConfirmEmailForm({ token, email }: { token: string; email: strin
     <form action={action} className="space-y-4">
       {state && "error" in state && <p className="text-sm text-red-600 dark:text-red-400">{t(state.error)}</p>}
       <input type="hidden" name="token" value={token} />
-      <p className="text-sm text-gray-700 dark:text-gray-300">{t("intro", { email })}</p>
+      <p className="text-sm text-gray-700 dark:text-gray-300">{t(signup ? "signupIntro" : "intro", { email })}</p>
       <button type="submit" disabled={isPending} className={authPrimaryButtonClass}>
         {isPending ? t("saving") : t("submit")}
       </button>

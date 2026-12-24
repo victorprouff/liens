@@ -55,7 +55,11 @@ export async function pendingEmailChange(userId: string): Promise<string | null>
     where: { identifier: { startsWith: userPrefix(userId) }, expires: { gt: new Date() } },
     select: { identifier: true },
   });
-  return row ? (parse(row.identifier)?.email ?? null) : null;
+  const email = row ? (parse(row.identifier)?.email ?? null) : null;
+  if (!email) return null;
+  // Same address as the account: that's the sign-up check (lib/email-check.ts), not a change.
+  const user = await db.user.findUnique({ where: { id: userId }, select: { email: true } });
+  return user?.email === email ? null : email;
 }
 
 /** Drops the pending request (the person cancelled it). */

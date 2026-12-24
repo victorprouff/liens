@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
 import { getProfileUrl } from "@/lib/utils";
 import { getAppUrl } from "@/lib/app-url";
 import { SEO_PAGES } from "@/lib/seo-pages";
@@ -11,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const isMultiTenant = process.env.MULTI_TENANT === "true";
 
   const users = await db.user.findMany({
-    where: { isActive: true, links: { some: { isExample: false } } },
+    where: { ...ONLINE_ACCOUNT, links: { some: { isExample: false } } },
     select: { username: true, updatedAt: true },
   });
 

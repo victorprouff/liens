@@ -177,9 +177,13 @@
       "saving": "Confirmation…",
       "done": "C'est fait : votre compte utilise maintenant {email}.",
       "goToSettings": "Aller aux paramètres",
-      "invalidToken": "Ce lien a expiré ou a déjà servi. Refaites la demande depuis Paramètres.",
+      "invalidToken": "Ce lien a expiré ou a déjà servi. Demandez-en un nouveau depuis votre tableau de bord.",
       "emailTaken": "Cette adresse est déjà utilisée par un autre compte.",
-      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes."
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "signupTitle": "Confirmer votre adresse",
+      "signupIntro": "{email} est bien votre adresse ?",
+      "signupDone": "Adresse confirmée, votre page est en ligne.",
+      "signupNext": "Voir l'adresse de ma page"
     }
   },
   "nav": {
@@ -1429,7 +1433,11 @@
     "emailChangeIgnore": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : aucun compte ne sera modifié.",
     "emailChangedSubject": "L'adresse de votre compte a été modifiée — liens.app",
     "emailChangedBody": "L'adresse email de votre compte liens.app est maintenant {email}. Cette adresse-ci ne reçoit plus les emails du compte.",
-    "emailChangedNote": "Si ce n'est pas vous, répondez tout de suite à cet email pour que nous puissions bloquer le compte."
+    "emailChangedNote": "Si ce n'est pas vous, répondez tout de suite à cet email pour que nous puissions bloquer le compte.",
+    "signupSubject": "Confirmez votre adresse email — liens.app",
+    "signupBody": "Votre compte liens.app est créé. Confirmez votre adresse avec le bouton ci-dessous pour mettre votre page en ligne. Ce lien est valable 24 heures.",
+    "signupButton": "Confirmer mon adresse",
+    "signupIgnore": "Vous n'avez pas créé de compte ? Ignorez cet email, aucune page ne sera publiée."
   },
   "legalNotice": {
     "title": "Mentions légales",
@@ -1507,7 +1515,7 @@
     "back": "Retour",
     "next": "Continuer",
     "purpose": {
-      "title": "Pour qui est cette page ?",
+      "title": "Pour qui est cette page ?",
       "personal": {
         "label": "Pour moi",
         "desc": "Mes réseaux et mes liens"
@@ -1526,7 +1534,7 @@
       }
     },
     "links": {
-      "title": "Quels liens voulez-vous afficher ?",
+      "title": "Quels liens voulez-vous afficher ?",
       "hint": "Cochez vos réseaux, puis écrivez votre pseudo ou collez le lien.",
       "networks": "Réseaux",
       "more": "Autres réseaux",
@@ -1536,7 +1544,7 @@
       "phone": "Téléphone",
       "email": "Email",
       "public": "Visible par tous sur votre page.",
-      "linktree": "Vous avez déjà un Linktree ?",
+      "linktree": "Vous avez déjà un Linktree ?",
       "linktreeCta": "Importer mes liens",
       "errorNetwork": "Écrivez votre pseudo sans espace, ou collez le lien.",
       "errorWhatsapp": "Ajoutez l'indicatif du pays, par exemple +33 6 12 34 56 78.",
@@ -1546,7 +1554,7 @@
       "errorEmail": "Cette adresse email est incomplète."
     },
     "look": {
-      "title": "À quoi ressemble votre page ?",
+      "title": "À quoi ressemble votre page ?",
       "hint": "Tout se change plus tard.",
       "addPhoto": "Ajouter une photo",
       "changePhoto": "Changer la photo",
@@ -1580,18 +1588,29 @@
       "copied": "Copié",
       "putOn": "L'ajouter sur {network}",
       "instagram": [
-        "Ouvrez votre profil, puis « Modifier le profil ».",
-        "Touchez « Liens », puis « Ajouter un lien externe ».",
+        "Ouvrez votre profil, puis « Modifier le profil ».",
+        "Touchez « Liens », puis « Ajouter un lien externe ».",
         "Collez l'adresse et validez."
       ],
       "tiktok": [
-        "Ouvrez votre profil, puis « Modifier le profil ».",
-        "Touchez « Site web » ou « Liens ».",
+        "Ouvrez votre profil, puis « Modifier le profil ».",
+        "Touchez « Site web » ou « Liens ».",
         "Collez l'adresse et enregistrez."
       ],
-      "tiktokNote": "Vous ne voyez pas ce champ ? TikTok le réserve à certains comptes, selon le nombre d'abonnés et le pays. Vous pouvez quand même écrire l'adresse dans votre bio.",
+      "tiktokNote": "Vous ne voyez pas ce champ ? TikTok le réserve à certains comptes, selon le nombre d'abonnés et le pays. Vous pouvez quand même écrire l'adresse dans votre bio.",
       "view": "Voir ma page",
-      "edit": "Modifier ma page"
+      "edit": "Modifier ma page",
+      "titleWaiting": "Votre page est prête",
+      "introWaiting": "Il reste à confirmer votre adresse email pour la mettre en ligne."
     }
+  },
+  "emailCheck": {
+    "title": "Confirmez votre adresse email",
+    "text": "Votre page sera en ligne dès que vous aurez ouvert le lien envoyé à {email}. Pensez à regarder dans les indésirables.",
+    "resend": "Renvoyer l'email",
+    "sending": "Envoi…",
+    "sent": "Email envoyé.",
+    "rateLimited": "Trop d'envois. Réessayez dans une heure.",
+    "failed": "L'email n'est pas parti. Réessayez plus tard."
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import { signIn } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -10,7 +10,7 @@ import { registerAction } from "../actions";
 const inputClass =
   "mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400";
 
-export function RegisterForm({ defaultUsername = "" }: { defaultUsername?: string }) {
+export function RegisterForm({ defaultUsername = "", stamp }: { defaultUsername?: string; stamp: string }) {
   const t = useTranslations("auth.register");
   const [state, action, isPending] = useActionState(registerAction, null);
   const emailRef = useRef("");
@@ -27,9 +27,20 @@ export function RegisterForm({ defaultUsername = "" }: { defaultUsername?: strin
   }, [state]);
 
   return (
-    <form action={action} className="space-y-3">
+    <form
+      onSubmit={(e) => {
+        // Not action={…}: React would empty every field after an error.
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        startTransition(() => action(formData));
+      }}
+      className="space-y-3"
+    >
+      {/* Trap for scripts, hidden from people (see lib/form-guard.ts) */}
+      <input name="contact_me_by_fax" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      <input type="hidden" name="form_stamp" value={stamp} />
       {state && "error" in state && (
-        <p className="text-sm text-red-600 dark:text-red-400">{t(state.error)}</p>
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">{t(state.error)}</p>
       )}
 
       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">

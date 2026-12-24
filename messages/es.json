@@ -177,9 +177,13 @@
       "saving": "Confirmando…",
       "done": "Hecho: tu cuenta usa ahora {email}.",
       "goToSettings": "Ir a los ajustes",
-      "invalidToken": "Este enlace ha caducado o ya se ha usado. Vuelve a pedirlo desde Ajustes.",
+      "invalidToken": "Este enlace ha caducado o ya se ha usado. Pide uno nuevo desde tu panel.",
       "emailTaken": "Esta dirección ya la usa otra cuenta.",
-      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos."
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+      "signupTitle": "Confirmar tu dirección",
+      "signupIntro": "¿{email} es tu dirección?",
+      "signupDone": "Dirección confirmada, tu página está en línea.",
+      "signupNext": "Ver la dirección de mi página"
     }
   },
   "nav": {
@@ -1429,7 +1433,11 @@
     "emailChangeIgnore": "Si no has hecho esta solicitud, ignora este email: no se modificará ninguna cuenta.",
     "emailChangedSubject": "Se ha cambiado la dirección de tu cuenta — liens.app",
     "emailChangedBody": "La dirección de email de tu cuenta de liens.app es ahora {email}. Esta dirección ya no recibe los emails de la cuenta.",
-    "emailChangedNote": "Si no has sido tú, responde enseguida a este email para que podamos bloquear la cuenta."
+    "emailChangedNote": "Si no has sido tú, responde enseguida a este email para que podamos bloquear la cuenta.",
+    "signupSubject": "Confirma tu dirección de email — liens.app",
+    "signupBody": "Tu cuenta de liens.app está creada. Confirma tu dirección con el botón de abajo para poner tu página en línea. Este enlace es válido durante 24 horas.",
+    "signupButton": "Confirmar mi dirección",
+    "signupIgnore": "¿No has creado una cuenta? Ignora este email, no se publicará ninguna página."
   },
   "legalNotice": {
     "title": "Aviso legal",
@@ -1591,7 +1599,18 @@
       ],
       "tiktokNote": "¿No ves este campo? TikTok solo lo ofrece a algunas cuentas, según los seguidores y el país. También puedes escribir la dirección en tu bio.",
       "view": "Ver mi página",
-      "edit": "Editar mi página"
+      "edit": "Editar mi página",
+      "titleWaiting": "Tu página está lista",
+      "introWaiting": "Solo falta confirmar tu dirección de email para ponerla en línea."
     }
+  },
+  "emailCheck": {
+    "title": "Confirma tu dirección de email",
+    "text": "Tu página estará en línea en cuanto abras el enlace enviado a {email}. Mira también en el correo no deseado.",
+    "resend": "Volver a enviar el email",
+    "sending": "Enviando…",
+    "sent": "Email enviado.",
+    "rateLimited": "Demasiados envíos. Inténtalo dentro de una hora.",
+    "failed": "No se ha podido enviar el email. Inténtalo más tarde."
   }
 }

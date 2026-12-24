@@ -177,9 +177,13 @@
       "saving": "Wird bestätigt…",
       "done": "Erledigt: Dein Konto verwendet jetzt {email}.",
       "goToSettings": "Zu den Einstellungen",
-      "invalidToken": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordere ihn in den Einstellungen erneut an.",
+      "invalidToken": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere in deinem Dashboard einen neuen an.",
       "emailTaken": "Diese Adresse wird bereits von einem anderen Konto verwendet.",
-      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
+      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
+      "signupTitle": "Adresse bestätigen",
+      "signupIntro": "Ist {email} deine Adresse?",
+      "signupDone": "Adresse bestätigt, deine Seite ist online.",
+      "signupNext": "Adresse meiner Seite ansehen"
     }
   },
   "nav": {
@@ -1429,7 +1433,11 @@
     "emailChangeIgnore": "Wenn du das nicht angefordert hast, ignoriere diese E-Mail: Es wird kein Konto geändert.",
     "emailChangedSubject": "Die Adresse deines Kontos wurde geändert — liens.app",
     "emailChangedBody": "Die E-Mail-Adresse deines liens.app-Kontos ist jetzt {email}. Diese Adresse erhält keine E-Mails des Kontos mehr.",
-    "emailChangedNote": "Wenn du das nicht warst, antworte sofort auf diese E-Mail, damit wir das Konto sperren können."
+    "emailChangedNote": "Wenn du das nicht warst, antworte sofort auf diese E-Mail, damit wir das Konto sperren können.",
+    "signupSubject": "Bestätige deine E-Mail-Adresse — liens.app",
+    "signupBody": "Dein liens.app-Konto ist erstellt. Bestätige deine Adresse mit der Schaltfläche unten, damit deine Seite online geht. Der Link ist 24 Stunden gültig.",
+    "signupButton": "Adresse bestätigen",
+    "signupIgnore": "Du hast kein Konto erstellt? Ignoriere diese E-Mail, es wird keine Seite veröffentlicht."
   },
   "legalNotice": {
     "title": "Impressum",
@@ -1591,7 +1599,18 @@
       ],
       "tiktokNote": "Du siehst dieses Feld nicht? TikTok bietet es je nach Followerzahl und Land nur manchen Konten an. Du kannst die Adresse trotzdem in deine Bio schreiben.",
       "view": "Meine Seite ansehen",
-      "edit": "Meine Seite bearbeiten"
+      "edit": "Meine Seite bearbeiten",
+      "titleWaiting": "Deine Seite ist fertig",
+      "introWaiting": "Bestätige noch deine E-Mail-Adresse, damit sie online geht."
     }
+  },
+  "emailCheck": {
+    "title": "Bestätige deine E-Mail-Adresse",
+    "text": "Deine Seite geht online, sobald du den Link öffnest, den wir an {email} geschickt haben. Schau auch im Spam-Ordner nach.",
+    "resend": "E-Mail erneut senden",
+    "sending": "Wird gesendet…",
+    "sent": "E-Mail gesendet.",
+    "rateLimited": "Zu viele E-Mails gesendet. Versuche es in einer Stunde erneut.",
+    "failed": "Die E-Mail konnte nicht gesendet werden. Versuche es später erneut."
   }
 }

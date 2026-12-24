@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { db } from "@/lib/db";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
 import { rateLimit, clientIpKey } from "@/lib/rate-limit";
 import { deviceOf, isBot } from "@/lib/click-stats";
 import { classifyVisit } from "@/lib/visit-source";
@@ -34,7 +35,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ usernam
     return new NextResponse(null, { status: 204 });
   }
 
-  const user = await db.user.findUnique({ where: { username, isActive: true }, select: { id: true, excludedIps: true } });
+  const user = await db.user.findUnique({ where: { username, ...ONLINE_ACCOUNT }, select: { id: true, excludedIps: true } });
   if (!user) return new NextResponse(null, { status: 404 });
   // The owner's own visits (signed in, or from an excluded IP) are not counted.
   if (await isExcludedFromStats(h, user)) return new NextResponse(null, { status: 204 });

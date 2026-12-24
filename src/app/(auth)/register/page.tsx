@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { formStamp } from "@/lib/form-guard";
 import { isRegistrationOpen } from "@/lib/registration";
 import { Logo } from "@/components/Logo";
 import { RegisterForm } from "./_components/RegisterForm";
@@ -32,7 +33,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           <p className="text-gray-500 dark:text-gray-400">{t("subtitle")}</p>
         </div>
         <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8">
-          <RegisterForm defaultUsername={defaultUsername} />
+          <RegisterForm defaultUsername={defaultUsername} stamp={formStamp()} />
         </div>
       </div>
       <MarketingAnalytics />

@@ -3,6 +3,7 @@ import { unstable_cache, revalidateTag } from "next/cache";
 import { safeFetch } from "@/lib/safe-fetch";
 import { db } from "@/lib/db";
 import { getAudioInfo, fetchAudioThumb } from "@/lib/audio";
+import { ONLINE_ACCOUNT } from "@/lib/email-check";
 import { isHiddenFromVisitors } from "@/lib/example-blocks";
 import { PREMIUM_THEME_IDS, type ThemeId } from "@/lib/themes";
 
@@ -62,7 +63,7 @@ async function resolveShortLink(url: string): Promise<string> {
 
 async function loadProfile(username: string) {
   const user = await db.user.findUnique({
-    where: { username, isActive: true },
+    where: { username, ...ONLINE_ACCOUNT },
     select: {
       id: true,
       username: true,

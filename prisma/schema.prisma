@@ -60,6 +60,8 @@ model User {
   id           String   @id @default(cuid())
   email        String   @unique
   emailVerified DateTime?
+  // Signed up since the email check exists: the page is online once emailVerified is set (lib/email-check.ts).
+  emailCheckRequired Boolean @default(false)
   username     String   @unique
   passwordHash String?
   displayName  String?

@@ -177,9 +177,13 @@
       "saving": "Confirming…",
       "done": "Done: your account now uses {email}.",
       "goToSettings": "Go to settings",
-      "invalidToken": "This link has expired or was already used. Ask again from Settings.",
+      "invalidToken": "This link has expired or was already used. Ask for a new one from your dashboard.",
       "emailTaken": "This address is already used by another account.",
-      "rateLimited": "Too many attempts. Try again in a few minutes."
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "signupTitle": "Confirm your address",
+      "signupIntro": "Is {email} your address?",
+      "signupDone": "Address confirmed, your page is online.",
+      "signupNext": "See my page address"
     }
   },
   "nav": {
@@ -1429,7 +1433,11 @@
     "emailChangeIgnore": "If you didn't ask for this, ignore this email: no account will be changed.",
     "emailChangedSubject": "Your account address was changed — liens.app",
     "emailChangedBody": "The email address of your liens.app account is now {email}. This address no longer receives the account's emails.",
-    "emailChangedNote": "If this wasn't you, reply to this email right away so we can lock the account."
+    "emailChangedNote": "If this wasn't you, reply to this email right away so we can lock the account.",
+    "signupSubject": "Confirm your email address — liens.app",
+    "signupBody": "Your liens.app account is ready. Confirm your address with the button below to put your page online. This link works for 24 hours.",
+    "signupButton": "Confirm my address",
+    "signupIgnore": "Didn't create an account? Ignore this email, no page will be published."
   },
   "legalNotice": {
     "title": "Legal notice",
@@ -1591,7 +1599,18 @@
       ],
       "tiktokNote": "Can't see this field? TikTok only offers it to some accounts, depending on followers and country. You can still write the address in your bio.",
       "view": "See my page",
-      "edit": "Edit my page"
+      "edit": "Edit my page",
+      "titleWaiting": "Your page is ready",
+      "introWaiting": "Confirm your email address to put it online."
     }
+  },
+  "emailCheck": {
+    "title": "Confirm your email address",
+    "text": "Your page goes online once you open the link sent to {email}. Check your spam folder too.",
+    "resend": "Send the email again",
+    "sending": "Sending…",
+    "sent": "Email sent.",
+    "rateLimited": "Too many emails sent. Try again in an hour.",
+    "failed": "The email couldn't be sent. Try again later."
   }
 }

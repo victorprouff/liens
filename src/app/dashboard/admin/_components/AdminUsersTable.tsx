@@ -12,6 +12,8 @@ type User = {
   isPremium: boolean;
   isAdmin: boolean;
   pageUrl: string;
+  /** Signed up but never confirmed the address: the page is not online. */
+  awaitsEmail: boolean;
   _count: { links: number; clicks: number };
 };
 
@@ -60,12 +62,13 @@ export function AdminUsersTable({ users, currentUserId }: { users: User[]; curre
                   <Badge active={user.isPremium} label="Premium" />
                   <Badge active={user.isAdmin} label="Admin" />
                   {!user.isActive && <Badge active={false} label="Inactif" />}
+                  {user.awaitsEmail && <Badge active={false} label="Email non confirmé" />}
                 </div>
               </td>
               <td className="px-4 py-3">
                 <div className="flex items-center justify-end gap-2">
-                  {/* A suspended account has no public page. */}
-                  {user.isActive && (
+                  {/* No public page for a suspended or unconfirmed account. */}
+                  {user.isActive && !user.awaitsEmail && (
                     <a
                       href={user.pageUrl}
                       target="_blank"

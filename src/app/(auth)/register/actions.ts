@@ -10,6 +10,8 @@ import { RESERVED_USERNAMES } from "@/lib/reserved-usernames";
 import { sendMail, adminEmail } from "@/lib/mailer";
 import { isStrongPassword } from "@/lib/password";
 import { sendWelcomeEmail } from "@/lib/welcome-email";
+import { emailCheckAtSignup, sendSignupCheck } from "@/lib/email-check";
+import { looksAutomated } from "@/lib/form-guard";
 import { trackServerEvent } from "@/lib/umami";
 
 export type RegisterState = { error: string } | { success: true } | null;
@@ -29,6 +31,8 @@ export async function registerAction(
   if (!rateLimit(`register:${clientIpKey(await headers())}`, 5, 60 * 60_000).allowed) {
     return { error: "errorRateLimited" };
   }
+
+  if (looksAutomated(formData)) return { error: "errorGeneric" };
 
   if (!isStrongPassword(password)) return { error: "errorPasswordTooShort" };
   if (password !== confirm) return { error: "errorPasswordMismatch" };
@@ -57,11 +61,17 @@ export async function registerAction(
   ]);
 
   // The page starts empty: the guided start (/dashboard/start) fills it.
-  await db.user.create({ data: { email, username, passwordHash, language } });
+  const emailCheck = emailCheckAtSignup();
+  const user = await db.user.create({ data: { email, username, passwordHash, language, emailCheckRequired: emailCheck } });
   // The address may have been visited before (cached "not found" page).
   revalidateProfile(username);
 
-  sendWelcomeEmail({ email, username, language });
+  if (emailCheck) {
+    // Not awaited: a slow mail server must not hold the sign-up. The dashboard can send it again.
+    sendSignupCheck(user.id).catch((err) => console.error("[email-check] not sent:", err));
+  } else {
+    sendWelcomeEmail({ email, username, language });
+  }
   await trackServerEvent("signup", "/register", { method: "password" });
 
   if (adminEmail) {

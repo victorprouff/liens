@@ -31,7 +31,7 @@ export function PaymentBlock({ linkId, title, url, theme, preview = false, compa
 
   if (preview || !url) return <div className={cls}>{content}</div>;
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer" data-track={linkId} className={cls}>
+    <a href={url} target="_blank" rel="noopener noreferrer nofollow ugc" data-track={linkId} className={cls}>
       {content}
     </a>
   );
