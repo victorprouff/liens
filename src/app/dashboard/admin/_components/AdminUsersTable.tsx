@@ -11,6 +11,7 @@ type User = {
   isActive: boolean;
   isPremium: boolean;
   isAdmin: boolean;
+  pageUrl: string;
   _count: { links: number; clicks: number };
 };
 
@@ -63,6 +64,18 @@ export function AdminUsersTable({ users, currentUserId }: { users: User[]; curre
               </td>
               <td className="px-4 py-3">
                 <div className="flex items-center justify-end gap-2">
+                  {/* A suspended account has no public page. */}
+                  {user.isActive && (
+                    <a
+                      href={user.pageUrl}
+                      target="_blank"
+                      rel="noopener"
+                      aria-label={`Voir la page de @${user.username} (nouvel onglet)`}
+                      className="whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      Voir la page ↗
+                    </a>
+                  )}
                   <form action={() => togglePremium(user.id)}>
                     <button
                       type="submit"

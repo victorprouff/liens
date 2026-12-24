@@ -43,6 +43,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ usernam
   try {
     body = await req.json();
   } catch {}
+  // Opened from the admin's list of users: a check, not a visit.
+  if (body.src === "admin") return new NextResponse(null, { status: 204 });
 
   const { source, refererHost } = classifyVisit({
     src: typeof body.src === "string" ? body.src : null,
