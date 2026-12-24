@@ -1,29 +1,25 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackClick } from "@/lib/track-click";
+import { sendStat, setStatsOrigin, statsOrigin, trackClick } from "@/lib/track-click";
 
 /**
  * The only script the public page needs for statistics: counts the visit and
  * the clicks on elements marked with data-track (plain links rendered by the
  * server, so they work and can be opened in a new tab even without JS).
  */
-export function ProfileTracker({ username }: { username: string }) {
+export function ProfileTracker({ username, appUrl }: { username: string; appUrl: string }) {
   useEffect(() => {
     const url = new URL(window.location.href);
     const src = url.searchParams.get("src");
-    fetch(`/api/view/${encodeURIComponent(username)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ src, referrer: document.referrer || null }),
-      keepalive: true,
-    }).catch(() => {});
+    setStatsOrigin(statsOrigin(url.hostname, appUrl));
+    sendStat(`/api/view/${encodeURIComponent(username)}`, JSON.stringify({ src, referrer: document.referrer || null }));
     // Drop the QR marker so a visitor who shares the page doesn't pass it on.
     if (src) {
       url.searchParams.delete("src");
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
     }
-  }, [username]);
+  }, [username, appUrl]);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
