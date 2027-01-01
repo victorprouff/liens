@@ -11,6 +11,7 @@ import {
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
+import { checkReauth, type ReauthProof } from "@/lib/reauth";
 import {
   consumeChallenge,
   createChallenge,
@@ -24,8 +25,12 @@ import { sendPasskeyAddedEmail } from "@/lib/security-email";
 
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
-/** Step 1 of adding a passkey: options for navigator.credentials.create(). */
-export async function passkeyRegistrationOptionsAction(): Promise<Result<{ options: PublicKeyCredentialCreationOptionsJSON }>> {
+/**
+ * Step 1 of adding a passkey: options for navigator.credentials.create().
+ * Asks for proof first (lib/reauth.ts). Step 2 needs the challenge created
+ * here, so it can't be called on its own.
+ */
+export async function passkeyRegistrationOptionsAction(proof: ReauthProof): Promise<Result<{ options: PublicKeyCredentialCreationOptionsJSON }>> {
   const session = await auth();
   if (!session) return { ok: false, error: "passkeyError" };
   if (!rateLimit(`passkey:register:${session.user.id}`, 10, 10 * 60_000).allowed) {
@@ -38,6 +43,8 @@ export async function passkeyRegistrationOptionsAction(): Promise<Result<{ optio
   });
   if (!user) return { ok: false, error: "passkeyError" };
   if (user.passkeys.length >= MAX_PASSKEYS_PER_USER) return { ok: false, error: "passkeyTooMany" };
+  const reauthError = await checkReauth(user.id, { password: proof?.password, passkeyResponse: proof?.passkeyResponse });
+  if (reauthError) return { ok: false, error: reauthError };
 
   const { rpID, rpName } = relyingParty();
   const challenge = await createChallenge("registration", user.id);

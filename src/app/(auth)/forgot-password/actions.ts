@@ -8,6 +8,8 @@ import { revalidateProfileOf } from "@/lib/public-profile";
 import { clientIpKey, rateLimit } from "@/lib/rate-limit";
 import { getAppUrl } from "@/lib/app-url";
 import { isStrongPassword } from "@/lib/password";
+import { dropEmailChangeRequests } from "@/lib/email-change";
+import { awaitsEmailCheck } from "@/lib/email-check";
 import { consumePasswordResetToken, createPasswordResetToken } from "@/lib/password-reset";
 import { sendPasswordChangedEmail, sendPasswordResetEmail } from "@/lib/security-email";
 
@@ -62,8 +64,20 @@ export async function resetPasswordAction(_prev: ResetState, formData: FormData)
   const user = await db.user.update({
     where: { id: userId },
     data: { passwordHash, sessionVersion: { increment: 1 } },
-    select: { email: true, language: true, emailVerified: true },
+    select: { email: true, language: true, emailVerified: true, emailCheckRequired: true },
   });
+  // A change of address or a passkey being added before the reset must not outlive it.
+  await dropEmailChangeRequests(userId, user.email);
+  await db.webAuthnChallenge.deleteMany({ where: { userId } });
+  if (awaitsEmailCheck(user)) {
+    // Until now nobody had proved the address was theirs: whoever signed up with
+    // it may be someone else. Only the new password opens the account from here.
+    await db.$transaction([
+      db.passkey.deleteMany({ where: { userId } }),
+      db.apiKey.deleteMany({ where: { userId } }),
+      db.oAuthCode.deleteMany({ where: { userId } }),
+    ]);
+  }
   if (!user.emailVerified) {
     await db.user.update({ where: { id: userId }, data: { emailVerified: new Date() } });
     // A page waiting for this confirmation goes online. After the response:

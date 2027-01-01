@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
@@ -10,6 +11,8 @@ import {
   passkeyRegistrationVerifyAction,
   renamePasskeyAction,
 } from "../passkey-actions";
+
+import { askPasskeyProof } from "./passkey-proof";
 
 const noopSubscribe = () => () => {};
 
@@ -31,14 +34,19 @@ export function PasskeysSection({ passkeys, hasPassword }: { passkeys: PasskeyIt
   const [message, setMessage] = useState<{ type: "error" | "success"; key: string } | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  const [askPassword, setAskPassword] = useState(false);
   const [, startTransition] = useTransition();
 
-  async function add() {
+  /** `password`: typed by the person; without one, a passkey of the account is asked for first. */
+  async function add(password?: string) {
     setBusy(true);
     setMessage(null);
     try {
-      const res = await passkeyRegistrationOptionsAction();
+      const passkeyResponse = password === undefined ? await askPasskeyProof() : undefined;
+      if (passkeyResponse === null) return; // closed or cancelled by the person
+      const res = await passkeyRegistrationOptionsAction({ password, passkeyResponse });
       if (!res.ok) return setMessage({ type: "error", key: res.error });
+      setAskPassword(false);
       let response;
       try {
         response = await startRegistration({ optionsJSON: res.options });
@@ -155,10 +163,45 @@ export function PasskeysSection({ passkeys, hasPassword }: { passkeys: PasskeyIt
         <p className="text-xs text-gray-500 dark:text-gray-400">{t("passkeyOnlyOneHint")}</p>
       )}
 
-      {supported ? (
+      {!hasPassword && passkeys.length === 0 ? (
+        <p className="text-sm text-gray-700 dark:text-gray-300">
+          {t("reauthNoMethod")}{" "}
+          <Link href="/forgot-password" className="font-medium underline">{t("reauthNoMethodCta")}</Link>
+        </p>
+      ) : supported && askPassword ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            add(String(new FormData(e.currentTarget).get("password") ?? ""));
+          }}
+          className="space-y-3"
+        >
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+            {t("passwordConfirm")}
+            <input
+              type="password"
+              name="password"
+              required
+              autoFocus
+              autoComplete="current-password"
+              className="mt-1 block w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2 text-sm focus:border-gray-900 dark:focus:border-gray-400 focus:outline-none focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-400"
+            />
+          </label>
+          <div className="flex gap-3">
+            <button
+              type="submit"
+              disabled={busy}
+              className="rounded-lg bg-gray-900 dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 disabled:opacity-50 transition-colors"
+            >
+              {busy ? t("passkeyAdding") : t("passkeyAdd")}
+            </button>
+            <button type="button" onClick={() => setAskPassword(false)} className="text-sm text-gray-500">{t("passkeyCancel")}</button>
+          </div>
+        </form>
+      ) : supported ? (
         <button
           type="button"
-          onClick={add}
+          onClick={() => (hasPassword ? setAskPassword(true) : add())}
           disabled={busy}
           className="rounded-lg bg-gray-900 dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-gray-900 hover:bg-gray-700 dark:hover:bg-gray-100 disabled:opacity-50 transition-colors"
         >

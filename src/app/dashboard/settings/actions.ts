@@ -18,8 +18,8 @@ import { revalidatePath } from "next/cache";
 import type { PublicKeyCredentialRequestOptionsJSON } from "@simplewebauthn/server";
 import { rateLimit } from "@/lib/rate-limit";
 import { getAppUrl } from "@/lib/app-url";
-import { cancelEmailChange, createEmailChangeToken } from "@/lib/email-change";
-import { passkeyReauthOptions, verifyPasskeyReauth } from "@/lib/passkey-reauth";
+import { cancelEmailChange, createEmailChangeToken, dropEmailChangeRequests } from "@/lib/email-change";
+import { checkReauth, reauthPasskeyOptions } from "@/lib/reauth";
 import { sendEmailChangeConfirmEmail } from "@/lib/security-email";
 import { parseLegalNotice, toStoredLegalNotice } from "@/lib/legal-notice";
 import { BlockMetadataError, cleanBlockMetadata, MAX_BLOCKS_PER_PAGE } from "@/lib/block-metadata";
@@ -69,12 +69,11 @@ function importedMetadata(type: string, metadata: unknown, premium: boolean): ob
 
 export type SettingsState = { error: string } | { success: string } | null;
 
-/** Options for the passkey prompt that confirms an email change (accounts without a password). */
-export async function emailChangePasskeyOptionsAction(): Promise<PublicKeyCredentialRequestOptionsJSON | null> {
+/** Options for the passkey prompt that confirms a sensitive change (accounts without a password). */
+export async function reauthPasskeyOptionsAction(): Promise<PublicKeyCredentialRequestOptionsJSON | null> {
   const session = await auth();
   if (!session) return null;
-  if (!rateLimit(`email-change:options:${session.user.id}`, 10, 10 * 60_000).allowed) return null;
-  return passkeyReauthOptions(session.user.id);
+  return reauthPasskeyOptions(session.user.id);
 }
 
 /**
@@ -96,17 +95,16 @@ export async function changeEmailAction(
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { email: true, passwordHash: true, language: true },
+    select: { email: true, language: true },
   });
   if (!user) redirect("/login");
   if (email === user.email) return { error: "emailSame" };
 
-  if (user.passwordHash) {
-    const password = String(formData.get("password") ?? "");
-    if (!password || !(await bcrypt.compare(password, user.passwordHash))) return { error: "invalidPassword" };
-  } else if (!(await verifyPasskeyReauth(formData.get("passkeyResponse"), session.user.id))) {
-    return { error: "emailPasskeyFailed" };
-  }
+  const reauthError = await checkReauth(session.user.id, {
+    password: formData.get("password"),
+    passkeyResponse: formData.get("passkeyResponse"),
+  });
+  if (reauthError) return { error: reauthError };
 
   const taken = await db.user.findUnique({ where: { email }, select: { id: true } });
   if (taken) return { error: "emailTaken" };
@@ -142,23 +140,23 @@ export async function changePasswordAction(
   const session = await auth();
   if (!session) redirect("/login");
 
-  const currentPassword = formData.get("currentPassword") as string;
-  const newPassword = formData.get("newPassword") as string;
-  const confirmPassword = formData.get("confirmPassword") as string;
+  const newPassword = String(formData.get("newPassword") ?? "");
+  const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
   if (!isStrongPassword(newPassword)) return { error: "passwordTooShort" };
   if (newPassword !== confirmPassword) return { error: "passwordMismatch" };
 
   const user = await db.user.findUnique({
     where: { id: session.user.id },
-    select: { passwordHash: true, email: true },
+    select: { email: true },
   });
   if (!user) redirect("/login");
 
-  if (user.passwordHash) {
-    const valid = await bcrypt.compare(currentPassword, user.passwordHash);
-    if (!valid) return { error: "invalidCurrentPassword" };
-  }
+  const reauthError = await checkReauth(session.user.id, {
+    password: formData.get("currentPassword"),
+    passkeyResponse: formData.get("passkeyResponse"),
+  });
+  if (reauthError) return { error: reauthError === "invalidPassword" ? "invalidCurrentPassword" : reauthError };
 
   const passwordHash = await bcrypt.hash(newPassword, 10);
   // New session version: every other device is signed out.
@@ -166,6 +164,10 @@ export async function changePasswordAction(
     where: { id: session.user.id },
     data: { passwordHash, sessionVersion: { increment: 1 } },
   });
+  // Links asked for before the change must not outlive it.
+  await dropEmailChangeRequests(session.user.id, user.email);
+  await db.verificationToken.deleteMany({ where: { identifier: `password-reset:${session.user.id}` } });
+  await db.webAuthnChallenge.deleteMany({ where: { userId: session.user.id } });
   // This browser stays signed in: a fresh sign-in with the new password
   // replaces its session cookie with one carrying the new version.
   try {

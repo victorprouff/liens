@@ -589,7 +589,7 @@
     "passwordConfirm": "Confirmer avec votre mot de passe",
     "emailSubmit": "Mettre à jour l'email",
     "passwordTitle": "Mot de passe",
-    "passwordNoPasswordHint": "Votre compte n'a pas encore de mot de passe. Choisissez-en un, ou ajoutez une passkey ci-dessus.",
+    "passwordNoPasswordHint": "Votre compte n'a pas encore de mot de passe.",
     "currentPassword": "Mot de passe actuel",
     "newPassword": "Nouveau mot de passe",
     "confirmNewPassword": "Confirmer le nouveau mot de passe",
@@ -715,7 +715,10 @@
     "emailPending": "En attente de confirmation : {email}. Le lien envoyé à cette adresse est valable 24 heures.",
     "emailPendingCancel": "Annuler ce changement",
     "emailPasskeyHint": "Votre compte n'a pas de mot de passe : votre passkey vous sera demandée pour confirmer.",
-    "emailChangeHint": "Un lien de confirmation sera envoyé à la nouvelle adresse. Le changement ne se fait qu'une fois ce lien ouvert."
+    "emailChangeHint": "Un lien de confirmation sera envoyé à la nouvelle adresse. Le changement ne se fait qu'une fois ce lien ouvert.",
+    "reauthRateLimited": "Trop de tentatives. Réessayez dans un quart d'heure.",
+    "reauthNoMethod": "Votre compte n'a ni mot de passe ni passkey. Pour le sécuriser, choisissez un mot de passe grâce à un lien envoyé à votre adresse email.",
+    "reauthNoMethodCta": "Recevoir le lien"
   },
   "feedback": {
     "metaTitle": "Vos retours",
