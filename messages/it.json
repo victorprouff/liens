@@ -589,7 +589,7 @@
     "passwordConfirm": "Conferma con la tua password",
     "emailSubmit": "Aggiorna email",
     "passwordTitle": "Password",
-    "passwordNoPasswordHint": "Il tuo account non ha ancora una password. Scegline una o aggiungi una passkey qui sopra.",
+    "passwordNoPasswordHint": "Il tuo account non ha ancora una password.",
     "currentPassword": "Password attuale",
     "newPassword": "Nuova password",
     "confirmNewPassword": "Conferma nuova password",
@@ -715,7 +715,10 @@
     "emailPending": "In attesa di conferma: {email}. Il link inviato a questo indirizzo è valido 24 ore.",
     "emailPendingCancel": "Annulla questa modifica",
     "emailPasskeyHint": "Il tuo account non ha una password: ti verrà chiesta la passkey per confermare.",
-    "emailChangeHint": "Un link di conferma verrà inviato al nuovo indirizzo. La modifica avviene solo dopo aver aperto quel link."
+    "emailChangeHint": "Un link di conferma verrà inviato al nuovo indirizzo. La modifica avviene solo dopo aver aperto quel link.",
+    "reauthRateLimited": "Troppi tentativi. Riprova tra 15 minuti.",
+    "reauthNoMethod": "Il tuo account non ha né password né passkey. Per proteggerlo, scegli una password con un link inviato al tuo indirizzo email.",
+    "reauthNoMethodCta": "Ricevi il link"
   },
   "feedback": {
     "metaTitle": "Il tuo parere",

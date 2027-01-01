@@ -2,8 +2,9 @@
 
 import { startTransition, useActionState, useState, useSyncExternalStore, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
-import { cancelEmailChangeAction, changeEmailAction, emailChangePasskeyOptionsAction } from "../actions";
+import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
+import { cancelEmailChangeAction, changeEmailAction } from "../actions";
+import { askPasskeyProof } from "./passkey-proof";
 
 const noopSubscribe = () => () => {};
 
@@ -39,16 +40,9 @@ export function ChangeEmailForm({
     setPasskeyError(null);
     setPrompting(true);
     try {
-      const options = await emailChangePasskeyOptionsAction();
-      if (!options) return setPasskeyError("emailPasskeyFailed");
-      let response;
-      try {
-        response = await startAuthentication({ optionsJSON: options });
-      } catch {
-        // Closed or cancelled by the person.
-        return;
-      }
-      formData.set("passkeyResponse", JSON.stringify(response));
+      const proof = await askPasskeyProof();
+      if (!proof) return; // closed or cancelled by the person
+      formData.set("passkeyResponse", proof);
       startTransition(() => action(formData));
     } catch {
       setPasskeyError("emailPasskeyFailed");

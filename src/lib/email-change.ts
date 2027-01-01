@@ -62,6 +62,17 @@ export async function pendingEmailChange(userId: string): Promise<string | null>
   return user?.email === email ? null : email;
 }
 
+/**
+ * Drops the requests for another address, when the password changes: whoever
+ * asked may be the person the new password is meant to lock out. The sign-up
+ * check (link towards the account's own address) is kept.
+ */
+export async function dropEmailChangeRequests(userId: string, currentEmail: string): Promise<void> {
+  await db.verificationToken.deleteMany({
+    where: { identifier: { startsWith: userPrefix(userId), not: `${userPrefix(userId)}${currentEmail}` } },
+  });
+}
+
 /** Drops the pending request (the person cancelled it). */
 export async function cancelEmailChange(userId: string): Promise<void> {
   await db.verificationToken.deleteMany({ where: { identifier: { startsWith: userPrefix(userId) } } });

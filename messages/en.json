@@ -589,7 +589,7 @@
     "passwordConfirm": "Confirm with your password",
     "emailSubmit": "Update email",
     "passwordTitle": "Password",
-    "passwordNoPasswordHint": "Your account has no password yet. Choose one, or add a passkey above.",
+    "passwordNoPasswordHint": "Your account has no password yet.",
     "currentPassword": "Current password",
     "newPassword": "New password",
     "confirmNewPassword": "Confirm new password",
@@ -715,7 +715,10 @@
     "emailPending": "Waiting for confirmation: {email}. The link sent to this address is valid for 24 hours.",
     "emailPendingCancel": "Cancel this change",
     "emailPasskeyHint": "Your account has no password: you will be asked for your passkey to confirm.",
-    "emailChangeHint": "A confirmation link will be sent to the new address. The change only happens once that link is opened."
+    "emailChangeHint": "A confirmation link will be sent to the new address. The change only happens once that link is opened.",
+    "reauthRateLimited": "Too many attempts. Try again in 15 minutes.",
+    "reauthNoMethod": "Your account has no password and no passkey. To secure it, choose a password using a link sent to your email address.",
+    "reauthNoMethodCta": "Get the link"
   },
   "feedback": {
     "metaTitle": "Your feedback",

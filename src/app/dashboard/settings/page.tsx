@@ -43,7 +43,7 @@ export default async function AccountSettingsPage({ searchParams }: { searchPara
           lastUsedAt: p.lastUsedAt?.toISOString() ?? null,
         }))}
       />
-      <ChangePasswordForm hasPassword={hasPassword} />
+      <ChangePasswordForm hasPassword={hasPassword} hasPasskey={user.passkeys.length > 0} />
       {isMultiTenant && (user.isPremium || recap === "off") && (
         <RecapSection enabled={user.monthlyRecap} justUnsubscribed={recap === "off"} />
       )}
