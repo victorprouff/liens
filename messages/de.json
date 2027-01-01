@@ -589,7 +589,7 @@
     "passwordConfirm": "Mit Passwort bestätigen",
     "emailSubmit": "E-Mail aktualisieren",
     "passwordTitle": "Passwort",
-    "passwordNoPasswordHint": "Dein Konto hat noch kein Passwort. Lege eines fest oder füge oben einen Passkey hinzu.",
+    "passwordNoPasswordHint": "Dein Konto hat noch kein Passwort.",
     "currentPassword": "Aktuelles Passwort",
     "newPassword": "Neues Passwort",
     "confirmNewPassword": "Neues Passwort bestätigen",
@@ -715,7 +715,10 @@
     "emailPending": "Wartet auf Bestätigung: {email}. Der an diese Adresse gesendete Link ist 24 Stunden gültig.",
     "emailPendingCancel": "Diese Änderung abbrechen",
     "emailPasskeyHint": "Dein Konto hat kein Passwort: Zur Bestätigung wirst du nach deinem Passkey gefragt.",
-    "emailChangeHint": "An die neue Adresse wird ein Bestätigungslink gesendet. Die Änderung erfolgt erst, wenn dieser Link geöffnet wird."
+    "emailChangeHint": "An die neue Adresse wird ein Bestätigungslink gesendet. Die Änderung erfolgt erst, wenn dieser Link geöffnet wird.",
+    "reauthRateLimited": "Zu viele Versuche. Versuche es in 15 Minuten erneut.",
+    "reauthNoMethod": "Dein Konto hat weder Passwort noch Passkey. Lege zur Sicherung ein Passwort über einen Link fest, den wir an deine E-Mail-Adresse senden.",
+    "reauthNoMethodCta": "Link erhalten"
   },
   "feedback": {
     "metaTitle": "Dein Feedback",
